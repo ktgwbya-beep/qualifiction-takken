@@ -219,6 +219,10 @@ test('確認問題は再挑戦なしで、正解と自分の答えに印が付�
   await expect(page.locator('button.option.correct')).toContainText(q.choices[q.answerIndex]);
   await expect(page.locator('.feedback')).toContainText(q.explanation);
   await expect(button(page, '次へ')).toBeVisible();
+
+  // 選択肢ごとの解説を開くと、自分が選んだ誤答の理由が読める
+  await page.getByText('選択肢ごとの解説').click();
+  await expect(page.locator('.choice-explanations')).toContainText(q.choiceExplanations[wrong]);
 });
 
 // ---- C-2：3段階ヒント ----

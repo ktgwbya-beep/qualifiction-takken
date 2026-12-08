@@ -58,6 +58,7 @@ describe('validateQuestionBank（検証ロジック）', () => {
 
   it('選択肢ごとの説明が未記入・数値系で年度未確定・未使用は警告', () => {
     const q = one();
+    q.explanation.choices = ['', '', '', ''];
     q.source.numeric = true;
     const w = validateQuestionBank([q], topics, new Set()).warnings.join('\n');
     expect(w).toContain('選択肢ごとの説明が未記入');

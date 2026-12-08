@@ -14,6 +14,8 @@ export interface ResolvedQuestion {
   choices: string[];
   answerIndex: number;
   explanation: string;
+  // 選択肢ごとの「なぜ正しいか／なぜ違うか」（choices と同じ並び）
+  choiceExplanations: string[];
 }
 
 // 場面の問いかけ（prompt）があればそれを、なければ通常形式の stem を出す
@@ -26,6 +28,7 @@ export function resolveQuestion(step: QuestionStep, b: QuestionBank): ResolvedQu
     choices: q.choices,
     answerIndex: q.answerIndex,
     explanation: q.explanation.summary,
+    choiceExplanations: q.explanation.choices,
   };
 }
 

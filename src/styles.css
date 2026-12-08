@@ -99,3 +99,9 @@ button.hint-button { display: block; width: 100%; margin-bottom: 10px; text-alig
 /* 証拠提示 */
 .reaction.claim { background: #fbecea; }
 button.evidence-choice small { opacity: 0.8; }
+
+/* 選択肢ごとの解説（回答後に開ける） */
+.choice-explanations { margin: 10px 0 14px; }
+.choice-explanations summary { cursor: pointer; font-weight: 700; padding: 8px 0; }
+.choice-explanations ul { padding-left: 1.2em; margin: 6px 0 0; }
+.choice-explanations li { margin-bottom: 10px; line-height: 1.6; }

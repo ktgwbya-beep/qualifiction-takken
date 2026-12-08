@@ -113,6 +113,20 @@ export function QuestionView({ step, question, attempts, hintLevel, onAttempt, o
               '\n' +
               question.explanation}
           </p>
+          {question.choiceExplanations.some((t) => t.trim() !== '') && (
+            <details className="choice-explanations">
+              <summary>選択肢ごとの解説</summary>
+              <ul>
+                {fullOrder.map((idx) => (
+                  <li key={idx}>
+                    <strong>{question.choices[idx]}</strong>
+                    <br />
+                    {question.choiceExplanations[idx]}
+                  </li>
+                ))}
+              </ul>
+            </details>
+          )}
           <button className="primary" onClick={onNext}>
             次へ
           </button>
