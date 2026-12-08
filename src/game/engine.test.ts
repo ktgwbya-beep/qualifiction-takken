@@ -10,6 +10,9 @@ import {
   isMastered,
   normalizeSave,
   attemptStatus,
+  hintedQuestionCount,
+  twoChoiceKeep,
+  takeHint,
   choiceOrder,
   isFirstTryCorrect,
   recordAttempt,
@@ -159,6 +162,37 @@ describe('normalizeSave', () => {
     expect(s.stepIndex).toBe(0);
     expect(s.evidenceIds).toEqual(['ev-a']);
     expect(s.cleared).toBe(false);
+  });
+});
+
+describe('ヒント', () => {
+  it('1段階ずつ進み、3で止まる', () => {
+    let s = createEmptySave('ch01');
+    for (let i = 0; i < 5; i++) s = takeHint(s, 'q1', 0);
+    expect(s.hintsUsed.q1).toBe(3);
+  });
+
+  it('正解済みの問題ではヒントは進まない', () => {
+    const s = takeHint(recordAttempt(createEmptySave('ch01'), 'q1', 0, 0, false), 'q1', 0);
+    expect(s.hintsUsed.q1).toBeUndefined();
+  });
+
+  it('ヒントは成績を減らさず、使った問題の数だけ数える', () => {
+    let s = takeHint(takeHint(createEmptySave('ch01'), 'q1', 0), 'q2', 0);
+    s = recordAttempt(s, 'q1', 0, 0, false);
+    expect(s.correctCount).toBe(1);
+    expect(hintedQuestionCount(s)).toBe(2);
+  });
+
+  it('2択化：正解と、まだ選んでいない誤答のうち一番小さい番号を残す', () => {
+    expect(twoChoiceKeep([], 2, 4)).toEqual([0, 2]);
+    expect(twoChoiceKeep([0], 2, 4)).toEqual([1, 2]);
+    expect(twoChoiceKeep([0, 1, 3], 2, 4)).toEqual([2, 3]);
+  });
+
+  it('保存データの hintsUsed の不正な値は捨て、3を超える値は3にする', () => {
+    const s = normalizeSave({ chapterId: 'ch01', hintsUsed: { a: 2, b: 'x', c: 0, d: 9 } }, 'ch01');
+    expect(s.hintsUsed).toEqual({ a: 2, d: 3 });
   });
 });
 

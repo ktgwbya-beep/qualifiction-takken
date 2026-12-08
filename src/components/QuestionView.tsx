@@ -2,7 +2,7 @@
 // 物語内の問題：誤答 → 反応（「不正解」とは出さない）→ 先輩のひとこと → 並べ替えて再挑戦。正解後に解説。
 // 確認問題：1回だけ。答え合わせで正解と自分の答えに印を付けて解説。
 import { useState } from 'react';
-import { choiceOrder, statusOf } from '../game/engine';
+import { MAX_HINT_LEVEL, choiceOrder, statusOf, twoChoiceKeep } from '../game/engine';
 import type { ResolvedQuestion } from '../game/questionBank';
 import type { QuestionStep } from '../game/types';
 
@@ -10,11 +10,14 @@ interface Props {
   step: QuestionStep;
   question: ResolvedQuestion;
   attempts: number[];
+  // 使ったヒントの段階（0〜3）
+  hintLevel: number;
   onAttempt: (choiceIndex: number) => void;
+  onHint: () => void;
   onNext: () => void;
 }
 
-export function QuestionView({ step, question, attempts, onAttempt, onNext }: Props) {
+export function QuestionView({ step, question, attempts, hintLevel, onAttempt, onHint, onNext }: Props) {
   // 誤答の反応を読んだあと「もう一度考える」を押したか（再読み込み時は反応から表示し直す）
   const [retrying, setRetrying] = useState(false);
   const confirmation = step.confirmation === true;
@@ -68,12 +71,39 @@ export function QuestionView({ step, question, attempts, onAttempt, onNext }: Pr
 
   const answered = status === 'solved' || status === 'finished';
   // 表示順：回答中は「これまでの回数」番目の並び、回答後は最後に答えたときの並び
-  const order = choiceOrder(step.id, answered ? attempts.length - 1 : attempts.length, count);
+  const fullOrder = choiceOrder(step.id, answered ? attempts.length - 1 : attempts.length, count);
+  // ヒント3（2択化）：回答中だけ、正解とまだ選んでいない誤答1つに絞る
+  const hints = !confirmation ? step.hints : undefined;
+  const twoChoice = !answered && hints && hintLevel >= MAX_HINT_LEVEL;
+  const keep = twoChoiceKeep(attempts, question.answerIndex, count);
+  const order = twoChoice ? fullOrder.filter((i) => keep.includes(i)) : fullOrder;
 
   return (
     <section className="card">
       <h2>{question.prompt}</h2>
+      {hints && !answered && hintLevel > 0 && (
+        <div className="hints" aria-live="polite">
+          {[hints.direction, hints.location].slice(0, hintLevel).map((line, i) => (
+            <p key={i}>
+              <span className="hint-label">ヒント{i + 1}</span>
+              <strong>{line.speaker}</strong>
+              <br />
+              {line.text}
+            </p>
+          ))}
+          {twoChoice && (
+            <p>
+              <span className="hint-label">ヒント3</span>選択肢を2つに絞りました。
+            </p>
+          )}
+        </div>
+      )}
       {choiceButtons(order, answered)}
+      {hints && !answered && hintLevel < MAX_HINT_LEVEL && (
+        <button className="hint-button" onClick={onHint}>
+          ヒントを見る（{hintLevel + 1} / {MAX_HINT_LEVEL}）
+        </button>
+      )}
       {answered && (
         <>
           <p className="feedback">

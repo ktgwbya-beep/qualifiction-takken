@@ -159,6 +159,24 @@ export function validateChapter(
           if (step.confirmation && step.prompt !== undefined) {
             warnings.push(`${where(step.id)}: 確認問題は通常形式なので prompt を付けず stem を使うのが基本です`);
           }
+          if (step.confirmation) {
+            if (step.hints) warnings.push(`${where(step.id)}: 確認問題ではヒントを出さないため hints は使われません`);
+          } else if (!step.hints) {
+            errors.push(`${where(step.id)}: 物語内の問題に3段階ヒント（hints）がありません`);
+          } else {
+            for (const [key, line] of Object.entries(step.hints)) {
+              if (isBlank(line?.speaker) || isBlank(line?.text)) {
+                errors.push(`${where(step.id)}: ヒント ${key} の話者か台詞が空です`);
+              } else {
+                dialogueChars += line.text.length;
+                allText.push({ id: step.id, text: line.text });
+              }
+            }
+            const evId = step.hints.location?.evidenceId;
+            if (evId !== undefined && !evidenceIds.includes(evId)) {
+              errors.push(`${where(step.id)}: ヒントの証拠「${evId}」が章内にありません（参照切れ）`);
+            }
+          }
           const fb = step.wrongFeedback ?? {};
           if (step.confirmation) {
             if (Object.keys(fb).length > 0) {

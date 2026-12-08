@@ -53,6 +53,12 @@ export interface QuestionStep {
   // 誤答したときの反応（物語内の問題のみ）。キーは問題データ上の誤答の選択肢番号（"1" など）。
   // 依頼人などの反応 → 先輩のひとこと（答えは言わず見直す場所だけ）の順に書く
   wrongFeedback?: Record<string, DialogueLine[]>;
+  // 3段階ヒント（物語内の問題のみ）。1：考える方向 / 2：根拠の場所（evidenceId の証拠を目立たせる）/
+  // 3：2択化（データ不要。正解とまだ選んでいない誤答1つを残す）
+  hints?: {
+    direction: DialogueLine;
+    location: DialogueLine & { evidenceId?: string };
+  };
 }
 
 export type Step = DialogueStep | ChoiceStep | ExploreStep | QuestionStep;
@@ -90,6 +96,8 @@ export interface SaveData {
   // 問題ごとの回答履歴（ステップID → 選んだ選択肢の番号を古い順に。番号は問題データ上の元の番号）。
   // 成績は1回目で数える。再挑戦の記録は復習キュー（Phase 2）で使う
   attempts: Record<string, number[]>;
+  // 問題ごとに使ったヒントの段階（ステップID → 1〜3）。罰はなく、復習の優先度に使う学習データ
+  hintsUsed: Record<string, number>;
   // 調査済みスポットID（章内で一意）
   visitedSpotIds: string[];
 }

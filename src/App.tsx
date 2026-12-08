@@ -10,7 +10,10 @@ import {
   createEmptySave,
   isMastered,
   normalizeSave,
+  hintedQuestionCount,
   recordAttempt,
+  statusOf,
+  takeHint,
   visitSpot,
 } from './game/engine';
 import { QuestionView } from './components/QuestionView';
@@ -50,6 +53,14 @@ export default function App() {
   const visitedSpots = save.visitedSpotIds;
   // 問題ステップは回答を保存データから復元する（再読み込みしても二重に答えられない）
   const question = step?.type === 'question' ? resolveQuestion(step, bank) : null;
+  // ヒント2を使った解きかけの問題では、根拠の証拠を事件ファイルの中で目立たせる
+  const hintedEvidenceId =
+    step?.type === 'question' &&
+    question &&
+    (save.hintsUsed[step.id] ?? 0) >= 2 &&
+    statusOf(save.attempts[step.id] ?? [], question.answerIndex, step.confirmation === true) !== 'solved'
+      ? step.hints?.location.evidenceId
+      : undefined;
   const evidence = useMemo(
     () => chapterEvidence.filter((e) => save.evidenceIds.includes(e.id)),
     [save.evidenceIds],
@@ -135,6 +146,7 @@ export default function App() {
         <section className="card">
           <h2>結果</h2>
           <p>一発正解：{save.correctCount} / {save.answeredCount}</p>
+          <p>ヒント使用：{hintedQuestionCount(save)}問</p>
           <p>
             確認問題：{save.confirmationCorrect} / {save.confirmationTotal}
             {mastered ? '（習得）' : '（復習キュー登録：次章へは進めます）'}
@@ -242,6 +254,8 @@ export default function App() {
           step={step}
           question={question}
           attempts={save.attempts[step.id] ?? []}
+          hintLevel={save.hintsUsed[step.id] ?? 0}
+          onHint={() => setSave((s) => takeHint(s, step.id, question.answerIndex))}
           onAttempt={(i) =>
             setSave((s) =>
               recordAttempt(s, step.id, i, question.answerIndex, step.confirmation === true),
@@ -258,9 +272,9 @@ export default function App() {
         ) : (
           <ul>
             {evidence.map((e) => (
-              <li key={e.id}>
+              <li key={e.id} className={e.id === hintedEvidenceId ? 'hinted' : undefined}>
                 <strong>▣ {e.label}</strong>
-                <br />
+                {e.id === hintedEvidenceId ? <span className="mark">← ヒント2の証拠</span> : <br />}
                 {e.summary}
               </li>
             ))}

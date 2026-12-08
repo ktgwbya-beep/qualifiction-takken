@@ -212,3 +212,54 @@ test('確認問題は再挑戦なしで、正解と自分の答えに印が付�
   await expect(page.locator('.feedback')).toContainText(q.explanation);
   await expect(button(page, '次へ')).toBeVisible();
 });
+
+// ---- C-2：3段階ヒント ----
+
+test('ヒントは方向 → 根拠の場所（証拠を目立たせる）→ 2択化の順に出る', async ({ page }) => {
+  const { step, q } = await goToFirstQuestion(page);
+  const hints = step.hints!;
+
+  await button(page, 'ヒントを見る（1 / 3）').click();
+  await expect(page.getByText(hints.direction.text)).toBeVisible();
+  await expect(page.locator('button.option')).toHaveCount(4);
+
+  await button(page, 'ヒントを見る（2 / 3）').click();
+  await expect(page.getByText(hints.location.text)).toBeVisible();
+  await expect(page.locator('.evidence li.hinted')).toHaveCount(1);
+  await expect(page.locator('.evidence li.hinted')).toContainText('← ヒント2の証拠');
+
+  await button(page, 'ヒントを見る（3 / 3）').click();
+  await expect(page.locator('button.option')).toHaveCount(2);
+  await expect(page.locator('button.option', { hasText: q.choices[q.answerIndex] })).toBeVisible();
+  await expect(page.locator('.hint-button')).toHaveCount(0);
+
+  // 正解すると選択肢は4つに戻り、証拠の強調も消える
+  await button(page, q.choices[q.answerIndex]).click();
+  await expect(page.locator('button.option')).toHaveCount(4);
+  await expect(page.locator('.evidence li.hinted')).toHaveCount(0);
+});
+
+test('ヒントは再読み込みしても残り、成績は減らさずに使用数だけ数える', async ({ page }) => {
+  await openChapter1(page);
+  for (const [i, step] of chapter.steps.entries()) {
+    if (i === firstQuestionIndex) {
+      await button(page, 'ヒントを見る（1 / 3）').click();
+      await page.reload();
+      await button(page, '続きから（第1章）').click();
+      if (step.type !== 'question') throw new Error('question がない');
+      await expect(page.getByText(step.hints!.direction.text)).toBeVisible();
+      await expect(button(page, 'ヒントを見る（2 / 3）')).toBeVisible();
+    }
+    await playStep(page, step);
+  }
+  await expect(page.getByText('一発正解：6 / 6')).toBeVisible();
+  await expect(page.getByText('ヒント使用：1問')).toBeVisible();
+});
+
+test('確認問題にはヒントボタンが出ない', async ({ page }) => {
+  await openChapter1(page);
+  const confirmIndex = chapter.steps.findIndex((s) => s.type === 'question' && s.confirmation);
+  for (const step of chapter.steps.slice(0, confirmIndex)) await playStep(page, step);
+  await expect(page.locator('button.option')).toHaveCount(4);
+  await expect(page.locator('.hint-button')).toHaveCount(0);
+});

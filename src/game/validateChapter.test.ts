@@ -80,6 +80,18 @@ describe('validateChapter（検証ロジック）', () => {
     expect(errors).toContain('正解の選択肢です');
   });
 
+  it('物語内の問題にヒントがないとエラー、ヒントの証拠IDが章内にないと参照切れエラー', () => {
+    const c = base();
+    const qs = c.steps.filter((s) => s.type === 'question' && !s.confirmation);
+    const [a, b] = qs;
+    if (a?.type !== 'question' || b?.type !== 'question' || !b.hints) throw new Error('ヒントつきの問題がない');
+    delete a.hints;
+    b.hints.location.evidenceId = 'ev-nai';
+    const errors = validateChapter(c, map).errors.join('\n');
+    expect(errors).toContain('3段階ヒント（hints）がありません');
+    expect(errors).toContain('ev-nai');
+  });
+
   it('確認問題に反応文があると警告', () => {
     const c = base();
     const q = c.steps.find((s) => s.type === 'question' && s.confirmation);

@@ -79,3 +79,9 @@ button.option.wrong-pick { border-color: #b3412e; background: #fbecea; opacity: 
 button.option.correct .mark { color: #1f6b4a; }
 button.option.wrong-pick .mark { color: #9a3322; }
 .reaction { background: #fff6e6; border-radius: 10px; padding: 4px 12px; margin-bottom: 12px; }
+
+/* ヒント（3段階） */
+.hints { background: #eef1f8; border-radius: 10px; padding: 4px 12px; margin-bottom: 12px; }
+.hint-label { display: inline-block; margin-right: 6px; padding: 0 6px; border-radius: 6px; background: var(--navy); color: #fff; font-size: 0.75rem; font-weight: 700; }
+button.hint-button { display: block; width: 100%; margin-bottom: 10px; text-align: center; border-style: dashed; }
+.evidence li.hinted { outline: 2px dashed var(--navy); outline-offset: 4px; border-radius: 4px; }

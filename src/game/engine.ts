@@ -3,6 +3,8 @@ import type { Chapter, Evidence, ExploreStep, SaveData } from './types';
 
 // 確認問題でこの数以上正解すると「習得」（仕様：3問中2問以上。仮置き値）
 export const MASTERY_THRESHOLD = 2;
+// ヒントの段階数（方向 → 根拠の場所 → 2択化）
+export const MAX_HINT_LEVEL = 3;
 
 export function createEmptySave(chapterId: string): SaveData {
   return {
@@ -15,6 +17,7 @@ export function createEmptySave(chapterId: string): SaveData {
     confirmationTotal: 0,
     cleared: false,
     attempts: {},
+    hintsUsed: {},
     visitedSpotIds: [],
   };
 }
@@ -44,6 +47,12 @@ export function normalizeSave(raw: unknown, chapterId: string): SaveData {
       if (list.length > 0) attempts[k] = list;
     }
   }
+  const hintsUsed: Record<string, number> = {};
+  if (isRecord(r.hintsUsed)) {
+    for (const [k, v] of Object.entries(r.hintsUsed)) {
+      if (isIndex(v) && v > 0) hintsUsed[k] = Math.min(v, MAX_HINT_LEVEL);
+    }
+  }
   return {
     chapterId,
     stepIndex: num(r.stepIndex, 0),
@@ -54,6 +63,7 @@ export function normalizeSave(raw: unknown, chapterId: string): SaveData {
     confirmationTotal: num(r.confirmationTotal, 0),
     cleared: r.cleared === true,
     attempts,
+    hintsUsed,
     visitedSpotIds: strList(r.visitedSpotIds),
   };
 }
@@ -146,6 +156,27 @@ function seededRandom(seed: string): () => number {
     t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
+}
+
+// ヒントを1段階進める。正解済みなら何もしない
+export function takeHint(save: SaveData, stepId: string, answerIndex: number): SaveData {
+  if (attemptStatus(save, stepId, answerIndex, false) === 'solved') return save;
+  const level = save.hintsUsed[stepId] ?? 0;
+  if (level >= MAX_HINT_LEVEL) return save;
+  return { ...save, hintsUsed: { ...save.hintsUsed, [stepId]: level + 1 } };
+}
+
+export function hintedQuestionCount(save: SaveData): number {
+  return Object.values(save.hintsUsed).filter((v) => v > 0).length;
+}
+
+// ヒント3（2択化）で残す選択肢：正解と、まだ選んでいない誤答のうち番号が一番小さいもの。
+// まだ選んでいない誤答がなければ、最後に選んだ誤答を残す
+export function twoChoiceKeep(attempts: number[], answerIndex: number, count: number): number[] {
+  const wrongs = Array.from({ length: count }, (_, i) => i).filter((i) => i !== answerIndex);
+  const untried = wrongs.find((i) => !attempts.includes(i));
+  const keepWrong = untried ?? attempts.filter((i) => i !== answerIndex).at(-1) ?? wrongs[0];
+  return [answerIndex, keepWrong].sort((a, b) => a - b);
 }
 
 export function visitSpot(save: SaveData, spotId: string): SaveData {
