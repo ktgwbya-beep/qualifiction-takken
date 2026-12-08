@@ -166,6 +166,19 @@ export default function App() {
           </p>
           <p className="note">{chapter.draftNotice}</p>
         </section>
+        {(chapter.terms?.length ?? 0) > 0 && (
+          <section className="card terms">
+            <h2>この章で出会った用語（{chapter.terms!.length}語）</h2>
+            <dl>
+              {chapter.terms!.map((t) => (
+                <div key={t.id}>
+                  <dt>{t.word}</dt>
+                  <dd>{t.meaning}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+        )}
         <button className="primary" onClick={() => setScreen('chapters')}>
           章選択へ
         </button>

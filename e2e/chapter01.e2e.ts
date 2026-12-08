@@ -24,6 +24,9 @@ test('第1章を最初から最後まで通しで遊べ、全問正解で「習�
   await expect(page.getByRole('heading', { name: 'チャプタークリア' })).toBeVisible();
   await expect(page.getByText('確認問題：3 / 3（習得）')).toBeVisible();
   await expect(page.getByText('一発正解：8 / 8')).toBeVisible();
+  // この章で出会った用語が一覧で出る
+  await expect(page.getByRole('heading', { name: `この章で出会った用語（${chapter.terms!.length}語）` })).toBeVisible();
+  for (const t of chapter.terms!) await expect(page.locator('.terms dt', { hasText: t.word }).first()).toBeVisible();
   await expectNoHorizontalOverflow(page);
 
   // 章選択では第1章が ✓（解決）になる

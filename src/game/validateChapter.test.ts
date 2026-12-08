@@ -122,6 +122,18 @@ describe('validateChapter（検証ロジック）', () => {
     expect(errors).toContain('wrongFeedback.default');
   });
 
+  it('新出用語：本文に出てこない語・重複IDはエラー、数が基準外なら警告', () => {
+    const c = base();
+    const terms = c.terms!;
+    terms.push({ id: terms[0].id, word: '出てこない言葉', meaning: 'x' });
+    const r = validateChapter(c, map);
+    expect(r.errors.join('\n')).toContain('重複');
+    expect(r.errors.join('\n')).toContain('出てこない言葉');
+    const c2 = base();
+    c2.terms = c2.terms!.slice(0, 3);
+    expect(validateChapter(c2, map).warnings.join('\n')).toContain('新出用語が 3語');
+  });
+
   it('確認問題に反応文があると警告', () => {
     const c = base();
     const q = c.steps.find((s) => s.type === 'question' && s.confirmation);

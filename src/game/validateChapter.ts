@@ -2,7 +2,7 @@
 // errors：直さないと遊べない／ルール違反。warnings：分量基準外れなど、人が判断するもの。
 import type { QuestionBank } from './questionBank';
 import { bank as defaultBank } from './questionData';
-import type { Chapter, ChapterSummary, Phase, StepHints } from './types';
+import type { Chapter, ChapterSummary, Phase, QuestionStep, StepHints } from './types';
 
 export const PHASE_ORDER: Phase[] = ['導入', '聞き取り', '探索・調査', '解決', '結末・確認'];
 
@@ -12,6 +12,7 @@ export const VOLUME_RULES = {
   spots: { min: 5, max: 8 },
   storyQuestions: { min: 6, max: 10 },
   confirmationQuestions: { min: 2, max: 3 },
+  terms: { min: 8, max: 12 },
 } as const;
 
 // 効果を保証する表現（CLAUDE.md 禁止事項）
@@ -84,6 +85,16 @@ export function validateChapter(
       for (const spot of step.spots) {
         spotIds.push(spot.id);
         if (spot.evidence) evidenceIds.push(spot.evidence.id);
+      }
+    }
+  }
+  const evidenceTexts: string[] = [];
+  for (const step of chapter.steps) {
+    if (step.type === 'choice' && step.evidence) evidenceTexts.push(step.evidence.label, step.evidence.summary);
+    if (step.type === 'explore') {
+      for (const spot of step.spots) {
+        evidenceTexts.push(spot.label);
+        if (spot.evidence) evidenceTexts.push(spot.evidence.label, spot.evidence.summary);
       }
     }
   }
@@ -316,6 +327,26 @@ export function validateChapter(
   range('会話・反応テキスト', dialogueChars, VOLUME_RULES.dialogueChars, '字');
   range('調査スポット', spots, VOLUME_RULES.spots, 'か所');
   range('物語内の出題', storyQuestions, VOLUME_RULES.storyQuestions, '問');
+
+  // 新出用語：数（警告）、重複、意味の空欄、本文か問題に実際に出てくるか
+  const terms = chapter.terms ?? [];
+  range('新出用語', terms.length, VOLUME_RULES.terms, '語');
+  const questionText = chapter.steps
+    .filter((st): st is QuestionStep => st.type === 'question')
+    .map((st) => {
+      const q = questionBank.get(st.questionId);
+      return q ? `${q.stem} ${q.choices.join(' ')} ${q.explanation.summary}` : '';
+    })
+    .join(' ');
+  const corpus = `${allText.map((t) => t.text).join(' ')} ${questionText} ${evidenceTexts.join(' ')}`;
+  const termIds = new Set<string>();
+  for (const t of terms) {
+    if (termIds.has(t.id)) errors.push(`${where()}: 用語ID「${t.id}」が重複しています`);
+    termIds.add(t.id);
+    if (isBlank(t.word) || isBlank(t.meaning)) errors.push(`${where()}: 用語「${t.id}」の語か意味が空です`);
+    else if (!corpus.includes(t.word)) errors.push(`${where()}: 用語「${t.word}」が章の本文にも問題にも出てきません`);
+    allText.push({ id: `term:${t.id}`, text: t.meaning });
+  }
 
   // 7. 禁止表現
   const texts = [

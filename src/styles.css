@@ -105,3 +105,8 @@ button.evidence-choice small { opacity: 0.8; }
 .choice-explanations summary { cursor: pointer; font-weight: 700; padding: 8px 0; }
 .choice-explanations ul { padding-left: 1.2em; margin: 6px 0 0; }
 .choice-explanations li { margin-bottom: 10px; line-height: 1.6; }
+
+/* 新出用語（クリア画面） */
+.terms dl { margin: 0; }
+.terms dt { font-weight: 700; margin-top: 10px; }
+.terms dd { margin: 2px 0 0; line-height: 1.6; }

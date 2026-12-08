@@ -98,6 +98,13 @@ export interface PresentStep {
 
 export type Step = DialogueStep | ChoiceStep | ExploreStep | QuestionStep | OrderStep | PresentStep;
 
+// 章で新しく出会う用語（用語手帳の元データ）
+export interface Term {
+  id: string;
+  word: string;
+  meaning: string;
+}
+
 export interface Chapter {
   id: string;
   number: number;
@@ -107,6 +114,8 @@ export interface Chapter {
   reviewed: boolean;
   draftNotice: string;
   sourceMemo: string;
+  // 新出用語（基準 8〜12語）
+  terms?: Term[];
   steps: Step[];
 }
 
