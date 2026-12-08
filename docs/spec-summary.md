@@ -99,7 +99,8 @@ TypeScript + React + Vite。シナリオ・問題は JSON で分離し他資格�
   room（物件の部屋）／town（街並み・商店街）／cityhall（市役所）。
   `src/components/Background.tsx` がSVG図形＋グラデーションで描く。
 - キャラクター（`character` / `expression`）：hero（主人公）／azusa（三島梓）／
-  yamada（依頼人）／fumi（久保ふみ）／president（大林社長）。
+  yamada（依頼人）／fumi（久保ふみ）／president（大林社長）／sasaki（買主の佐々木 健）。
+  姿の見えない話者（電話の声など）の行は `offscreen: true` にして立ち絵を出さない。
   表情差分は normal／smile／troubled／surprised。
   `src/components/Character.tsx` がSVGで描く。話者以外は少し暗くする。
 - サウンド（`bgm`）：WebAudio APIで生成するBGMループを場面で切り替える。
@@ -112,5 +113,11 @@ TypeScript + React + Vite。シナリオ・問題は JSON で分離し他資格�
   （導入・聞き取り=office/bright、探索・調査=town/quiet、解決=room/tense、
   結末・確認=office-evening/warm）を使う。型は `src/game/types.ts` の
   `BackgroundId` / `CharacterId` / `Expression` / `BgmMood` / `Staging`。
+  定数・フェーズ既定値・場面の決め方は `src/game/staging.ts`（純粋関数 `sceneOf`）。
+  章の検証（validateChapter）が、知らないIDと「会話の行に立ち絵がない」をエラーにする。
+- 学習の画面（物語内の出題・3段階ヒント・手順組み立て・証拠提示）は、見出しの下に
+  重ねて出す。長い解説は枠の中でスクロールする。解きかけは困り顔、解けたら笑顔。
+  事件ファイルはボタンで開き、ヒント2の証拠があるとボタンに★が付く。
+- 端末が「動きを減らす」設定のときは、文字送りをせず最初から全文を出す。
 - 既存の学習機能（5フェーズ、証拠、解決4択、確認問題、クリア判定、保存・再開）は
   演出の下でそのまま維持する。

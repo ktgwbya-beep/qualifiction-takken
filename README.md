@@ -38,9 +38,12 @@ qualifiction-takken/
   src/
     config.ts          # APP_TITLE 等の定数（タイトルはここに集約）
     App.tsx            # 画面・進行ロジック（サウンドノベル形式）
-    components/        # Background / Character / TextBox（SVG・演出）
+    components/        # Background / Character / TextBox（SVG・演出）、QuestionView / OrderView / PresentView（出題）
     audio/sound.ts     # WebAudio生成BGM/SEエンジン
     game/types.ts      # シナリオデータの型（演出フィールド含む）
+    game/engine.ts     # 進行・採点・ヒントなどの純粋関数
+    game/staging.ts    # 演出の定数と、場面の背景・BGM・立ち絵の決め方
+    game/validate*.ts  # 章データ・問題データの検証
     data/
       chapters.json    # 全14章＋最終章マップ
       chapter01.json   # 第1章シナリオ（台詞・聞き取り・証拠・どの問題をどの場面で出すか）
