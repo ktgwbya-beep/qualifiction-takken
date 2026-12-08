@@ -5,7 +5,7 @@
 コンセプト: 試験問題が、事件になる。
 1章の流れ: 導入 -> 聞き取り -> 探索・調査 -> 解決 -> 結末・確認
 正の参照: docs/spec-summary.md（企画書要約）, docs/title.md（決定タイトル表記）,
-docs/roadmap.md（進め方・ハードストップ）
+docs/roadmap.md（進め方・ハードストップ）, docs/image-generation.md（画像生成の手順）
 
 ## 技術構成
 - TypeScript + React + Vite / テスト: Vitest（+ 画面確認は Playwright を後段で）

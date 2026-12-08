@@ -31,6 +31,7 @@ qualifiction-takken/
     spec-summary.md    # 企画書・仕様書の要約
     prompts.md         # Claude Code 用プロンプト集 P-00〜P-12
     roadmap.md         # Phase 0〜4・チェックリスト・未決定事項・ハードストップ
+    image-generation.md # 画像生成の手順（無料経路優先）
   src/
     config.ts          # APP_TITLE 等の定数（タイトルはここに集約）
     App.tsx            # 画面・進行ロジック（サウンドノベル形式）
@@ -40,7 +41,7 @@ qualifiction-takken/
     data/
       chapters.json    # 全14章＋最終章マップ
       chapter01.json   # 第1章シナリオ（台詞・選択肢・証拠・問題・解説）
-  .claude/skills/      # question-converter / scenario-writer / chapter-validator
+  .claude/skills/      # question-converter / scenario-writer / chapter-validator / image-generation
 ```
 
 設計の3原則：①シナリオはコードに書かず JSON に置く ②タイトル・資格名は定数に集約
