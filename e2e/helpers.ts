@@ -3,7 +3,7 @@ import { expect, type Page } from '@playwright/test';
 import chapter01 from '../src/data/chapter01.json' with { type: 'json' };
 import gyoho from '../src/data/questions/takken/gyoho.json' with { type: 'json' };
 import { createBank, resolveQuestion } from '../src/game/questionBank';
-import type { Chapter, Question, QuestionStep, Step } from '../src/game/types';
+import type { Chapter, OrderStep, Question, QuestionStep, Step } from '../src/game/types';
 
 export const chapter = chapter01 as unknown as Chapter;
 const bank = createBank(gyoho as Question[]);
@@ -44,6 +44,11 @@ export async function playStep(page: Page, step: Step, answerOverride?: number) 
       }
       await button(page, '解決パートへ').click();
       break;
+    case 'order':
+      await placeCards(page, step, step.answer);
+      await button(page, 'この順で決める').click();
+      await button(page, '次へ').click();
+      break;
     case 'question':
     {
       const q = questionOf(step);
@@ -62,4 +67,12 @@ export async function expectNoHorizontalOverflow(page: Page) {
     clientWidth: document.documentElement.clientWidth,
   }));
   expect(scrollWidth, '横にはみ出している').toBeLessThanOrEqual(clientWidth);
+}
+
+// 手順カードを指定の順にタップして枠に入れる
+export async function placeCards(page: Page, step: OrderStep, order: string[]) {
+  for (const id of order) {
+    const text = step.cards.find((c) => c.id === id)!.text;
+    await page.locator('button.card-choice', { hasText: text }).click();
+  }
 }

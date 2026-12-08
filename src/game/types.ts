@@ -55,13 +55,32 @@ export interface QuestionStep {
   wrongFeedback?: Record<string, DialogueLine[]>;
   // 3段階ヒント（物語内の問題のみ）。1：考える方向 / 2：根拠の場所（evidenceId の証拠を目立たせる）/
   // 3：2択化（データ不要。正解とまだ選んでいない誤答1つを残す）
-  hints?: {
-    direction: DialogueLine;
-    location: DialogueLine & { evidenceId?: string };
-  };
+  hints?: StepHints;
 }
 
-export type Step = DialogueStep | ChoiceStep | ExploreStep | QuestionStep;
+// 3段階ヒント（共通）。1：考える方向 / 2：根拠の場所（evidenceId の証拠を目立たせる）/ 3：形式ごとの絞り込み
+export interface StepHints {
+  direction: DialogueLine;
+  location: DialogueLine & { evidenceId?: string };
+}
+
+// 手順組み立て：手続きカードを正しい順に並べる（物語内の出題）
+export interface OrderStep {
+  type: 'order';
+  id: string;
+  phase: Phase;
+  prompt: string;
+  cards: { id: string; text: string }[];
+  // 正しい順のカードID
+  answer: string[];
+  // 誤答時の反応。キーは「最初に間違えた位置に本来入るカードのID」
+  wrongFeedback: Record<string, DialogueLine[]>;
+  hints: StepHints;
+  // 正解後の解説（物語の言葉 → 試験の言葉）
+  explanation: string;
+}
+
+export type Step = DialogueStep | ChoiceStep | ExploreStep | QuestionStep | OrderStep;
 
 export interface Chapter {
   id: string;
@@ -98,6 +117,8 @@ export interface SaveData {
   attempts: Record<string, number[]>;
   // 問題ごとに使ったヒントの段階（ステップID → 1〜3）。罰はなく、復習の優先度に使う学習データ
   hintsUsed: Record<string, number>;
+  // 手順組み立ての回答履歴（ステップID → 並べたカードIDの列を古い順に）
+  orderAttempts: Record<string, string[][]>;
   // 調査済みスポットID（章内で一意）
   visitedSpotIds: string[];
 }

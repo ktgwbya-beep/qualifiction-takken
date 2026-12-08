@@ -85,3 +85,13 @@ button.option.wrong-pick .mark { color: #9a3322; }
 .hint-label { display: inline-block; margin-right: 6px; padding: 0 6px; border-radius: 6px; background: var(--navy); color: #fff; font-size: 0.75rem; font-weight: 700; }
 button.hint-button { display: block; width: 100%; margin-bottom: 10px; text-align: center; border-style: dashed; }
 .evidence li.hinted { outline: 2px dashed var(--navy); outline-offset: 4px; border-radius: 4px; }
+
+/* 手順組み立て：⬜︎の枠にカードを入れる */
+.order-slots { list-style: decimal; padding-left: 1.6em; margin: 0 0 14px; }
+.order-slots li { margin-bottom: 8px; }
+.order-slots li.empty .slot-empty { display: inline-block; font-size: 1.4rem; opacity: 0.5; }
+.order-slots .slot-card { width: 100%; text-align: left; border-style: solid; background: #f3f5fa; line-height: 1.6; }
+.order-slots .slot-card:disabled { opacity: 1; background: #eef1f8; }
+.order-slots li.solved { padding: 8px 10px; border: 2px solid #2e7d5b; border-radius: 10px; background: #e8f5ee; }
+.order-slots .slot-mark { color: #1f6b4a; font-weight: 700; margin-right: 6px; }
+.order-slots.compact li { margin-bottom: 2px; }

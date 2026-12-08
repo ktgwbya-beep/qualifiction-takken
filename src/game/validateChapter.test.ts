@@ -92,6 +92,19 @@ describe('validateChapter（検証ロジック）', () => {
     expect(errors).toContain('ev-nai');
   });
 
+  it('手順組み立て：answer が並べ替えでない・反応文が欠けるとエラー', () => {
+    const c = base();
+    const o = c.steps.find((s) => s.type === 'order');
+    if (o?.type !== 'order') throw new Error('order がない');
+    const c2 = structuredClone(c);
+    o.answer = [...o.answer.slice(0, -1), o.answer[0]];
+    expect(validateChapter(c, map).errors.join('\n')).toContain('並べ替えになっていません');
+    const o2 = c2.steps.find((s) => s.type === 'order');
+    if (o2?.type !== 'order') throw new Error('order がない');
+    delete o2.wrongFeedback[o2.answer[0]];
+    expect(validateChapter(c2, map).errors.join('\n')).toContain('間違えたときの反応文');
+  });
+
   it('確認問題に反応文があると警告', () => {
     const c = base();
     const q = c.steps.find((s) => s.type === 'question' && s.confirmation);

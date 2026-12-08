@@ -11,11 +11,14 @@ import {
   isMastered,
   normalizeSave,
   hintedQuestionCount,
+  orderStatus,
   recordAttempt,
+  recordOrderAttempt,
   statusOf,
   takeHint,
   visitSpot,
 } from './game/engine';
+import { OrderView } from './components/OrderView';
 import { QuestionView } from './components/QuestionView';
 import { resolveQuestion } from './game/questionBank';
 import { bank } from './game/questionData';
@@ -54,11 +57,16 @@ export default function App() {
   // 問題ステップは回答を保存データから復元する（再読み込みしても二重に答えられない）
   const question = step?.type === 'question' ? resolveQuestion(step, bank) : null;
   // ヒント2を使った解きかけの問題では、根拠の証拠を事件ファイルの中で目立たせる
-  const hintedEvidenceId =
-    step?.type === 'question' &&
-    question &&
+  const unsolvedWithHint2 =
+    !!step &&
     (save.hintsUsed[step.id] ?? 0) >= 2 &&
-    statusOf(save.attempts[step.id] ?? [], question.answerIndex, step.confirmation === true) !== 'solved'
+    ((step.type === 'question' &&
+      !!question &&
+      statusOf(save.attempts[step.id] ?? [], question.answerIndex, step.confirmation === true) !==
+        'solved') ||
+      (step.type === 'order' && orderStatus(save.orderAttempts[step.id] ?? [], step.answer) !== 'solved'));
+  const hintedEvidenceId =
+    unsolvedWithHint2 && (step.type === 'question' || step.type === 'order')
       ? step.hints?.location.evidenceId
       : undefined;
   const evidence = useMemo(
@@ -255,10 +263,34 @@ export default function App() {
           question={question}
           attempts={save.attempts[step.id] ?? []}
           hintLevel={save.hintsUsed[step.id] ?? 0}
-          onHint={() => setSave((s) => takeHint(s, step.id, question.answerIndex))}
+          onHint={() =>
+            setSave((s) =>
+              takeHint(
+                s,
+                step.id,
+                statusOf(s.attempts[step.id] ?? [], question.answerIndex, false) === 'solved',
+              ),
+            )
+          }
           onAttempt={(i) =>
             setSave((s) =>
               recordAttempt(s, step.id, i, question.answerIndex, step.confirmation === true),
+            )
+          }
+          onNext={next}
+        />
+      )}
+
+      {step.type === 'order' && (
+        <OrderView
+          key={step.id}
+          step={step}
+          attempts={save.orderAttempts[step.id] ?? []}
+          hintLevel={save.hintsUsed[step.id] ?? 0}
+          onSubmit={(order) => setSave((s) => recordOrderAttempt(s, step.id, order, step.answer))}
+          onHint={() =>
+            setSave((s) =>
+              takeHint(s, step.id, orderStatus(s.orderAttempts[step.id] ?? [], step.answer) === 'solved'),
             )
           }
           onNext={next}

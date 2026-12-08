@@ -6,6 +6,7 @@ import {
   chapter,
   expectNoHorizontalOverflow,
   openChapter1,
+  placeCards,
   playStep,
   questionOf,
 } from './helpers';
@@ -21,7 +22,7 @@ test('第1章を最初から最後まで通しで遊べ、全問正解で「習�
   }
   await expect(page.getByRole('heading', { name: 'チャプタークリア' })).toBeVisible();
   await expect(page.getByText('確認問題：3 / 3（習得）')).toBeVisible();
-  await expect(page.getByText('一発正解：6 / 6')).toBeVisible();
+  await expect(page.getByText('一発正解：7 / 7')).toBeVisible();
   await expectNoHorizontalOverflow(page);
 
   // 章選択では第1章が ✓（解決）になる
@@ -192,7 +193,7 @@ test('再挑戦して正解しても、一発正解には数えない', async ({
       await playStep(page, step);
     }
   }
-  await expect(page.getByText('一発正解：5 / 6')).toBeVisible();
+  await expect(page.getByText('一発正解：6 / 7')).toBeVisible();
 });
 
 test('確認問題は再挑戦なしで、正解と自分の答えに印が付く', async ({ page }) => {
@@ -252,7 +253,7 @@ test('ヒントは再読み込みしても残り、成績は減らさずに使�
     }
     await playStep(page, step);
   }
-  await expect(page.getByText('一発正解：6 / 6')).toBeVisible();
+  await expect(page.getByText('一発正解：7 / 7')).toBeVisible();
   await expect(page.getByText('ヒント使用：1問')).toBeVisible();
 });
 
@@ -262,4 +263,68 @@ test('確認問題にはヒントボタンが出ない', async ({ page }) => {
   for (const step of chapter.steps.slice(0, confirmIndex)) await playStep(page, step);
   await expect(page.locator('button.option')).toHaveCount(4);
   await expect(page.locator('.hint-button')).toHaveCount(0);
+});
+
+// ---- C-3：手順組み立て ----
+
+const orderIndex = chapter.steps.findIndex((s) => s.type === 'order');
+
+async function goToOrder(page: import('@playwright/test').Page) {
+  await openChapter1(page);
+  for (const step of chapter.steps.slice(0, orderIndex)) await playStep(page, step);
+  const step = chapter.steps[orderIndex];
+  if (step.type !== 'order') throw new Error('order がない');
+  return step;
+}
+
+test('手順組み立て：カードは⬜︎枠に入り、タップで外せる。全部入れると決定できる', async ({ page }) => {
+  const step = await goToOrder(page);
+  await expect(page.locator('.slot-empty')).toHaveCount(step.answer.length);
+  await placeCards(page, step, [step.answer[1]]);
+  await expect(page.locator('.slot-empty')).toHaveCount(step.answer.length - 1);
+  await expect(button(page, 'この順で決める')).toHaveCount(0);
+
+  await page.locator('.slot-card').first().click();
+  await expect(page.locator('.slot-empty')).toHaveCount(step.answer.length);
+
+  await placeCards(page, step, step.answer);
+  await button(page, 'この順で決める').click();
+  await expect(page.locator('.order-slots li.solved')).toHaveCount(step.answer.length);
+  await expect(page.locator('.feedback')).toContainText(step.explanation);
+});
+
+test('手順組み立て：誤答すると最初に間違えた位置の反応が出て、再読み込みしても続けられる', async ({ page }) => {
+  const step = await goToOrder(page);
+  const [a, b, ...rest] = step.answer;
+  await placeCards(page, step, [b, a, ...rest]);
+  await button(page, 'この順で決める').click();
+
+  const lines = step.wrongFeedback[a];
+  await expect(page.getByText(lines[0].text)).toBeVisible();
+  await expect(page.getByText('不正解')).toHaveCount(0);
+
+  await page.reload();
+  await button(page, '続きから（第1章）').click();
+  await expect(page.getByText(lines[0].text)).toBeVisible();
+  await button(page, 'もう一度考える').click();
+  await expect(page.locator('.slot-empty')).toHaveCount(step.answer.length);
+  await placeCards(page, step, step.answer);
+  await button(page, 'この順で決める').click();
+  await expect(page.locator('.order-slots li.solved')).toHaveCount(step.answer.length);
+});
+
+test('手順組み立て：ヒント3で最初の2枚が正しい位置に固定される', async ({ page }) => {
+  const step = await goToOrder(page);
+  for (let h = 1; h <= 3; h++) await button(page, `ヒントを見る（${h} / 3）`).click();
+  await expect(page.locator('.evidence li.hinted')).toHaveCount(1);
+  const slots = page.locator('.slot-card');
+  await expect(slots).toHaveCount(2);
+  for (let i = 0; i < 2; i++) {
+    const text = step.cards.find((c) => c.id === step.answer[i])!.text;
+    await expect(slots.nth(i)).toContainText(text);
+    await expect(slots.nth(i)).toBeDisabled();
+  }
+  await placeCards(page, step, step.answer.slice(2));
+  await button(page, 'この順で決める').click();
+  await expect(page.locator('.order-slots li.solved')).toHaveCount(step.answer.length);
 });

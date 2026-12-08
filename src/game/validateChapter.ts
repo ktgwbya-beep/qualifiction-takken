@@ -2,7 +2,7 @@
 // errors：直さないと遊べない／ルール違反。warnings：分量基準外れなど、人が判断するもの。
 import type { QuestionBank } from './questionBank';
 import { bank as defaultBank } from './questionData';
-import type { Chapter, ChapterSummary, Phase } from './types';
+import type { Chapter, ChapterSummary, Phase, StepHints } from './types';
 
 export const PHASE_ORDER: Phase[] = ['導入', '聞き取り', '探索・調査', '解決', '結末・確認'];
 
@@ -108,6 +108,34 @@ export function validateChapter(
   let confirmationQuestions = 0;
   const allText: { id: string; text: string }[] = [];
 
+  // 3段階ヒントの確認（物語内の出題で必須）
+  const checkHints = (stepId: string, hints: StepHints | undefined) => {
+    if (!hints) {
+      errors.push(`${where(stepId)}: 物語内の出題に3段階ヒント（hints）がありません`);
+      return;
+    }
+    for (const [key, line] of Object.entries(hints)) {
+      if (isBlank(line?.speaker) || isBlank(line?.text)) {
+        errors.push(`${where(stepId)}: ヒント ${key} の話者か台詞が空です`);
+      } else {
+        dialogueChars += line.text.length;
+        allText.push({ id: stepId, text: line.text });
+      }
+    }
+    const evId = hints.location?.evidenceId;
+    if (evId !== undefined && !evidenceIds.includes(evId)) {
+      errors.push(`${where(stepId)}: ヒントの証拠「${evId}」が章内にありません（参照切れ）`);
+    }
+  };
+
+  const checkLines = (stepId: string, label: string, lines: { speaker: string; text: string }[]) => {
+    for (const line of lines ?? []) {
+      if (isBlank(line.speaker) || isBlank(line.text)) errors.push(`${where(stepId)}: ${label}に話者か台詞が空のものがあります`);
+      dialogueChars += line.text?.length ?? 0;
+      allText.push({ id: stepId, text: line.text });
+    }
+  };
+
   for (const step of chapter.steps) {
     switch (step.type) {
       case 'dialogue':
@@ -161,21 +189,8 @@ export function validateChapter(
           }
           if (step.confirmation) {
             if (step.hints) warnings.push(`${where(step.id)}: 確認問題ではヒントを出さないため hints は使われません`);
-          } else if (!step.hints) {
-            errors.push(`${where(step.id)}: 物語内の問題に3段階ヒント（hints）がありません`);
           } else {
-            for (const [key, line] of Object.entries(step.hints)) {
-              if (isBlank(line?.speaker) || isBlank(line?.text)) {
-                errors.push(`${where(step.id)}: ヒント ${key} の話者か台詞が空です`);
-              } else {
-                dialogueChars += line.text.length;
-                allText.push({ id: step.id, text: line.text });
-              }
-            }
-            const evId = step.hints.location?.evidenceId;
-            if (evId !== undefined && !evidenceIds.includes(evId)) {
-              errors.push(`${where(step.id)}: ヒントの証拠「${evId}」が章内にありません（参照切れ）`);
-            }
+            checkHints(step.id, step.hints);
           }
           const fb = step.wrongFeedback ?? {};
           if (step.confirmation) {
@@ -214,6 +229,39 @@ export function validateChapter(
           if (isBlank(step.prompt)) errors.push(`${where(step.id)}: prompt が空文字です（省略するか文を入れる）`);
           allText.push({ id: step.id, text: step.prompt });
         }
+        break;
+      }
+      case 'order': {
+        storyQuestions += 1;
+        if (isBlank(step.prompt)) errors.push(`${where(step.id)}: prompt が空です`);
+        if (isBlank(step.explanation)) errors.push(`${where(step.id)}: 解説（explanation）が空です`);
+        const cardIds = (step.cards ?? []).map((c) => c.id);
+        if (cardIds.length < 3) errors.push(`${where(step.id)}: 手順カードが3枚未満です`);
+        if (new Set(cardIds).size !== cardIds.length) errors.push(`${where(step.id)}: カードIDが重複しています`);
+        for (const c of step.cards ?? []) {
+          if (isBlank(c.text)) errors.push(`${where(step.id)}: カード「${c.id}」の文が空です`);
+          allText.push({ id: step.id, text: c.text });
+        }
+        const answer = step.answer ?? [];
+        const isPermutation =
+          answer.length === cardIds.length &&
+          new Set(answer).size === answer.length &&
+          answer.every((id) => cardIds.includes(id));
+        if (!isPermutation) errors.push(`${where(step.id)}: answer がカードIDの並べ替えになっていません`);
+        else {
+          // 最初に間違える位置は 0〜(枚数-2)。そこに本来入るカードごとに反応文が必要
+          for (const id of answer.slice(0, -1)) {
+            if (!step.wrongFeedback?.[id]?.length) {
+              errors.push(`${where(step.id)}: カード「${id}」の位置を間違えたときの反応文 wrongFeedback がありません`);
+            }
+          }
+        }
+        for (const key of Object.keys(step.wrongFeedback ?? {})) {
+          if (!cardIds.includes(key)) errors.push(`${where(step.id)}: wrongFeedback のキー「${key}」がカードIDにありません`);
+        }
+        for (const lines of Object.values(step.wrongFeedback ?? {})) checkLines(step.id, 'wrongFeedback ', lines);
+        checkHints(step.id, step.hints);
+        allText.push({ id: step.id, text: `${step.prompt} ${step.explanation}` });
         break;
       }
       default:

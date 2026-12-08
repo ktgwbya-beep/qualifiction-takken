@@ -10,6 +10,10 @@ import {
   isMastered,
   normalizeSave,
   attemptStatus,
+  firstWrongSlot,
+  lockedCardCount,
+  orderStatus,
+  recordOrderAttempt,
   hintedQuestionCount,
   twoChoiceKeep,
   takeHint,
@@ -168,17 +172,17 @@ describe('normalizeSave', () => {
 describe('ヒント', () => {
   it('1段階ずつ進み、3で止まる', () => {
     let s = createEmptySave('ch01');
-    for (let i = 0; i < 5; i++) s = takeHint(s, 'q1', 0);
+    for (let i = 0; i < 5; i++) s = takeHint(s, 'q1', false);
     expect(s.hintsUsed.q1).toBe(3);
   });
 
   it('正解済みの問題ではヒントは進まない', () => {
-    const s = takeHint(recordAttempt(createEmptySave('ch01'), 'q1', 0, 0, false), 'q1', 0);
+    const s = takeHint(createEmptySave('ch01'), 'q1', true);
     expect(s.hintsUsed.q1).toBeUndefined();
   });
 
   it('ヒントは成績を減らさず、使った問題の数だけ数える', () => {
-    let s = takeHint(takeHint(createEmptySave('ch01'), 'q1', 0), 'q2', 0);
+    let s = takeHint(takeHint(createEmptySave('ch01'), 'q1', false), 'q2', false);
     s = recordAttempt(s, 'q1', 0, 0, false);
     expect(s.correctCount).toBe(1);
     expect(hintedQuestionCount(s)).toBe(2);
@@ -193,6 +197,44 @@ describe('ヒント', () => {
   it('保存データの hintsUsed の不正な値は捨て、3を超える値は3にする', () => {
     const s = normalizeSave({ chapterId: 'ch01', hintsUsed: { a: 2, b: 'x', c: 0, d: 9 } }, 'ch01');
     expect(s.hintsUsed).toEqual({ a: 2, d: 3 });
+  });
+});
+
+describe('手順組み立て', () => {
+  const answer = ['a', 'b', 'c', 'd'];
+
+  it('最初に間違えた位置を返す', () => {
+    expect(firstWrongSlot(['a', 'c', 'b', 'd'], answer)).toBe(1);
+    expect(firstWrongSlot(answer, answer)).toBe(-1);
+  });
+
+  it('1回目で成績を数え、誤答のあと正解するまで再挑戦できる', () => {
+    let s = recordOrderAttempt(createEmptySave('ch01'), 'o1', ['b', 'a', 'c', 'd'], answer);
+    expect(orderStatus(s.orderAttempts.o1, answer)).toBe('retry');
+    s = recordOrderAttempt(s, 'o1', answer, answer);
+    expect(orderStatus(s.orderAttempts.o1, answer)).toBe('solved');
+    expect(s.answeredCount).toBe(1);
+    expect(s.correctCount).toBe(0);
+  });
+
+  it('正解済みなら記録しない', () => {
+    let s = recordOrderAttempt(createEmptySave('ch01'), 'o1', answer, answer);
+    s = recordOrderAttempt(s, 'o1', ['d', 'c', 'b', 'a'], answer);
+    expect(s.orderAttempts.o1).toEqual([answer]);
+    expect(s.correctCount).toBe(1);
+  });
+
+  it('ヒント3で固定する枚数', () => {
+    expect(lockedCardCount(4)).toBe(2);
+    expect(lockedCardCount(3)).toBe(1);
+  });
+
+  it('保存データの orderAttempts の不正な値は捨てる', () => {
+    const s = normalizeSave(
+      { chapterId: 'ch01', orderAttempts: { o1: [['a', 'b'], ['a', 1], 'x'], o2: 'x' } },
+      'ch01',
+    );
+    expect(s.orderAttempts).toEqual({ o1: [['a', 'b']] });
   });
 });
 

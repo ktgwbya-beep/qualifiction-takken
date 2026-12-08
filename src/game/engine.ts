@@ -18,6 +18,7 @@ export function createEmptySave(chapterId: string): SaveData {
     cleared: false,
     attempts: {},
     hintsUsed: {},
+    orderAttempts: {},
     visitedSpotIds: [],
   };
 }
@@ -53,6 +54,15 @@ export function normalizeSave(raw: unknown, chapterId: string): SaveData {
       if (isIndex(v) && v > 0) hintsUsed[k] = Math.min(v, MAX_HINT_LEVEL);
     }
   }
+  const orderAttempts: Record<string, string[][]> = {};
+  if (isRecord(r.orderAttempts)) {
+    for (const [k, v] of Object.entries(r.orderAttempts)) {
+      const list = Array.isArray(v)
+        ? v.filter((a): a is string[] => Array.isArray(a) && a.every((x) => typeof x === 'string'))
+        : [];
+      if (list.length > 0) orderAttempts[k] = list;
+    }
+  }
   return {
     chapterId,
     stepIndex: num(r.stepIndex, 0),
@@ -64,6 +74,7 @@ export function normalizeSave(raw: unknown, chapterId: string): SaveData {
     cleared: r.cleared === true,
     attempts,
     hintsUsed,
+    orderAttempts,
     visitedSpotIds: strList(r.visitedSpotIds),
   };
 }
@@ -158,9 +169,9 @@ function seededRandom(seed: string): () => number {
   };
 }
 
-// ヒントを1段階進める。正解済みなら何もしない
-export function takeHint(save: SaveData, stepId: string, answerIndex: number): SaveData {
-  if (attemptStatus(save, stepId, answerIndex, false) === 'solved') return save;
+// ヒントを1段階進める。正解済みなら何もしない（solved：その問題が正解済みか）
+export function takeHint(save: SaveData, stepId: string, solved: boolean): SaveData {
+  if (solved) return save;
   const level = save.hintsUsed[stepId] ?? 0;
   if (level >= MAX_HINT_LEVEL) return save;
   return { ...save, hintsUsed: { ...save.hintsUsed, [stepId]: level + 1 } };
@@ -177,6 +188,43 @@ export function twoChoiceKeep(attempts: number[], answerIndex: number, count: nu
   const untried = wrongs.find((i) => !attempts.includes(i));
   const keepWrong = untried ?? attempts.filter((i) => i !== answerIndex).at(-1) ?? wrongs[0];
   return [answerIndex, keepWrong].sort((a, b) => a - b);
+}
+
+// ---- 手順組み立て ----
+
+const sameOrder = (a: string[], b: string[]) => a.length === b.length && a.every((v, i) => v === b[i]);
+
+export function orderStatus(attempts: string[][], answer: string[]): AttemptStatus {
+  if (attempts.length === 0) return 'unanswered';
+  return attempts.some((a) => sameOrder(a, answer)) ? 'solved' : 'retry';
+}
+
+// 最初に間違えた位置（すべて合っていれば -1）
+export function firstWrongSlot(order: string[], answer: string[]): number {
+  return answer.findIndex((id, i) => order[i] !== id);
+}
+
+// 並べた順を1回記録する。成績は1回目だけで数える（物語内の出題として）。正解済みなら記録しない
+export function recordOrderAttempt(
+  save: SaveData,
+  stepId: string,
+  order: string[],
+  answer: string[],
+): SaveData {
+  const list = save.orderAttempts[stepId] ?? [];
+  if (orderStatus(list, answer) === 'solved') return save;
+  const next = { ...save, orderAttempts: { ...save.orderAttempts, [stepId]: [...list, order] } };
+  if (list.length > 0) return next;
+  return {
+    ...next,
+    answeredCount: save.answeredCount + 1,
+    correctCount: save.correctCount + (sameOrder(order, answer) ? 1 : 0),
+  };
+}
+
+// ヒント3で固定するカードの枚数（最初の2枚。カードが3枚以下なら1枚）
+export function lockedCardCount(cardCount: number): number {
+  return cardCount <= 3 ? 1 : 2;
 }
 
 export function visitSpot(save: SaveData, spotId: string): SaveData {
