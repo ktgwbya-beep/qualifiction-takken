@@ -24,12 +24,14 @@ import { OrderView } from './components/OrderView';
 import { PresentView } from './components/PresentView';
 import { QuestionView } from './components/QuestionView';
 import Background from './components/Background';
-import Character from './components/Character';
+import Character, { preloadStageImages } from './components/Character';
 import TextBox from './components/TextBox';
 import { sound, type SeName, type SoundSettings } from './audio/sound';
 import { resolveQuestion } from './game/questionBank';
 import { bank } from './game/questionData';
 import {
+  BACKGROUND_IDS,
+  CHARACTER_IDS,
   characterOfSpeaker,
   sceneOf,
   splitSpeaker,
@@ -137,6 +139,11 @@ export default function App() {
   useEffect(() => {
     localStorage.setItem(SAVE_KEY, JSON.stringify(save));
   }, [save]);
+
+  // 章に出てくる立ち絵と背景を先に読み込む（最初の1回だけ）
+  useEffect(() => {
+    preloadStageImages([...CHARACTER_IDS], [...BACKGROUND_IDS]);
+  }, []);
 
   const step = chapter.steps[save.stepIndex];
   const lineIndex = line.step === save.stepIndex ? line.index : 0;

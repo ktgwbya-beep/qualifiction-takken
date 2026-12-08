@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import assets from '../data/imageAssets.json';
+import { EXPRESSIONS } from '../game/staging';
 import type { CharacterId, Expression } from '../game/types';
 
 interface Look {
@@ -119,6 +120,21 @@ interface Props {
 // 立ち絵の画像（Hugging Face で生成。生成手順とプロンプトは docs/image-prompts.md）
 export const characterImage = (id: CharacterId, expression: Expression) =>
   `${import.meta.env.BASE_URL}images/characters/${id}-${expression}.webp`;
+
+// 表情が変わる瞬間にちらつかないよう、使う立ち絵と背景を先に読み込んでおく
+export function preloadStageImages(characters: CharacterId[], backgrounds: string[]) {
+  if (typeof Image === 'undefined') return;
+  const urls = backgrounds
+    .filter((b) => assets.backgrounds.includes(b))
+    .map((b) => `${import.meta.env.BASE_URL}images/backgrounds/${b}.webp`);
+  if (assets.characterImages) {
+    for (const c of characters) for (const e of EXPRESSIONS) urls.push(characterImage(c, e));
+  }
+  for (const u of urls) {
+    const img = new Image();
+    img.src = u;
+  }
+}
 
 /**
  * 立ち絵。public/images/characters/ の画像を出す。画像がそろっていない・読み込めないときは SVG の簡易描画。
