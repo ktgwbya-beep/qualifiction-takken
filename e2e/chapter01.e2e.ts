@@ -43,9 +43,10 @@ test('確認問題を2問以上まちがえると、未習得（復習キュー�
 
 test('聞き取りで誤答してもゲームオーバーにならず、聞き直せる', async ({ page }) => {
   await openChapter1(page);
-  await playStep(page, chapter.steps[0]);
-  const hearing = chapter.steps[1];
-  if (hearing.type !== 'choice') throw new Error('2番目は聞き取りの想定');
+  const hearingIndex = chapter.steps.findIndex((s) => s.type === 'choice');
+  for (const step of chapter.steps.slice(0, hearingIndex)) await playStep(page, step);
+  const hearing = chapter.steps[hearingIndex];
+  if (hearing.type !== 'choice') throw new Error('聞き取りがない');
   const wrong = hearing.options.find((o) => !o.correct)!;
 
   await button(page, wrong.text).click();
@@ -53,8 +54,9 @@ test('聞き取りで誤答してもゲームオーバーにならず、聞き�
   await expect(button(page, '次へ')).toHaveCount(0);
   await button(page, 'もう一度聞く').click();
   await playStep(page, hearing);
-  const nextStep = chapter.steps[2];
-  if (nextStep.type !== 'choice') throw new Error('3番目は聞き取りの想定');
+  // 次の場面へ進めている
+  const nextStep = chapter.steps[hearingIndex + 1];
+  if (nextStep.type !== 'choice') throw new Error('聞き取りが続く想定');
   await expect(page.getByText(nextStep.prompt)).toBeVisible();
 });
 

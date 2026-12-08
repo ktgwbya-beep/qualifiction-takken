@@ -288,6 +288,6 @@ describe('choiceOrder（再挑戦時の選択肢の並べ替え）', () => {
 describe('collectEvidence', () => {
   it('第1章の聞き取りと調査の証拠をすべて集める', () => {
     const ids = collectEvidence(chapter).map((e) => e.id);
-    expect(ids).toEqual(['ev-repair', 'ev-loan', 'ev-registry', 'ev-documents', 'ev-checklist']);
+    expect(ids).toEqual(['ev-repair', 'ev-loan', 'ev-owner', 'ev-registry', 'ev-documents', 'ev-checklist']);
   });
 });

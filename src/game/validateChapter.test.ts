@@ -21,7 +21,10 @@ describe('validateChapter（検証ロジック）', () => {
 
   it('フェーズの逆戻りはエラー', () => {
     const c = base();
-    c.steps = [c.steps[1], c.steps[0], ...c.steps.slice(2)];
+    // 聞き取りの場面を先頭に移し、導入より前に置く
+    const hearingAt = c.steps.findIndex((s) => s.phase === '聞き取り');
+    const [hearing] = c.steps.splice(hearingAt, 1);
+    c.steps.unshift(hearing);
     expect(validateChapter(c, map).errors.join('\n')).toContain('逆戻り');
   });
 
