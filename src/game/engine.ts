@@ -14,7 +14,7 @@ export function createEmptySave(chapterId: string): SaveData {
     confirmationCorrect: 0,
     confirmationTotal: 0,
     cleared: false,
-    answers: {},
+    attempts: {},
     visitedSpotIds: [],
   };
 }
@@ -29,10 +29,19 @@ export function normalizeSave(raw: unknown, chapterId: string): SaveData {
     typeof v === 'number' && Number.isFinite(v) && v >= 0 ? Math.floor(v) : d;
   const strList = (v: unknown) =>
     Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string') : [];
-  const answers: Record<string, number> = {};
-  if (r.answers && typeof r.answers === 'object' && !Array.isArray(r.answers)) {
-    for (const [k, v] of Object.entries(r.answers)) {
-      if (typeof v === 'number' && Number.isInteger(v) && v >= 0) answers[k] = v;
+  const isIndex = (v: unknown): v is number => typeof v === 'number' && Number.isInteger(v) && v >= 0;
+  const isRecord = (v: unknown): v is Record<string, unknown> =>
+    !!v && typeof v === 'object' && !Array.isArray(v);
+  const attempts: Record<string, number[]> = {};
+  // 前の形式（answers：1回分の回答）からの読み替え
+  const legacy = (raw as { answers?: unknown }).answers;
+  if (isRecord(legacy)) {
+    for (const [k, v] of Object.entries(legacy)) if (isIndex(v)) attempts[k] = [v];
+  }
+  if (isRecord(r.attempts)) {
+    for (const [k, v] of Object.entries(r.attempts)) {
+      const list = Array.isArray(v) ? v.filter(isIndex) : [];
+      if (list.length > 0) attempts[k] = list;
     }
   }
   return {
@@ -44,7 +53,7 @@ export function normalizeSave(raw: unknown, chapterId: string): SaveData {
     confirmationCorrect: num(r.confirmationCorrect, 0),
     confirmationTotal: num(r.confirmationTotal, 0),
     cleared: r.cleared === true,
-    answers,
+    attempts,
     visitedSpotIds: strList(r.visitedSpotIds),
   };
 }
@@ -59,22 +68,80 @@ export function addEvidence(save: SaveData, evidenceId: string): SaveData {
   return { ...save, evidenceIds: [...save.evidenceIds, evidenceId] };
 }
 
-// 同じ問題に2回目の回答をしても数えない（最初の回答だけが記録になる）
-export function recordAnswer(
+// 問題の状態。unanswered：未回答 / retry：誤答して再挑戦待ち（物語内の問題）/
+// solved：正解済み / finished：回答済み（確認問題は1回で終わり）
+export type AttemptStatus = 'unanswered' | 'retry' | 'solved' | 'finished';
+
+export function attemptStatus(
   save: SaveData,
   stepId: string,
-  pickedIndex: number,
-  correct: boolean,
+  answerIndex: number,
+  confirmation: boolean,
+): AttemptStatus {
+  const list = save.attempts[stepId] ?? [];
+  if (list.length === 0) return 'unanswered';
+  if (list.includes(answerIndex)) return 'solved';
+  return confirmation ? 'finished' : 'retry';
+}
+
+// 回答を1回記録する。成績（正解数・確認問題の数）は1回目だけで数える。
+// 正解済み・確認問題の2回目は記録しない（再読み込み後の二重回答防止）
+export function recordAttempt(
+  save: SaveData,
+  stepId: string,
+  choiceIndex: number,
+  answerIndex: number,
   confirmation: boolean,
 ): SaveData {
-  if (stepId in save.answers) return save;
+  const status = attemptStatus(save, stepId, answerIndex, confirmation);
+  if (status === 'solved' || status === 'finished') return save;
+  const list = save.attempts[stepId] ?? [];
+  const next = { ...save, attempts: { ...save.attempts, [stepId]: [...list, choiceIndex] } };
+  if (list.length > 0) return next;
+  const correct = choiceIndex === answerIndex;
   return {
-    ...save,
-    answers: { ...save.answers, [stepId]: pickedIndex },
+    ...next,
     answeredCount: save.answeredCount + 1,
     correctCount: save.correctCount + (correct ? 1 : 0),
     confirmationTotal: save.confirmationTotal + (confirmation ? 1 : 0),
     confirmationCorrect: save.confirmationCorrect + (confirmation && correct ? 1 : 0),
+  };
+}
+
+export function isFirstTryCorrect(save: SaveData, stepId: string, answerIndex: number): boolean {
+  return save.attempts[stepId]?.[0] === answerIndex;
+}
+
+// 選択肢の表示順（元の番号の並び）。attemptNo=0 は元の並び。
+// 同じステップ・同じ回数なら必ず同じ並びになり（再読み込みしても変わらない）、直前の回とは違う並びになる
+export function choiceOrder(stepId: string, attemptNo: number, count: number): number[] {
+  const identity = Array.from({ length: count }, (_, i) => i);
+  if (attemptNo <= 0 || count < 2) return identity;
+  const rand = seededRandom(`${stepId}#${attemptNo}`);
+  const order = [...identity];
+  for (let i = order.length - 1; i > 0; i--) {
+    const j = Math.floor(rand() * (i + 1));
+    [order[i], order[j]] = [order[j], order[i]];
+  }
+  const prev = choiceOrder(stepId, attemptNo - 1, count);
+  if (order.every((v, i) => v === prev[i])) order.push(order.shift()!);
+  return order;
+}
+
+// 文字列から決まる疑似乱数（FNV-1a ハッシュ ＋ mulberry32）
+function seededRandom(seed: string): () => number {
+  let h = 2166136261;
+  for (let i = 0; i < seed.length; i++) {
+    h ^= seed.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  let a = h >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
 }
 

@@ -9,7 +9,10 @@ import {
   createEmptySave,
   isMastered,
   normalizeSave,
-  recordAnswer,
+  attemptStatus,
+  choiceOrder,
+  isFirstTryCorrect,
+  recordAttempt,
   visitSpot,
 } from './engine';
 import type { Chapter, ExploreStep } from './types';
@@ -41,25 +44,49 @@ describe('addEvidence', () => {
   });
 });
 
-describe('recordAnswer / isMastered', () => {
-  it('物語内の問題と確認問題を分けて数える', () => {
+describe('recordAttempt / isMastered', () => {
+  // 引数：保存データ, ステップID, 選んだ番号, 正解の番号, 確認問題か
+  it('1回目の答えで成績を数え、物語内の問題と確認問題を分ける', () => {
     let s = createEmptySave('ch01');
-    s = recordAnswer(s, 'q1', 0, true, false);
-    s = recordAnswer(s, 'q2', 1, false, true);
-    s = recordAnswer(s, 'q3', 2, true, true);
+    s = recordAttempt(s, 'q1', 0, 0, false);
+    s = recordAttempt(s, 'q2', 1, 0, true);
+    s = recordAttempt(s, 'q3', 2, 2, true);
     expect(s.answeredCount).toBe(3);
     expect(s.correctCount).toBe(2);
     expect(s.confirmationTotal).toBe(2);
     expect(s.confirmationCorrect).toBe(1);
   });
 
-  it('同じ問題への2回目の回答は数えない（再読み込み後の二重カウント防止）', () => {
-    let s = recordAnswer(createEmptySave('ch01'), 'q1', 0, true, true);
-    s = recordAnswer(s, 'q1', 2, false, true);
+  it('物語内の問題は、誤答のあと正解するまで再挑戦でき、再挑戦の正解は成績に数えない', () => {
+    let s = recordAttempt(createEmptySave('ch01'), 'q1', 1, 0, false);
+    expect(attemptStatus(s, 'q1', 0, false)).toBe('retry');
+    s = recordAttempt(s, 'q1', 2, 0, false);
+    s = recordAttempt(s, 'q1', 0, 0, false);
+    expect(s.attempts.q1).toEqual([1, 2, 0]);
+    expect(attemptStatus(s, 'q1', 0, false)).toBe('solved');
     expect(s.answeredCount).toBe(1);
-    expect(s.correctCount).toBe(1);
+    expect(s.correctCount).toBe(0);
+    expect(isFirstTryCorrect(s, 'q1', 0)).toBe(false);
+  });
+
+  it('正解したあとの回答は記録しない（再読み込み後の二重回答防止）', () => {
+    let s = recordAttempt(createEmptySave('ch01'), 'q1', 0, 0, false);
+    s = recordAttempt(s, 'q1', 2, 0, false);
+    expect(s.attempts.q1).toEqual([0]);
+    expect(s.answeredCount).toBe(1);
+  });
+
+  it('確認問題は1回だけ。2回目は記録しない', () => {
+    let s = recordAttempt(createEmptySave('ch01'), 'c1', 1, 0, true);
+    expect(attemptStatus(s, 'c1', 0, true)).toBe('finished');
+    s = recordAttempt(s, 'c1', 0, 0, true);
+    expect(s.attempts.c1).toEqual([1]);
     expect(s.confirmationTotal).toBe(1);
-    expect(s.answers).toEqual({ q1: 0 });
+    expect(s.confirmationCorrect).toBe(0);
+  });
+
+  it('未回答なら unanswered', () => {
+    expect(attemptStatus(createEmptySave('ch01'), 'q1', 0, false)).toBe('unanswered');
   });
 
   it(`確認問題 ${MASTERY_THRESHOLD} 問以上の正解で習得`, () => {
@@ -96,16 +123,24 @@ describe('visitSpot', () => {
 });
 
 describe('normalizeSave', () => {
-  it('旧形式（answers・visitedSpotIds なし）の保存データも読める', () => {
+  it('旧形式（attempts・visitedSpotIds なし）の保存データも読める', () => {
     const s = normalizeSave({ chapterId: 'ch01', stepIndex: 4, evidenceIds: ['ev-a'] }, 'ch01');
     expect(s.stepIndex).toBe(4);
-    expect(s.answers).toEqual({});
+    expect(s.attempts).toEqual({});
     expect(s.visitedSpotIds).toEqual([]);
   });
 
-  it('answers の不正な値は捨てる', () => {
+  it('前の形式の answers（1回分の回答）を attempts に読み替える', () => {
     const s = normalizeSave({ chapterId: 'ch01', answers: { q1: 2, q2: 'x', q3: -1 } }, 'ch01');
-    expect(s.answers).toEqual({ q1: 2 });
+    expect(s.attempts).toEqual({ q1: [2] });
+  });
+
+  it('attempts の不正な値は捨てる', () => {
+    const s = normalizeSave(
+      { chapterId: 'ch01', attempts: { q1: [1, 'x', 0], q2: 'x', q3: [] } },
+      'ch01',
+    );
+    expect(s.attempts).toEqual({ q1: [1, 0] });
   });
 
   it('壊れた値や別章のデータは空データにする', () => {
@@ -124,6 +159,26 @@ describe('normalizeSave', () => {
     expect(s.stepIndex).toBe(0);
     expect(s.evidenceIds).toEqual(['ev-a']);
     expect(s.cleared).toBe(false);
+  });
+});
+
+describe('choiceOrder（再挑戦時の選択肢の並べ替え）', () => {
+  it('1回目は元の並び', () => {
+    expect(choiceOrder('resolve-1', 0, 4)).toEqual([0, 1, 2, 3]);
+  });
+
+  it('同じステップ・同じ回数なら毎回同じ並び（再読み込みしても変わらない）', () => {
+    expect(choiceOrder('resolve-1', 1, 4)).toEqual(choiceOrder('resolve-1', 1, 4));
+  });
+
+  it('どの回も、4つの番号を1回ずつ含み、直前の回と並びが違う', () => {
+    for (const id of ['resolve-1', 'resolve-2', 'resolve-3', 'x']) {
+      for (let n = 1; n <= 20; n++) {
+        const order = choiceOrder(id, n, 4);
+        expect([...order].sort()).toEqual([0, 1, 2, 3]);
+        expect(order).not.toEqual(choiceOrder(id, n - 1, 4));
+      }
+    }
   });
 });
 

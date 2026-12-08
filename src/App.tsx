@@ -10,7 +10,7 @@ import {
   createEmptySave,
   isMastered,
   normalizeSave,
-  recordAnswer,
+  recordAttempt,
   visitSpot,
 } from './game/engine';
 import { resolveQuestion } from './game/questionBank';
@@ -48,7 +48,7 @@ export default function App() {
   const step = chapter.steps[save.stepIndex];
   const visitedSpots = save.visitedSpotIds;
   // 問題ステップは回答を保存データから復元する（再読み込みしても二重に答えられない）
-  const answeredIndex = step?.type === 'question' ? save.answers[step.id] : undefined;
+  const answeredIndex = step?.type === 'question' ? save.attempts[step.id]?.[0] : undefined;
   const questionPicked = answeredIndex ?? null;
   const question = step?.type === 'question' ? resolveQuestion(step, bank) : null;
   const evidence = useMemo(
@@ -246,8 +246,9 @@ export default function App() {
               className="option"
               disabled={questionPicked !== null}
               onClick={() => {
-                const correct = i === question.answerIndex;
-                setSave((s) => recordAnswer(s, step.id, i, correct, step.confirmation === true));
+                setSave((s) =>
+                  recordAttempt(s, step.id, i, question.answerIndex, step.confirmation === true),
+                );
               }}
             >
               {opt}

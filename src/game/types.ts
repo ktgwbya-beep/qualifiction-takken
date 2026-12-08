@@ -79,8 +79,9 @@ export interface SaveData {
   confirmationCorrect: number;
   confirmationTotal: number;
   cleared: boolean;
-  // 回答済みの問題（ステップID → 選んだ選択肢の番号）。二重カウント防止と再読み込み後の表示復元に使う
-  answers: Record<string, number>;
+  // 問題ごとの回答履歴（ステップID → 選んだ選択肢の番号を古い順に。番号は問題データ上の元の番号）。
+  // 成績は1回目で数える。再挑戦の記録は復習キュー（Phase 2）で使う
+  attempts: Record<string, number[]>;
   // 調査済みスポットID（章内で一意）
   visitedSpotIds: string[];
 }
