@@ -1,3 +1,5 @@
+import { useState } from 'react';
+import assets from '../data/imageAssets.json';
 import type { CharacterId, Expression } from '../game/types';
 
 interface Look {
@@ -108,15 +110,38 @@ function Face({ expression, skin }: { expression: Expression; skin: string }) {
   );
 }
 
-export default function Character({
-  id,
-  expression = 'normal',
-  dimmed = false,
-}: {
+interface Props {
   id: CharacterId;
   expression?: Expression;
   dimmed?: boolean;
-}) {
+}
+
+// 立ち絵の画像（Hugging Face で生成。生成手順とプロンプトは docs/image-prompts.md）
+export const characterImage = (id: CharacterId, expression: Expression) =>
+  `${import.meta.env.BASE_URL}images/characters/${id}-${expression}.webp`;
+
+/**
+ * 立ち絵。public/images/characters/ の画像を出す。画像がそろっていない・読み込めないときは SVG の簡易描画。
+ */
+export default function Character({ id, expression = 'normal', dimmed = false }: Props) {
+  const src = characterImage(id, expression);
+  const [failed, setFailed] = useState<string | null>(null);
+  // 全員・全表情の画像がそろうまでは SVG で描く（絵柄を混ぜない）
+  if (!assets.characterImages || failed === src) return <CharacterSvg id={id} expression={expression} dimmed={dimmed} />;
+  return (
+    <img
+      className={`character character-image${dimmed ? ' dimmed' : ''}`}
+      src={src}
+      alt=""
+      data-character={id}
+      data-expression={expression}
+      onError={() => setFailed(src)}
+    />
+  );
+}
+
+/** SVG の簡易描画（画像がないときの代わり） */
+function CharacterSvg({ id, expression = 'normal', dimmed = false }: Props) {
   const look = LOOKS[id];
   return (
     <svg

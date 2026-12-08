@@ -1,10 +1,26 @@
+import { useState } from 'react';
+import assets from '../data/imageAssets.json';
 import type { BackgroundId } from '../game/types';
 
 /**
  * オリジナル背景。外部画像を使わず、SVG図形＋グラデーションで描く。
  * viewBox 390x700 を slice で全画面に敷く（390px幅優先、PCでも崩れない）。
  */
+// 背景の画像（Hugging Face で生成。生成手順とプロンプトは docs/image-prompts.md）
+export const backgroundImage = (id: BackgroundId) => `${import.meta.env.BASE_URL}images/backgrounds/${id}.webp`;
+
+/**
+ * 背景。public/images/backgrounds/ の画像を全画面に敷き、読み込めないときは SVG の簡易描画に切り替える。
+ */
 export default function Background({ id }: { id: BackgroundId }) {
+  const src = backgroundImage(id);
+  const [failed, setFailed] = useState<string | null>(null);
+  if (!assets.backgrounds.includes(id) || failed === src) return <BackgroundSvg id={id} />;
+  return <img className="bg-scene bg-image" src={src} alt="" aria-hidden="true" data-background={id} onError={() => setFailed(src)} />;
+}
+
+/** SVG の簡易描画（画像がないときの代わり） */
+function BackgroundSvg({ id }: { id: BackgroundId }) {
   return (
     <svg
       className="bg-scene"

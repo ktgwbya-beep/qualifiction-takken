@@ -1,0 +1,25 @@
+{
+  "style_char": "Visual novel character sprite, upper body from the waist up, front view, facing the viewer, centered, clean anime style, soft cel shading, thin clean outlines, plain solid pure white background, no text, no logo",
+  "style_bg": "Visual novel game background illustration, clean anime style background art, soft cel shading, gentle pastel colors, detailed but calm, no people, blank signs without lettering, no text, no letters, no logo",
+  "expressions": {
+    "normal": "neutral calm expression, closed mouth",
+    "smile": "warm happy smile",
+    "troubled": "troubled worried expression, eyebrows drawn together, slight frown",
+    "surprised": "surprised expression, wide open eyes, small open mouth"
+  },
+  "characters": {
+    "hero":      { "seed": 3101, "desc": "an original young Japanese man in his early twenties, new employee at a small real estate office, short neat black hair, navy blue suit, white shirt, mustard yellow tie, earnest and honest look" },
+    "azusa":     { "seed": 3201, "desc": "an original Japanese woman in her late twenties, licensed real estate agent, shoulder-length straight dark brown bob hair, teal blazer over a cream blouse, calm intelligent eyes" },
+    "president": { "seed": 3301, "desc": "an original stout Japanese man in his sixties, owner of a small real estate office, bald top with short grey hair on the sides, thick grey mustache, brown suit, white shirt, dark red tie, stubborn but kind look" },
+    "yamada":    { "seed": 3401, "desc": "an original elderly Japanese woman in her late sixties, gentle homeowner, grey hair tied in a bun, round glasses, purple cardigan over a cream blouse, kind face" },
+    "fumi":      { "seed": 3501, "desc": "an original elderly Japanese woman in her seventies, cheerful shopkeeper of a local shopping street, grey hair with a green headscarf, red cardigan with a white apron, lively face" },
+    "sasaki":    { "seed": 3601, "desc": "an original Japanese man around thirty, office worker buying his first house, short light brown hair, round glasses, light blue shirt under a casual blue jacket, friendly slightly nervous look" }
+  },
+  "backgrounds": {
+    "office":         { "seed": 4101, "desc": "interior of a small friendly Japanese real estate office in a local town, daytime, wooden desks with documents, a corkboard with property flyers, potted plant, large window with soft sunlight, warm calm atmosphere, vertical composition" },
+    "office-evening": { "seed": 4101, "desc": "interior of a small friendly Japanese real estate office in a local town, evening, orange sunset light through the large window, wooden desks with documents, a corkboard with property flyers, potted plant, warm nostalgic atmosphere, vertical composition" },
+    "room":           { "seed": 4301, "desc": "living room of a cozy forty-year-old Japanese family house, wooden floor, low table, sofa, sliding glass door to a small garden with a persimmon tree, soft daylight, warm lived-in atmosphere, vertical composition" },
+    "town":           { "seed": 4401, "desc": "a quiet local Japanese shopping street with small family shops and awnings, daytime, blue sky, a few bicycles, warm nostalgic atmosphere, vertical composition" },
+    "cityhall":       { "seed": 4501, "desc": "interior of a Japanese public office service counter, clean waiting area with benches, counter windows, information boards, maps, bright neutral lighting, vertical composition" }
+  }
+}
