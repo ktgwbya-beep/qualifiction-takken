@@ -6,6 +6,7 @@ import {
   chapter,
   expectNoHorizontalOverflow,
   openChapter1,
+  evidenceLabel,
   placeCards,
   playStep,
   questionOf,
@@ -22,7 +23,7 @@ test('第1章を最初から最後まで通しで遊べ、全問正解で「習�
   }
   await expect(page.getByRole('heading', { name: 'チャプタークリア' })).toBeVisible();
   await expect(page.getByText('確認問題：3 / 3（習得）')).toBeVisible();
-  await expect(page.getByText('一発正解：7 / 7')).toBeVisible();
+  await expect(page.getByText('一発正解：8 / 8')).toBeVisible();
   await expectNoHorizontalOverflow(page);
 
   // 章選択では第1章が ✓（解決）になる
@@ -97,6 +98,8 @@ test('回答直後に再読み込みしても、二重に答えられない', as
   if (step0.type !== 'question') throw new Error('question がない');
   const q = questionOf(step0);
   await button(page, q.choices[q.answerIndex]).click();
+  const readSave = () => page.evaluate((k) => JSON.parse(localStorage.getItem(k) ?? '{}'), SAVE_KEY);
+  const before = await readSave();
 
   await page.reload();
   await button(page, '続きから（第1章）').click();
@@ -105,8 +108,10 @@ test('回答直後に再読み込みしても、二重に答えられない', as
   }
   await expect(page.locator('button.option.correct')).toContainText('✓ 正解');
   await expect(page.locator('.feedback')).toContainText(q.explanation);
-  const save = await page.evaluate((k) => JSON.parse(localStorage.getItem(k) ?? '{}'), SAVE_KEY);
-  expect(save.answeredCount).toBe(1);
+  // 選択肢は押せないので、回答数は再読み込み前から増えていない
+  const after = await readSave();
+  expect(after.answeredCount).toBe(before.answeredCount);
+  expect(after.attempts[step0.id]).toEqual([q.answerIndex]);
 });
 
 test('「最初からやり直す」は確認を取り、キャンセルなら保存データを消さない', async ({ page }) => {
@@ -193,7 +198,7 @@ test('再挑戦して正解しても、一発正解には数えない', async ({
       await playStep(page, step);
     }
   }
-  await expect(page.getByText('一発正解：6 / 7')).toBeVisible();
+  await expect(page.getByText('一発正解：7 / 8')).toBeVisible();
 });
 
 test('確認問題は再挑戦なしで、正解と自分の答えに印が付く', async ({ page }) => {
@@ -253,7 +258,7 @@ test('ヒントは再読み込みしても残り、成績は減らさずに使�
     }
     await playStep(page, step);
   }
-  await expect(page.getByText('一発正解：7 / 7')).toBeVisible();
+  await expect(page.getByText('一発正解：8 / 8')).toBeVisible();
   await expect(page.getByText('ヒント使用：1問')).toBeVisible();
 });
 
@@ -327,4 +332,47 @@ test('手順組み立て：ヒント3で最初の2枚が正しい位置に固定
   await placeCards(page, step, step.answer.slice(2));
   await button(page, 'この順で決める').click();
   await expect(page.locator('.order-slots li.solved')).toHaveCount(step.answer.length);
+});
+
+// ---- C-4：証拠提示 ----
+
+const presentIndex = chapter.steps.findIndex((s) => s.type === 'present');
+
+async function goToPresent(page: import('@playwright/test').Page) {
+  await openChapter1(page);
+  for (const step of chapter.steps.slice(0, presentIndex)) await playStep(page, step);
+  const step = chapter.steps[presentIndex];
+  if (step.type !== 'present') throw new Error('present がない');
+  return step;
+}
+
+test('証拠提示：相手の主張と集めた証拠が出て、正しい証拠で反論できる', async ({ page }) => {
+  const step = await goToPresent(page);
+  await expect(page.getByText(step.claim.text)).toBeVisible();
+  const collected = await page.locator('.evidence li').count();
+  await expect(page.locator('button.evidence-choice')).toHaveCount(collected);
+
+  await page.locator('button.evidence-choice', { hasText: evidenceLabel(step.answerEvidenceId) }).click();
+  await expect(page.locator('button.evidence-choice.correct')).toContainText('✓ これで反論できた');
+  await expect(page.locator('.feedback')).toContainText(step.explanation);
+});
+
+test('証拠提示：専用の反応がある証拠と、共通の反応になる証拠で返しが変わる', async ({ page }) => {
+  const step = await goToPresent(page);
+  const special = Object.keys(step.wrongFeedback).find((k) => k !== 'default')!;
+  await page.locator('button.evidence-choice', { hasText: evidenceLabel(special) }).click();
+  await expect(page.getByText(step.wrongFeedback[special][0].text)).toBeVisible();
+  await expect(page.getByText('不正解')).toHaveCount(0);
+
+  await button(page, 'もう一度考える').click();
+  const ids = ['ev-repair', 'ev-documents', 'ev-checklist'];
+  await page.locator('button.evidence-choice', { hasText: evidenceLabel(ids[0]) }).click();
+  await expect(page.getByText(step.wrongFeedback.default[0].text)).toBeVisible();
+});
+
+test('証拠提示：ヒント3で証拠が2つに絞られる', async ({ page }) => {
+  const step = await goToPresent(page);
+  for (let h = 1; h <= 3; h++) await button(page, `ヒントを見る（${h} / 3）`).click();
+  await expect(page.locator('button.evidence-choice')).toHaveCount(2);
+  await expect(page.locator('button.evidence-choice', { hasText: evidenceLabel(step.answerEvidenceId) })).toBeVisible();
 });

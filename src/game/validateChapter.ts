@@ -136,6 +136,9 @@ export function validateChapter(
     }
   };
 
+  // その時点までに必ず手に入っている証拠（証拠提示の正解に使えるもの）
+  const guaranteedEvidence = new Set<string>();
+
   for (const step of chapter.steps) {
     switch (step.type) {
       case 'dialogue':
@@ -147,6 +150,8 @@ export function validateChapter(
         }
         break;
       case 'choice':
+        // 聞き取りは正解するまで先へ進めないので、その証拠は必ず手に入る
+        if (step.evidence) guaranteedEvidence.add(step.evidence.id);
         storyQuestions += 1;
         if (isBlank(step.prompt)) errors.push(`${where(step.id)}: prompt が空です`);
         if ((step.options?.length ?? 0) < 2) errors.push(`${where(step.id)}: 選択肢が2つ未満です`);
@@ -164,6 +169,7 @@ export function validateChapter(
           warnings.push(`${where(step.id)}: 必須スポットがありません（証拠なしで解決へ進めます）`);
         }
         for (const spot of step.spots ?? []) {
+          if (spot.required && spot.evidence) guaranteedEvidence.add(spot.evidence.id);
           spots += 1;
           if (isBlank(spot.text)) errors.push(`${where(spot.id)}: スポットの本文が空です`);
           if (spot.required && !spot.evidence) {
@@ -260,6 +266,32 @@ export function validateChapter(
           if (!cardIds.includes(key)) errors.push(`${where(step.id)}: wrongFeedback のキー「${key}」がカードIDにありません`);
         }
         for (const lines of Object.values(step.wrongFeedback ?? {})) checkLines(step.id, 'wrongFeedback ', lines);
+        checkHints(step.id, step.hints);
+        allText.push({ id: step.id, text: `${step.prompt} ${step.explanation}` });
+        break;
+      }
+      case 'present': {
+        storyQuestions += 1;
+        if (isBlank(step.prompt)) errors.push(`${where(step.id)}: prompt が空です`);
+        if (isBlank(step.explanation)) errors.push(`${where(step.id)}: 解説（explanation）が空です`);
+        checkLines(step.id, '相手の主張 ', step.claim ? [step.claim] : []);
+        if (!step.claim) errors.push(`${where(step.id)}: 相手の主張（claim）がありません`);
+        if (!evidenceIds.includes(step.answerEvidenceId)) {
+          errors.push(`${where(step.id)}: 正解の証拠「${step.answerEvidenceId}」が章内にありません（参照切れ）`);
+        } else if (!guaranteedEvidence.has(step.answerEvidenceId)) {
+          errors.push(
+            `${where(step.id)}: 正解の証拠「${step.answerEvidenceId}」が、この場面までに必ず手に入るとは限りません（任意スポットや後の場面の証拠）`,
+          );
+        }
+        const fb = step.wrongFeedback ?? { default: [] };
+        if (!fb.default?.length) errors.push(`${where(step.id)}: 誤答時の共通の反応（wrongFeedback.default）がありません`);
+        for (const [key, lines] of Object.entries(fb)) {
+          if (key !== 'default') {
+            if (!evidenceIds.includes(key)) errors.push(`${where(step.id)}: wrongFeedback のキー「${key}」が章内の証拠IDにありません`);
+            if (key === step.answerEvidenceId) errors.push(`${where(step.id)}: wrongFeedback に正解の証拠「${key}」が入っています`);
+          }
+          checkLines(step.id, 'wrongFeedback ', lines);
+        }
         checkHints(step.id, step.hints);
         allText.push({ id: step.id, text: `${step.prompt} ${step.explanation}` });
         break;

@@ -80,7 +80,23 @@ export interface OrderStep {
   explanation: string;
 }
 
-export type Step = DialogueStep | ChoiceStep | ExploreStep | QuestionStep | OrderStep;
+// 証拠提示：相手の主張に対し、事件ファイルから正しい証拠を選んで突きつける（物語内の出題）
+export interface PresentStep {
+  type: 'present';
+  id: string;
+  phase: Phase;
+  // 相手の主張（崩すべき思い込み）
+  claim: DialogueLine;
+  prompt: string;
+  // 正解の証拠ID（それより前の聞き取り正解か必須スポットで必ず手に入るもの）
+  answerEvidenceId: string;
+  // 誤答時の反応。default は必須。とくに引っかかりやすい証拠には証拠IDをキーにした専用の反応を書ける
+  wrongFeedback: { default: DialogueLine[] } & Record<string, DialogueLine[]>;
+  hints: StepHints;
+  explanation: string;
+}
+
+export type Step = DialogueStep | ChoiceStep | ExploreStep | QuestionStep | OrderStep | PresentStep;
 
 export interface Chapter {
   id: string;
@@ -119,6 +135,8 @@ export interface SaveData {
   hintsUsed: Record<string, number>;
   // 手順組み立ての回答履歴（ステップID → 並べたカードIDの列を古い順に）
   orderAttempts: Record<string, string[][]>;
+  // 証拠提示の回答履歴（ステップID → 突きつけた証拠IDを古い順に）
+  presentAttempts: Record<string, string[]>;
   // 調査済みスポットID（章内で一意）
   visitedSpotIds: string[];
 }

@@ -19,6 +19,7 @@ export function createEmptySave(chapterId: string): SaveData {
     attempts: {},
     hintsUsed: {},
     orderAttempts: {},
+    presentAttempts: {},
     visitedSpotIds: [],
   };
 }
@@ -63,6 +64,13 @@ export function normalizeSave(raw: unknown, chapterId: string): SaveData {
       if (list.length > 0) orderAttempts[k] = list;
     }
   }
+  const presentAttempts: Record<string, string[]> = {};
+  if (isRecord(r.presentAttempts)) {
+    for (const [k, v] of Object.entries(r.presentAttempts)) {
+      const list = strList(v);
+      if (list.length > 0) presentAttempts[k] = list;
+    }
+  }
   return {
     chapterId,
     stepIndex: num(r.stepIndex, 0),
@@ -75,6 +83,7 @@ export function normalizeSave(raw: unknown, chapterId: string): SaveData {
     attempts,
     hintsUsed,
     orderAttempts,
+    presentAttempts,
     visitedSpotIds: strList(r.visitedSpotIds),
   };
 }
@@ -220,6 +229,39 @@ export function recordOrderAttempt(
     answeredCount: save.answeredCount + 1,
     correctCount: save.correctCount + (sameOrder(order, answer) ? 1 : 0),
   };
+}
+
+// ---- 証拠提示 ----
+
+export function presentStatus(attempts: string[], answerId: string): AttemptStatus {
+  if (attempts.length === 0) return 'unanswered';
+  return attempts.includes(answerId) ? 'solved' : 'retry';
+}
+
+// 突きつけた証拠を1回記録する。成績は1回目だけで数える。正解済みなら記録しない
+export function recordPresentAttempt(
+  save: SaveData,
+  stepId: string,
+  evidenceId: string,
+  answerId: string,
+): SaveData {
+  const list = save.presentAttempts[stepId] ?? [];
+  if (presentStatus(list, answerId) === 'solved') return save;
+  const next = { ...save, presentAttempts: { ...save.presentAttempts, [stepId]: [...list, evidenceId] } };
+  if (list.length > 0) return next;
+  return {
+    ...next,
+    answeredCount: save.answeredCount + 1,
+    correctCount: save.correctCount + (evidenceId === answerId ? 1 : 0),
+  };
+}
+
+// ヒント3（2択化・ID版）：正解と、まだ選んでいない候補のうち先頭のものを残す（候補の並び順を保つ）
+export function keepTwoIds(candidates: string[], attempts: string[], answerId: string): string[] {
+  const wrongs = candidates.filter((id) => id !== answerId);
+  const keepWrong =
+    wrongs.find((id) => !attempts.includes(id)) ?? attempts.filter((id) => id !== answerId).at(-1) ?? wrongs[0];
+  return candidates.filter((id) => id === answerId || id === keepWrong);
 }
 
 // ヒント3で固定するカードの枚数（最初の2枚。カードが3枚以下なら1枚）

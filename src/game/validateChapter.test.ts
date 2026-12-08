@@ -105,6 +105,20 @@ describe('validateChapter（検証ロジック）', () => {
     expect(validateChapter(c2, map).errors.join('\n')).toContain('間違えたときの反応文');
   });
 
+  it('証拠提示：正解の証拠が必ず手に入るとは限らない・共通の反応がないとエラー', () => {
+    const c = base();
+    const p = c.steps.find((s) => s.type === 'present');
+    const ex = c.steps.find((s) => s.type === 'explore');
+    if (p?.type !== 'present' || ex?.type !== 'explore') throw new Error('present がない');
+    // 正解の証拠が出るスポットを任意にする
+    const spot = ex.spots.find((sp) => sp.evidence?.id === p.answerEvidenceId)!;
+    spot.required = false;
+    p.wrongFeedback.default = [];
+    const errors = validateChapter(c, map).errors.join('\n');
+    expect(errors).toContain('必ず手に入るとは限りません');
+    expect(errors).toContain('wrongFeedback.default');
+  });
+
   it('確認問題に反応文があると警告', () => {
     const c = base();
     const q = c.steps.find((s) => s.type === 'question' && s.confirmation);

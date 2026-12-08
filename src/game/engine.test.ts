@@ -10,6 +10,9 @@ import {
   isMastered,
   normalizeSave,
   attemptStatus,
+  keepTwoIds,
+  presentStatus,
+  recordPresentAttempt,
   firstWrongSlot,
   lockedCardCount,
   orderStatus,
@@ -235,6 +238,30 @@ describe('手順組み立て', () => {
       'ch01',
     );
     expect(s.orderAttempts).toEqual({ o1: [['a', 'b']] });
+  });
+});
+
+describe('証拠提示', () => {
+  it('1回目で成績を数え、誤答のあと正解するまで再挑戦できる。正解後は記録しない', () => {
+    let s = recordPresentAttempt(createEmptySave('ch01'), 'p1', 'ev-a', 'ev-b');
+    expect(presentStatus(s.presentAttempts.p1, 'ev-b')).toBe('retry');
+    s = recordPresentAttempt(s, 'p1', 'ev-b', 'ev-b');
+    s = recordPresentAttempt(s, 'p1', 'ev-c', 'ev-b');
+    expect(s.presentAttempts.p1).toEqual(['ev-a', 'ev-b']);
+    expect(presentStatus(s.presentAttempts.p1, 'ev-b')).toBe('solved');
+    expect(s.answeredCount).toBe(1);
+    expect(s.correctCount).toBe(0);
+  });
+
+  it('2択化：正解と、まだ選んでいない候補の先頭を、元の並び順で残す', () => {
+    expect(keepTwoIds(['a', 'b', 'c', 'd'], [], 'c')).toEqual(['a', 'c']);
+    expect(keepTwoIds(['a', 'b', 'c', 'd'], ['a'], 'c')).toEqual(['b', 'c']);
+    expect(keepTwoIds(['a', 'b', 'c'], ['a', 'b'], 'c')).toEqual(['b', 'c']);
+  });
+
+  it('保存データの presentAttempts の不正な値は捨てる', () => {
+    const s = normalizeSave({ chapterId: 'ch01', presentAttempts: { p1: ['a', 1], p2: 'x' } }, 'ch01');
+    expect(s.presentAttempts).toEqual({ p1: ['a'] });
   });
 });
 

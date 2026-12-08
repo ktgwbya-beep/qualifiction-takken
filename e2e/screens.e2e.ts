@@ -41,6 +41,9 @@ test('第1章の各フェーズを撮影する', async ({ page }) => {
       await button(page, q.choices[q.answerIndex]).click();
       await page.screenshot({ path: `${DIR}/${name}-answered.png`, fullPage: true });
       await button(page, '次へ').click();
+    } else if (step.type === 'present') {
+      await page.screenshot({ path: `${DIR}/${name}.png`, fullPage: true });
+      await playStep(page, step);
     } else if (step.type === 'order') {
       await page.screenshot({ path: `${DIR}/${name}.png`, fullPage: true });
       await placeCards(page, step, step.answer.slice(0, 2));

@@ -12,13 +12,16 @@ import {
   normalizeSave,
   hintedQuestionCount,
   orderStatus,
+  presentStatus,
   recordAttempt,
   recordOrderAttempt,
+  recordPresentAttempt,
   statusOf,
   takeHint,
   visitSpot,
 } from './game/engine';
 import { OrderView } from './components/OrderView';
+import { PresentView } from './components/PresentView';
 import { QuestionView } from './components/QuestionView';
 import { resolveQuestion } from './game/questionBank';
 import { bank } from './game/questionData';
@@ -64,9 +67,11 @@ export default function App() {
       !!question &&
       statusOf(save.attempts[step.id] ?? [], question.answerIndex, step.confirmation === true) !==
         'solved') ||
-      (step.type === 'order' && orderStatus(save.orderAttempts[step.id] ?? [], step.answer) !== 'solved'));
+      (step.type === 'order' && orderStatus(save.orderAttempts[step.id] ?? [], step.answer) !== 'solved') ||
+      (step.type === 'present' &&
+        presentStatus(save.presentAttempts[step.id] ?? [], step.answerEvidenceId) !== 'solved'));
   const hintedEvidenceId =
-    unsolvedWithHint2 && (step.type === 'question' || step.type === 'order')
+    unsolvedWithHint2 && (step.type === 'question' || step.type === 'order' || step.type === 'present')
       ? step.hints?.location.evidenceId
       : undefined;
   const evidence = useMemo(
@@ -291,6 +296,27 @@ export default function App() {
           onHint={() =>
             setSave((s) =>
               takeHint(s, step.id, orderStatus(s.orderAttempts[step.id] ?? [], step.answer) === 'solved'),
+            )
+          }
+          onNext={next}
+        />
+      )}
+
+      {step.type === 'present' && (
+        <PresentView
+          key={step.id}
+          step={step}
+          evidence={evidence}
+          attempts={save.presentAttempts[step.id] ?? []}
+          hintLevel={save.hintsUsed[step.id] ?? 0}
+          onPresent={(id) => setSave((s) => recordPresentAttempt(s, step.id, id, step.answerEvidenceId))}
+          onHint={() =>
+            setSave((s) =>
+              takeHint(
+                s,
+                step.id,
+                presentStatus(s.presentAttempts[step.id] ?? [], step.answerEvidenceId) === 'solved',
+              ),
             )
           }
           onNext={next}

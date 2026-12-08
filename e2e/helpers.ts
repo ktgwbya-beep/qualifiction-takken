@@ -49,6 +49,12 @@ export async function playStep(page: Page, step: Step, answerOverride?: number) 
       await button(page, 'この順で決める').click();
       await button(page, '次へ').click();
       break;
+    case 'present': {
+      const label = evidenceLabel(step.answerEvidenceId);
+      await page.locator('button.evidence-choice', { hasText: label }).click();
+      await button(page, '次へ').click();
+      break;
+    }
     case 'question':
     {
       const q = questionOf(step);
@@ -75,4 +81,16 @@ export async function placeCards(page: Page, step: OrderStep, order: string[]) {
     const text = step.cards.find((c) => c.id === id)!.text;
     await page.locator('button.card-choice', { hasText: text }).click();
   }
+}
+
+// 章内の証拠IDからラベルを引く
+export function evidenceLabel(id: string): string {
+  for (const s of chapter.steps) {
+    if (s.type === 'choice' && s.evidence?.id === id) return s.evidence.label;
+    if (s.type === 'explore') {
+      const spot = s.spots.find((sp) => sp.evidence?.id === id);
+      if (spot?.evidence) return spot.evidence.label;
+    }
+  }
+  throw new Error(`証拠 ${id} がない`);
 }
