@@ -79,4 +79,8 @@ export interface SaveData {
   confirmationCorrect: number;
   confirmationTotal: number;
   cleared: boolean;
+  // 回答済みの問題（ステップID → 選んだ選択肢の番号）。二重カウント防止と再読み込み後の表示復元に使う
+  answers: Record<string, number>;
+  // 調査済みスポットID（章内で一意）
+  visitedSpotIds: string[];
 }

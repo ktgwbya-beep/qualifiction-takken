@@ -14,6 +14,8 @@ export function createEmptySave(chapterId: string): SaveData {
     confirmationCorrect: 0,
     confirmationTotal: 0,
     cleared: false,
+    answers: {},
+    visitedSpotIds: [],
   };
 }
 
@@ -27,6 +29,12 @@ export function normalizeSave(raw: unknown, chapterId: string): SaveData {
     typeof v === 'number' && Number.isFinite(v) && v >= 0 ? Math.floor(v) : d;
   const strList = (v: unknown) =>
     Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string') : [];
+  const answers: Record<string, number> = {};
+  if (r.answers && typeof r.answers === 'object' && !Array.isArray(r.answers)) {
+    for (const [k, v] of Object.entries(r.answers)) {
+      if (typeof v === 'number' && Number.isInteger(v) && v >= 0) answers[k] = v;
+    }
+  }
   return {
     chapterId,
     stepIndex: num(r.stepIndex, 0),
@@ -36,6 +44,8 @@ export function normalizeSave(raw: unknown, chapterId: string): SaveData {
     confirmationCorrect: num(r.confirmationCorrect, 0),
     confirmationTotal: num(r.confirmationTotal, 0),
     cleared: r.cleared === true,
+    answers,
+    visitedSpotIds: strList(r.visitedSpotIds),
   };
 }
 
@@ -49,18 +59,28 @@ export function addEvidence(save: SaveData, evidenceId: string): SaveData {
   return { ...save, evidenceIds: [...save.evidenceIds, evidenceId] };
 }
 
+// 同じ問題に2回目の回答をしても数えない（最初の回答だけが記録になる）
 export function recordAnswer(
   save: SaveData,
+  stepId: string,
+  pickedIndex: number,
   correct: boolean,
   confirmation: boolean,
 ): SaveData {
+  if (stepId in save.answers) return save;
   return {
     ...save,
+    answers: { ...save.answers, [stepId]: pickedIndex },
     answeredCount: save.answeredCount + 1,
     correctCount: save.correctCount + (correct ? 1 : 0),
     confirmationTotal: save.confirmationTotal + (confirmation ? 1 : 0),
     confirmationCorrect: save.confirmationCorrect + (confirmation && correct ? 1 : 0),
   };
+}
+
+export function visitSpot(save: SaveData, spotId: string): SaveData {
+  if (save.visitedSpotIds.includes(spotId)) return save;
+  return { ...save, visitedSpotIds: [...save.visitedSpotIds, spotId] };
 }
 
 export function canLeaveExplore(step: ExploreStep, visitedSpotIds: string[]): boolean {

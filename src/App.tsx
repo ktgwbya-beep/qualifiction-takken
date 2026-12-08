@@ -11,6 +11,7 @@ import {
   isMastered,
   normalizeSave,
   recordAnswer,
+  visitSpot,
 } from './game/engine';
 import type { Chapter, ChapterSummary, Evidence, SaveData } from './game/types';
 
@@ -36,7 +37,6 @@ export default function App() {
   const [save, setSave] = useState<SaveData>(loadSave);
   const [feedback, setFeedback] = useState<string | null>(null);
   const [picked, setPicked] = useState<number | null>(null);
-  const [visitedSpots, setVisitedSpots] = useState<string[]>([]);
   const [spotText, setSpotText] = useState<string | null>(null);
 
   useEffect(() => {
@@ -44,6 +44,10 @@ export default function App() {
   }, [save]);
 
   const step = chapter.steps[save.stepIndex];
+  const visitedSpots = save.visitedSpotIds;
+  // 問題ステップは回答を保存データから復元する（再読み込みしても二重に答えられない）
+  const answeredIndex = step?.type === 'question' ? save.answers[step.id] : undefined;
+  const questionPicked = answeredIndex ?? null;
   const evidence = useMemo(
     () => chapterEvidence.filter((e) => save.evidenceIds.includes(e.id)),
     [save.evidenceIds],
@@ -57,16 +61,19 @@ export default function App() {
   const next = () => {
     setFeedback(null);
     setPicked(null);
-    setVisitedSpots([]);
     setSpotText(null);
     setSave((s) => advance(s, chapter.steps.length));
   };
 
+  // 保存データを消す操作なので、必ず確認を取る（CLAUDE.md ハードストップ：プレイヤーデータの削除）
   const restart = () => {
+    const ok = window.confirm(
+      `第${chapter.number}章の進行と結果を消して、最初からやり直します。よろしいですか？`,
+    );
+    if (!ok) return;
     setSave(emptySave);
     setFeedback(null);
     setPicked(null);
-    setVisitedSpots([]);
     setSpotText(null);
     setScreen('game');
   };
@@ -209,7 +216,7 @@ export default function App() {
               key={spot.id}
               className="option"
               onClick={() => {
-                setVisitedSpots((v) => (v.includes(spot.id) ? v : [...v, spot.id]));
+                setSave((s) => visitSpot(s, spot.id));
                 setSpotText(spot.text);
                 addEvidence(spot.evidence);
               }}
@@ -234,23 +241,24 @@ export default function App() {
             <button
               key={i}
               className="option"
-              disabled={picked !== null}
+              disabled={questionPicked !== null}
               onClick={() => {
-                setPicked(i);
                 const correct = i === step.answerIndex;
-                setFeedback(
-                  (correct ? '正解。その⬜︎、埋まった。' : '三島先輩：どこで引っかかったか、解説で確認して。') +
-                    '\n' + step.explanation,
-                );
-                setSave((s) => recordAnswer(s, correct, step.confirmation === true));
+                setSave((s) => recordAnswer(s, step.id, i, correct, step.confirmation === true));
               }}
             >
               {opt}
             </button>
           ))}
-          {feedback && (
+          {questionPicked !== null && (
             <>
-              <p className="feedback">{feedback}</p>
+              <p className="feedback">
+                {(questionPicked === step.answerIndex
+                  ? '正解。その⬜︎、埋まった。'
+                  : '三島先輩：どこで引っかかったか、解説で確認して。') +
+                  '\n' +
+                  step.explanation}
+              </p>
               <button className="primary" onClick={next}>次へ</button>
             </>
           )}
