@@ -1,0 +1,73 @@
+:root {
+  --navy: #1c2b4a;
+  --amber: #c98a2d;
+  --teal: #1f7a6d;
+  --bg: #f7f3ea;
+  --card: #fffdf8;
+  font-family: "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+  color: var(--navy);
+  background: var(--bg);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+
+.app {
+  max-width: 430px; /* スマホ390px幅を第一優先 */
+  margin: 0 auto;
+  padding: 20px 16px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+h1 { font-size: 1.45rem; line-height: 1.5; margin: 0; }
+h2 { font-size: 1.05rem; line-height: 1.6; margin: 0 0 10px; }
+p { line-height: 1.8; margin: 0 0 10px; }
+
+.title-screen { text-align: center; padding-top: 64px; }
+.blank-mark { font-size: 4rem; color: var(--amber); }
+.blank-mark.solved { color: var(--teal); }
+.catch { font-size: 1.05rem; font-weight: 700; }
+.note { font-size: 0.82rem; opacity: 0.75; }
+
+button {
+  font: inherit;
+  min-height: 48px;
+  padding: 12px 16px;
+  border: 2px solid var(--navy);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--navy);
+  cursor: pointer;
+  text-align: left;
+}
+button:disabled { opacity: 0.45; cursor: default; }
+button.primary { background: var(--navy); color: #fff; text-align: center; font-weight: 700; }
+button.option { display: block; width: 100%; margin-bottom: 10px; line-height: 1.6; }
+
+.card {
+  background: var(--card);
+  border: 1px solid #e3d9c4;
+  border-radius: 16px;
+  padding: 18px 16px;
+}
+.feedback { white-space: pre-wrap; background: #eef6f3; border-radius: 10px; padding: 12px; }
+
+.chapter-name { font-weight: 700; margin-bottom: 6px; }
+.phases {
+  list-style: none; display: flex; flex-wrap: wrap; gap: 6px;
+  padding: 0; margin: 0; font-size: 0.78rem;
+}
+.phases li { border: 1px solid #cbbfa3; border-radius: 999px; padding: 4px 10px; opacity: 0.6; }
+.phases li.current { opacity: 1; border-color: var(--amber); font-weight: 700; }
+.phases li.done { opacity: 1; color: var(--teal); }
+
+.chapter-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.chapter { width: 100%; display: flex; gap: 12px; align-items: center; }
+.chapter small { display: block; opacity: 0.7; margin-top: 2px; }
+.blank-state { font-size: 1.3rem; }
+
+.evidence ul { padding-left: 18px; margin: 0; }
+.evidence li { margin-bottom: 10px; line-height: 1.6; }
+footer { display: flex; flex-direction: column; gap: 8px; }

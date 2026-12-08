@@ -1,0 +1,71 @@
+# クオリフィクション 宅建編 ― まちの⬜︎事件簿
+
+> ⬜︎を埋めたら、合格していた。
+
+ストーリー仕立て資格学習ゲーム『クオリフィクション』（QualiFiction）の第1弾・宅建編。
+コンセプトは「試験問題が、事件になる。」不動産会社の新人として、町の依頼人の
+トラブルを、宅建試験の論点を使って解決していくチャプター制アドベンチャーです。
+
+現在は **第1章「初めての契約書」を通しで遊べるプロトタイプ** の段階です。
+シナリオは監修前ドラフトであり、条文・数値・期限の最終確定は監修者確認を経ます。
+
+## 起動方法
+
+```bash
+npm install
+npm run dev      # 開発サーバ（表示されたURLを開く。スマホ390px幅を第一優先）
+npm test         # データ検証テスト（Vitest）
+npm run build    # 型確認 + 本番ビルド
+npm run preview  # ビルド結果の確認
+```
+
+## 構成
+
+```
+qualifiction-takken/
+  CLAUDE.md            # Claude Code 常時ルール
+  docs/
+    title.md           # 決定タイトル表記一覧（正）
+    spec-summary.md    # 企画書・仕様書の要約
+    prompts.md         # Claude Code 用プロンプト集 P-00〜P-12
+    roadmap.md         # Phase 0〜4・チェックリスト・未決定事項・ハードストップ
+  src/
+    config.ts          # APP_TITLE 等の定数（タイトルはここに集約）
+    App.tsx            # 画面・進行ロジック（プロトタイプ）
+    game/types.ts      # シナリオデータの型
+    data/
+      chapters.json    # 全14章＋最終章マップ
+      chapter01.json   # 第1章シナリオ（台詞・選択肢・証拠・問題・解説）
+  .claude/skills/      # question-converter / scenario-writer / chapter-validator
+```
+
+設計の3原則：①シナリオはコードに書かず JSON に置く ②タイトル・資格名は定数に集約
+③学習ロジックは物語から独立させる。
+
+## 進め方
+
+1. Claude Code でこのフォルダを開き、`docs/prompts.md` の P-00 から順に使う。
+2. 大きな変更は Plan → Implement → Test → Commit の順で、小さく回す。
+3. 章を追加する時は P-04（論点→事件変換）→ P-05（シナリオ）→ P-06（実装）を省略しない。
+4. 公開・課金・データ削除・フォルダ外変更・法令内容の最終確定はハードストップ
+   （`docs/roadmap.md` 参照）。必ず人間の確認を取る。
+
+## Git / GitHub への push（接続後）
+
+このリポジトリはローカルで `git init` 済みです。GitHub に上げる時は：
+
+```bash
+# 初回のみ（自分の名前・メールに置き換える）
+git config user.name "Your Name"
+git config user.email "you@example.com"
+
+# GitHub で空のリポジトリ qualifiction-takken を作った後
+git remote add origin https://github.com/<username>/qualifiction-takken.git
+git branch -M main
+git push -u origin main
+```
+
+## 資料
+
+- 企画書・仕様書 v1.0（32p）と決定タイトル＋Claude Code開発パック（24p）は
+  Google ドライブ「クオリフィクション」フォルダに保管。要約は `docs/spec-summary.md`。
