@@ -72,8 +72,15 @@ def main(src: Path) -> None:
         Image.open(f).convert('RGB').save(OUT_BG / f'{f.stem[3:]}.webp', 'WEBP', quality=82)
         print('bg', f.stem[3:])
     for f in sorted(src.glob('ch-*.webp')):
-        fit(cut_out(Image.open(f))).save(OUT_CH / f'{f.stem[3:]}.webp', 'WEBP', quality=85)
-        print('ch', f.stem[3:])
+        sprite = cut_out(Image.open(f))
+        # 背景が白でない（街などが描き込まれた）画像は透明にできないので使わない
+        clear = sprite.getchannel('A').histogram()[0] / (sprite.width * sprite.height)
+        if clear < 0.15:
+            print('SKIP（背景が白くない。作り直しが必要）', f.stem[3:], f'{clear:.0%}')
+            (OUT_CH / f'{f.stem[3:]}.webp').unlink(missing_ok=True)
+            continue
+        fit(sprite).save(OUT_CH / f'{f.stem[3:]}.webp', 'WEBP', quality=85)
+        print('ch', f.stem[3:], f'透明 {clear:.0%}')
     write_manifest()
 
 
