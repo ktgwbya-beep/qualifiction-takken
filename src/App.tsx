@@ -13,6 +13,7 @@ import {
   recordAttempt,
   visitSpot,
 } from './game/engine';
+import { QuestionView } from './components/QuestionView';
 import { resolveQuestion } from './game/questionBank';
 import { bank } from './game/questionData';
 import type { Chapter, ChapterSummary, Evidence, SaveData } from './game/types';
@@ -48,8 +49,6 @@ export default function App() {
   const step = chapter.steps[save.stepIndex];
   const visitedSpots = save.visitedSpotIds;
   // 問題ステップは回答を保存データから復元する（再読み込みしても二重に答えられない）
-  const answeredIndex = step?.type === 'question' ? save.attempts[step.id]?.[0] : undefined;
-  const questionPicked = answeredIndex ?? null;
   const question = step?.type === 'question' ? resolveQuestion(step, bank) : null;
   const evidence = useMemo(
     () => chapterEvidence.filter((e) => save.evidenceIds.includes(e.id)),
@@ -135,7 +134,7 @@ export default function App() {
         <p>第{chapter.number}章「{chapter.title}」解決。その⬜︎、埋まった。</p>
         <section className="card">
           <h2>結果</h2>
-          <p>物語内の正解：{save.correctCount} / {save.answeredCount}</p>
+          <p>一発正解：{save.correctCount} / {save.answeredCount}</p>
           <p>
             確認問題：{save.confirmationCorrect} / {save.confirmationTotal}
             {mastered ? '（習得）' : '（復習キュー登録：次章へは進めます）'}
@@ -238,35 +237,18 @@ export default function App() {
       )}
 
       {step.type === 'question' && question && (
-        <section className="card">
-          <h2>{question.prompt}</h2>
-          {question.choices.map((opt, i) => (
-            <button
-              key={i}
-              className="option"
-              disabled={questionPicked !== null}
-              onClick={() => {
-                setSave((s) =>
-                  recordAttempt(s, step.id, i, question.answerIndex, step.confirmation === true),
-                );
-              }}
-            >
-              {opt}
-            </button>
-          ))}
-          {questionPicked !== null && (
-            <>
-              <p className="feedback">
-                {(questionPicked === question.answerIndex
-                  ? '正解。その⬜︎、埋まった。'
-                  : '三島先輩：どこで引っかかったか、解説で確認して。') +
-                  '\n' +
-                  question.explanation}
-              </p>
-              <button className="primary" onClick={next}>次へ</button>
-            </>
-          )}
-        </section>
+        <QuestionView
+          key={step.id}
+          step={step}
+          question={question}
+          attempts={save.attempts[step.id] ?? []}
+          onAttempt={(i) =>
+            setSave((s) =>
+              recordAttempt(s, step.id, i, question.answerIndex, step.confirmation === true),
+            )
+          }
+          onNext={next}
+        />
       )}
 
       <section className="card evidence">

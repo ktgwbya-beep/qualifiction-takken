@@ -72,16 +72,19 @@ export function addEvidence(save: SaveData, evidenceId: string): SaveData {
 // solved：正解済み / finished：回答済み（確認問題は1回で終わり）
 export type AttemptStatus = 'unanswered' | 'retry' | 'solved' | 'finished';
 
+export function statusOf(attempts: number[], answerIndex: number, confirmation: boolean): AttemptStatus {
+  if (attempts.length === 0) return 'unanswered';
+  if (attempts.includes(answerIndex)) return 'solved';
+  return confirmation ? 'finished' : 'retry';
+}
+
 export function attemptStatus(
   save: SaveData,
   stepId: string,
   answerIndex: number,
   confirmation: boolean,
 ): AttemptStatus {
-  const list = save.attempts[stepId] ?? [];
-  if (list.length === 0) return 'unanswered';
-  if (list.includes(answerIndex)) return 'solved';
-  return confirmation ? 'finished' : 'retry';
+  return statusOf(save.attempts[stepId] ?? [], answerIndex, confirmation);
 }
 
 // 回答を1回記録する。成績（正解数・確認問題の数）は1回目だけで数える。

@@ -71,3 +71,11 @@ button.option { display: block; width: 100%; margin-bottom: 10px; line-height: 1
 .evidence ul { padding-left: 18px; margin: 0; }
 .evidence li { margin-bottom: 10px; line-height: 1.6; }
 footer { display: flex; flex-direction: column; gap: 8px; }
+
+/* 回答後の印：色だけに頼らず、記号（✓／✗）と文字でも区別する */
+button.option.correct { border-color: #2e7d5b; background: #e8f5ee; opacity: 1; }
+button.option.wrong-pick { border-color: #b3412e; background: #fbecea; opacity: 1; }
+.mark { display: block; margin-top: 4px; font-size: 0.82rem; font-weight: 700; }
+button.option.correct .mark { color: #1f6b4a; }
+button.option.wrong-pick .mark { color: #9a3322; }
+.reaction { background: #fff6e6; border-radius: 10px; padding: 4px 12px; margin-bottom: 12px; }

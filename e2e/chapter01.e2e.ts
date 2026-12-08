@@ -21,6 +21,7 @@ test('第1章を最初から最後まで通しで遊べ、全問正解で「習�
   }
   await expect(page.getByRole('heading', { name: 'チャプタークリア' })).toBeVisible();
   await expect(page.getByText('確認問題：3 / 3（習得）')).toBeVisible();
+  await expect(page.getByText('一発正解：6 / 6')).toBeVisible();
   await expectNoHorizontalOverflow(page);
 
   // 章選択では第1章が ✓（解決）になる
@@ -98,7 +99,10 @@ test('回答直後に再読み込みしても、二重に答えられない', as
 
   await page.reload();
   await button(page, '続きから（第1章）').click();
-  for (const opt of q.choices) await expect(button(page, opt)).toBeDisabled();
+  for (const opt of q.choices) {
+    await expect(page.locator('button.option', { hasText: opt })).toBeDisabled();
+  }
+  await expect(page.locator('button.option.correct')).toContainText('✓ 正解');
   await expect(page.locator('.feedback')).toContainText(q.explanation);
   const save = await page.evaluate((k) => JSON.parse(localStorage.getItem(k) ?? '{}'), SAVE_KEY);
   expect(save.answeredCount).toBe(1);
@@ -117,4 +121,94 @@ test('「最初からやり直す」は確認を取り、キャンセルなら�
   await button(page, '最初からやり直す').click();
   const after = await page.evaluate((k) => JSON.parse(localStorage.getItem(k) ?? '{}'), SAVE_KEY);
   expect(after.stepIndex).toBe(0);
+});
+
+// ---- C-1：解決パートの誤答と再挑戦 ----
+
+async function goToFirstQuestion(page: import('@playwright/test').Page) {
+  await openChapter1(page);
+  for (const step of chapter.steps.slice(0, firstQuestionIndex)) await playStep(page, step);
+  const step = chapter.steps[firstQuestionIndex];
+  if (step.type !== 'question' || step.confirmation) throw new Error('最初の問題は物語内の問題の想定');
+  return { step, q: questionOf(step) };
+}
+
+const optionTexts = async (page: import('@playwright/test').Page) =>
+  page.locator('button.option').allInnerTexts();
+
+test('解決パートで誤答すると、「不正解」と出さずに依頼人の反応と先輩のひとことが出る', async ({ page }) => {
+  const { step, q } = await goToFirstQuestion(page);
+  const wrong = q.choices.findIndex((_, i) => i !== q.answerIndex);
+  await button(page, q.choices[wrong]).click();
+
+  const lines = step.wrongFeedback![String(wrong)];
+  for (const line of lines) await expect(page.getByText(line.text)).toBeVisible();
+  await expect(page.getByText('不正解')).toHaveCount(0);
+  // 反応の間は選択肢も解説も出さない
+  await expect(page.locator('button.option')).toHaveCount(0);
+  await expect(page.getByText(q.explanation)).toHaveCount(0);
+  await expect(button(page, '次へ')).toHaveCount(0);
+});
+
+test('「もう一度考える」で選択肢の並びが変わり、正解すると印と解説が出る', async ({ page }) => {
+  const { q } = await goToFirstQuestion(page);
+  const before = await optionTexts(page);
+  const wrong = q.choices.findIndex((_, i) => i !== q.answerIndex);
+  await button(page, q.choices[wrong]).click();
+  await button(page, 'もう一度考える').click();
+
+  const after = await optionTexts(page);
+  expect([...after].sort()).toEqual([...before].sort());
+  expect(after).not.toEqual(before);
+
+  await button(page, q.choices[q.answerIndex]).click();
+  await expect(page.locator('button.option.correct')).toContainText(q.choices[q.answerIndex]);
+  await expect(page.locator('button.option.correct')).toContainText('✓ 正解');
+  await expect(page.locator('.feedback')).toContainText('正解。');
+  await expect(page.locator('.feedback')).toContainText(q.explanation);
+});
+
+test('誤答の反応が出ている途中で再読み込みしても、反応から続けられる', async ({ page }) => {
+  const { step, q } = await goToFirstQuestion(page);
+  const wrong = q.choices.findIndex((_, i) => i !== q.answerIndex);
+  await button(page, q.choices[wrong]).click();
+
+  await page.reload();
+  await button(page, '続きから（第1章）').click();
+  await expect(page.getByText(step.wrongFeedback![String(wrong)][0].text)).toBeVisible();
+  await expect(button(page, 'もう一度考える')).toBeVisible();
+});
+
+test('再挑戦して正解しても、一発正解には数えない', async ({ page }) => {
+  await openChapter1(page);
+  for (const [i, step] of chapter.steps.entries()) {
+    if (i === firstQuestionIndex && step.type === 'question') {
+      const q = questionOf(step);
+      await button(page, q.choices[(q.answerIndex + 1) % 4]).click();
+      await button(page, 'もう一度考える').click();
+      await button(page, q.choices[q.answerIndex]).click();
+      await button(page, '次へ').click();
+    } else {
+      await playStep(page, step);
+    }
+  }
+  await expect(page.getByText('一発正解：5 / 6')).toBeVisible();
+});
+
+test('確認問題は再挑戦なしで、正解と自分の答えに印が付く', async ({ page }) => {
+  await openChapter1(page);
+  const confirmIndex = chapter.steps.findIndex((s) => s.type === 'question' && s.confirmation);
+  for (const step of chapter.steps.slice(0, confirmIndex)) await playStep(page, step);
+  const step = chapter.steps[confirmIndex];
+  if (step.type !== 'question') throw new Error('確認問題がない');
+  const q = questionOf(step);
+  const wrong = (q.answerIndex + 1) % 4;
+  await button(page, q.choices[wrong]).click();
+
+  await expect(button(page, 'もう一度考える')).toHaveCount(0);
+  await expect(page.locator('button.option.wrong-pick')).toContainText(q.choices[wrong]);
+  await expect(page.locator('button.option.wrong-pick')).toContainText('✗ あなたの答え');
+  await expect(page.locator('button.option.correct')).toContainText(q.choices[q.answerIndex]);
+  await expect(page.locator('.feedback')).toContainText(q.explanation);
+  await expect(button(page, '次へ')).toBeVisible();
 });

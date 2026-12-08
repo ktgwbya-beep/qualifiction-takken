@@ -21,6 +21,19 @@ test('第1章の各フェーズを撮影する', async ({ page }) => {
     if (step.type === 'question') {
       await page.screenshot({ path: `${DIR}/${name}.png`, fullPage: true });
       const q = questionOf(step);
+      if (step.id === 'resolve-1') {
+        await button(page, q.choices[(q.answerIndex + 1) % 4]).click();
+        await page.screenshot({ path: `${DIR}/${name}-wrong-reaction.png`, fullPage: true });
+        await button(page, 'もう一度考える').click();
+        await page.screenshot({ path: `${DIR}/${name}-retry.png`, fullPage: true });
+      }
+      if (step.id === 'confirm-1') {
+        await button(page, q.choices[(q.answerIndex + 1) % 4]).click();
+        await page.screenshot({ path: `${DIR}/${name}-wrong.png`, fullPage: true });
+        await button(page, '次へ').click();
+        n++;
+        continue;
+      }
       await button(page, q.choices[q.answerIndex]).click();
       await page.screenshot({ path: `${DIR}/${name}-answered.png`, fullPage: true });
       await button(page, '次へ').click();
