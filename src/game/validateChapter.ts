@@ -159,6 +159,38 @@ export function validateChapter(
           if (step.confirmation && step.prompt !== undefined) {
             warnings.push(`${where(step.id)}: 確認問題は通常形式なので prompt を付けず stem を使うのが基本です`);
           }
+          const fb = step.wrongFeedback ?? {};
+          if (step.confirmation) {
+            if (Object.keys(fb).length > 0) {
+              warnings.push(`${where(step.id)}: 確認問題は再挑戦しないため wrongFeedback は使われません`);
+            }
+          } else {
+            // 物語内の問題：誤答すべてに反応文が必要（誤答はゲームオーバーにせず、反応で返す）
+            for (const key of Object.keys(fb)) {
+              const idx = Number(key);
+              if (!/^\d+$/.test(key) || idx >= q.choices.length) {
+                errors.push(`${where(step.id)}: wrongFeedback の番号「${key}」が選択肢の範囲外です`);
+              } else if (idx === q.answerIndex) {
+                errors.push(`${where(step.id)}: wrongFeedback の番号「${key}」は正解の選択肢です`);
+              }
+            }
+            q.choices.forEach((choice, idx) => {
+              if (idx === q.answerIndex) return;
+              const lines = fb[String(idx)];
+              if (!lines?.length) {
+                errors.push(`${where(step.id)}: 誤答「${choice}」（${idx}）の反応文 wrongFeedback がありません`);
+              }
+            });
+          }
+          for (const lines of Object.values(fb)) {
+            for (const line of lines ?? []) {
+              if (isBlank(line.speaker) || isBlank(line.text)) {
+                errors.push(`${where(step.id)}: wrongFeedback に話者か台詞が空のものがあります`);
+              }
+              dialogueChars += line.text?.length ?? 0;
+              allText.push({ id: step.id, text: line.text });
+            }
+          }
         }
         if (step.prompt !== undefined) {
           if (isBlank(step.prompt)) errors.push(`${where(step.id)}: prompt が空文字です（省略するか文を入れる）`);

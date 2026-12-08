@@ -59,6 +59,35 @@ describe('validateChapter（検証ロジック）', () => {
     expect(validateChapter(c, map).errors.join('\n')).toContain('prompt が空文字');
   });
 
+  it('物語内の問題で、誤答の反応文が欠けているとエラー', () => {
+    const c = base();
+    const q = c.steps.find((s) => s.type === 'question' && !s.confirmation);
+    if (q?.type !== 'question' || !q.wrongFeedback) throw new Error('反応文つきの問題がない');
+    const firstKey = Object.keys(q.wrongFeedback)[0];
+    delete q.wrongFeedback[firstKey];
+    expect(validateChapter(c, map).errors.join('\n')).toContain('反応文 wrongFeedback がありません');
+  });
+
+  it('反応文の番号が正解・範囲外を指すとエラー', () => {
+    const c = base();
+    const q = c.steps.find((s) => s.type === 'question' && !s.confirmation);
+    if (q?.type !== 'question' || !q.wrongFeedback) throw new Error('反応文つきの問題がない');
+    const line = [{ speaker: 'x', text: 'y' }];
+    q.wrongFeedback['9'] = line;
+    q.wrongFeedback['0'] = line; // resolve-1 の正解は 0
+    const errors = validateChapter(c, map).errors.join('\n');
+    expect(errors).toContain('範囲外');
+    expect(errors).toContain('正解の選択肢です');
+  });
+
+  it('確認問題に反応文があると警告', () => {
+    const c = base();
+    const q = c.steps.find((s) => s.type === 'question' && s.confirmation);
+    if (q?.type !== 'question') throw new Error('確認問題がない');
+    q.wrongFeedback = { '0': [{ speaker: 'x', text: 'y' }] };
+    expect(validateChapter(c, map).warnings.join('\n')).toContain('再挑戦しないため');
+  });
+
   it('正解のない聞き取り選択肢は「先へ進めない」エラー', () => {
     const c = base();
     const ch = c.steps.find((s) => s.type === 'choice');

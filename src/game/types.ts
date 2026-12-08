@@ -6,11 +6,16 @@ export interface Evidence {
   summary: string;
 }
 
+export interface DialogueLine {
+  speaker: string;
+  text: string;
+}
+
 export interface DialogueStep {
   type: 'dialogue';
   id: string;
   phase: Phase;
-  lines: { speaker: string; text: string }[];
+  lines: DialogueLine[];
 }
 
 export interface ChoiceStep {
@@ -45,6 +50,9 @@ export interface QuestionStep {
   // 物語の中での問いかけ。省略時は問題データの stem を表示する
   prompt?: string;
   confirmation?: boolean;
+  // 誤答したときの反応（物語内の問題のみ）。キーは問題データ上の誤答の選択肢番号（"1" など）。
+  // 依頼人などの反応 → 先輩のひとこと（答えは言わず見直す場所だけ）の順に書く
+  wrongFeedback?: Record<string, DialogueLine[]>;
 }
 
 export type Step = DialogueStep | ChoiceStep | ExploreStep | QuestionStep;
