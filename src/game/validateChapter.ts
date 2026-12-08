@@ -1,5 +1,7 @@
 // 章JSONの検証（.claude/skills/chapter-validator の観点を機械化したもの）。
 // errors：直さないと遊べない／ルール違反。warnings：分量基準外れなど、人が判断するもの。
+import type { QuestionBank } from './questionBank';
+import { bank as defaultBank } from './questionData';
 import type { Chapter, ChapterSummary, Phase } from './types';
 
 export const PHASE_ORDER: Phase[] = ['導入', '聞き取り', '探索・調査', '解決', '結末・確認'];
@@ -31,6 +33,7 @@ const isBlank = (v: unknown) => typeof v !== 'string' || v.trim() === '';
 export function validateChapter(
   chapter: Chapter,
   chapterMap: ChapterSummary[] = [],
+  questionBank: QuestionBank = defaultBank,
 ): ValidationResult {
   const errors: string[] = [];
   const warnings: string[] = [];
@@ -142,24 +145,27 @@ export function validateChapter(
           allText.push({ id: spot.id, text: spot.text });
         }
         break;
-      case 'question':
+      case 'question': {
         if (step.confirmation) confirmationQuestions += 1;
         else storyQuestions += 1;
-        if (isBlank(step.prompt)) errors.push(`${where(step.id)}: prompt が空です`);
-        if (step.options?.length !== 4) errors.push(`${where(step.id)}: 4択ではありません（${step.options?.length ?? 0}択）`);
-        if (new Set(step.options ?? []).size !== (step.options?.length ?? 0)) {
-          errors.push(`${where(step.id)}: 同じ選択肢が重複しています`);
+        // 問題の中身（4択・正解・解説）は validateQuestionBank で検証する。ここでは参照と監修の整合を見る
+        const q = questionBank.get(step.questionId);
+        if (isBlank(step.questionId)) errors.push(`${where(step.id)}: questionId が空です`);
+        else if (!q) errors.push(`${where(step.id)}: 問題データに「${step.questionId}」がありません（参照切れ）`);
+        else {
+          if (chapter.reviewed && !q.review.reviewed) {
+            errors.push(`${where(step.id)}: 監修済みの章が未監修の問題「${q.id}」を使っています`);
+          }
+          if (step.confirmation && step.prompt !== undefined) {
+            warnings.push(`${where(step.id)}: 確認問題は通常形式なので prompt を付けず stem を使うのが基本です`);
+          }
         }
-        if (
-          !Number.isInteger(step.answerIndex) ||
-          step.answerIndex < 0 ||
-          step.answerIndex >= (step.options?.length ?? 0)
-        ) {
-          errors.push(`${where(step.id)}: answerIndex が選択肢の範囲外です`);
+        if (step.prompt !== undefined) {
+          if (isBlank(step.prompt)) errors.push(`${where(step.id)}: prompt が空文字です（省略するか文を入れる）`);
+          allText.push({ id: step.id, text: step.prompt });
         }
-        if (isBlank(step.explanation)) errors.push(`${where(step.id)}: 解説が空です`);
-        allText.push({ id: step.id, text: `${step.prompt} ${step.options?.join(' ')} ${step.explanation}` });
         break;
+      }
       default:
         errors.push(`${where((step as { id?: string }).id)}: 不明なステップ種別です`);
     }

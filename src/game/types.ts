@@ -36,14 +36,14 @@ export interface ExploreStep {
   }[];
 }
 
+// 物語の中で問題を出す場面。問題の中身は問題データ（src/data/questions/）から questionId で引く
 export interface QuestionStep {
   type: 'question';
   id: string;
   phase: Phase;
-  prompt: string;
-  options: string[];
-  answerIndex: number;
-  explanation: string;
+  questionId: string;
+  // 物語の中での問いかけ。省略時は問題データの stem を表示する
+  prompt?: string;
   confirmation?: boolean;
 }
 
@@ -83,4 +83,47 @@ export interface SaveData {
   answers: Record<string, number>;
   // 調査済みスポットID（章内で一意）
   visitedSpotIds: string[];
+}
+
+// ---- 問題データ（学習資産。物語・模試・復習から参照する） ----
+
+export type SubjectCode = 'kenri' | 'gyoho' | 'seigen' | 'zei';
+
+export interface Topic {
+  code: string;
+  subject: SubjectCode;
+  name: string;
+}
+
+export interface Question {
+  // 資格-科目-論点-連番（例：takken-gyoho-juyo-jiko-001）
+  id: string;
+  subject: SubjectCode;
+  topics: string[];
+  // 物語なしで成立する問題文（通常形式）
+  stem: string;
+  choices: string[];
+  answerIndex: number;
+  explanation: {
+    // 正解の根拠
+    summary: string;
+    // 選択肢ごとの「なぜ正しいか／なぜ違うか」（choices と同じ数）
+    choices: string[];
+  };
+  // 難易度 1〜5（仮置き 3。実測で補正）
+  difficulty: number;
+  source: {
+    memo: string;
+    // 関係する条文の参照先（断定ではない）
+    lawRefs: string[];
+    // 対象年度。未確定は null
+    targetYear: number | null;
+    // 数値・期限・税率を含む（法改正時に優先して見直す）
+    numeric: boolean;
+  };
+  review: {
+    reviewed: boolean;
+    reviewedAt: string | null;
+    note: string;
+  };
 }

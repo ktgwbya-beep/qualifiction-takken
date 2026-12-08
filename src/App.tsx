@@ -13,6 +13,8 @@ import {
   recordAnswer,
   visitSpot,
 } from './game/engine';
+import { resolveQuestion } from './game/questionBank';
+import { bank } from './game/questionData';
 import type { Chapter, ChapterSummary, Evidence, SaveData } from './game/types';
 
 const chapter = chapter01Json as unknown as Chapter;
@@ -48,6 +50,7 @@ export default function App() {
   // 問題ステップは回答を保存データから復元する（再読み込みしても二重に答えられない）
   const answeredIndex = step?.type === 'question' ? save.answers[step.id] : undefined;
   const questionPicked = answeredIndex ?? null;
+  const question = step?.type === 'question' ? resolveQuestion(step, bank) : null;
   const evidence = useMemo(
     () => chapterEvidence.filter((e) => save.evidenceIds.includes(e.id)),
     [save.evidenceIds],
@@ -234,16 +237,16 @@ export default function App() {
         </section>
       )}
 
-      {step.type === 'question' && (
+      {step.type === 'question' && question && (
         <section className="card">
-          <h2>{step.prompt}</h2>
-          {step.options.map((opt, i) => (
+          <h2>{question.prompt}</h2>
+          {question.choices.map((opt, i) => (
             <button
               key={i}
               className="option"
               disabled={questionPicked !== null}
               onClick={() => {
-                const correct = i === step.answerIndex;
+                const correct = i === question.answerIndex;
                 setSave((s) => recordAnswer(s, step.id, i, correct, step.confirmation === true));
               }}
             >
@@ -253,11 +256,11 @@ export default function App() {
           {questionPicked !== null && (
             <>
               <p className="feedback">
-                {(questionPicked === step.answerIndex
+                {(questionPicked === question.answerIndex
                   ? '正解。その⬜︎、埋まった。'
                   : '三島先輩：どこで引っかかったか、解説で確認して。') +
                   '\n' +
-                  step.explanation}
+                  question.explanation}
               </p>
               <button className="primary" onClick={next}>次へ</button>
             </>

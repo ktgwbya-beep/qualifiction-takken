@@ -7,6 +7,7 @@ import {
   expectNoHorizontalOverflow,
   openChapter1,
   playStep,
+  questionOf,
 } from './helpers';
 
 const exploreIndex = chapter.steps.findIndex((s) => s.type === 'explore');
@@ -31,7 +32,7 @@ test('確認問題を2問以上まちがえると、未習得（復習キュー�
   await openChapter1(page);
   for (const step of chapter.steps) {
     const wrong =
-      step.type === 'question' && step.confirmation ? (step.answerIndex + 1) % 4 : undefined;
+      step.type === 'question' && step.confirmation ? (questionOf(step).answerIndex + 1) % 4 : undefined;
     await playStep(page, step, wrong);
   }
   await expect(page.getByText('確認問題：0 / 3（復習キュー登録：次章へは進めます）')).toBeVisible();
@@ -90,13 +91,14 @@ test('調査の途中で再読み込みしても、調べたスポットは残�
 test('回答直後に再読み込みしても、二重に答えられない', async ({ page }) => {
   await openChapter1(page);
   for (const step of chapter.steps.slice(0, firstQuestionIndex)) await playStep(page, step);
-  const q = chapter.steps[firstQuestionIndex];
-  if (q.type !== 'question') throw new Error('question がない');
-  await button(page, q.options[q.answerIndex]).click();
+  const step0 = chapter.steps[firstQuestionIndex];
+  if (step0.type !== 'question') throw new Error('question がない');
+  const q = questionOf(step0);
+  await button(page, q.choices[q.answerIndex]).click();
 
   await page.reload();
   await button(page, '続きから（第1章）').click();
-  for (const opt of q.options) await expect(button(page, opt)).toBeDisabled();
+  for (const opt of q.choices) await expect(button(page, opt)).toBeDisabled();
   await expect(page.locator('.feedback')).toContainText(q.explanation);
   const save = await page.evaluate((k) => JSON.parse(localStorage.getItem(k) ?? '{}'), SAVE_KEY);
   expect(save.answeredCount).toBe(1);

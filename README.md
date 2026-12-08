@@ -38,7 +38,10 @@ qualifiction-takken/
     game/types.ts      # シナリオデータの型
     data/
       chapters.json    # 全14章＋最終章マップ
-      chapter01.json   # 第1章シナリオ（台詞・選択肢・証拠・問題・解説）
+      chapter01.json   # 第1章シナリオ（台詞・聞き取り・証拠・どの問題をどの場面で出すか）
+      questions/takken/
+        topics.json    # 論点の一覧（論点コード・科目・名前）
+        gyoho.json     # 宅建業法の問題（問題文・4択・正解・解説・出典・監修フラグ・対象年度）
   .claude/skills/      # question-converter / scenario-writer / chapter-validator
 ```
 

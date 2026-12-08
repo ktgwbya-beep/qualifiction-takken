@@ -1,9 +1,17 @@
 // E2E 共通の操作。正解は章JSONから読むので、台詞を変えてもテストは壊れにくい。
 import { expect, type Page } from '@playwright/test';
 import chapter01 from '../src/data/chapter01.json' with { type: 'json' };
-import type { Chapter, Step } from '../src/game/types';
+import gyoho from '../src/data/questions/takken/gyoho.json' with { type: 'json' };
+import { createBank, resolveQuestion } from '../src/game/questionBank';
+import type { Chapter, Question, QuestionStep, Step } from '../src/game/types';
 
 export const chapter = chapter01 as unknown as Chapter;
+const bank = createBank(gyoho as Question[]);
+
+// 場面の問題を、問題データから表示用に組み立てる（選択肢・正解・解説）
+export function questionOf(step: QuestionStep) {
+  return resolveQuestion(step, bank);
+}
 export const SAVE_KEY = 'qualifiction-takken-save-v1';
 
 export function button(page: Page, name: string) {
@@ -37,7 +45,11 @@ export async function playStep(page: Page, step: Step, answerOverride?: number) 
       await button(page, '解決パートへ').click();
       break;
     case 'question':
-      await button(page, step.options[answerOverride ?? step.answerIndex]).click();
+    {
+      const q = questionOf(step);
+      await expect(page.getByRole('heading', { name: q.prompt })).toBeVisible();
+      await button(page, q.choices[answerOverride ?? q.answerIndex]).click();
+    }
       await button(page, '次へ').click();
       break;
   }

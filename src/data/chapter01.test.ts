@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import chapter from './chapter01.json';
 import chapters from './chapters.json';
+import { bank } from '../game/questionData';
 
 describe('chapter01 data', () => {
   it('has unique step ids and all 5 phases', () => {
@@ -12,13 +13,13 @@ describe('chapter01 data', () => {
     );
   });
 
-  it('questions have 4 options and a valid answerIndex', () => {
+  it('question steps point to existing questions in the question bank', () => {
     for (const step of chapter.steps) {
       if (step.type === 'question') {
-        expect(step.options).toHaveLength(4);
-        expect(step.answerIndex).toBeGreaterThanOrEqual(0);
-        expect(step.answerIndex).toBeLessThan(4);
-        expect(step.explanation?.length ?? 0).toBeGreaterThan(0);
+        const q = bank.get(step.questionId ?? '');
+        expect(q, step.id).toBeDefined();
+        expect(q!.choices).toHaveLength(4);
+        expect(q!.explanation.summary.length).toBeGreaterThan(0);
       }
     }
   });

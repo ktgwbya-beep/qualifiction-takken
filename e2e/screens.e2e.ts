@@ -1,6 +1,6 @@
 // 目視確認用のスクリーンショット（390px幅・高精細）。e2e-results/screens/ に保存する。
 import { test } from '@playwright/test';
-import { button, chapter, openChapter1, playStep } from './helpers';
+import { button, chapter, openChapter1, playStep, questionOf } from './helpers';
 
 test.use({ deviceScaleFactor: 2 });
 
@@ -20,7 +20,8 @@ test('第1章の各フェーズを撮影する', async ({ page }) => {
     // 回答・調査後の状態（解説やスポット本文が出た状態）も撮る
     if (step.type === 'question') {
       await page.screenshot({ path: `${DIR}/${name}.png`, fullPage: true });
-      await button(page, step.options[step.answerIndex]).click();
+      const q = questionOf(step);
+      await button(page, q.choices[q.answerIndex]).click();
       await page.screenshot({ path: `${DIR}/${name}-answered.png`, fullPage: true });
       await button(page, '次へ').click();
     } else if (step.type === 'explore') {

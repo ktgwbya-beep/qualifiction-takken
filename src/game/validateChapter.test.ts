@@ -37,17 +37,26 @@ describe('validateChapter（検証ロジック）', () => {
     expect(errors).toContain('証拠ID');
   });
 
-  it('answerIndex の範囲外・3択・解説なしはエラー', () => {
+  it('問題データにない questionId は参照切れエラー', () => {
     const c = base();
     const q = c.steps.find((s) => s.type === 'question');
     if (q?.type !== 'question') throw new Error('question がない');
-    q.answerIndex = 4;
-    q.options = q.options.slice(0, 3);
-    q.explanation = '';
-    const errors = validateChapter(c, map).errors.join('\n');
-    expect(errors).toContain('answerIndex');
-    expect(errors).toContain('4択ではありません');
-    expect(errors).toContain('解説が空');
+    q.questionId = 'takken-gyoho-nai-999';
+    expect(validateChapter(c, map).errors.join('\n')).toContain('参照切れ');
+  });
+
+  it('監修済みの章が未監修の問題を使うとエラー', () => {
+    const c = base();
+    c.reviewed = true;
+    expect(validateChapter(c, map).errors.join('\n')).toContain('未監修の問題');
+  });
+
+  it('prompt が空文字ならエラー', () => {
+    const c = base();
+    const q = c.steps.find((s) => s.type === 'question');
+    if (q?.type !== 'question') throw new Error('question がない');
+    q.prompt = '';
+    expect(validateChapter(c, map).errors.join('\n')).toContain('prompt が空文字');
   });
 
   it('正解のない聞き取り選択肢は「先へ進めない」エラー', () => {

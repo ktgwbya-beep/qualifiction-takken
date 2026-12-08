@@ -1,0 +1,232 @@
+[
+  {
+    "id": "takken-gyoho-juyo-jiko-001",
+    "subject": "gyoho",
+    "topics": [
+      "juyo-jiko"
+    ],
+    "stem": "契約当日。重要事項説明は、誰が行うべき？",
+    "choices": [
+      "宅地建物取引士（宅建士）が行う",
+      "売主である山田夫妻が行う",
+      "買主が自分で書面を読めばよい",
+      "誰が行ってもかまわない"
+    ],
+    "answerIndex": 0,
+    "explanation": {
+      "summary": "重要事項説明は宅建士が行う業務として位置づけられる、というのが基礎の整理（監修前ドラフト）。だからこそ、説明の段取りを先に整える必要があった。",
+      "choices": [
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "difficulty": 3,
+    "source": {
+      "memo": "第1章プロトタイプから移行。過去問本文は転載していない。条文・数値・期限は監修前ドラフト。",
+      "lawRefs": [
+        "宅建業法35条（監修確認待ち）"
+      ],
+      "targetYear": null,
+      "numeric": false
+    },
+    "review": {
+      "reviewed": false,
+      "reviewedAt": null,
+      "note": "stem は物語の文面のまま移した。通常形式への書き直しは D で行う。"
+    }
+  },
+  {
+    "id": "takken-gyoho-juyo-jiko-002",
+    "subject": "gyoho",
+    "topics": [
+      "juyo-jiko"
+    ],
+    "stem": "重要事項説明を行うタイミングとして正しいのは？",
+    "choices": [
+      "契約が成立した後でよい",
+      "契約が成立する前に行う",
+      "引渡しが終わった後に行う",
+      "登記が終わった後に行う"
+    ],
+    "answerIndex": 1,
+    "explanation": {
+      "summary": "重要事項説明は、買主が契約するかどうかを判断できるよう、契約成立前に行うのが基本（監修前ドラフト）。集めた証拠は、この説明のためにあった。",
+      "choices": [
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "difficulty": 3,
+    "source": {
+      "memo": "第1章プロトタイプから移行。過去問本文は転載していない。条文・数値・期限は監修前ドラフト。",
+      "lawRefs": [
+        "宅建業法35条（監修確認待ち）"
+      ],
+      "targetYear": null,
+      "numeric": false
+    },
+    "review": {
+      "reviewed": false,
+      "reviewedAt": null,
+      "note": "通常形式への言い回しの見直しは D で行う。"
+    }
+  },
+  {
+    "id": "takken-gyoho-juyo-jiko-003",
+    "subject": "gyoho",
+    "topics": [
+      "juyo-jiko"
+    ],
+    "stem": "重要事項説明に関する記述として、最も適切なものは？",
+    "choices": [
+      "契約成立後に行えばよい",
+      "宅建士が、契約成立前に行う",
+      "売主が行うのが原則である",
+      "口頭のみで書面は不要である"
+    ],
+    "answerIndex": 1,
+    "explanation": {
+      "summary": "宅建士が契約成立前に行う、が基本の整理（監修前ドラフト）。",
+      "choices": [
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "difficulty": 3,
+    "source": {
+      "memo": "第1章プロトタイプから移行。過去問本文は転載していない。条文・数値・期限は監修前ドラフト。",
+      "lawRefs": [
+        "宅建業法35条（監修確認待ち）"
+      ],
+      "targetYear": null,
+      "numeric": false
+    },
+    "review": {
+      "reviewed": false,
+      "reviewedAt": null,
+      "note": ""
+    }
+  },
+  {
+    "id": "takken-gyoho-juyo-jiko-004",
+    "subject": "gyoho",
+    "topics": [
+      "juyo-jiko"
+    ],
+    "stem": "調査で確認した抵当権の記載は、主にどの場面で重要になる？",
+    "choices": [
+      "商店街の評判づくり",
+      "買主への権利関係の説明",
+      "引っ越し業者の手配",
+      "家具の配置決め"
+    ],
+    "answerIndex": 1,
+    "explanation": {
+      "summary": "権利関係は買主の判断材料になるため、説明の対象として整理する（監修前ドラフト）。",
+      "choices": [
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "difficulty": 3,
+    "source": {
+      "memo": "第1章プロトタイプから移行。過去問本文は転載していない。条文・数値・期限は監修前ドラフト。",
+      "lawRefs": [
+        "宅建業法35条（監修確認待ち）"
+      ],
+      "targetYear": null,
+      "numeric": false
+    },
+    "review": {
+      "reviewed": false,
+      "reviewedAt": null,
+      "note": "作り直し対象：誤答が常識だけで外せる（知識ゼロで解ける）。D で作り直す。"
+    }
+  },
+  {
+    "id": "takken-gyoho-keiyaku-shomen-001",
+    "subject": "gyoho",
+    "topics": [
+      "keiyaku-shomen",
+      "juyo-jiko"
+    ],
+    "stem": "35条書面（重要事項説明書）と37条書面（契約書面）の違いとして正しいのは？",
+    "choices": [
+      "35条書面は契約後の交付、37条書面は契約前の説明に使う",
+      "どちらも同じ書面で、呼び方が違うだけ",
+      "35条書面は契約前の説明、37条書面は契約成立後に交付する書面",
+      "37条書面は口頭説明で代用できる"
+    ],
+    "answerIndex": 2,
+    "explanation": {
+      "summary": "「35条＝契約前に説明する書面」「37条＝契約成立後に交付する書面」と役割で分けて覚えるのが入門の整理（監修前ドラフト）。",
+      "choices": [
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "difficulty": 3,
+    "source": {
+      "memo": "第1章プロトタイプから移行。過去問本文は転載していない。条文・数値・期限は監修前ドラフト。",
+      "lawRefs": [
+        "宅建業法37条（監修確認待ち）",
+        "宅建業法35条（監修確認待ち）"
+      ],
+      "targetYear": null,
+      "numeric": false
+    },
+    "review": {
+      "reviewed": false,
+      "reviewedAt": null,
+      "note": ""
+    }
+  },
+  {
+    "id": "takken-gyoho-keiyaku-shomen-002",
+    "subject": "gyoho",
+    "topics": [
+      "keiyaku-shomen"
+    ],
+    "stem": "37条書面の位置づけとして、最も適切なものは？",
+    "choices": [
+      "契約成立後に交付する契約書面",
+      "契約前の重要事項説明書",
+      "広告の原稿",
+      "登記申請書そのもの"
+    ],
+    "answerIndex": 0,
+    "explanation": {
+      "summary": "37条書面は契約成立後に交付する書面（監修前ドラフト）。",
+      "choices": [
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "difficulty": 3,
+    "source": {
+      "memo": "第1章プロトタイプから移行。過去問本文は転載していない。条文・数値・期限は監修前ドラフト。",
+      "lawRefs": [
+        "宅建業法37条（監修確認待ち）"
+      ],
+      "targetYear": null,
+      "numeric": false
+    },
+    "review": {
+      "reviewed": false,
+      "reviewedAt": null,
+      "note": "誤答（広告の原稿・登記申請書）が知識なしで外せるため、作り直し候補（D）。"
+    }
+  }
+]

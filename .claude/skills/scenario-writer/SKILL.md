@@ -17,3 +17,7 @@ description: 章シナリオを新規作成・改稿する時に使う。章番�
 - 出力は src/data/ の章JSON形式（src/game/types.ts の型に従う）
 - 完成後に chapter-validator の観点で自己確認し、監修が必要な箇所を一覧で出す
 - 条文・数値・期限を断定しない。不確かなら出典メモと監修フラグを付ける
+
+問題データの置き場所: 4択の問題本体（問題文・選択肢・正解・解説・出典・監修フラグ・対象年度）は
+`src/data/questions/takken/<科目>.json` に書き、章JSONの question ステップからは `questionId` で参照する。
+問題IDは「takken-科目-論点-3桁連番」。論点コードは `topics.json` に先に登録する。

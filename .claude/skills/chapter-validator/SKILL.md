@@ -19,6 +19,7 @@ description: 章JSON（src/data/chapter*.json）を検証する時に使う。�
 
 検証コマンド: `npm test`（データ検証テスト）と `npm run typecheck`
 
-自動検証の実装: `src/game/validateChapter.ts`（観点1〜7の機械チェック。分量外れは警告表示）。
+自動検証の実装: `src/game/validateChapter.ts`（章JSON）と `src/game/validateQuestions.ts`（問題データ）。
+観点1〜7を機械でチェックし、分量外れや選択肢ごとの説明の未記入は警告として表示する。
 `src/data/chapter*.json` は `npm test` で自動的に対象になる。
 観点7の「過去問転載らしさ」と観点8の「断定の妥当性」は機械では判定できないため、人が読んで確認する。
