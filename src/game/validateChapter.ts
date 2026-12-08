@@ -1,0 +1,197 @@
+// 章JSONの検証（.claude/skills/chapter-validator の観点を機械化したもの）。
+// errors：直さないと遊べない／ルール違反。warnings：分量基準外れなど、人が判断するもの。
+import type { Chapter, ChapterSummary, Phase } from './types';
+
+export const PHASE_ORDER: Phase[] = ['導入', '聞き取り', '探索・調査', '解決', '結末・確認'];
+
+// 分量基準（docs/spec-summary.md。企画書 v1.0 の提案値＝仮置き値）
+export const VOLUME_RULES = {
+  dialogueChars: { min: 6000, max: 9000 },
+  spots: { min: 5, max: 8 },
+  storyQuestions: { min: 6, max: 10 },
+  confirmationQuestions: { min: 2, max: 3 },
+} as const;
+
+// 効果を保証する表現（CLAUDE.md 禁止事項）
+export const FORBIDDEN_PHRASES = ['合格保証', '必ず受かる', '必ず合格', '絶対合格', '絶対に受かる', '100%合格'];
+
+export interface ValidationResult {
+  errors: string[];
+  warnings: string[];
+  stats: {
+    dialogueChars: number;
+    spots: number;
+    storyQuestions: number;
+    confirmationQuestions: number;
+  };
+}
+
+const isBlank = (v: unknown) => typeof v !== 'string' || v.trim() === '';
+
+export function validateChapter(
+  chapter: Chapter,
+  chapterMap: ChapterSummary[] = [],
+): ValidationResult {
+  const errors: string[] = [];
+  const warnings: string[] = [];
+  const where = (id?: string) => `${chapter.id ?? '(章IDなし)'}${id ? ` / ${id}` : ''}`;
+
+  // 1. 必須項目
+  for (const key of ['id', 'title', 'subject', 'topic', 'sourceMemo', 'draftNotice'] as const) {
+    if (isBlank(chapter[key])) errors.push(`${where()}: 必須項目 ${key} が空です`);
+  }
+  if (typeof chapter.number !== 'number') errors.push(`${where()}: number がありません`);
+  if (typeof chapter.reviewed !== 'boolean') errors.push(`${where()}: reviewed（監修フラグ）がありません`);
+  if (chapter.reviewed === false && !chapter.draftNotice?.includes('監修前ドラフト')) {
+    errors.push(`${where()}: 未監修なのに draftNotice に「監修前ドラフト」の表記がありません`);
+  }
+  if (!Array.isArray(chapter.steps) || chapter.steps.length === 0) {
+    errors.push(`${where()}: steps がありません`);
+    return { errors, warnings, stats: { dialogueChars: 0, spots: 0, storyQuestions: 0, confirmationQuestions: 0 } };
+  }
+
+  // 5フェーズがそろい、順番が逆戻りしない
+  const phases = chapter.steps.map((s) => s.phase);
+  for (const p of PHASE_ORDER) {
+    if (!phases.includes(p)) errors.push(`${where()}: フェーズ「${p}」のステップがありません`);
+  }
+  let last = -1;
+  for (const step of chapter.steps) {
+    const idx = PHASE_ORDER.indexOf(step.phase);
+    if (idx === -1) errors.push(`${where(step.id)}: 不明なフェーズ「${step.phase}」です`);
+    else if (idx < last) errors.push(`${where(step.id)}: フェーズの順番が逆戻りしています（${step.phase}）`);
+    else last = idx;
+  }
+
+  // 2. ID一意性（ステップ・スポット・証拠）
+  const dup = (label: string, ids: string[]) => {
+    const seen = new Set<string>();
+    for (const id of ids) {
+      if (isBlank(id)) errors.push(`${where()}: ${label}IDが空のものがあります`);
+      else if (seen.has(id)) errors.push(`${where()}: ${label}ID「${id}」が重複しています`);
+      seen.add(id);
+    }
+  };
+  dup('ステップ', chapter.steps.map((s) => s.id));
+  const spotIds: string[] = [];
+  const evidenceIds: string[] = [];
+  for (const step of chapter.steps) {
+    if (step.type === 'choice' && step.evidence) evidenceIds.push(step.evidence.id);
+    if (step.type === 'explore') {
+      for (const spot of step.spots) {
+        spotIds.push(spot.id);
+        if (spot.evidence) evidenceIds.push(spot.evidence.id);
+      }
+    }
+  }
+  dup('スポット', spotIds);
+  dup('証拠', evidenceIds);
+
+  // 3. 参照切れ（章マップ）
+  if (chapterMap.length > 0) {
+    const entry = chapterMap.find((c) => c.id === chapter.id);
+    if (!entry) errors.push(`${where()}: chapters.json に章ID「${chapter.id}」がありません`);
+    else {
+      if (entry.number !== chapter.number) errors.push(`${where()}: chapters.json と章番号が違います`);
+      if (entry.title !== chapter.title) errors.push(`${where()}: chapters.json と章タイトルが違います`);
+      if (!entry.playable) warnings.push(`${where()}: chapters.json で playable が false です`);
+    }
+  }
+
+  // 4. 問題の整合 / 5. 進行可能性
+  let dialogueChars = 0;
+  let spots = 0;
+  let storyQuestions = 0;
+  let confirmationQuestions = 0;
+  const allText: { id: string; text: string }[] = [];
+
+  for (const step of chapter.steps) {
+    switch (step.type) {
+      case 'dialogue':
+        if (!step.lines?.length) errors.push(`${where(step.id)}: 台詞がありません`);
+        for (const line of step.lines ?? []) {
+          if (isBlank(line.speaker) || isBlank(line.text)) errors.push(`${where(step.id)}: 話者か台詞が空です`);
+          dialogueChars += line.text?.length ?? 0;
+          allText.push({ id: step.id, text: line.text });
+        }
+        break;
+      case 'choice':
+        storyQuestions += 1;
+        if (isBlank(step.prompt)) errors.push(`${where(step.id)}: prompt が空です`);
+        if ((step.options?.length ?? 0) < 2) errors.push(`${where(step.id)}: 選択肢が2つ未満です`);
+        if (!step.options?.some((o) => o.correct)) errors.push(`${where(step.id)}: 正解の選択肢がありません（先へ進めません）`);
+        for (const o of step.options ?? []) {
+          if (isBlank(o.feedback)) errors.push(`${where(step.id)}: 選択肢「${o.text}」の反応文が空です`);
+          dialogueChars += o.feedback?.length ?? 0;
+          allText.push({ id: step.id, text: `${o.text} ${o.feedback}` });
+        }
+        allText.push({ id: step.id, text: step.prompt });
+        break;
+      case 'explore':
+        if (!step.spots?.length) errors.push(`${where(step.id)}: スポットがありません`);
+        if (!step.spots?.some((s) => s.required)) {
+          warnings.push(`${where(step.id)}: 必須スポットがありません（証拠なしで解決へ進めます）`);
+        }
+        for (const spot of step.spots ?? []) {
+          spots += 1;
+          if (isBlank(spot.text)) errors.push(`${where(spot.id)}: スポットの本文が空です`);
+          if (spot.required && !spot.evidence) {
+            warnings.push(`${where(spot.id)}: 必須スポットなのに証拠が付いていません`);
+          }
+          dialogueChars += spot.text?.length ?? 0;
+          allText.push({ id: spot.id, text: spot.text });
+        }
+        break;
+      case 'question':
+        if (step.confirmation) confirmationQuestions += 1;
+        else storyQuestions += 1;
+        if (isBlank(step.prompt)) errors.push(`${where(step.id)}: prompt が空です`);
+        if (step.options?.length !== 4) errors.push(`${where(step.id)}: 4択ではありません（${step.options?.length ?? 0}択）`);
+        if (new Set(step.options ?? []).size !== (step.options?.length ?? 0)) {
+          errors.push(`${where(step.id)}: 同じ選択肢が重複しています`);
+        }
+        if (
+          !Number.isInteger(step.answerIndex) ||
+          step.answerIndex < 0 ||
+          step.answerIndex >= (step.options?.length ?? 0)
+        ) {
+          errors.push(`${where(step.id)}: answerIndex が選択肢の範囲外です`);
+        }
+        if (isBlank(step.explanation)) errors.push(`${where(step.id)}: 解説が空です`);
+        allText.push({ id: step.id, text: `${step.prompt} ${step.options?.join(' ')} ${step.explanation}` });
+        break;
+      default:
+        errors.push(`${where((step as { id?: string }).id)}: 不明なステップ種別です`);
+    }
+  }
+
+  // 確認問題は仕様で2〜3問必須（章末の通常形式チェック）
+  const cq = VOLUME_RULES.confirmationQuestions;
+  if (confirmationQuestions < cq.min || confirmationQuestions > cq.max) {
+    errors.push(`${where()}: 確認問題が ${confirmationQuestions} 問です（基準 ${cq.min}〜${cq.max} 問）`);
+  }
+
+  // 6. 分量（基準外れは警告）
+  const range = (label: string, value: number, r: { min: number; max: number }, unit: string) => {
+    if (value < r.min || value > r.max) {
+      warnings.push(`${where()}: ${label}が ${value}${unit} です（基準 ${r.min}〜${r.max}${unit}）`);
+    }
+  };
+  range('会話・反応テキスト', dialogueChars, VOLUME_RULES.dialogueChars, '字');
+  range('調査スポット', spots, VOLUME_RULES.spots, 'か所');
+  range('物語内の出題', storyQuestions, VOLUME_RULES.storyQuestions, '問');
+
+  // 7. 禁止表現
+  const texts = [
+    { id: 'draftNotice', text: chapter.draftNotice },
+    { id: 'title', text: chapter.title },
+    ...allText,
+  ];
+  for (const { id, text } of texts) {
+    for (const phrase of FORBIDDEN_PHRASES) {
+      if (text?.includes(phrase)) errors.push(`${where(id)}: 禁止表現「${phrase}」が含まれています`);
+    }
+  }
+
+  return { errors, warnings, stats: { dialogueChars, spots, storyQuestions, confirmationQuestions } };
+}

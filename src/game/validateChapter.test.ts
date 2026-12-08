@@ -1,0 +1,87 @@
+import { describe, expect, it } from 'vitest';
+import chapter01 from '../data/chapter01.json';
+import chapters from '../data/chapters.json';
+import type { Chapter, ChapterSummary } from './types';
+import { validateChapter } from './validateChapter';
+
+const map = chapters as ChapterSummary[];
+const base = () => structuredClone(chapter01) as unknown as Chapter;
+
+// 検証そのものが正しく働くかを、わざと壊したデータで確かめる
+describe('validateChapter（検証ロジック）', () => {
+  it('第1章はエラーなし', () => {
+    expect(validateChapter(base(), map).errors).toEqual([]);
+  });
+
+  it('フェーズが欠けているとエラー', () => {
+    const c = base();
+    c.steps = c.steps.filter((s) => s.phase !== '解決');
+    expect(validateChapter(c, map).errors.join('\n')).toContain('フェーズ「解決」');
+  });
+
+  it('フェーズの逆戻りはエラー', () => {
+    const c = base();
+    c.steps = [c.steps[1], c.steps[0], ...c.steps.slice(2)];
+    expect(validateChapter(c, map).errors.join('\n')).toContain('逆戻り');
+  });
+
+  it('ステップIDと証拠IDの重複はエラー', () => {
+    const c = base();
+    c.steps[1].id = c.steps[0].id;
+    const ex = c.steps.find((s) => s.type === 'explore');
+    if (ex?.type === 'explore' && ex.spots[1].evidence && ex.spots[0].evidence) {
+      ex.spots[1].evidence.id = ex.spots[0].evidence.id;
+    }
+    const errors = validateChapter(c, map).errors.join('\n');
+    expect(errors).toContain('ステップID');
+    expect(errors).toContain('証拠ID');
+  });
+
+  it('answerIndex の範囲外・3択・解説なしはエラー', () => {
+    const c = base();
+    const q = c.steps.find((s) => s.type === 'question');
+    if (q?.type !== 'question') throw new Error('question がない');
+    q.answerIndex = 4;
+    q.options = q.options.slice(0, 3);
+    q.explanation = '';
+    const errors = validateChapter(c, map).errors.join('\n');
+    expect(errors).toContain('answerIndex');
+    expect(errors).toContain('4択ではありません');
+    expect(errors).toContain('解説が空');
+  });
+
+  it('正解のない聞き取り選択肢は「先へ進めない」エラー', () => {
+    const c = base();
+    const ch = c.steps.find((s) => s.type === 'choice');
+    if (ch?.type !== 'choice') throw new Error('choice がない');
+    ch.options.forEach((o) => (o.correct = false));
+    expect(validateChapter(c, map).errors.join('\n')).toContain('正解の選択肢がありません');
+  });
+
+  it('確認問題が1問だけならエラー', () => {
+    const c = base();
+    let kept = 0;
+    c.steps = c.steps.filter((s) => s.type !== 'question' || !s.confirmation || kept++ < 1);
+    expect(validateChapter(c, map).errors.join('\n')).toContain('確認問題が 1 問');
+  });
+
+  it('未監修なのに「監修前ドラフト」表記がないとエラー', () => {
+    const c = base();
+    c.draftNotice = '試作です';
+    expect(validateChapter(c, map).errors.join('\n')).toContain('監修前ドラフト');
+  });
+
+  it('効果保証の表現はエラー', () => {
+    const c = base();
+    const d = c.steps.find((s) => s.type === 'dialogue');
+    if (d?.type !== 'dialogue') throw new Error('dialogue がない');
+    d.lines[0].text = 'これで合格保証だね';
+    expect(validateChapter(c, map).errors.join('\n')).toContain('合格保証');
+  });
+
+  it('章マップにない章IDはエラー', () => {
+    const c = base();
+    c.id = 'ch99';
+    expect(validateChapter(c, map).errors.join('\n')).toContain('chapters.json に章ID');
+  });
+});
