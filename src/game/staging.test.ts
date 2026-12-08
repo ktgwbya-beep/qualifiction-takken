@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { sceneOf } from './staging';
+import { characterOfSpeaker, sceneOf, splitSpeaker } from './staging';
 import type { DialogueStep, QuestionStep } from './types';
 
 const talk: DialogueStep = {
@@ -45,5 +45,15 @@ describe('sceneOf（場面の演出）', () => {
   it('会話以外で指定がなければ先輩が立つ', () => {
     const q: QuestionStep = { type: 'question', id: 'q', phase: '導入', questionId: 'x' };
     expect(sceneOf(q).characters[0].id).toBe('azusa');
+  });
+});
+
+describe('splitSpeaker / characterOfSpeaker', () => {
+  it('「話者：本文」を分け、話者から立ち絵を引く', () => {
+    expect(splitSpeaker('山田夫妻：娘の近くに越すんです。')).toEqual({ speaker: '山田夫妻', text: '娘の近くに越すんです。' });
+    expect(splitSpeaker('市役所の窓口で確認した。')).toEqual({ text: '市役所の窓口で確認した。' });
+    expect(characterOfSpeaker('三島先輩')).toBe('azusa');
+    expect(characterOfSpeaker('大林社長')).toBe('president');
+    expect(characterOfSpeaker('電話の声')).toBeUndefined();
   });
 });

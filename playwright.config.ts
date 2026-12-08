@@ -13,6 +13,8 @@ export default defineConfig({
     baseURL: `http://localhost:${PORT}`,
     viewport: { width: 390, height: 844 },
     deviceScaleFactor: 1,
+    // 文字を1文字ずつ出す演出を止め、最初から全文を出す（TextBox が対応）
+    reducedMotion: 'reduce',
     trace: 'off',
     screenshot: 'only-on-failure',
   },

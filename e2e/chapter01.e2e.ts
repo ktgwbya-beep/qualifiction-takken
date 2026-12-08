@@ -7,10 +7,13 @@ import {
   expectNoHorizontalOverflow,
   openChapter1,
   evidenceLabel,
+  openEvidence,
   placeCards,
   playStep,
   questionOf,
+  visitSpot,
 } from './helpers';
+import { splitSpeaker } from '../src/game/staging';
 
 const exploreIndex = chapter.steps.findIndex((s) => s.type === 'explore');
 const firstQuestionIndex = chapter.steps.findIndex((s) => s.type === 'question');
@@ -53,7 +56,8 @@ test('聞き取りで誤答してもゲームオーバーにならず、聞き�
   const wrong = hearing.options.find((o) => !o.correct)!;
 
   await button(page, wrong.text).click();
-  await expect(page.getByText(wrong.feedback)).toBeVisible();
+  // 反応はテキストボックスに出る（頭の「話者：」は名前プレートに分かれる）
+  await expect(page.getByText(splitSpeaker(wrong.feedback).text)).toBeVisible();
   await expect(button(page, '次へ')).toHaveCount(0);
   await button(page, 'もう一度聞く').click();
   await playStep(page, hearing);
@@ -70,16 +74,12 @@ test('必須スポットを調べ終えるまで解決パートへ進めない',
   if (explore.type !== 'explore') throw new Error('explore がない');
 
   // 任意スポットだけ調べても進めない
-  for (const spot of explore.spots.filter((s) => !s.required)) {
-    await page.locator('button.option', { hasText: spot.label }).click();
-  }
+  for (const spot of explore.spots.filter((s) => !s.required)) await visitSpot(page, spot.label, spot.text);
   await expect(button(page, '解決パートへ')).toHaveCount(0);
   await expect(page.getByText('まだ確認していないことがあるわ')).toBeVisible();
 
   // 必須スポットをすべて調べると進める
-  for (const spot of explore.spots.filter((s) => s.required)) {
-    await page.locator('button.option', { hasText: spot.label }).click();
-  }
+  for (const spot of explore.spots.filter((s) => s.required)) await visitSpot(page, spot.label, spot.text);
   await expect(button(page, '解決パートへ')).toBeVisible();
 });
 
@@ -240,8 +240,11 @@ test('ヒントは方向 → 根拠の場所（証拠を目立たせる）→ 2�
 
   await button(page, 'ヒントを見る（2 / 3）').click();
   await expect(page.getByText(hints.location.text)).toBeVisible();
+  // 事件ファイルのボタンに印が付き、開くと根拠の証拠が目立っている
+  await openEvidence(page);
   await expect(page.locator('.evidence li.hinted')).toHaveCount(1);
   await expect(page.locator('.evidence li.hinted')).toContainText('← ヒント2の証拠');
+  await button(page, '閉じる').click();
 
   await button(page, 'ヒントを見る（3 / 3）').click();
   await expect(page.locator('button.option')).toHaveCount(2);
@@ -251,6 +254,8 @@ test('ヒントは方向 → 根拠の場所（証拠を目立たせる）→ 2�
   // 正解すると選択肢は4つに戻り、証拠の強調も消える
   await button(page, q.choices[q.answerIndex]).click();
   await expect(page.locator('button.option')).toHaveCount(4);
+  await openEvidence(page);
+  await expect(page.locator('.evidence li')).not.toHaveCount(0);
   await expect(page.locator('.evidence li.hinted')).toHaveCount(0);
 });
 
@@ -330,7 +335,9 @@ test('手順組み立て：誤答すると最初に間違えた位置の反応�
 test('手順組み立て：ヒント3で最初の2枚が正しい位置に固定される', async ({ page }) => {
   const step = await goToOrder(page);
   for (let h = 1; h <= 3; h++) await button(page, `ヒントを見る（${h} / 3）`).click();
+  await openEvidence(page);
   await expect(page.locator('.evidence li.hinted')).toHaveCount(1);
+  await button(page, '閉じる').click();
   const slots = page.locator('.slot-card');
   await expect(slots).toHaveCount(2);
   for (let i = 0; i < 2; i++) {
@@ -358,7 +365,10 @@ async function goToPresent(page: import('@playwright/test').Page) {
 test('証拠提示：相手の主張と集めた証拠が出て、正しい証拠で反論できる', async ({ page }) => {
   const step = await goToPresent(page);
   await expect(page.getByText(step.claim.text)).toBeVisible();
+  await openEvidence(page);
   const collected = await page.locator('.evidence li').count();
+  expect(collected).toBeGreaterThan(1);
+  await button(page, '閉じる').click();
   await expect(page.locator('button.evidence-choice')).toHaveCount(collected);
 
   await page.locator('button.evidence-choice', { hasText: evidenceLabel(step.answerEvidenceId) }).click();

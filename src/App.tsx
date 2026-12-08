@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { APP_SHORT_TITLE, APP_TITLE, CATCH_COPY, SAVE_KEY } from './config';
 import chapter01Json from './data/chapter01.json';
 import chaptersJson from './data/chapters.json';
@@ -23,9 +23,30 @@ import {
 import { OrderView } from './components/OrderView';
 import { PresentView } from './components/PresentView';
 import { QuestionView } from './components/QuestionView';
+import Background from './components/Background';
+import Character from './components/Character';
+import TextBox from './components/TextBox';
+import { sound, type SeName, type SoundSettings } from './audio/sound';
 import { resolveQuestion } from './game/questionBank';
 import { bank } from './game/questionData';
-import type { Chapter, ChapterSummary, Evidence, SaveData } from './game/types';
+import {
+  characterOfSpeaker,
+  sceneOf,
+  splitSpeaker,
+  type Scene,
+  type SpotStaging,
+  type StagedCharacter,
+} from './game/staging';
+import type { AttemptStatus } from './game/engine';
+import type {
+  BgmMood,
+  Chapter,
+  ChapterSummary,
+  Evidence,
+  ExploreSpot,
+  Expression,
+  SaveData,
+} from './game/types';
 
 const chapter = chapter01Json as unknown as Chapter;
 const chapters = chaptersJson as ChapterSummary[];
@@ -44,32 +65,103 @@ function loadSave(): SaveData {
   }
 }
 
+// 解きかけ・解いた後の立ち絵の表情（間違えたら困り顔、解けたら笑顔）
+function moodOf(status: AttemptStatus, lastCorrect: boolean): Expression | undefined {
+  if (status === 'retry') return 'troubled';
+  if (status === 'solved') return 'smile';
+  if (status === 'finished') return lastCorrect ? 'smile' : 'troubled';
+  return undefined;
+}
+
+// 立ち絵の並び（1人＝中央、2人＝左右、3人＝左・中央・右）
+const slotClass = (i: number, total: number) =>
+  total === 1 ? 'center' : total === 2 ? (i === 0 ? 'left' : 'right') : ['left', 'center', 'right'][i];
+
+// 舞台：背景の上に立ち絵を並べ、その上に画面ごとの中身を重ねる
+function Stage({
+  scene,
+  headerHeight,
+  children,
+}: {
+  scene: Pick<Scene, 'background' | 'characters'>;
+  headerHeight?: number;
+  children: ReactNode;
+}) {
+  // 重ねて出す枠（.overlay）は、見出しの高さ（--header-h）の下から始める
+  const style = headerHeight ? ({ '--header-h': `${Math.ceil(headerHeight) + 8}px` } as CSSProperties) : undefined;
+  return (
+    <main className="stage" style={style}>
+      <Background id={scene.background} />
+      <div className="characters">
+        {scene.characters.map((c, i) => (
+          <div key={c.id} className={`character-slot ${slotClass(i, scene.characters.length)}`}>
+            <Character id={c.id} expression={c.expression} dimmed={!c.active} />
+          </div>
+        ))}
+      </div>
+      {children}
+    </main>
+  );
+}
+
+const PAIR: StagedCharacter[] = [
+  { id: 'hero', expression: 'smile', active: true },
+  { id: 'azusa', expression: 'smile', active: true },
+];
+
 export default function App() {
   const [screen, setScreen] = useState<'title' | 'chapters' | 'game'>('title');
   const [save, setSave] = useState<SaveData>(loadSave);
   const [feedback, setFeedback] = useState<string | null>(null);
   const [picked, setPicked] = useState<number | null>(null);
-  const [spotText, setSpotText] = useState<string | null>(null);
+  // 調べている最中のスポット（本文をテキストボックスに出している間）
+  const [spot, setSpot] = useState<ExploreSpot | null>(null);
+  // 会話の何行目か。ステップが変わったら 0 行目から（会話の途中は保存しない）
+  const [line, setLine] = useState({ step: save.stepIndex, index: 0 });
+  const [showEvidence, setShowEvidence] = useState(false);
+  const [soundSettings, setSoundSettings] = useState<SoundSettings>(sound.settings);
+  const clearSePlayed = useRef(false);
+  // 見出しの高さ（画面幅でフェーズの折り返しが変わるので、実際の高さを測る）
+  const headerRef = useRef<HTMLElement>(null);
+  const [headerHeight, setHeaderHeight] = useState<number>();
+  useLayoutEffect(() => {
+    const el = headerRef.current;
+    if (!el) return;
+    setHeaderHeight(el.getBoundingClientRect().height);
+    if (typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver(() => setHeaderHeight(el.getBoundingClientRect().height));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [screen, save.stepIndex >= chapter.steps.length]);
 
   useEffect(() => {
     localStorage.setItem(SAVE_KEY, JSON.stringify(save));
   }, [save]);
 
   const step = chapter.steps[save.stepIndex];
+  const lineIndex = line.step === save.stepIndex ? line.index : 0;
   const visitedSpots = save.visitedSpotIds;
   // 問題ステップは回答を保存データから復元する（再読み込みしても二重に答えられない）
   const question = step?.type === 'question' ? resolveQuestion(step, bank) : null;
+
+  const questionAttempts = step?.type === 'question' ? (save.attempts[step.id] ?? []) : [];
+  const questionStatus =
+    step?.type === 'question' && question
+      ? statusOf(questionAttempts, question.answerIndex, step.confirmation === true)
+      : 'unanswered';
+  const orderAttempts = step?.type === 'order' ? (save.orderAttempts[step.id] ?? []) : [];
+  const orderSt = step?.type === 'order' ? orderStatus(orderAttempts, step.answer) : 'unanswered';
+  const presentAttempts = step?.type === 'present' ? (save.presentAttempts[step.id] ?? []) : [];
+  const presentSt =
+    step?.type === 'present' ? presentStatus(presentAttempts, step.answerEvidenceId) : 'unanswered';
+
   // ヒント2を使った解きかけの問題では、根拠の証拠を事件ファイルの中で目立たせる
   const unsolvedWithHint2 =
     !!step &&
     (save.hintsUsed[step.id] ?? 0) >= 2 &&
-    ((step.type === 'question' &&
-      !!question &&
-      statusOf(save.attempts[step.id] ?? [], question.answerIndex, step.confirmation === true) !==
-        'solved') ||
-      (step.type === 'order' && orderStatus(save.orderAttempts[step.id] ?? [], step.answer) !== 'solved') ||
-      (step.type === 'present' &&
-        presentStatus(save.presentAttempts[step.id] ?? [], step.answerEvidenceId) !== 'solved'));
+    ((step.type === 'question' && questionStatus !== 'solved') ||
+      (step.type === 'order' && orderSt !== 'solved') ||
+      (step.type === 'present' && presentSt !== 'solved'));
   const hintedEvidenceId =
     unsolvedWithHint2 && (step.type === 'question' || step.type === 'order' || step.type === 'present')
       ? step.hints?.location.evidenceId
@@ -79,16 +171,75 @@ export default function App() {
     [save.evidenceIds],
   );
 
-  const addEvidence = (e?: Evidence) => {
-    if (!e) return;
+  // ---- 今の場面の演出（背景・BGM・立ち絵） ----
+  let scene: Scene | null = null;
+  if (step) {
+    let staging: SpotStaging | undefined;
+    let mood: Expression | undefined;
+    if (step.type === 'explore' && spot) staging = spot;
+    if (step.type === 'choice' && feedback && picked !== null) {
+      // 反応文の話者（「山田夫妻：」など）を立たせる
+      staging = { character: characterOfSpeaker(splitSpeaker(feedback).speaker) };
+      mood = step.options[picked].correct ? 'smile' : 'troubled';
+    }
+    if (step.type === 'question' && question) {
+      mood = moodOf(questionStatus, questionAttempts[questionAttempts.length - 1] === question.answerIndex);
+    }
+    if (step.type === 'order') mood = moodOf(orderSt, true);
+    if (step.type === 'present') mood = moodOf(presentSt, true);
+    scene = sceneOf(step, lineIndex, staging, mood);
+  }
+
+  // BGM を場面に合わせる（鳴らし始めはユーザーの操作のあと）
+  const bgmMood: BgmMood = screen !== 'game' ? 'bright' : (scene?.bgm ?? 'warm');
+  useEffect(() => {
+    sound.setBgm(bgmMood);
+  }, [bgmMood]);
+
+  // クリア画面でファンファーレ（1回だけ）
+  useEffect(() => {
+    if (screen === 'game' && !step && !clearSePlayed.current) {
+      clearSePlayed.current = true;
+      sound.playSe('clear');
+    }
+    if (step) clearSePlayed.current = false;
+  }, [screen, step]);
+
+  // ユーザー操作のタイミングで音を始める（ブラウザの自動再生制限のため）
+  const startSound = () => {
+    sound.ensure();
+    sound.startBgmIfNeeded();
+  };
+  const se = (name: SeName) => sound.playSe(name);
+
+  // 証拠を加える。新しく手に入ったら true
+  const addEvidence = (e?: Evidence): boolean => {
+    if (!e || save.evidenceIds.includes(e.id)) return false;
     setSave((s) => addEvidenceTo(s, e.id));
+    return true;
+  };
+
+  const resetView = () => {
+    setFeedback(null);
+    setPicked(null);
+    setSpot(null);
+    setShowEvidence(false);
   };
 
   const next = () => {
-    setFeedback(null);
-    setPicked(null);
-    setSpotText(null);
+    se('advance');
+    resetView();
     setSave((s) => advance(s, chapter.steps.length));
+  };
+
+  const advanceDialogue = () => {
+    if (step?.type !== 'dialogue') return;
+    if (lineIndex < step.lines.length - 1) {
+      se('advance');
+      setLine({ step: save.stepIndex, index: lineIndex + 1 });
+    } else {
+      next();
+    }
   };
 
   // 保存データを消す操作なので、必ず確認を取る（CLAUDE.md ハードストップ：プレイヤーデータの削除）
@@ -97,102 +248,164 @@ export default function App() {
       `第${chapter.number}章の進行と結果を消して、最初からやり直します。よろしいですか？`,
     );
     if (!ok) return;
+    startSound();
+    se('select');
     setSave(emptySave);
-    setFeedback(null);
-    setPicked(null);
-    setSpotText(null);
+    setLine({ step: 0, index: 0 });
+    resetView();
     setScreen('game');
   };
 
+  const goScreen = (nextScreen: typeof screen) => {
+    startSound();
+    se('select');
+    resetView();
+    setScreen(nextScreen);
+  };
+
+  const updateSound = (nextSettings: SoundSettings) => {
+    setSoundSettings(nextSettings);
+    sound.setSettings(nextSettings);
+  };
+
+  const soundControl = (
+    <div className="sound-control">
+      <button
+        className="icon-button"
+        aria-label={soundSettings.muted ? '音を出す' : 'ミュート'}
+        onClick={() => {
+          startSound();
+          updateSound({ ...soundSettings, muted: !soundSettings.muted });
+        }}
+      >
+        {soundSettings.muted ? '🔇' : '🔊'}
+      </button>
+      <input
+        type="range"
+        min={0}
+        max={100}
+        value={Math.round(soundSettings.volume * 100)}
+        aria-label="音量"
+        onChange={(e) => {
+          startSound();
+          updateSound({ muted: false, volume: Number(e.target.value) / 100 });
+        }}
+      />
+    </div>
+  );
+
+  const topBar = (
+    <div className="top-bar">
+      <span className="top-title">{APP_SHORT_TITLE}</span>
+      {soundControl}
+    </div>
+  );
+
   if (screen === 'title') {
     return (
-      <main className="app title-screen">
-        <div className="blank-mark" aria-hidden="true">⬜︎</div>
-        <h1>{APP_TITLE}</h1>
-        <p className="catch">{CATCH_COPY}</p>
-        <p className="note">{chapter.draftNotice}</p>
-        <button className="primary" onClick={() => setScreen('chapters')}>
-          事件ファイルを開く
-        </button>
-        {save.stepIndex > 0 && !save.cleared && (
-          <button onClick={() => setScreen('game')}>続きから（第1章）</button>
-        )}
-      </main>
+      <Stage scene={{ background: 'town', characters: PAIR }}>
+        {topBar}
+        <section className="title-panel">
+          <div className="blank-mark" aria-hidden="true">⬜︎</div>
+          <h1>{APP_TITLE}</h1>
+          <p className="catch">{CATCH_COPY}</p>
+          <p className="note">{chapter.draftNotice}</p>
+          <button className="primary" onClick={() => goScreen('chapters')}>
+            事件ファイルを開く
+          </button>
+          {save.stepIndex > 0 && !save.cleared && (
+            <button onClick={() => goScreen('game')}>続きから（第1章）</button>
+          )}
+        </section>
+      </Stage>
     );
   }
 
   if (screen === 'chapters') {
     return (
-      <main className="app">
-        <h1>{APP_SHORT_TITLE}</h1>
-        <p className="catch">章の⬜︎を埋めていこう。</p>
-        <ul className="chapter-list">
-          {chapters.map((c) => (
-            <li key={c.id}>
-              <button
-                className="chapter"
-                disabled={!c.playable}
-                onClick={() => setScreen('game')}
-              >
-                <span className="blank-state">{c.id === 'ch01' && save.cleared ? '✓' : '⬜︎'}</span>
-                <span>
-                  第{c.number}章「{c.title}」
-                  <small>{c.subject}／{c.topic}{c.playable ? '' : '（準備中）'}</small>
-                </span>
-              </button>
-            </li>
-          ))}
-        </ul>
-        <button onClick={() => setScreen('title')}>タイトルへ戻る</button>
-      </main>
+      <Stage scene={{ background: 'office', characters: [] }}>
+        {topBar}
+        <section className="panel chapter-panel">
+          <h1>{APP_SHORT_TITLE}</h1>
+          <p className="catch">章の⬜︎を埋めていこう。</p>
+          <ul className="chapter-list">
+            {chapters.map((c) => (
+              <li key={c.id}>
+                <button className="chapter" disabled={!c.playable} onClick={() => goScreen('game')}>
+                  <span className="blank-state">{c.id === 'ch01' && save.cleared ? '✓' : '⬜︎'}</span>
+                  <span>
+                    第{c.number}章「{c.title}」
+                    <small>
+                      {c.subject}／{c.topic}
+                      {c.playable ? '' : '（準備中）'}
+                    </small>
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ul>
+          <button onClick={() => goScreen('title')}>タイトルへ戻る</button>
+        </section>
+      </Stage>
     );
   }
 
   // チャプタークリア
-  if (!step) {
+  if (!step || !scene) {
     const mastered = isMastered(save);
     return (
-      <main className="app">
-        <div className="blank-mark solved" aria-hidden="true">✓</div>
-        <h1>チャプタークリア</h1>
-        <p>第{chapter.number}章「{chapter.title}」解決。その⬜︎、埋まった。</p>
-        <section className="card">
-          <h2>結果</h2>
-          <p>一発正解：{save.correctCount} / {save.answeredCount}</p>
-          <p>ヒント使用：{hintedQuestionCount(save)}問</p>
-          <p>
-            確認問題：{save.confirmationCorrect} / {save.confirmationTotal}
-            {mastered ? '（習得）' : '（復習キュー登録：次章へは進めます）'}
-          </p>
-          <p className="note">{chapter.draftNotice}</p>
-        </section>
-        {(chapter.terms?.length ?? 0) > 0 && (
-          <section className="card terms">
-            <h2>この章で出会った用語（{chapter.terms!.length}語）</h2>
-            <dl>
-              {chapter.terms!.map((t) => (
-                <div key={t.id}>
-                  <dt>{t.word}</dt>
-                  <dd>{t.meaning}</dd>
-                </div>
-              ))}
-            </dl>
+      <Stage scene={{ background: 'office-evening', characters: PAIR }}>
+        {topBar}
+        <section className="panel clear-panel">
+          <div className="blank-mark solved" aria-hidden="true">✓</div>
+          <h1>チャプタークリア</h1>
+          <p>第{chapter.number}章「{chapter.title}」解決。その⬜︎、埋まった。</p>
+          <section className="card">
+            <h2>結果</h2>
+            <p>一発正解：{save.correctCount} / {save.answeredCount}</p>
+            <p>ヒント使用：{hintedQuestionCount(save)}問</p>
+            <p>
+              確認問題：{save.confirmationCorrect} / {save.confirmationTotal}
+              {mastered ? '（習得）' : '（復習キュー登録：次章へは進めます）'}
+            </p>
+            <p className="note">{chapter.draftNotice}</p>
           </section>
-        )}
-        <button className="primary" onClick={() => setScreen('chapters')}>
-          章選択へ
-        </button>
-        <button onClick={restart}>第1章を最初から</button>
-      </main>
+          {(chapter.terms?.length ?? 0) > 0 && (
+            <section className="card terms">
+              <h2>この章で出会った用語（{chapter.terms!.length}語）</h2>
+              <dl>
+                {chapter.terms!.map((t) => (
+                  <div key={t.id}>
+                    <dt>{t.word}</dt>
+                    <dd>{t.meaning}</dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
+          )}
+          <button className="primary" onClick={() => goScreen('chapters')}>
+            章選択へ
+          </button>
+          <button onClick={restart}>第1章を最初から</button>
+        </section>
+      </Stage>
     );
   }
 
   const phaseIndex = PHASES.indexOf(step.phase);
+  const currentLine = step.type === 'dialogue' ? step.lines[lineIndex] : undefined;
+  const choiceFeedback = feedback ? splitSpeaker(feedback) : null;
+  const hintedInFile = !!hintedEvidenceId && save.evidenceIds.includes(hintedEvidenceId);
 
   return (
-    <main className="app">
-      <header>
-        <p className="chapter-name">第{chapter.number}章「{chapter.title}」</p>
+    <Stage scene={scene} headerHeight={headerHeight}>
+      <header className="game-header" ref={headerRef}>
+        <div className="header-row">
+          <p className="chapter-name">
+            第{chapter.number}章「{chapter.title}」
+          </p>
+          {soundControl}
+        </div>
         <ol className="phases" aria-label="フェーズ進行">
           {PHASES.map((p, i) => (
             <li key={p} className={i < phaseIndex ? 'done' : i === phaseIndex ? 'current' : ''}>
@@ -200,163 +413,216 @@ export default function App() {
             </li>
           ))}
         </ol>
+        <div className="header-actions">
+          <button
+            className={`small-button${hintedInFile ? ' hinted' : ''}`}
+            onClick={() => {
+              se('select');
+              setShowEvidence(true);
+            }}
+          >
+            事件ファイル（証拠 {evidence.length}件）{hintedInFile ? ' ★' : ''}
+          </button>
+          <button className="small-button" onClick={() => goScreen('chapters')}>
+            章選択へ
+          </button>
+          <button className="small-button" onClick={restart}>
+            最初からやり直す
+          </button>
+        </div>
       </header>
 
-      {step.type === 'dialogue' && (
-        <section className="card">
-          {step.lines.map((line, i) => (
-            <p key={i}>
-              <strong>{line.speaker}</strong>
-              <br />
-              {line.text}
-            </p>
-          ))}
-          <button className="primary" onClick={next}>次へ</button>
-        </section>
+      {step.type === 'dialogue' && currentLine && (
+        <TextBox
+          key={`${step.id}-${lineIndex}`}
+          speaker={currentLine.speaker}
+          text={currentLine.text}
+          onAdvance={advanceDialogue}
+        />
       )}
 
-      {step.type === 'choice' && (
-        <section className="card">
+      {step.type === 'choice' && !feedback && (
+        <section className="overlay">
           <h2>{step.prompt}</h2>
           {step.options.map((opt, i) => (
             <button
               key={i}
               className="option"
-              disabled={picked !== null}
               onClick={() => {
                 setPicked(i);
                 setFeedback(opt.feedback);
-                if (opt.correct) addEvidence(step.evidence);
+                if (opt.correct) se(addEvidence(step.evidence) ? 'evidence' : 'correct');
+                else se('wrong');
               }}
             >
               {opt.text}
             </button>
           ))}
-          {feedback && (
-            <>
-              <p className="feedback">{feedback}</p>
-              {picked !== null && !step.options[picked].correct && (
-                <button onClick={() => { setPicked(null); setFeedback(null); }}>
-                  もう一度聞く
-                </button>
-              )}
-              {picked !== null && step.options[picked].correct && (
-                <button className="primary" onClick={next}>次へ</button>
-              )}
-            </>
-          )}
         </section>
       )}
 
-      {step.type === 'explore' && (
-        <section className="card">
+      {step.type === 'choice' && choiceFeedback && picked !== null && (
+        <>
+          <TextBox key={feedback} speaker={choiceFeedback.speaker} text={choiceFeedback.text} />
+          <div className="action-row">
+            {!step.options[picked].correct ? (
+              <button
+                className="primary"
+                onClick={() => {
+                  se('select');
+                  setPicked(null);
+                  setFeedback(null);
+                }}
+              >
+                もう一度聞く
+              </button>
+            ) : (
+              <button className="primary" onClick={next}>
+                次へ
+              </button>
+            )}
+          </div>
+        </>
+      )}
+
+      {step.type === 'explore' && !spot && (
+        <section className="overlay">
           <h2>{step.prompt}</h2>
-          {step.spots.map((spot) => (
+          {step.spots.map((sp) => (
             <button
-              key={spot.id}
+              key={sp.id}
               className="option"
               onClick={() => {
-                setSave((s) => visitSpot(s, spot.id));
-                setSpotText(spot.text);
-                addEvidence(spot.evidence);
+                setSave((s) => visitSpot(s, sp.id));
+                setSpot(sp);
+                se(addEvidence(sp.evidence) ? 'evidence' : 'select');
               }}
             >
-              {visitedSpots.includes(spot.id) ? '✓ ' : '⬜︎ '}
-              {spot.label}
+              {visitedSpots.includes(sp.id) ? '✓ ' : '⬜︎ '}
+              {sp.label}
             </button>
           ))}
-          {spotText && <p className="feedback">{spotText}</p>}
           {!canLeaveExplore(step, visitedSpots) ? (
             <p className="note">三島先輩：まだ確認していないことがあるわ。</p>
           ) : (
-            <button className="primary" onClick={next}>解決パートへ</button>
+            <button className="primary" onClick={next}>
+              解決パートへ
+            </button>
           )}
         </section>
       )}
 
-      {step.type === 'question' && question && (
-        <QuestionView
-          key={step.id}
-          step={step}
-          question={question}
-          attempts={save.attempts[step.id] ?? []}
-          hintLevel={save.hintsUsed[step.id] ?? 0}
-          onHint={() =>
-            setSave((s) =>
-              takeHint(
-                s,
-                step.id,
-                statusOf(s.attempts[step.id] ?? [], question.answerIndex, false) === 'solved',
-              ),
-            )
-          }
-          onAttempt={(i) =>
-            setSave((s) =>
-              recordAttempt(s, step.id, i, question.answerIndex, step.confirmation === true),
-            )
-          }
-          onNext={next}
+      {step.type === 'explore' && spot && (
+        <TextBox
+          key={spot.id}
+          speaker={spot.evidence ? `調査メモ：${spot.evidence.label}` : '調査メモ'}
+          text={spot.text}
+          onAdvance={() => {
+            se('advance');
+            setSpot(null);
+          }}
         />
+      )}
+
+      {step.type === 'question' && question && (
+        <div className="overlay learning">
+          <QuestionView
+            key={step.id}
+            step={step}
+            question={question}
+            attempts={questionAttempts}
+            hintLevel={save.hintsUsed[step.id] ?? 0}
+            onHint={() => {
+              se('select');
+              setSave((s) =>
+                takeHint(s, step.id, statusOf(s.attempts[step.id] ?? [], question.answerIndex, false) === 'solved'),
+              );
+            }}
+            onAttempt={(i) => {
+              se(i === question.answerIndex ? 'correct' : 'wrong');
+              setSave((s) => recordAttempt(s, step.id, i, question.answerIndex, step.confirmation === true));
+            }}
+            onNext={next}
+          />
+        </div>
       )}
 
       {step.type === 'order' && (
-        <OrderView
-          key={step.id}
-          step={step}
-          attempts={save.orderAttempts[step.id] ?? []}
-          hintLevel={save.hintsUsed[step.id] ?? 0}
-          onSubmit={(order) => setSave((s) => recordOrderAttempt(s, step.id, order, step.answer))}
-          onHint={() =>
-            setSave((s) =>
-              takeHint(s, step.id, orderStatus(s.orderAttempts[step.id] ?? [], step.answer) === 'solved'),
-            )
-          }
-          onNext={next}
-        />
+        <div className="overlay learning">
+          <OrderView
+            key={step.id}
+            step={step}
+            attempts={orderAttempts}
+            hintLevel={save.hintsUsed[step.id] ?? 0}
+            onSubmit={(order) => {
+              se(order.join() === step.answer.join() ? 'correct' : 'wrong');
+              setSave((s) => recordOrderAttempt(s, step.id, order, step.answer));
+            }}
+            onHint={() => {
+              se('select');
+              setSave((s) =>
+                takeHint(s, step.id, orderStatus(s.orderAttempts[step.id] ?? [], step.answer) === 'solved'),
+              );
+            }}
+            onNext={next}
+          />
+        </div>
       )}
 
       {step.type === 'present' && (
-        <PresentView
-          key={step.id}
-          step={step}
-          evidence={evidence}
-          attempts={save.presentAttempts[step.id] ?? []}
-          hintLevel={save.hintsUsed[step.id] ?? 0}
-          onPresent={(id) => setSave((s) => recordPresentAttempt(s, step.id, id, step.answerEvidenceId))}
-          onHint={() =>
-            setSave((s) =>
-              takeHint(
-                s,
-                step.id,
-                presentStatus(s.presentAttempts[step.id] ?? [], step.answerEvidenceId) === 'solved',
-              ),
-            )
-          }
-          onNext={next}
-        />
+        <div className="overlay learning">
+          <PresentView
+            key={step.id}
+            step={step}
+            evidence={evidence}
+            attempts={presentAttempts}
+            hintLevel={save.hintsUsed[step.id] ?? 0}
+            onPresent={(id) => {
+              se(id === step.answerEvidenceId ? 'correct' : 'wrong');
+              setSave((s) => recordPresentAttempt(s, step.id, id, step.answerEvidenceId));
+            }}
+            onHint={() => {
+              se('select');
+              setSave((s) =>
+                takeHint(
+                  s,
+                  step.id,
+                  presentStatus(s.presentAttempts[step.id] ?? [], step.answerEvidenceId) === 'solved',
+                ),
+              );
+            }}
+            onNext={next}
+          />
+        </div>
       )}
 
-      <section className="card evidence">
-        <h2>事件ファイル（証拠 {evidence.length}件）</h2>
-        {evidence.length === 0 ? (
-          <p className="note">まだ証拠はない。聞き取りと調査で集めよう。</p>
-        ) : (
-          <ul>
-            {evidence.map((e) => (
-              <li key={e.id} className={e.id === hintedEvidenceId ? 'hinted' : undefined}>
-                <strong>▣ {e.label}</strong>
-                {e.id === hintedEvidenceId ? <span className="mark">← ヒント2の証拠</span> : <br />}
-                {e.summary}
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
-
-      <footer>
-        <button onClick={() => setScreen('chapters')}>章選択へ（進行は保存されます）</button>
-        <button onClick={restart}>最初からやり直す</button>
-      </footer>
-    </main>
+      {showEvidence && (
+        <section className="overlay evidence-panel evidence" aria-label="事件ファイル">
+          <h2>事件ファイル（証拠 {evidence.length}件）</h2>
+          {evidence.length === 0 ? (
+            <p className="note">まだ証拠はない。聞き取りと調査で集めよう。</p>
+          ) : (
+            <ul>
+              {evidence.map((e) => (
+                <li key={e.id} className={e.id === hintedEvidenceId ? 'hinted' : undefined}>
+                  <strong>▣ {e.label}</strong>
+                  {e.id === hintedEvidenceId ? <span className="mark">← ヒント2の証拠</span> : <br />}
+                  {e.summary}
+                </li>
+              ))}
+            </ul>
+          )}
+          <button
+            className="primary"
+            onClick={() => {
+              se('select');
+              setShowEvidence(false);
+            }}
+          >
+            閉じる
+          </button>
+        </section>
+      )}
+    </Stage>
   );
 }

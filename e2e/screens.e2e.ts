@@ -1,12 +1,13 @@
 // 目視確認用のスクリーンショット（390px幅・高精細）。e2e-results/screens/ に保存する。
 import { test } from '@playwright/test';
-import { button, chapter, openChapter1, placeCards, playStep, questionOf } from './helpers';
+import { button, chapter, openChapter1, openEvidence, placeCards, playStep, questionOf, readLine } from './helpers';
 
 test.use({ deviceScaleFactor: 2 });
 
 const DIR = 'e2e-results/screens';
 
 test('第1章の各フェーズを撮影する', async ({ page }) => {
+  test.setTimeout(180_000);
   await page.goto('/');
   await page.screenshot({ path: `${DIR}/00-title.png`, fullPage: true });
   await button(page, '事件ファイルを開く').click();
@@ -53,11 +54,25 @@ test('第1章の各フェーズを撮影する', async ({ page }) => {
       await page.screenshot({ path: `${DIR}/${name}-solved.png`, fullPage: true });
       await button(page, '次へ').click();
     } else if (step.type === 'explore') {
+      await page.screenshot({ path: `${DIR}/${name}.png`, fullPage: true });
       for (const spot of step.spots) {
         await page.locator('button.option', { hasText: spot.label }).click();
+        await page.screenshot({ path: `${DIR}/${name}-${spot.id}.png`, fullPage: true });
+        await readLine(page, spot.text);
       }
-      await page.screenshot({ path: `${DIR}/${name}.png`, fullPage: true });
+      await page.screenshot({ path: `${DIR}/${name}-done.png`, fullPage: true });
+      await openEvidence(page);
+      await page.screenshot({ path: `${DIR}/${name}-evidence.png`, fullPage: true });
+      await button(page, '閉じる').click();
       await button(page, '解決パートへ').click();
+    } else if (step.type === 'dialogue') {
+      // 会話は1行目と、話者が変わった最初の行を撮る
+      let last = '';
+      for (const [i, line] of step.lines.entries()) {
+        if (line.speaker !== last) await page.screenshot({ path: `${DIR}/${name}-${i}.png`, fullPage: true });
+        last = line.speaker;
+        await readLine(page, line.text);
+      }
     } else {
       await page.screenshot({ path: `${DIR}/${name}.png`, fullPage: true });
       await playStep(page, step);

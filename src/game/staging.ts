@@ -70,3 +70,25 @@ export function sceneOf(step: Step, lineIndex = 0, spot?: SpotStaging, mood?: Ex
   const expression = mood ?? spot?.expression ?? step.expression ?? 'normal';
   return { background, bgm, characters: [{ id, expression, active: true }] };
 }
+
+// 反応文の頭にある「話者：」を名前プレート用に切り出す（「山田夫妻：……」→ 話者と本文）
+export function splitSpeaker(text: string): { speaker?: string; text: string } {
+  const m = /^([^：「」\n]{1,12})：([\s\S]*)$/.exec(text);
+  return m ? { speaker: m[1], text: m[2] } : { text };
+}
+
+// 話者名から立ち絵を引く（反応文・スポット本文など、行に character がない場面用）
+const SPEAKER_KEYWORDS: [string, CharacterId][] = [
+  ['社長', 'president'],
+  ['源造', 'president'],
+  ['三島', 'azusa'],
+  ['先輩', 'azusa'],
+  ['山田', 'yamada'],
+  ['佐々木', 'sasaki'],
+  ['久保', 'fumi'],
+  ['主人公', 'hero'],
+];
+export function characterOfSpeaker(speaker?: string): CharacterId | undefined {
+  if (!speaker) return undefined;
+  return SPEAKER_KEYWORDS.find(([k]) => speaker.includes(k))?.[1];
+}

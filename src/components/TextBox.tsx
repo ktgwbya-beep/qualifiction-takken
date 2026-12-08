@@ -3,7 +3,11 @@ import { useEffect, useRef, useState } from 'react';
 /**
  * サウンドノベルのテキストボックス。
  * タイプライター表示。クリック/タップで全文表示 → もう一度で onAdvance。
+ * 端末が「動きを減らす」設定なら、最初から全文を出す（読みやすさ優先。画面テストもこの設定で動かす）。
  */
+const reduceMotion = () =>
+  typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
 export default function TextBox({
   speaker,
   text,
@@ -15,11 +19,15 @@ export default function TextBox({
   onAdvance?: () => void;
   hint?: string;
 }) {
-  const [count, setCount] = useState(0);
+  const [count, setCount] = useState(() => (reduceMotion() ? text.length : 0));
   const done = count >= text.length;
   const timer = useRef<number | null>(null);
 
   useEffect(() => {
+    if (reduceMotion()) {
+      setCount(text.length);
+      return;
+    }
     setCount(0);
     timer.current = window.setInterval(() => {
       setCount((c) => {

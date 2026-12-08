@@ -29,8 +29,8 @@ export async function openChapter1(page: Page) {
 export async function playStep(page: Page, step: Step, answerOverride?: number) {
   switch (step.type) {
     case 'dialogue':
-      await expect(page.getByText(step.lines[0].text)).toBeVisible();
-      await button(page, '次へ').click();
+      // テキストボックスを1行ずつタップして読み進める
+      for (const line of step.lines) await readLine(page, line.text);
       break;
     case 'choice': {
       const correct = step.options.find((o) => o.correct)!;
@@ -39,9 +39,7 @@ export async function playStep(page: Page, step: Step, answerOverride?: number) 
       break;
     }
     case 'explore':
-      for (const spot of step.spots) {
-        await page.locator('button.option', { hasText: spot.label }).click();
-      }
+      for (const spot of step.spots) await visitSpot(page, spot.label, spot.text);
       await button(page, '解決パートへ').click();
       break;
     case 'order':
@@ -64,6 +62,24 @@ export async function playStep(page: Page, step: Step, answerOverride?: number) 
       await button(page, '次へ').click();
       break;
   }
+}
+
+// テキストボックス（名前は台詞の全文）が出ていることを確かめてタップする
+export async function readLine(page: Page, text: string) {
+  const box = page.getByRole('button', { name: text, exact: true });
+  await expect(box).toBeVisible();
+  await box.click();
+}
+
+// 調査スポットを選び、本文を読んで一覧に戻る
+export async function visitSpot(page: Page, label: string, text: string) {
+  await page.locator('button.option', { hasText: label }).click();
+  await readLine(page, text);
+}
+
+// 事件ファイル（証拠一覧）を開く
+export async function openEvidence(page: Page) {
+  await page.getByRole('button', { name: /^事件ファイル/ }).click();
 }
 
 // ページ幅が390pxを超えて横スクロールが出ていないか
