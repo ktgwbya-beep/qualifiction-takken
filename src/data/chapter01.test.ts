@@ -23,6 +23,32 @@ describe('chapter01 data', () => {
     }
   });
 
+  it('staging fields use known background/character/expression/bgm ids', () => {
+    const backgrounds = new Set(['office', 'office-evening', 'room', 'town', 'cityhall']);
+    const characters = new Set(['hero', 'azusa', 'yamada', 'fumi', 'president']);
+    const expressions = new Set(['normal', 'smile', 'troubled', 'surprised']);
+    const bgms = new Set(['bright', 'quiet', 'tense', 'warm']);
+    const check = (o: Record<string, unknown>) => {
+      if ('background' in o) expect(backgrounds.has(o.background as string)).toBe(true);
+      if ('character' in o) expect(characters.has(o.character as string)).toBe(true);
+      if ('expression' in o) expect(expressions.has(o.expression as string)).toBe(true);
+      if ('bgm' in o) expect(bgms.has(o.bgm as string)).toBe(true);
+    };
+    for (const step of chapter.steps) {
+      check(step as Record<string, unknown>);
+      if (step.type === 'dialogue') {
+        for (const line of step.lines ?? []) {
+          check(line as Record<string, unknown>);
+          // 会話行には立ち絵指定を必須にする（サウンドノベル演出）
+          expect(line).toHaveProperty('character');
+        }
+      }
+      if (step.type === 'explore') {
+        for (const spot of step.spots ?? []) check(spot as Record<string, unknown>);
+      }
+    }
+  });
+
   it('is marked as unreviewed draft', () => {
     expect(chapter.reviewed).toBe(false);
     expect(chapter.draftNotice).toContain('監修前ドラフト');

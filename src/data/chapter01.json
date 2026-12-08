@@ -1,1 +1,298 @@
-{"draftNotice":"監修前ドラフト：宅建の一般的な基礎知識の範囲で書いた試作シナリオです。条文・数値・期限の最終確定は監修者確認を経てください。","id":"ch01","number":1,"reviewed":false,"sourceMemo":"論点は重要事項説明（35条書面）と契約書面（37条書面）の役割の違い。過去問本文は転載していない。","steps":[{"id":"intro-1","lines":[{"speaker":"三島 梓（先輩）","text":"おはよう。今日は山田夫妻の自宅売却、来週が買主さんとの契約日よ。初めての売買契約、段取りは大丈夫？"},{"speaker":"主人公","text":"契約書を作ればいいんですよね……？ 正直、何をいつ説明するのか、まだ整理できていなくて。"},{"speaker":"三島 梓（先輩）","text":"そこが事件の始まりね。まず山田夫妻に事情を聞いて、書類を調べて。それから判断しましょう。"}],"phase":"導入","type":"dialogue"},{"evidence":{"id":"ev-repair","label":"聞き取りメモ：屋根の修繕歴","summary":"数年前に屋根を修繕。雨漏りの跡は買主へ正直に伝える希望。"},"id":"hearing-1","options":[{"correct":true,"feedback":"山田夫妻：数年前に屋根を直しました。雨漏りの跡も正直に伝えてほしいんです。――不具合の有無は、買主へ伝えるべき大事な情報だ。","text":"売却の理由と、物件の不具合や修繕歴があるか"},{"correct":false,"feedback":"三島先輩：価格も大事だけど、まず物件そのものの事情よ。聞き漏らすと後で調査が増える。","text":"近所で一番高い売却価格はいくらか"},{"correct":false,"feedback":"三島先輩：それは今聞くことじゃないわ。物件と売主側の事情から確認して。","text":"買主さんの職業と年収"}],"phase":"聞き取り","prompt":"山田夫妻への聞き取り。最初に確認すべきことは？","type":"choice"},{"evidence":{"id":"ev-loan","label":"聞き取りメモ：ローン残存の申告","summary":"住宅ローンが少し残っているとの申告。登記簿で確認が必要。"},"id":"hearing-2","options":[{"correct":true,"feedback":"山田夫妻：ローンは少し残っています。登記簿を見れば分かると思います。――権利関係は調査で裏付けよう。","text":"住宅ローンなど、物件に残っている借入や権利関係"},{"correct":false,"feedback":"三島先輩：それは契約の判断材料にならないわ。権利関係を確認して。","text":"引っ越し先の家具の配置"},{"correct":false,"feedback":"久保ふみさんなら喜ぶけど、今は契約の確認が先よ。","text":"商店街のおすすめのお店"}],"phase":"聞き取り","prompt":"もうひとつ、契約前に確認しておくべきことは？","type":"choice"},{"id":"explore-1","phase":"探索・調査","prompt":"契約前に資料を調べよう。必須の調査をすべて終えると解決パートへ進める。","spots":[{"evidence":{"id":"ev-registry","label":"登記簿：抵当権の記載","summary":"乙区に抵当権の記載あり。権利関係として説明対象になる（監修前ドラフト）。"},"id":"spot-registry","label":"登記簿を確認する","required":true,"text":"登記簿の乙区に抵当権の記載があった。ローン残存の申告と一致する。買主へ説明すべき権利関係として記録した。"},{"evidence":{"id":"ev-documents","label":"物件資料：修繕記録","summary":"屋根修繕の明細を確認。建物の状態の説明材料。"},"id":"spot-documents","label":"物件資料と修繕記録を見る","required":true,"text":"修繕記録に屋根工事の明細があった。聞き取り内容と一致する。建物の状態として整理しておこう。"},{"evidence":{"id":"ev-checklist","label":"35条書面チェック表","summary":"重要事項として説明すべき項目を整理するチェック表（監修前ドラフト）。"},"id":"spot-cityhall","label":"市役所で法令制限を確認する","required":true,"text":"市役所で用途地域などの制限を確認した。先輩が「35条書面の項目チェック表」を渡してくれた。"},{"id":"spot-street","label":"商店街で噂話を聞く（任意）","required":false,"text":"久保ふみさん：山田さんの家は日当たりがいいのよ。――町の生活感は伝わるが、契約判断の証拠にはならない。"}],"type":"explore"},{"answerIndex":0,"explanation":"重要事項説明は宅建士が行う業務として位置づけられる、というのが基礎の整理（監修前ドラフト）。だからこそ、説明の段取りを先に整える必要があった。","id":"resolve-1","options":["宅地建物取引士（宅建士）が行う","売主である山田夫妻が行う","買主が自分で書面を読めばよい","誰が行ってもかまわない"],"phase":"解決","prompt":"契約当日。重要事項説明は、誰が行うべき？","type":"question"},{"answerIndex":1,"explanation":"重要事項説明は、買主が契約するかどうかを判断できるよう、契約成立前に行うのが基本（監修前ドラフト）。集めた証拠は、この説明のためにあった。","id":"resolve-2","options":["契約が成立した後でよい","契約が成立する前に行う","引渡しが終わった後に行う","登記が終わった後に行う"],"phase":"解決","prompt":"重要事項説明を行うタイミングとして正しいのは？","type":"question"},{"answerIndex":2,"explanation":"「35条＝契約前に説明する書面」「37条＝契約成立後に交付する書面」と役割で分けて覚えるのが入門の整理（監修前ドラフト）。","id":"resolve-3","options":["35条書面は契約後の交付、37条書面は契約前の説明に使う","どちらも同じ書面で、呼び方が違うだけ","35条書面は契約前の説明、37条書面は契約成立後に交付する書面","37条書面は口頭説明で代用できる"],"phase":"解決","prompt":"35条書面（重要事項説明書）と37条書面（契約書面）の違いとして正しいのは？","type":"question"},{"id":"ending-1","lines":[{"speaker":"山田夫妻","text":"修繕のことまで正直に伝えてもらえて、安心して契約できました。ありがとう。"},{"speaker":"三島 梓（先輩）","text":"その⬜︎、埋まったわね。35条は契約前の説明、37条は契約後の書面。最後に通常形式で確認しましょう。"}],"phase":"結末・確認","type":"dialogue"},{"answerIndex":1,"confirmation":true,"explanation":"宅建士が契約成立前に行う、が基本の整理（監修前ドラフト）。","id":"confirm-1","options":["契約成立後に行えばよい","宅建士が、契約成立前に行う","売主が行うのが原則である","口頭のみで書面は不要である"],"phase":"結末・確認","prompt":"重要事項説明に関する記述として、最も適切なものは？","type":"question"},{"answerIndex":0,"confirmation":true,"explanation":"37条書面は契約成立後に交付する書面（監修前ドラフト）。","id":"confirm-2","options":["契約成立後に交付する契約書面","契約前の重要事項説明書","広告の原稿","登記申請書そのもの"],"phase":"結末・確認","prompt":"37条書面の位置づけとして、最も適切なものは？","type":"question"},{"answerIndex":1,"confirmation":true,"explanation":"権利関係は買主の判断材料になるため、説明の対象として整理する（監修前ドラフト）。","id":"confirm-3","options":["商店街の評判づくり","買主への権利関係の説明","引っ越し業者の手配","家具の配置決め"],"phase":"結末・確認","prompt":"調査で確認した抵当権の記載は、主にどの場面で重要になる？","type":"question"}],"subject":"宅建業法","title":"初めての契約書","topic":"重要事項説明、契約書面"}
+{
+  "draftNotice": "監修前ドラフト：宅建の一般的な基礎知識の範囲で書いた試作シナリオです。条文・数値・期限の最終確定は監修者確認を経てください。",
+  "id": "ch01",
+  "number": 1,
+  "reviewed": false,
+  "sourceMemo": "論点は重要事項説明（35条書面）と契約書面（37条書面）の役割の違い。過去問本文は転載していない。",
+  "steps": [
+    {
+      "id": "intro-1",
+      "lines": [
+        {
+          "speaker": "三島 梓（先輩）",
+          "text": "おはよう。今日は山田夫妻の自宅売却、来週が買主さんとの契約日よ。初めての売買契約、段取りは大丈夫？",
+          "character": "azusa",
+          "expression": "smile"
+        },
+        {
+          "speaker": "主人公",
+          "text": "契約書を作ればいいんですよね……？ 正直、何をいつ説明するのか、まだ整理できていなくて。",
+          "character": "hero",
+          "expression": "troubled"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "text": "そこが事件の始まりね。まず山田夫妻に事情を聞いて、書類を調べて。それから判断しましょう。",
+          "character": "azusa",
+          "expression": "normal"
+        }
+      ],
+      "phase": "導入",
+      "type": "dialogue",
+      "background": "office",
+      "bgm": "bright"
+    },
+    {
+      "evidence": {
+        "id": "ev-repair",
+        "label": "聞き取りメモ：屋根の修繕歴",
+        "summary": "数年前に屋根を修繕。雨漏りの跡は買主へ正直に伝える希望。"
+      },
+      "id": "hearing-1",
+      "options": [
+        {
+          "correct": true,
+          "feedback": "山田夫妻：数年前に屋根を直しました。雨漏りの跡も正直に伝えてほしいんです。――不具合の有無は、買主へ伝えるべき大事な情報だ。",
+          "text": "売却の理由と、物件の不具合や修繕歴があるか"
+        },
+        {
+          "correct": false,
+          "feedback": "三島先輩：価格も大事だけど、まず物件そのものの事情よ。聞き漏らすと後で調査が増える。",
+          "text": "近所で一番高い売却価格はいくらか"
+        },
+        {
+          "correct": false,
+          "feedback": "三島先輩：それは今聞くことじゃないわ。物件と売主側の事情から確認して。",
+          "text": "買主さんの職業と年収"
+        }
+      ],
+      "phase": "聞き取り",
+      "prompt": "山田夫妻への聞き取り。最初に確認すべきことは？",
+      "type": "choice",
+      "background": "office",
+      "bgm": "bright",
+      "character": "yamada",
+      "expression": "troubled"
+    },
+    {
+      "evidence": {
+        "id": "ev-loan",
+        "label": "聞き取りメモ：ローン残存の申告",
+        "summary": "住宅ローンが少し残っているとの申告。登記簿で確認が必要。"
+      },
+      "id": "hearing-2",
+      "options": [
+        {
+          "correct": true,
+          "feedback": "山田夫妻：ローンは少し残っています。登記簿を見れば分かると思います。――権利関係は調査で裏付けよう。",
+          "text": "住宅ローンなど、物件に残っている借入や権利関係"
+        },
+        {
+          "correct": false,
+          "feedback": "三島先輩：それは契約の判断材料にならないわ。権利関係を確認して。",
+          "text": "引っ越し先の家具の配置"
+        },
+        {
+          "correct": false,
+          "feedback": "久保ふみさんなら喜ぶけど、今は契約の確認が先よ。",
+          "text": "商店街のおすすめのお店"
+        }
+      ],
+      "phase": "聞き取り",
+      "prompt": "もうひとつ、契約前に確認しておくべきことは？",
+      "type": "choice",
+      "background": "office",
+      "bgm": "bright",
+      "character": "yamada",
+      "expression": "normal"
+    },
+    {
+      "id": "explore-1",
+      "phase": "探索・調査",
+      "prompt": "契約前に資料を調べよう。必須の調査をすべて終えると解決パートへ進める。",
+      "spots": [
+        {
+          "evidence": {
+            "id": "ev-registry",
+            "label": "登記簿：抵当権の記載",
+            "summary": "乙区に抵当権の記載あり。権利関係として説明対象になる（監修前ドラフト）。"
+          },
+          "id": "spot-registry",
+          "label": "登記簿を確認する",
+          "required": true,
+          "text": "登記簿の乙区に抵当権の記載があった。ローン残存の申告と一致する。買主へ説明すべき権利関係として記録した。",
+          "background": "office",
+          "character": "hero",
+          "expression": "surprised"
+        },
+        {
+          "evidence": {
+            "id": "ev-documents",
+            "label": "物件資料：修繕記録",
+            "summary": "屋根修繕の明細を確認。建物の状態の説明材料。"
+          },
+          "id": "spot-documents",
+          "label": "物件資料と修繕記録を見る",
+          "required": true,
+          "text": "修繕記録に屋根工事の明細があった。聞き取り内容と一致する。建物の状態として整理しておこう。",
+          "background": "room",
+          "character": "hero",
+          "expression": "normal"
+        },
+        {
+          "evidence": {
+            "id": "ev-checklist",
+            "label": "35条書面チェック表",
+            "summary": "重要事項として説明すべき項目を整理するチェック表（監修前ドラフト）。"
+          },
+          "id": "spot-cityhall",
+          "label": "市役所で法令制限を確認する",
+          "required": true,
+          "text": "市役所で用途地域などの制限を確認した。先輩が「35条書面の項目チェック表」を渡してくれた。",
+          "background": "cityhall",
+          "character": "azusa",
+          "expression": "smile"
+        },
+        {
+          "id": "spot-street",
+          "label": "商店街で噂話を聞く（任意）",
+          "required": false,
+          "text": "久保ふみさん：山田さんの家は日当たりがいいのよ。――町の生活感は伝わるが、契約判断の証拠にはならない。",
+          "background": "town",
+          "character": "fumi",
+          "expression": "smile"
+        }
+      ],
+      "type": "explore",
+      "background": "town",
+      "bgm": "quiet",
+      "character": "hero",
+      "expression": "normal"
+    },
+    {
+      "answerIndex": 0,
+      "explanation": "重要事項説明は宅建士が行う業務として位置づけられる、というのが基礎の整理（監修前ドラフト）。だからこそ、説明の段取りを先に整える必要があった。",
+      "id": "resolve-1",
+      "options": [
+        "宅地建物取引士（宅建士）が行う",
+        "売主である山田夫妻が行う",
+        "買主が自分で書面を読めばよい",
+        "誰が行ってもかまわない"
+      ],
+      "phase": "解決",
+      "prompt": "契約当日。重要事項説明は、誰が行うべき？",
+      "type": "question",
+      "background": "room",
+      "bgm": "tense",
+      "character": "azusa",
+      "expression": "normal"
+    },
+    {
+      "answerIndex": 1,
+      "explanation": "重要事項説明は、買主が契約するかどうかを判断できるよう、契約成立前に行うのが基本（監修前ドラフト）。集めた証拠は、この説明のためにあった。",
+      "id": "resolve-2",
+      "options": [
+        "契約が成立した後でよい",
+        "契約が成立する前に行う",
+        "引渡しが終わった後に行う",
+        "登記が終わった後に行う"
+      ],
+      "phase": "解決",
+      "prompt": "重要事項説明を行うタイミングとして正しいのは？",
+      "type": "question",
+      "background": "room",
+      "bgm": "tense",
+      "character": "azusa",
+      "expression": "normal"
+    },
+    {
+      "answerIndex": 2,
+      "explanation": "「35条＝契約前に説明する書面」「37条＝契約成立後に交付する書面」と役割で分けて覚えるのが入門の整理（監修前ドラフト）。",
+      "id": "resolve-3",
+      "options": [
+        "35条書面は契約後の交付、37条書面は契約前の説明に使う",
+        "どちらも同じ書面で、呼び方が違うだけ",
+        "35条書面は契約前の説明、37条書面は契約成立後に交付する書面",
+        "37条書面は口頭説明で代用できる"
+      ],
+      "phase": "解決",
+      "prompt": "35条書面（重要事項説明書）と37条書面（契約書面）の違いとして正しいのは？",
+      "type": "question",
+      "background": "room",
+      "bgm": "tense",
+      "character": "hero",
+      "expression": "surprised"
+    },
+    {
+      "id": "ending-1",
+      "lines": [
+        {
+          "speaker": "山田夫妻",
+          "text": "修繕のことまで正直に伝えてもらえて、安心して契約できました。ありがとう。",
+          "character": "yamada",
+          "expression": "smile"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "text": "その⬜︎、埋まったわね。35条は契約前の説明、37条は契約後の書面。最後に通常形式で確認しましょう。",
+          "character": "azusa",
+          "expression": "smile"
+        }
+      ],
+      "phase": "結末・確認",
+      "type": "dialogue",
+      "background": "office-evening",
+      "bgm": "warm"
+    },
+    {
+      "answerIndex": 1,
+      "confirmation": true,
+      "explanation": "宅建士が契約成立前に行う、が基本の整理（監修前ドラフト）。",
+      "id": "confirm-1",
+      "options": [
+        "契約成立後に行えばよい",
+        "宅建士が、契約成立前に行う",
+        "売主が行うのが原則である",
+        "口頭のみで書面は不要である"
+      ],
+      "phase": "結末・確認",
+      "prompt": "重要事項説明に関する記述として、最も適切なものは？",
+      "type": "question",
+      "background": "office-evening",
+      "bgm": "warm",
+      "character": "azusa",
+      "expression": "smile"
+    },
+    {
+      "answerIndex": 0,
+      "confirmation": true,
+      "explanation": "37条書面は契約成立後に交付する書面（監修前ドラフト）。",
+      "id": "confirm-2",
+      "options": [
+        "契約成立後に交付する契約書面",
+        "契約前の重要事項説明書",
+        "広告の原稿",
+        "登記申請書そのもの"
+      ],
+      "phase": "結末・確認",
+      "prompt": "37条書面の位置づけとして、最も適切なものは？",
+      "type": "question",
+      "background": "office-evening",
+      "bgm": "warm",
+      "character": "azusa",
+      "expression": "normal"
+    },
+    {
+      "answerIndex": 1,
+      "confirmation": true,
+      "explanation": "権利関係は買主の判断材料になるため、説明の対象として整理する（監修前ドラフト）。",
+      "id": "confirm-3",
+      "options": [
+        "商店街の評判づくり",
+        "買主への権利関係の説明",
+        "引っ越し業者の手配",
+        "家具の配置決め"
+      ],
+      "phase": "結末・確認",
+      "prompt": "調査で確認した抵当権の記載は、主にどの場面で重要になる？",
+      "type": "question",
+      "background": "office-evening",
+      "bgm": "warm",
+      "character": "hero",
+      "expression": "smile"
+    }
+  ],
+  "subject": "宅建業法",
+  "title": "初めての契約書",
+  "topic": "重要事項説明、契約書面"
+}

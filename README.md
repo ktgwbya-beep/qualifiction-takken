@@ -7,6 +7,8 @@
 トラブルを、宅建試験の論点を使って解決していくチャプター制アドベンチャーです。
 
 現在は **第1章「初めての契約書」を通しで遊べるプロトタイプ** の段階です。
+画面はサウンドノベル形式（背景シーン＋キャラクター立ち絵＋BGM/SE）で、
+素材はすべてオリジナル生成（SVG描画＋WebAudio合成、外部画像・音源なし）です。
 シナリオは監修前ドラフトであり、条文・数値・期限の最終確定は監修者確認を経ます。
 
 ## 起動方法
@@ -31,8 +33,10 @@ qualifiction-takken/
     roadmap.md         # Phase 0〜4・チェックリスト・未決定事項・ハードストップ
   src/
     config.ts          # APP_TITLE 等の定数（タイトルはここに集約）
-    App.tsx            # 画面・進行ロジック（プロトタイプ）
-    game/types.ts      # シナリオデータの型
+    App.tsx            # 画面・進行ロジック（サウンドノベル形式）
+    components/        # Background / Character / TextBox（SVG・演出）
+    audio/sound.ts     # WebAudio生成BGM/SEエンジン
+    game/types.ts      # シナリオデータの型（演出フィールド含む）
     data/
       chapters.json    # 全14章＋最終章マップ
       chapter01.json   # 第1章シナリオ（台詞・選択肢・証拠・問題・解説）
