@@ -7,6 +7,8 @@
 トラブルを、宅建試験の論点を使って解決していくチャプター制アドベンチャーです。
 
 現在は **第1章「初めての契約書」を通しで遊べるプロトタイプ** の段階です。
+画面はサウンドノベル形式（背景シーン＋キャラクター立ち絵＋BGM/SE）で、
+素材はすべてオリジナル生成（SVG描画＋WebAudio合成、外部画像・音源なし）です。
 シナリオは監修前ドラフトであり、条文・数値・期限の最終確定は監修者確認を経ます。
 
 ## 起動方法
@@ -32,17 +34,20 @@ qualifiction-takken/
     spec-summary.md    # 企画書・仕様書の要約
     prompts.md         # Claude Code 用プロンプト集 P-00〜P-12
     roadmap.md         # Phase 0〜4・チェックリスト・未決定事項・ハードストップ
+    image-generation.md # 画像生成の手順（無料経路優先）
   src/
     config.ts          # APP_TITLE 等の定数（タイトルはここに集約）
-    App.tsx            # 画面・進行ロジック（プロトタイプ）
-    game/types.ts      # シナリオデータの型
+    App.tsx            # 画面・進行ロジック（サウンドノベル形式）
+    components/        # Background / Character / TextBox（SVG・演出）
+    audio/sound.ts     # WebAudio生成BGM/SEエンジン
+    game/types.ts      # シナリオデータの型（演出フィールド含む）
     data/
       chapters.json    # 全14章＋最終章マップ
       chapter01.json   # 第1章シナリオ（台詞・聞き取り・証拠・どの問題をどの場面で出すか）
       questions/takken/
         topics.json    # 論点の一覧（論点コード・科目・名前）
         gyoho.json     # 宅建業法の問題（問題文・4択・正解・解説・出典・監修フラグ・対象年度）
-  .claude/skills/      # question-converter / scenario-writer / chapter-validator
+  .claude/skills/      # question-converter / scenario-writer / chapter-validator / image-generation
 ```
 
 設計の3原則：①シナリオはコードに書かず JSON に置く ②タイトル・資格名は定数に集約

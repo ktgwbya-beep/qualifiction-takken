@@ -2,6 +2,7 @@
 // errors：直さないと遊べない／ルール違反。warnings：分量基準外れなど、人が判断するもの。
 import type { QuestionBank } from './questionBank';
 import { bank as defaultBank } from './questionData';
+import { BACKGROUND_IDS, BGM_MOODS, CHARACTER_IDS, EXPRESSIONS } from './staging';
 import type { Chapter, ChapterSummary, Phase, QuestionStep, StepHints } from './types';
 
 export const PHASE_ORDER: Phase[] = ['導入', '聞き取り', '探索・調査', '解決', '結末・確認'];
@@ -358,6 +359,30 @@ export function validateChapter(
     for (const phrase of FORBIDDEN_PHRASES) {
       if (text?.includes(phrase)) errors.push(`${where(id)}: 禁止表現「${phrase}」が含まれています`);
     }
+  }
+
+  // ---- サウンドノベル演出：知らない背景・立ち絵・表情・BGM を使っていないか ----
+  const checkStaging = (o: object, at: string) => {
+    const v = o as Record<string, unknown>;
+    const bad = (key: string, list: readonly string[]) =>
+      key in v && !list.includes(v[key] as string) && errors.push(`${where(at)}: 不明な ${key}「${String(v[key])}」です`);
+    bad('background', BACKGROUND_IDS);
+    bad('character', CHARACTER_IDS);
+    bad('expression', EXPRESSIONS);
+    bad('bgm', BGM_MOODS);
+  };
+  for (const step of chapter.steps) {
+    checkStaging(step, step.id);
+    if (step.type === 'dialogue') {
+      for (const line of step.lines ?? []) {
+        checkStaging(line, step.id);
+        // 会話の行には立ち絵が必須。姿の見えない話者（電話の声など）は offscreen: true
+        if (!line.character && !line.offscreen) {
+          errors.push(`${where(step.id)}: 「${line.speaker}」の行に立ち絵（character）がありません（姿が見えない話者なら offscreen: true）`);
+        }
+      }
+    }
+    if (step.type === 'explore') for (const spot of step.spots ?? []) checkStaging(spot, spot.id);
   }
 
   return { errors, warnings, stats: { dialogueChars, spots, storyQuestions, confirmationQuestions } };

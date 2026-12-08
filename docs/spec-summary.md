@@ -85,3 +85,32 @@
 TypeScript + React + Vite。シナリオ・問題は JSON で分離し他資格へ差し替え可能に。
 保存はまず localStorage。テストは Vitest（+Playwright 後段）。390px幅を第一優先。
 プラットフォーム最終確定（ネイティブ化等）と価格は未決定。
+
+## サウンドノベル演出仕様（2026-12-09 追加）
+
+没入感のため、画面をサウンドノベル形式にする。外部画像・音源は使わず、
+すべてオリジナル生成（SVG描画＋WebAudio合成）でまかなう。
+
+- 舞台：全画面の背景シーンの上にキャラクター立ち絵、画面下部に半透明
+  テキストボックス（名前プレート＋タイプライター表示。クリック/タップで
+  全文表示→次へ）。選択肢・探索スポット・証拠一覧は画面中央オーバーレイ。
+  スマホ390px幅を第一優先、PCでは中央に寄せて崩れないようにする。
+- 背景（`background`）：office（不動産事務所）／office-evening（夕方の事務所）／
+  room（物件の部屋）／town（街並み・商店街）／cityhall（市役所）。
+  `src/components/Background.tsx` がSVG図形＋グラデーションで描く。
+- キャラクター（`character` / `expression`）：hero（主人公）／azusa（三島梓）／
+  yamada（依頼人）／fumi（久保ふみ）／president（大林社長）。
+  表情差分は normal／smile／troubled／surprised。
+  `src/components/Character.tsx` がSVGで描く。話者以外は少し暗くする。
+- サウンド（`bgm`）：WebAudio APIで生成するBGMループを場面で切り替える。
+  bright（事務所・明るい）／quiet（調査・静か）／tense（解決・緊張感）／
+  warm（結末・温かい）。SEはテキスト送り・選択・証拠入手・正解/不正解・クリア。
+  自動再生制限のためタイトル画面の操作後に開始。ミュート/音量トグル常設、
+  設定は localStorage（`SOUND_KEY`）に保存。実装は `src/audio/sound.ts`。
+- データ指定：ステップ／会話行／探索スポットに `background` `bgm` `character`
+  `expression` を書ける。未指定時はフェーズ既定値
+  （導入・聞き取り=office/bright、探索・調査=town/quiet、解決=room/tense、
+  結末・確認=office-evening/warm）を使う。型は `src/game/types.ts` の
+  `BackgroundId` / `CharacterId` / `Expression` / `BgmMood` / `Staging`。
+- 既存の学習機能（5フェーズ、証拠、解決4択、確認問題、クリア判定、保存・再開）は
+  演出の下でそのまま維持する。

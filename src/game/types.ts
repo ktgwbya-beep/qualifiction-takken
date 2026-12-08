@@ -1,5 +1,24 @@
 export type Phase = '導入' | '聞き取り' | '探索・調査' | '解決' | '結末・確認';
 
+// ---- サウンドノベル演出（学習ロジックとは独立した演出層） ----
+/** 背景シーンID（src/components/Background.tsx が描画） */
+export type BackgroundId = 'office' | 'office-evening' | 'room' | 'town' | 'cityhall';
+/** 立ち絵キャラクターID（src/components/Character.tsx が描画） */
+export type CharacterId = 'hero' | 'azusa' | 'yamada' | 'fumi' | 'president' | 'sasaki';
+/** 表情差分 */
+export type Expression = 'normal' | 'smile' | 'troubled' | 'surprised';
+/** BGMムード（src/audio/sound.ts がWebAudioで生成） */
+export type BgmMood = 'bright' | 'quiet' | 'tense' | 'warm';
+
+/** 各ステップ共通の演出指定。未指定時はフェーズから既定値を引く */
+export interface Staging {
+  background?: BackgroundId;
+  bgm?: BgmMood;
+  /** その場面に立つキャラクター（会話以外で使う） */
+  character?: CharacterId;
+  expression?: Expression;
+}
+
 export interface Evidence {
   id: string;
   label: string;
@@ -9,16 +28,21 @@ export interface Evidence {
 export interface DialogueLine {
   speaker: string;
   text: string;
+  // 立ち絵（会話ステップの行では必須。姿の見えない話者＝電話の声などは offscreen: true にする）
+  character?: CharacterId;
+  offscreen?: boolean;
+  expression?: Expression;
+  background?: BackgroundId;
 }
 
-export interface DialogueStep {
+export interface DialogueStep extends Staging {
   type: 'dialogue';
   id: string;
   phase: Phase;
   lines: DialogueLine[];
 }
 
-export interface ChoiceStep {
+export interface ChoiceStep extends Staging {
   type: 'choice';
   id: string;
   phase: Phase;
@@ -27,22 +51,27 @@ export interface ChoiceStep {
   evidence?: Evidence;
 }
 
-export interface ExploreStep {
+export interface ExploreStep extends Staging {
   type: 'explore';
   id: string;
   phase: Phase;
   prompt: string;
-  spots: {
-    id: string;
-    label: string;
-    required: boolean;
-    text: string;
-    evidence?: Evidence;
-  }[];
+  spots: ExploreSpot[];
+}
+
+export interface ExploreSpot {
+  id: string;
+  label: string;
+  required: boolean;
+  text: string;
+  evidence?: Evidence;
+  background?: BackgroundId;
+  character?: CharacterId;
+  expression?: Expression;
 }
 
 // 物語の中で問題を出す場面。問題の中身は問題データ（src/data/questions/）から questionId で引く
-export interface QuestionStep {
+export interface QuestionStep extends Staging {
   type: 'question';
   id: string;
   phase: Phase;
@@ -65,7 +94,7 @@ export interface StepHints {
 }
 
 // 手順組み立て：手続きカードを正しい順に並べる（物語内の出題）
-export interface OrderStep {
+export interface OrderStep extends Staging {
   type: 'order';
   id: string;
   phase: Phase;
@@ -81,7 +110,7 @@ export interface OrderStep {
 }
 
 // 証拠提示：相手の主張に対し、事件ファイルから正しい証拠を選んで突きつける（物語内の出題）
-export interface PresentStep {
+export interface PresentStep extends Staging {
   type: 'present';
   id: string;
   phase: Phase;

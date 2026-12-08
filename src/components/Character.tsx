@@ -1,0 +1,196 @@
+import type { CharacterId, Expression } from '../game/types';
+
+interface Look {
+  skin: string;
+  hair: string;
+  outfit: string;
+  outfitDark: string;
+  inner: string;
+  hairStyle: 'short' | 'long' | 'bun' | 'scarf' | 'bald';
+  glasses?: boolean;
+  mustache?: boolean;
+  apron?: boolean;
+  tie?: string;
+}
+
+/** オリジナルキャラクターの見た目定義（外部素材不使用、SVGで描画） */
+const LOOKS: Record<CharacterId, Look> = {
+  hero: {
+    skin: '#f6cfa8', hair: '#2e2a3a', outfit: '#2c4a7c', outfitDark: '#213a63',
+    inner: '#ffffff', hairStyle: 'short', tie: '#c98a2d',
+  },
+  azusa: {
+    skin: '#f9d7b8', hair: '#6b4632', outfit: '#1f7a6d', outfitDark: '#176357',
+    inner: '#fdf6e3', hairStyle: 'long',
+  },
+  yamada: {
+    skin: '#f2c9a4', hair: '#b8b4ac', outfit: '#7a5a8a', outfitDark: '#624873',
+    inner: '#f3ead8', hairStyle: 'bun', glasses: true,
+  },
+  fumi: {
+    skin: '#f6cfa8', hair: '#8a8a8a', outfit: '#c65b4e', outfitDark: '#a84a3f',
+    inner: '#fdf6e3', hairStyle: 'scarf', apron: true,
+  },
+  // 買主の佐々木 健（若い会社員。明るい茶髪・ジャケットなし・眼鏡）
+  sasaki: {
+    skin: '#f4cca6', hair: '#7a5233', outfit: '#4f7f9c', outfitDark: '#3e6680',
+    inner: '#ffffff', hairStyle: 'short', glasses: true,
+  },
+  president: {
+    skin: '#eec39c', hair: '#9a958c', outfit: '#6a5138', outfitDark: '#55402b',
+    inner: '#ffffff', hairStyle: 'bald', mustache: true, tie: '#7a2e2e',
+  },
+};
+
+function Face({ expression, skin }: { expression: Expression; skin: string }) {
+  const ink = '#33302e';
+  return (
+    <g>
+      {/* 眉 */}
+      {expression === 'troubled' ? (
+        <g stroke={ink} strokeWidth="3.4" strokeLinecap="round">
+          <path d="M62 96 l20 7" />
+          <path d="M138 96 l-20 7" />
+        </g>
+      ) : expression === 'surprised' ? (
+        <g stroke={ink} strokeWidth="3.4" strokeLinecap="round" fill="none">
+          <path d="M60 92 q12 -8 24 -2" />
+          <path d="M140 92 q-12 -8 -24 -2" />
+        </g>
+      ) : (
+        <g stroke={ink} strokeWidth="3.4" strokeLinecap="round" fill="none">
+          <path d="M60 96 q12 -6 24 -1" />
+          <path d="M140 96 q-12 -6 -24 -1" />
+        </g>
+      )}
+      {/* 目 */}
+      {expression === 'smile' ? (
+        <g stroke={ink} strokeWidth="4" strokeLinecap="round" fill="none">
+          <path d="M62 114 q10 -10 20 0" />
+          <path d="M118 114 q10 -10 20 0" />
+        </g>
+      ) : expression === 'surprised' ? (
+        <g>
+          <circle cx="72" cy="112" r="8" fill="#ffffff" stroke={ink} strokeWidth="2.6" />
+          <circle cx="128" cy="112" r="8" fill="#ffffff" stroke={ink} strokeWidth="2.6" />
+          <circle cx="72" cy="113" r="3.4" fill={ink} />
+          <circle cx="128" cy="113" r="3.4" fill={ink} />
+        </g>
+      ) : (
+        <g fill={ink}>
+          <ellipse cx="72" cy="112" rx="4.6" ry="6.4" />
+          <ellipse cx="128" cy="112" rx="4.6" ry="6.4" />
+          <circle cx="73.6" cy="109.6" r="1.6" fill="#ffffff" />
+          <circle cx="129.6" cy="109.6" r="1.6" fill="#ffffff" />
+        </g>
+      )}
+      {/* 鼻 */}
+      <path d="M100 118 q3 8 -2 12" stroke="#d99a6c" strokeWidth="2.6" fill="none" strokeLinecap="round" />
+      {/* 口 */}
+      {expression === 'smile' ? (
+        <path d="M84 140 q16 14 32 0 q-4 16 -16 16 q-12 0 -16 -16" fill="#a84a3f" />
+      ) : expression === 'troubled' ? (
+        <path d="M86 148 q7 -6 14 0 q7 6 14 0" stroke={ink} strokeWidth="3.4" fill="none" strokeLinecap="round" />
+      ) : expression === 'surprised' ? (
+        <ellipse cx="100" cy="146" rx="8" ry="10" fill="#a84a3f" />
+      ) : (
+        <path d="M86 144 q14 8 28 0" stroke={ink} strokeWidth="3.4" fill="none" strokeLinecap="round" />
+      )}
+      {expression === 'smile' && (
+        <g fill="#f2a0a0" opacity="0.55">
+          <ellipse cx="56" cy="134" rx="11" ry="6" />
+          <ellipse cx="144" cy="134" rx="11" ry="6" />
+        </g>
+      )}
+      {/* 肌色の参照（将来の差分用に保持） */}
+      <circle cx="-10" cy="-10" r="1" fill={skin} opacity="0" />
+    </g>
+  );
+}
+
+export default function Character({
+  id,
+  expression = 'normal',
+  dimmed = false,
+}: {
+  id: CharacterId;
+  expression?: Expression;
+  dimmed?: boolean;
+}) {
+  const look = LOOKS[id];
+  return (
+    <svg
+      className={`character${dimmed ? ' dimmed' : ''}`}
+      viewBox="0 0 200 260"
+      role="img"
+      aria-label={id}
+    >
+      {/* 後ろ髪（ロング） */}
+      {look.hairStyle === 'long' && (
+        <path d="M38 78 q-8 110 14 150 l96 0 q22 -40 14 -150 q-6 -52 -62 -52 q-56 0 -62 52" fill={look.hair} />
+      )}
+      {/* 体・服 */}
+      <path d="M100 168 q-64 6 -78 92 l156 0 q-14 -86 -78 -92" fill={look.outfit} />
+      <path d="M100 168 l-26 92 l52 0 z" fill={look.inner} />
+      <path d="M74 172 l26 34 l-14 54 l-30 -70 q6 -14 18 -18" fill={look.outfitDark} />
+      <path d="M126 172 l-26 34 l14 54 l30 -70 q-6 -14 -18 -18" fill={look.outfitDark} />
+      {look.tie && (
+        <g>
+          <path d="M100 196 l-8 12 l8 44 l8 -44 z" fill={look.tie} />
+          <rect x="93" y="186" width="14" height="12" rx="3" fill={look.tie} />
+        </g>
+      )}
+      {look.apron && (
+        <g>
+          <path d="M64 206 h72 l8 54 h-88 z" fill="#3e7d6e" />
+          <rect x="82" y="228" width="36" height="24" rx="4" fill="#35695d" />
+        </g>
+      )}
+      {/* 首と顔 */}
+      <rect x="88" y="148" width="24" height="30" rx="8" fill={look.skin} />
+      <ellipse cx="100" cy="104" rx="52" ry="58" fill={look.skin} />
+      <ellipse cx="48" cy="110" rx="9" ry="13" fill={look.skin} />
+      <ellipse cx="152" cy="110" rx="9" ry="13" fill={look.skin} />
+
+      {/* 髪型 */}
+      {look.hairStyle === 'short' && (
+        <path d="M46 100 q-4 -58 54 -58 q58 0 54 58 q-2 -30 -20 -40 q-34 12 -66 2 q-18 8 -22 38" fill={look.hair} />
+      )}
+      {look.hairStyle === 'long' && (
+        <path d="M44 106 q-6 -64 56 -64 q62 0 56 64 q-4 -34 -24 -44 q-32 14 -64 2 q-20 8 -24 42" fill={look.hair} />
+      )}
+      {look.hairStyle === 'bun' && (
+        <g fill={look.hair}>
+          <circle cx="100" cy="34" r="20" />
+          <path d="M46 98 q-2 -54 54 -54 q56 0 54 54 q-6 -28 -22 -36 q-32 10 -64 0 q-16 8 -22 36" />
+        </g>
+      )}
+      {look.hairStyle === 'scarf' && (
+        <g>
+          <path d="M44 102 q-4 -60 56 -60 q60 0 56 60 l-14 6 q2 -40 -42 -40 q-44 0 -42 40 z" fill="#3e7d6e" />
+          <circle cx="148" cy="66" r="12" fill="#35695d" />
+          <path d="M46 104 q54 -22 108 0 l0 10 q-54 -20 -108 0 z" fill={look.hair} opacity="0.65" />
+        </g>
+      )}
+      {look.hairStyle === 'bald' && (
+        <g fill={look.hair}>
+          <path d="M46 116 q-4 -44 16 -62 q-6 34 2 62 z" />
+          <path d="M154 116 q4 -44 -16 -62 q6 34 -2 62 z" />
+        </g>
+      )}
+
+      <Face expression={expression} skin={look.skin} />
+
+      {look.glasses && (
+        <g fill="none" stroke="#5a4a3a" strokeWidth="3.4">
+          <circle cx="72" cy="112" r="19" />
+          <circle cx="128" cy="112" r="19" />
+          <line x1="91" y1="110" x2="109" y2="110" />
+        </g>
+      )}
+      {look.mustache && (
+        <path d="M76 138 q24 -10 48 0 q-6 12 -24 10 q-18 2 -24 -10" fill={look.hair} />
+      )}
+    </svg>
+  );
+}

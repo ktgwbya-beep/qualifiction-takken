@@ -171,6 +171,21 @@ describe('validateChapter（検証ロジック）', () => {
     expect(validateChapter(c, map).errors.join('\n')).toContain('合格保証');
   });
 
+  it('演出：知らない背景・立ち絵はエラー、会話の行に立ち絵がなければエラー（offscreen は例外）', () => {
+    const c = base();
+    const d = c.steps.find((s) => s.type === 'dialogue');
+    if (d?.type !== 'dialogue') throw new Error('会話がない');
+    (d as unknown as { background: string }).background = 'castle';
+    (d.lines[0] as unknown as { character: string }).character = 'dragon';
+    delete d.lines[1].character;
+    d.lines[2] = { ...d.lines[2], character: undefined, offscreen: true };
+    const errors = validateChapter(c, map).errors.join('\n');
+    expect(errors).toContain('不明な background「castle」');
+    expect(errors).toContain('不明な character「dragon」');
+    expect(errors).toContain(`「${d.lines[1].speaker}」の行に立ち絵`);
+    expect(errors).not.toContain(`「${d.lines[2].speaker}」の行に立ち絵`);
+  });
+
   it('章マップにない章IDはエラー', () => {
     const c = base();
     c.id = 'ch99';
