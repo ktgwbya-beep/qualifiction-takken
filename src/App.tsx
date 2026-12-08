@@ -2,42 +2,33 @@ import { useEffect, useMemo, useState } from 'react';
 import { APP_SHORT_TITLE, APP_TITLE, CATCH_COPY, SAVE_KEY } from './config';
 import chapter01Json from './data/chapter01.json';
 import chaptersJson from './data/chapters.json';
+import {
+  addEvidence as addEvidenceTo,
+  advance,
+  canLeaveExplore,
+  collectEvidence,
+  createEmptySave,
+  isMastered,
+  normalizeSave,
+  recordAnswer,
+} from './game/engine';
 import type { Chapter, ChapterSummary, Evidence, SaveData } from './game/types';
 
 const chapter = chapter01Json as unknown as Chapter;
 const chapters = chaptersJson as ChapterSummary[];
 const PHASES = ['導入', '聞き取り', '探索・調査', '解決', '結末・確認'] as const;
 
-const emptySave: SaveData = {
-  chapterId: chapter.id,
-  stepIndex: 0,
-  evidenceIds: [],
-  correctCount: 0,
-  answeredCount: 0,
-  confirmationCorrect: 0,
-  confirmationTotal: 0,
-  cleared: false,
-};
+const emptySave: SaveData = createEmptySave(chapter.id);
+const chapterEvidence = collectEvidence(chapter);
 
 function loadSave(): SaveData {
   try {
     const raw = localStorage.getItem(SAVE_KEY);
     if (!raw) return emptySave;
-    return { ...emptySave, ...(JSON.parse(raw) as SaveData) };
+    return normalizeSave(JSON.parse(raw), chapter.id);
   } catch {
     return emptySave;
   }
-}
-
-function allEvidence(): Evidence[] {
-  const list: Evidence[] = [];
-  for (const step of chapter.steps) {
-    if (step.type === 'choice' && step.evidence) list.push(step.evidence);
-    if (step.type === 'explore') {
-      for (const spot of step.spots) if (spot.evidence) list.push(spot.evidence);
-    }
-  }
-  return list;
 }
 
 export default function App() {
@@ -54,15 +45,13 @@ export default function App() {
 
   const step = chapter.steps[save.stepIndex];
   const evidence = useMemo(
-    () => allEvidence().filter((e) => save.evidenceIds.includes(e.id)),
+    () => chapterEvidence.filter((e) => save.evidenceIds.includes(e.id)),
     [save.evidenceIds],
   );
 
   const addEvidence = (e?: Evidence) => {
     if (!e) return;
-    setSave((s) =>
-      s.evidenceIds.includes(e.id) ? s : { ...s, evidenceIds: [...s.evidenceIds, e.id] },
-    );
+    setSave((s) => addEvidenceTo(s, e.id));
   };
 
   const next = () => {
@@ -70,10 +59,7 @@ export default function App() {
     setPicked(null);
     setVisitedSpots([]);
     setSpotText(null);
-    setSave((s) => {
-      const stepIndex = Math.min(s.stepIndex + 1, chapter.steps.length);
-      return { ...s, stepIndex, cleared: s.cleared || stepIndex >= chapter.steps.length };
-    });
+    setSave((s) => advance(s, chapter.steps.length));
   };
 
   const restart = () => {
@@ -131,7 +117,7 @@ export default function App() {
 
   // チャプタークリア
   if (!step) {
-    const mastered = save.confirmationCorrect >= 2;
+    const mastered = isMastered(save);
     return (
       <main className="app">
         <div className="blank-mark solved" aria-hidden="true">✓</div>
@@ -233,7 +219,7 @@ export default function App() {
             </button>
           ))}
           {spotText && <p className="feedback">{spotText}</p>}
-          {step.spots.some((s) => s.required && !visitedSpots.includes(s.id)) ? (
+          {!canLeaveExplore(step, visitedSpots) ? (
             <p className="note">三島先輩：まだ確認していないことがあるわ。</p>
           ) : (
             <button className="primary" onClick={next}>解決パートへ</button>
@@ -256,14 +242,7 @@ export default function App() {
                   (correct ? '正解。その⬜︎、埋まった。' : '三島先輩：どこで引っかかったか、解説で確認して。') +
                     '\n' + step.explanation,
                 );
-                setSave((s) => ({
-                  ...s,
-                  answeredCount: s.answeredCount + 1,
-                  correctCount: s.correctCount + (correct ? 1 : 0),
-                  confirmationTotal: s.confirmationTotal + (step.confirmation ? 1 : 0),
-                  confirmationCorrect:
-                    s.confirmationCorrect + (step.confirmation && correct ? 1 : 0),
-                }));
+                setSave((s) => recordAnswer(s, correct, step.confirmation === true));
               }}
             >
               {opt}
