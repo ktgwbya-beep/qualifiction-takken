@@ -15,9 +15,12 @@
 npm install
 npm run dev      # 開発サーバ（表示されたURLを開く。スマホ390px幅を第一優先）
 npm test         # データ検証テスト（Vitest）
+npm run e2e      # 画面テスト（Playwright・390px幅。撮影結果は e2e-results/screens/）
 npm run build    # 型確認 + 本番ビルド
 npm run preview  # ビルド結果の確認
 ```
+
+初めて画面テストを動かすPCでは、先に `npx playwright install chromium` でブラウザを入れてください。
 
 ## 構成
 
