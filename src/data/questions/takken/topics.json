@@ -58,5 +58,15 @@
     "code": "dairi",
     "subject": "kenri",
     "name": "代理（無権代理など）"
+  },
+  {
+    "code": "menkyo",
+    "subject": "gyoho",
+    "name": "免許"
+  },
+  {
+    "code": "jimusho",
+    "subject": "gyoho",
+    "name": "事務所・案内所の規制、宅建士の設置"
   }
 ]
