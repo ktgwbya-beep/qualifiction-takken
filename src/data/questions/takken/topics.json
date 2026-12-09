@@ -78,5 +78,15 @@
     "code": "tanpo",
     "subject": "gyoho",
     "name": "担保責任の特約の制限（8種制限）"
+  },
+  {
+    "code": "nochi",
+    "subject": "seigen",
+    "name": "農地法"
+  },
+  {
+    "code": "kokudo",
+    "subject": "seigen",
+    "name": "国土利用計画法"
   }
 ]
