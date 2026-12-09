@@ -178,7 +178,7 @@ button.small-button {
   box-shadow: 0 10px 34px rgba(0,0,0,0.4);
 }
 .overlay .primary { width: 100%; }
-.evidence-panel ul { padding-left: 18px; margin: 0 0 12px; }
+.evidence-panel ul { list-style: none; padding-left: 0; margin: 0 0 12px; }
 .evidence-panel li { margin-bottom: 10px; line-height: 1.6; }
 
 /* ===== タイトル／章選択／クリアのパネル ===== */
@@ -233,7 +233,7 @@ button.small-button {
 }
 .clear-panel { top: 64px; overflow-y: auto; }
 .feedback { white-space: pre-wrap; background: #eef6f3; border-radius: 10px; padding: 12px; }
-.evidence ul { padding-left: 18px; margin: 0 0 12px; }
+.evidence ul { list-style: none; padding-left: 0; margin: 0 0 12px; }
 .evidence li { margin-bottom: 10px; line-height: 1.6; }
 button.small-button.hinted { border-color: var(--amber); background: rgba(201, 138, 45, 0.75); font-weight: 700; }
 @media (prefers-reduced-motion: reduce) {
@@ -318,3 +318,40 @@ button.evidence-choice small { opacity: 0.8; }
 .weak-list li > span { flex: 1; }
 button.drill { width: 100%; margin-top: 6px; }
 .weak-list button.drill { width: auto; margin-top: 0; }
+
+/* 証拠提示：題名だけ並べ、押すと説明が開く */
+.evidence-list { display: flex; flex-direction: column; gap: 6px; }
+.evidence-item .evidence-choice { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 8px; min-height: 44px; padding-top: 8px; padding-bottom: 8px; margin: 0; }
+.evidence-item .evidence-title { font-weight: 700; flex: 1; min-width: 0; }
+.evidence-item .evidence-toggle { font-size: 0.75rem; opacity: 0.7; }
+.evidence-item .evidence-summary { flex-basis: 100%; }
+.evidence-item.open .evidence-choice { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.evidence-detail { border: 2px solid currentColor; border-top: none; border-radius: 0 0 12px 12px; padding: 8px 12px 12px; }
+.evidence-detail p { margin: 0 0 8px; font-size: 0.88rem; line-height: 1.6; }
+.evidence-detail .present-button { width: 100%; margin: 0; }
+
+/* 書類カード：調査で見つけた証拠を小さな書類の形で見せる */
+.doc-overlay {
+  position: absolute; left: 22px; right: 22px; top: calc(var(--header-h, 168px) + 6px); z-index: 7;
+  pointer-events: none; animation: doc-in 0.35s ease-out;
+}
+@keyframes doc-in { from { opacity: 0; transform: translateY(-8px) rotate(-1deg); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .doc-overlay { animation: none; } }
+.doc-card {
+  position: relative; margin: 8px 0 0; padding: 10px 12px 12px;
+  background: #fffdf6; color: #2a2a2a; border: 1px solid #d8ccb0; border-radius: 4px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.25); font-size: 0.82rem; line-height: 1.5;
+  background-image: repeating-linear-gradient(transparent 0 23px, rgba(0,0,0,0.04) 23px 24px);
+}
+.doc-title { font-weight: 700; border-bottom: 2px solid #2a2a2a; padding-bottom: 4px; margin-bottom: 6px; padding-right: 72px; }
+.doc-rows { margin: 0; }
+.doc-row { display: grid; grid-template-columns: minmax(7em, max-content) 1fr; gap: 6px; padding: 3px 0; border-bottom: 1px dotted #c9bda3; }
+.doc-row dt { font-weight: 700; white-space: nowrap; }
+.doc-row dd { margin: 0; }
+.doc-summary { margin: 0; }
+.doc-note { margin: 6px 0 0; font-size: 0.76rem; color: #5a5040; }
+.doc-stamp {
+  position: absolute; top: 6px; right: 8px; padding: 2px 6px; font-size: 0.66rem; font-weight: 700;
+  color: #b3261e; border: 2px solid #b3261e; border-radius: 4px; transform: rotate(-8deg); background: rgba(255,255,255,0.6);
+}
+.evidence li .doc-card { box-shadow: none; }

@@ -63,7 +63,7 @@ export async function playStep(page: Page, step: Step, answerOverride?: number, 
       break;
     case 'present': {
       const label = evidenceLabel(step.answerEvidenceId, ch);
-      await page.locator('button.evidence-choice', { hasText: label }).click();
+      await presentEvidence(page, label);
       await button(page, '次へ').click();
       break;
     }
@@ -76,6 +76,12 @@ export async function playStep(page: Page, step: Step, answerOverride?: number, 
       await button(page, '次へ').click();
       break;
   }
+}
+
+// 証拠提示：題名を押して説明を開き、「この証拠を突きつける」を押す
+export async function presentEvidence(page: Page, label: string) {
+  await page.locator('button.evidence-choice', { hasText: label }).click();
+  await page.getByRole('button', { name: 'この証拠を突きつける' }).click();
 }
 
 // テキストボックス（名前は台詞の全文）が出ていることを確かめてタップする

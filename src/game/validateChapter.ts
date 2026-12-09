@@ -96,7 +96,11 @@ export function validateChapter(
     if (step.type === 'explore') {
       for (const spot of step.spots) {
         evidenceTexts.push(spot.label);
-        if (spot.evidence) evidenceTexts.push(spot.evidence.label, spot.evidence.summary);
+        if (spot.evidence) {
+          evidenceTexts.push(spot.evidence.label, spot.evidence.summary);
+          const doc = spot.evidence.document;
+          if (doc) evidenceTexts.push(doc.title, ...doc.rows.flatMap((r) => [r.label, r.value]), doc.note ?? '');
+        }
       }
     }
   }

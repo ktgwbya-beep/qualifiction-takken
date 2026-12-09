@@ -25,6 +25,15 @@ export interface Evidence {
   id: string;
   label: string;
   summary: string;
+  // 調査で見つけた書類の中身（任意）。あると、調査の場面と事件ファイルで書類カードとして見せる
+  document?: EvidenceDocument;
+}
+
+// 書類カードの中身。物語の中の書類（架空）なので、実在の人・会社の名前は書かない
+export interface EvidenceDocument {
+  title: string;
+  rows: { label: string; value: string }[];
+  note?: string;
 }
 
 export interface DialogueLine {

@@ -10,6 +10,7 @@ import {
   openEvidence,
   placeCards,
   playStep,
+  presentEvidence,
   questionOf,
   visitSpot,
 } from './helpers';
@@ -373,7 +374,7 @@ test('証拠提示：相手の主張と集めた証拠が出て、正しい証�
   await button(page, '閉じる').click();
   await expect(page.locator('button.evidence-choice')).toHaveCount(collected);
 
-  await page.locator('button.evidence-choice', { hasText: evidenceLabel(step.answerEvidenceId) }).click();
+  await presentEvidence(page, evidenceLabel(step.answerEvidenceId));
   await expect(page.locator('button.evidence-choice.correct')).toContainText('✓ これで反論できた');
   await expect(page.locator('.feedback')).toContainText(step.explanation);
 });
@@ -381,13 +382,13 @@ test('証拠提示：相手の主張と集めた証拠が出て、正しい証�
 test('証拠提示：専用の反応がある証拠と、共通の反応になる証拠で返しが変わる', async ({ page }) => {
   const step = await goToPresent(page);
   const special = Object.keys(step.wrongFeedback).find((k) => k !== 'default')!;
-  await page.locator('button.evidence-choice', { hasText: evidenceLabel(special) }).click();
+  await presentEvidence(page, evidenceLabel(special));
   await expect(page.getByText(step.wrongFeedback[special][0].text)).toBeVisible();
   await expect(page.getByText('不正解')).toHaveCount(0);
 
   await button(page, 'もう一度考える').click();
   const ids = ['ev-repair', 'ev-documents', 'ev-checklist'];
-  await page.locator('button.evidence-choice', { hasText: evidenceLabel(ids[0]) }).click();
+  await presentEvidence(page, evidenceLabel(ids[0]));
   await expect(page.getByText(step.wrongFeedback.default[0].text)).toBeVisible();
 });
 

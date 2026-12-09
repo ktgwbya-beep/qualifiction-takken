@@ -27,6 +27,7 @@ import {
   takeHint,
   visitSpot,
 } from './game/engine';
+import { DocumentCard } from './components/DocumentCard';
 import { OrderView } from './components/OrderView';
 import { PresentView } from './components/PresentView';
 import { QuestionView } from './components/QuestionView';
@@ -634,6 +635,12 @@ export default function App() {
         </section>
       )}
 
+      {step.type === 'explore' && spot?.evidence && (
+        <div className="doc-overlay">
+          <DocumentCard key={spot.id} evidence={spot.evidence} stamp />
+        </div>
+      )}
+
       {step.type === 'explore' && spot && (
         <TextBox
           key={spot.id}
@@ -739,6 +746,7 @@ export default function App() {
                   <strong>▣ {e.label}</strong>
                   {e.id === hintedEvidenceId ? <span className="mark">← ヒント2の証拠</span> : <br />}
                   {e.summary}
+                  {e.document && <DocumentCard evidence={e} />}
                 </li>
               ))}
             </ul>

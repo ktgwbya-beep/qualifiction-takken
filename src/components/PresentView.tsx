@@ -1,4 +1,5 @@
 // 証拠提示の画面。相手の主張に対し、集めた証拠から1つ選んで突きつける。
+// 証拠は題名だけ並べ、押すと説明と「突きつける」ボタンが開く（一度に開くのは1つ）。
 // 誤答 → 反応（「不正解」とは出さない）→ 先輩のひとこと → 並べ替えて再挑戦。正解後に解説。
 import { useState } from 'react';
 import { MAX_HINT_LEVEL, choiceOrder, keepTwoIds, presentStatus } from '../game/engine';
@@ -17,6 +18,7 @@ interface Props {
 
 export function PresentView({ step, evidence, attempts, hintLevel, onPresent, onHint, onNext }: Props) {
   const [retrying, setRetrying] = useState(false);
+  const [openId, setOpenId] = useState<string | null>(null);
   const status = presentStatus(attempts, step.answerEvidenceId);
   const last = attempts[attempts.length - 1];
   const labelOf = (id: string) => evidence.find((e) => e.id === id)?.label ?? id;
@@ -83,26 +85,47 @@ export function PresentView({ step, evidence, attempts, hintLevel, onPresent, on
           )}
         </div>
       )}
-      {shown.map((id) => {
-        const e = evidence.find((x) => x.id === id)!;
-        const isCorrect = answered && id === step.answerEvidenceId;
-        return (
-          <button
-            key={id}
-            className={`option evidence-choice${isCorrect ? ' correct' : ''}`}
-            disabled={answered}
-            onClick={() => {
-              setRetrying(false);
-              onPresent(id);
-            }}
-          >
-            <strong>▣ {e.label}</strong>
-            <br />
-            <small>{e.summary}</small>
-            {isCorrect && <span className="mark">✓ これで反論できた</span>}
-          </button>
-        );
-      })}
+      <div className="evidence-list">
+        {shown.map((id) => {
+          const e = evidence.find((x) => x.id === id)!;
+          const isCorrect = answered && id === step.answerEvidenceId;
+          const open = !answered && openId === id;
+          return (
+            <div key={id} className={`evidence-item${open ? ' open' : ''}`}>
+              <button
+                className={`option evidence-choice${isCorrect ? ' correct' : ''}`}
+                aria-expanded={answered ? undefined : open}
+                disabled={answered}
+                onClick={() => setOpenId(open ? null : id)}
+              >
+                <span className="evidence-title">▣ {e.label}</span>
+                {!answered && <span className="evidence-toggle" aria-hidden="true">{open ? '▲' : '▼'}</span>}
+                {isCorrect && (
+                  <>
+                    <small className="evidence-summary">{e.summary}</small>
+                    <span className="mark">✓ これで反論できた</span>
+                  </>
+                )}
+              </button>
+              {open && (
+                <div className="evidence-detail">
+                  <p>{e.summary}</p>
+                  <button
+                    className="primary present-button"
+                    onClick={() => {
+                      setRetrying(false);
+                      setOpenId(null);
+                      onPresent(id);
+                    }}
+                  >
+                    この証拠を突きつける
+                  </button>
+                </div>
+              )}
+            </div>
+          );
+        })}
+      </div>
       {answered && (
         <>
           <p className="feedback">{'正解。その⬜︎、埋まった。\n' + step.explanation}</p>
