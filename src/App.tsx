@@ -28,6 +28,8 @@ import Character, { preloadStageImages } from './components/Character';
 import TextBox from './components/TextBox';
 import { sound, type SeName, type SoundSettings } from './audio/sound';
 import { resolveQuestion } from './game/questionBank';
+import { recordResult, type ReviewResult, type ReviewState } from './learning/review';
+import { loadReviewState, saveReviewState } from './learning/storage';
 import { bank } from './game/questionData';
 import {
   BACKGROUND_IDS,
@@ -123,6 +125,16 @@ export default function App() {
   const [showEvidence, setShowEvidence] = useState(false);
   const [soundSettings, setSoundSettings] = useState<SoundSettings>(sound.settings);
   const clearSePlayed = useRef(false);
+  // 復習の記録（章の進行とは別に保存する）
+  const [review, setReview] = useState<ReviewState>(loadReviewState);
+  useEffect(() => saveReviewState(review), [review]);
+  const recordReview = (questionId: string, r: ReviewResult) =>
+    setReview((st) => recordResult(st, questionId, r, Date.now()));
+  // 問題を出した時刻（答えるまでの時間を記録するため）
+  const shownAt = useRef(Date.now());
+  useEffect(() => {
+    shownAt.current = Date.now();
+  }, [save.stepIndex, screen]);
   // 見出しの高さ（画面幅でフェーズの折り返しが変わるので、実際の高さを測る）
   const headerRef = useRef<HTMLElement>(null);
   const [headerHeight, setHeaderHeight] = useState<number>();
@@ -547,6 +559,15 @@ export default function App() {
             }}
             onAttempt={(i) => {
               se(i === question.answerIndex ? 'correct' : 'wrong');
+              // 最初の答えだけを復習の記録に渡す（物語側は結果を渡すだけ。判定は src/learning/）
+              if (questionAttempts.length === 0) {
+                recordReview(question.questionId, {
+                  correct: i === question.answerIndex,
+                  hinted: (save.hintsUsed[step.id] ?? 0) > 0,
+                  ms: Date.now() - shownAt.current,
+                  source: step.confirmation ? 'confirmation' : 'story',
+                });
+              }
               setSave((s) => recordAttempt(s, step.id, i, question.answerIndex, step.confirmation === true));
             }}
             onNext={next}
