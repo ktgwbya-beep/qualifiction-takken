@@ -1,0 +1,1239 @@
+{
+  "id": "ch06",
+  "number": 6,
+  "title": "未成年の相続人",
+  "subject": "権利関係",
+  "topic": "意思表示、制限行為能力者、代理",
+  "sourceMemo": "論点は成年（民法4条）、未成年者の法律行為（5条）、制限行為能力者の詐術（21条）、詐欺・強迫（96条）、無権代理と相手方の催告権・取消権（113条〜115条）、取消権者と取消しの効果（120条・121条）、利益相反行為と特別代理人（826条）、代襲相続（887条）。2026-12 に e-Gov の現行条文と照合済み・監修確認待ち。遺産分割協議のやり直しの手続きの細部は監修確認待ち。過去問本文は転載していない。",
+  "reviewed": false,
+  "draftNotice": "監修前ドラフト：宅建の一般的な基礎知識の範囲で書いた試作シナリオです。条文・数値・期限の最終確定は監修者確認を経てください。",
+  "terms": [
+    {
+      "id": "term-ch06-1",
+      "word": "制限行為能力者",
+      "meaning": "判断する力が十分でないなどの理由で、ひとりでできる法律行為が制限されている人。未成年者、成年被後見人、被保佐人、被補助人。"
+    },
+    {
+      "id": "term-ch06-2",
+      "word": "未成年者",
+      "meaning": "18歳未満の人。法律行為には、原則として法定代理人の同意が必要。"
+    },
+    {
+      "id": "term-ch06-3",
+      "word": "法定代理人",
+      "meaning": "法律の定めで本人の代わりをする人。未成年者なら、ふつうは親権者（父母）。"
+    },
+    {
+      "id": "term-ch06-4",
+      "word": "取消し",
+      "meaning": "いったん有効に成立した行為を、初めから無効だったものとすること。取り消された行為は、初めから無効だったとみなされる。"
+    },
+    {
+      "id": "term-ch06-5",
+      "word": "詐欺",
+      "meaning": "うそでだまして判断させること。詐欺による意思表示は取り消すことができる。"
+    },
+    {
+      "id": "term-ch06-6",
+      "word": "強迫",
+      "meaning": "おどして無理に意思表示をさせること。強迫による意思表示は取り消すことができる。"
+    },
+    {
+      "id": "term-ch06-7",
+      "word": "無権代理",
+      "meaning": "代理権のない人が、他人の代理人として行為をすること。本人が追認しなければ、本人に効き目は生じない。"
+    },
+    {
+      "id": "term-ch06-8",
+      "word": "追認",
+      "meaning": "あとから「それでよい」と認めること。無権代理の行為を本人が追認すると、本人に効き目が生じる。"
+    },
+    {
+      "id": "term-ch06-9",
+      "word": "代襲相続",
+      "meaning": "相続人になるはずの子が先に亡くなっているときなどに、その子（孫）が代わりに相続人になること。"
+    },
+    {
+      "id": "term-ch06-10",
+      "word": "遺産分割協議",
+      "meaning": "相続人どうしで、遺産をどう分けるかを話し合って決めること。"
+    },
+    {
+      "id": "term-ch06-11",
+      "word": "特別代理人",
+      "meaning": "親と子の利益がぶつかる行為について、子のために家庭裁判所が選ぶ代理人。"
+    }
+  ],
+  "steps": [
+    {
+      "type": "dialogue",
+      "id": "intro-1",
+      "phase": "導入",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "夕方の事務所。ソファに座った男の子は、学生かばんを膝の上でぎゅっと抱えていた。"
+        },
+        {
+          "speaker": "森 陽斗",
+          "character": "haruto",
+          "expression": "troubled",
+          "text": "森 陽斗です。ひかり高校の二年です。……急に来て、すみません。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "いいのよ。お茶をどうぞ。おじいさんの家のことで、困っているんですって？"
+        },
+        {
+          "speaker": "森 陽斗",
+          "character": "haruto",
+          "expression": "troubled",
+          "text": "はい。先月、じいちゃんが亡くなりました。じいちゃんの家は、商店街の裏にある古い家です。"
+        },
+        {
+          "speaker": "森 陽斗",
+          "character": "haruto",
+          "expression": "troubled",
+          "text": "おじさんが、「この書類にはんこを押せ。あの家は借金だらけだから、おまえがもらうと損をする」って。それで……押してしまったんです。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "surprised",
+          "text": "押してしまった？ 高校生がひとりでか。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "intro-2",
+      "phase": "導入",
+      "lines": [
+        {
+          "speaker": "森 陽斗",
+          "character": "haruto",
+          "expression": "troubled",
+          "text": "おじさんに「お母さんには言わなくていい。大人の話だから、男同士で片づけよう」って言われて。"
+        },
+        {
+          "speaker": "森 陽斗",
+          "character": "haruto",
+          "expression": "troubled",
+          "text": "でも、帰ってから調べたら、じいちゃんの家に借金があるなんて、だれも聞いたことがないって、近所の人が……。"
+        },
+        {
+          "speaker": "森 陽斗",
+          "character": "haruto",
+          "expression": "troubled",
+          "text": "じいちゃんは、ぼくに「この家は、いつか陽斗にやる」って、いつも言ってたんです。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "陽斗くんのお父さんは……？"
+        },
+        {
+          "speaker": "森 陽斗",
+          "character": "haruto",
+          "expression": "normal",
+          "text": "父は、ぼくが小学生のときに亡くなりました。今は母とふたり暮らしです。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "troubled",
+          "text": "うーむ。一度押したはんこは、もう取り消せんもんだが……。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "intro-3",
+      "phase": "導入",
+      "lines": [
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "社長、そうとは限りません。陽斗くんは、まだ十七歳。未成年者を守る決まりがあります。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "それに、うその説明をされて押したのなら、それも問題になるわ。"
+        },
+        {
+          "speaker": "森 陽斗",
+          "character": "haruto",
+          "expression": "surprised",
+          "text": "取り消せるかもしれない、ってことですか？"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "事実を確かめてからね。新人くん、聞き取りをお願い。年齢、押したときの様子、おじさんに言われたこと。一つずつよ。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "smile",
+          "text": "はい。陽斗くん、ゆっくりでいいから、話してくれるかな。"
+        },
+        {
+          "speaker": "森 陽斗",
+          "character": "haruto",
+          "expression": "normal",
+          "text": "……はい。よろしくお願いします。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "hearing-intro",
+      "phase": "聞き取り",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "聞き取りのポイントは三つ。陽斗くんの年齢。はんこを押したときに、だれがいたか。そして、おじさんが何と言ったか。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "年齢、その場にいた人、言われたこと……。メモします。"
+        },
+        {
+          "speaker": "森 陽斗",
+          "character": "haruto",
+          "expression": "normal",
+          "text": "覚えていることは、全部話します。"
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "id": "hearing-1",
+      "phase": "聞き取り",
+      "character": "haruto",
+      "prompt": "陽斗くんへの聞き取り。最初に確かめることは？",
+      "options": [
+        {
+          "correct": true,
+          "text": "はんこを押した日、何歳だったか",
+          "feedback": "森 陽斗：十七歳です。誕生日は来年の五月なので、まだ十八歳になっていません。――成年は十八歳。陽斗くんは未成年者だ。"
+        },
+        {
+          "correct": false,
+          "text": "部活は何をしているか",
+          "feedback": "三島先輩：陽斗くんのことは知りたいけれど、今は書類の効き目に関わる事実よ。"
+        },
+        {
+          "correct": false,
+          "text": "おじいさんの家の間取り",
+          "feedback": "三島先輩：家の中のことは、あとで見に行きましょう。まずは陽斗くんの年齢から。"
+        }
+      ],
+      "evidence": {
+        "id": "ev-age-memo",
+        "label": "聞き取りメモ：年齢",
+        "summary": "押印した日、陽斗くんは17歳。18歳の誕生日は来年5月（陽斗くんの話）。"
+      }
+    },
+    {
+      "type": "choice",
+      "id": "hearing-2",
+      "phase": "聞き取り",
+      "character": "haruto",
+      "prompt": "次は、はんこを押したときの様子を聞こう。何を確かめる？",
+      "options": [
+        {
+          "correct": true,
+          "text": "お母さんは、その場にいたか。あとで同意したか",
+          "feedback": "森 陽斗：いませんでした。おじさんの家で、ぼくとおじさんだけ。母には、まだ話していません。怒られると思って……。――法定代理人であるお母さんの同意がない。大事な事実だ。"
+        },
+        {
+          "correct": false,
+          "text": "書類に押したはんこは、どんな形か",
+          "feedback": "三島先輩：はんこの形より、だれの同意があったかのほうが大事ね。"
+        },
+        {
+          "correct": false,
+          "text": "おじさんの家で、何を食べたか",
+          "feedback": "三島先輩：それは関係なさそうね。その場にいた人のことを聞きましょう。"
+        }
+      ],
+      "evidence": {
+        "id": "ev-alone-memo",
+        "label": "聞き取りメモ：押印のときの様子",
+        "summary": "おじさんの家で、陽斗くんひとりで押印。お母さんはその場におらず、同意もしていない（陽斗くんの話）。"
+      }
+    },
+    {
+      "type": "choice",
+      "id": "hearing-3",
+      "phase": "聞き取り",
+      "character": "haruto",
+      "prompt": "最後に、おじさんに言われたことを聞こう。何を確かめる？",
+      "options": [
+        {
+          "correct": true,
+          "text": "おじさんは、家について具体的に何と説明したか",
+          "feedback": "森 陽斗：「あの家には銀行の借金が残っていて、担保に入っている。おまえがもらえば、借金も背負うことになる」って。だから、ぼくはもらわないほうがいいんだと思って……。――借金と担保。本当なら、記録に残っているはずだ。"
+        },
+        {
+          "correct": false,
+          "text": "おじさんは、どんな車に乗っているか",
+          "feedback": "三島先輩：車は関係ないわね。何と言われて押したのか、が大事よ。"
+        },
+        {
+          "correct": false,
+          "text": "おじさんとは、仲がよかったか",
+          "feedback": "三島先輩：気持ちの話はあとで。説明の中身を聞きましょう。"
+        }
+      ],
+      "evidence": {
+        "id": "ev-debt-memo",
+        "label": "聞き取りメモ：おじさんの説明",
+        "summary": "「家には銀行の借金が残り、担保に入っている」と説明されて押印した（陽斗くんの話）。"
+      }
+    },
+    {
+      "type": "dialogue",
+      "id": "hearing-wrap",
+      "phase": "聞き取り",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "十七歳で、お母さんの同意なしに、借金があると言われて押した……。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "いい聞き取りよ。でも、これも陽斗くんの記憶。書類と記録で確かめましょう。それと、お母さんにもお話を聞かないとね。"
+        },
+        {
+          "speaker": "森 陽斗",
+          "character": "haruto",
+          "expression": "troubled",
+          "text": "母に、話さないといけないですよね……。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "陽斗くんを守るためにも、お母さんの力が必要なの。わたしも一緒に話すわ。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "normal",
+          "text": "書類の写しは持っとるか？ 法務局で、家の登記簿も取ってこよう。"
+        },
+        {
+          "speaker": "森 陽斗",
+          "character": "haruto",
+          "expression": "normal",
+          "text": "写真なら、スマホに撮ってあります。おじさんに見せられたとき、なんだか怖くて、こっそり撮ったんです。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "smile",
+          "text": "それは大事な記録になるよ。よく撮っておいてくれたね。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "記録が一枚あるだけで、言った言わないの争いを減らせるの。陽斗くん、えらかったわね。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "explore-intro",
+      "phase": "探索・調査",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "確かめることは三つ。だれが相続人なのか。書類にだれが署名しているか。そして、借金と担保の話は本当か。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "相続人……。陽斗くんのお父さんは、亡くなっているんでしたよね。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "そう。お父さんが先に亡くなっていると、陽斗くんがお父さんの代わりに相続人になる場合があるの。戸籍で確かめましょう。"
+        },
+        {
+          "speaker": "森 陽斗",
+          "character": "haruto",
+          "expression": "normal",
+          "text": "戸籍って、市役所で取れるんですか？"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "お母さんと一緒に行けば、取れるわ。"
+        }
+      ]
+    },
+    {
+      "type": "explore",
+      "id": "explore-1",
+      "phase": "探索・調査",
+      "prompt": "陽斗くんの相続と書類を調べよう。必須の調査をすべて終えると解決パートへ進める。",
+      "spots": [
+        {
+          "id": "spot-koseki",
+          "label": "市役所で戸籍を確かめる",
+          "required": true,
+          "background": "cityhall",
+          "character": "haruto",
+          "text": "お母さんと一緒に戸籍を取る。おじいさんの子は、陽斗くんのお父さんと、おじさんの二人。お父さんは、おじいさんより先に亡くなっている。だから、お父さんの代わりに、子の陽斗くんが相続人になる。お母さんは、おじいさんの相続人ではない。",
+          "evidence": {
+            "id": "ev-koseki",
+            "label": "戸籍：相続人は陽斗くんとおじさん",
+            "summary": "祖父の相続人は、おじさんと、亡き父に代わる陽斗くん（代襲相続）。母は相続人ではない。"
+          }
+        },
+        {
+          "id": "spot-agreement",
+          "label": "遺産分割協議書の写真を見る",
+          "required": true,
+          "background": "office",
+          "character": "haruto",
+          "text": "陽斗くんのスマホの写真。「遺産分割協議書」には「家と土地はすべて森 剛が相続する」とある。陽斗くんの署名とはんこ。でも、法定代理人の欄は空白だ。最後のページには「森 陽斗 代理人 森 剛」という署名もある。",
+          "evidence": {
+            "id": "ev-agreement",
+            "label": "協議書：法定代理人の欄が空白",
+            "summary": "「家と土地はすべておじさんが相続」。陽斗くん本人の署名のみで、法定代理人の欄は空白。おじさんが「陽斗の代理人」として署名した頁もある。"
+          }
+        },
+        {
+          "id": "spot-registry",
+          "label": "法務局でおじいさんの家の登記簿を見る",
+          "required": true,
+          "background": "cityhall",
+          "character": "azusa",
+          "text": "登記簿の乙区を開く。抵当権の登記は……一つもない。昔の抵当権は、二十年前に抹消されていた。銀行の借金が残って担保に入っている、という話とは合わない。",
+          "evidence": {
+            "id": "ev-registry",
+            "label": "登記簿：抵当権の登記なし",
+            "summary": "乙区に抵当権の登記はない。昔の抵当権は20年前に抹消済み。"
+          }
+        },
+        {
+          "id": "spot-mother",
+          "label": "お母さんに話を聞く",
+          "required": true,
+          "background": "room",
+          "character": "haruto",
+          "text": "お母さんの由美さん「陽斗、どうして黙っていたの。……ううん、ひとりで悩ませてごめんね」。由美さんは、おじさんに代理を頼んだことは一度もない、と言った。陽斗くんの親権者は由美さんだけだ。",
+          "evidence": {
+            "id": "ev-mother",
+            "label": "母の話：代理は頼んでいない",
+            "summary": "親権者は母の由美さんのみ。おじさんに陽斗くんの代理を頼んだことはなく、協議書のことも知らなかった。"
+          }
+        },
+        {
+          "id": "spot-bank",
+          "label": "おじいさんの通帳を見る",
+          "required": false,
+          "background": "room",
+          "character": "haruto",
+          "text": "おじいさんの通帳には、年金の振込みと、電気やガスの引き落としばかり。ローンの返済らしい引き落としは、見当たらない。",
+          "evidence": {
+            "id": "ev-bank",
+            "label": "通帳：ローンの返済なし",
+            "summary": "祖父の通帳にローン返済の引き落としは見当たらない。"
+          }
+        },
+        {
+          "id": "spot-house",
+          "label": "おじいさんの家を見に行く",
+          "required": false,
+          "background": "town",
+          "character": "haruto",
+          "text": "小さな庭に、柿の木が一本。縁側には、陽斗くんが小さいころの落書きが残っている。陽斗くん「じいちゃん、消さずにとっておいてくれたんだ……」。――気持ちはよく分かる。でも、書類の効き目を決めるのは記録だ。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "explore-wrap",
+      "phase": "探索・調査",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "陽斗くんは十七歳で、お母さんの同意がない。借金の話は登記簿と合わない。おじさんが代理人として署名したのも、頼まれていない……。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "三つの問題が重なっているわね。一つ目は「未成年者」の行為。二つ目は、うその説明で判断させた「詐欺」。三つ目は、代理権のない人が代理人を名乗った「無権代理」。"
+        },
+        {
+          "speaker": "森 陽斗",
+          "character": "haruto",
+          "expression": "surprised",
+          "text": "そんなに……。ぼく、何も分からずに押しちゃったんだ。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "分からなくて当たり前よ。だから、未成年者には「法定代理人」がついて、守るしくみがあるの。陽斗くんの場合は、親権者のお母さんね。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "未成年者や、判断する力が十分でない人をまとめて「制限行為能力者」というんでしたっけ。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "よく覚えていたわね。じゃあ、おじさんと話してみましょう。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "resolve-intro",
+      "phase": "解決",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "由美さんの許しを得て、おじさんに電話をかけた。"
+        },
+        {
+          "speaker": "森 剛（電話）",
+          "text": "ああ、あおぞら不動産さん？ 陽斗のことなら、もう話はついとるよ。本人がはんこを押したんだ。",
+          "offscreen": true
+        },
+        {
+          "speaker": "森 剛（電話）",
+          "text": "あの家は借金だらけで、担保に入っとる。陽斗のためを思って、わしが引き受けてやったんだ。感謝してほしいくらいだよ。",
+          "offscreen": true
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "おじさんの声は大きくて、自信たっぷりだった。でも、ぼくたちの手元には、法務局で取った記録がある。"
+        }
+      ]
+    },
+    {
+      "type": "present",
+      "id": "resolve-present",
+      "phase": "解決",
+      "background": "office",
+      "character": "haruto",
+      "expression": "troubled",
+      "claim": {
+        "speaker": "森 剛（電話）",
+        "text": "あの家は銀行の担保に入っとって、借金が残っとるんだ。陽斗がもらったら損をする。わしは陽斗を守ってやったんだよ。"
+      },
+      "prompt": "おじさんの言い分に、事件ファイルの証拠で反論しよう。どの証拠を突きつける？",
+      "answerEvidenceId": "ev-registry",
+      "wrongFeedback": {
+        "default": [
+          {
+            "speaker": "森 剛（電話）",
+            "text": "それが、借金や担保と何の関係があるんだ？"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "おじさんは「担保に入っている」と言っているわ。担保の記録が残る書類は？"
+          }
+        ],
+        "ev-bank": [
+          {
+            "speaker": "森 剛（電話）",
+            "text": "通帳に出てこない借金だってあるさ。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "通帳だけだと言い逃れされるわね。担保なら、必ず記録される場所があったでしょう。"
+          }
+        ],
+        "ev-debt-memo": [
+          {
+            "speaker": "森 剛（電話）",
+            "text": "わしがそう言ったのは本当だ。それがどうした。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "言ったことが本当かどうかを、記録で確かめるのよ。"
+          }
+        ]
+      },
+      "hints": {
+        "direction": {
+          "speaker": "三島 梓（先輩）",
+          "text": "争っているのは「担保に入っているか」よ。第1章でも見た、権利が記録される書類は？"
+        },
+        "location": {
+          "speaker": "三島 梓（先輩）",
+          "text": "法務局で取った書類。乙区には何が書いてあったかしら。"
+        }
+      },
+      "explanation": "登記簿の乙区に抵当権の登記はなく、昔の抵当権は20年前に抹消されている。「借金が残り担保に入っている」という説明は事実と違う。うその説明で判断させて意思表示をさせた場合は、詐欺による意思表示として取り消すことができる（民法96条1項）、という整理（監修前ドラフト）。"
+    },
+    {
+      "type": "dialogue",
+      "id": "present-wrap",
+      "phase": "解決",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "森 剛（電話）",
+          "text": "……抵当権は、もう消えとったのか。い、いや、わしも昔の話を思い違いしとったのかもしれん。",
+          "offscreen": true
+        },
+        {
+          "speaker": "森 剛（電話）",
+          "text": "だが、陽斗は自分ではんこを押したんだ。今さら「なしにしてくれ」は通らんだろう。",
+          "offscreen": true
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "電話を切った。陽斗くんは、唇をかみしめている。"
+        },
+        {
+          "speaker": "森 陽斗",
+          "character": "haruto",
+          "expression": "troubled",
+          "text": "ぼくが自分で押したのは、本当なんです……。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "陽斗くん、自分を責めないで。押したかどうかより、その押印にどんな効き目があるかが大事なの。順番に確かめましょう。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "resolve-minor",
+      "phase": "解決",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "normal",
+          "text": "よし、わしにも分かるように整理してくれ。高校生が自分ではんこを押した書類は、どうなるんだ。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "陽斗くんは十七歳。お母さんは、その場にもいなかったし、同意もしていません。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "未成年者が法律行為をするときの、基本の決まりを思い出して。"
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "resolve-1",
+      "phase": "解決",
+      "background": "office",
+      "questionId": "takken-kenri-koui-001",
+      "prompt": "未成年者が法定代理人の同意を得ずにした法律行為は、原則としてどうなる？",
+      "wrongFeedback": {
+        "1": [
+          {
+            "speaker": "森 剛（電話）",
+            "text": "（電話の声を思い出す）「本人が押したんだから、それで決まりだ」"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "未成年者を守るために、同意がない行為はあとで取り消せる、と決められているわ。"
+          }
+        ],
+        "2": [
+          {
+            "speaker": "大林 源造（社長）",
+            "text": "未成年者のしたことは、最初から全部なかったことになるんだろう？"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "最初から無効ではないの。取り消すまでは有効で、取り消せる、という扱いよ。"
+          }
+        ],
+        "3": [
+          {
+            "speaker": "森 陽斗",
+            "text": "十八歳になったら、自動的に有効になってしまうんですか？"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "自動的に、ではないわ。取り消せる行為、というのが基本の整理よ。"
+          }
+        ]
+      },
+      "hints": {
+        "direction": {
+          "speaker": "三島 梓（先輩）",
+          "text": "未成年者には法定代理人の同意が必要。同意がなかった行為は、どう扱われるかしら。"
+        },
+        "location": {
+          "speaker": "三島 梓（先輩）",
+          "text": "事件ファイルの「押印のときの様子」を見て。お母さんの同意はあった？",
+          "evidenceId": "ev-alone-memo"
+        }
+      }
+    },
+    {
+      "type": "dialogue",
+      "id": "fraud-talk",
+      "phase": "解決",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "森 陽斗",
+          "character": "haruto",
+          "expression": "normal",
+          "text": "もしぼくが十八歳だったら、もう取り消せなかったんですか？"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "いい質問ね。その場合でも、別の理由があるわ。うその説明で判断させられたこと、よ。"
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "resolve-2",
+      "phase": "解決",
+      "background": "office",
+      "questionId": "takken-kenri-ishi-001",
+      "prompt": "うその説明（詐欺）によってした意思表示は、どう扱われる？",
+      "wrongFeedback": {
+        "1": [
+          {
+            "speaker": "森 剛（電話）",
+            "text": "（電話の声を思い出す）「だまされたほうが悪いんだ」"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "詐欺による意思表示は取り消せる、と決められているわ。だまされた人を守るためよ。"
+          }
+        ],
+        "2": [
+          {
+            "speaker": "大林 源造（社長）",
+            "text": "だまされたなら、最初から無効だろう。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "最初から無効ではなく、取り消すことができる、という整理なの。"
+          }
+        ],
+        "3": [
+          {
+            "speaker": "森 陽斗",
+            "text": "うそをついた本人が「間違いでした」と言わないと、取り消せないんですか？"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "だまされた側が取り消せるの。相手が認めるかどうかは条件ではないわ。"
+          }
+        ]
+      },
+      "hints": {
+        "direction": {
+          "speaker": "三島 梓（先輩）",
+          "text": "詐欺と強迫による意思表示について、民法がどう決めていたかを思い出して。"
+        },
+        "location": {
+          "speaker": "三島 梓（先輩）",
+          "text": "事件ファイルの「登記簿」と「おじさんの説明」を並べて見て。",
+          "evidenceId": "ev-registry"
+        }
+      }
+    },
+    {
+      "type": "dialogue",
+      "id": "agent-talk",
+      "phase": "解決",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "協議書の最後のページ。おじさんが「陽斗の代理人」として署名していた部分は、どうなるんでしょう。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "由美さんは、おじさんに代理を頼んだことはない、と言っていたわね。"
+        },
+        {
+          "speaker": "森 剛（電話）",
+          "text": "（電話で）親戚なんだから、代理人みたいなもんだろう。陽斗のためにやったことだ。",
+          "offscreen": true
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "resolve-3",
+      "phase": "解決",
+      "background": "office",
+      "questionId": "takken-kenri-dairi-001",
+      "prompt": "代理権のない人が、他人の代理人として結んだ契約は、本人にどんな効き目がある？",
+      "wrongFeedback": {
+        "1": [
+          {
+            "speaker": "森 剛（電話）",
+            "text": "（電話の声を思い出す）「親戚なんだから代理人みたいなもんだ」"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "親戚かどうかでは決まらないわ。代理権がなければ、本人が追認しない限り本人には効かないの。"
+          }
+        ],
+        "2": [
+          {
+            "speaker": "大林 源造（社長）",
+            "text": "代理人と名乗った以上、本人が責任を取るしかないだろう。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "本人が知らないところで勝手に決められたら困るわよね。本人が追認しなければ、本人には効かないのよ。"
+          }
+        ],
+        "3": [
+          {
+            "speaker": "森 陽斗",
+            "text": "じゃあ、どんなことがあっても、ぼくには関係ないんですか？"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "本人が「それでいい」と追認すれば、本人に効き目が生じるの。決めるのは本人の側よ。"
+          }
+        ]
+      },
+      "hints": {
+        "direction": {
+          "speaker": "三島 梓（先輩）",
+          "text": "「本人がその追認をしなければ」……この言葉がカギよ。"
+        },
+        "location": {
+          "speaker": "三島 梓（先輩）",
+          "text": "事件ファイルの「母の話」を見て。おじさんに代理を頼んだことはあった？",
+          "evidenceId": "ev-mother"
+        }
+      }
+    },
+    {
+      "type": "dialogue",
+      "id": "agent-wrap",
+      "phase": "解決",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "代理権のない人が代理人として結んだ契約は、本人が追認しなければ、本人には効かない……。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "これを「無権代理」というの。本人が「それでいい」と認めることを「追認」というわ。"
+        },
+        {
+          "speaker": "森 陽斗",
+          "character": "haruto",
+          "expression": "normal",
+          "text": "ぼくと母が追認しなければ、おじさんのサインは、ぼくには効かないんですね。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "そう。それに、陽斗くん本人の押印のほうも、未成年者の行為として、そして詐欺による意思表示として、取り消すことができる。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "surprised",
+          "text": "なんと。押したはんこは取り消せんと思っとったが、わしの思い込みだったか。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "ただし、陽斗くんがもし「もう十八歳です」とうそをついて、相手を信じさせていたら、取り消せなくなる決まりもあります。今回は、そんな事情はありませんでした。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "order-intro",
+      "phase": "解決",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "ここからの段取りを整理しましょう。陽斗くんとお母さんが、正しい形で相続の話し合いをやり直せるように。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "けんかにはしたくないですね。おじさんも、親戚ですから。"
+        },
+        {
+          "speaker": "森 陽斗",
+          "character": "haruto",
+          "expression": "normal",
+          "text": "……はい。じいちゃんも、それは望んでないと思います。"
+        }
+      ]
+    },
+    {
+      "type": "order",
+      "id": "resolve-order",
+      "phase": "解決",
+      "background": "office",
+      "prompt": "陽斗くんの相続を正しい形に戻す段取りを、正しい順番に並べよう。カードをタップすると上の⬜︎に入る。",
+      "cards": [
+        {
+          "id": "card-koseki",
+          "text": "戸籍で、相続人がだれかと陽斗くんの年齢を確かめる"
+        },
+        {
+          "id": "card-mother",
+          "text": "法定代理人のお母さんに、協議書のことを伝える"
+        },
+        {
+          "id": "card-cancel",
+          "text": "押印した協議書を取り消すと、おじさんに書面で伝える"
+        },
+        {
+          "id": "card-redo",
+          "text": "お母さんが法定代理人となり、遺産分割の話し合いをやり直す"
+        }
+      ],
+      "answer": [
+        "card-koseki",
+        "card-mother",
+        "card-cancel",
+        "card-redo"
+      ],
+      "wrongFeedback": {
+        "card-koseki": [
+          {
+            "speaker": "森 由美（電話）",
+            "text": "（電話）そもそも、陽斗は相続人なんですか？ わたしは何も分からなくて……。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "まず、だれが相続人で、陽斗くんが未成年かを戸籍で確かめないとね。"
+          }
+        ],
+        "card-mother": [
+          {
+            "speaker": "森 陽斗",
+            "text": "母に話す前に、ぼくひとりで取り消していいんでしょうか……。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "陽斗くんを守る法定代理人はお母さんよ。まずお母さんに事情を伝えて、一緒に進めましょう。"
+          }
+        ],
+        "card-cancel": [
+          {
+            "speaker": "森 剛（電話）",
+            "text": "（電話）話し合いのやり直し？ 協議書はもうできとるだろう。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "前の協議書を取り消してからでないと、やり直しの話し合いが始められないわ。"
+          }
+        ]
+      },
+      "hints": {
+        "direction": {
+          "speaker": "三島 梓（先輩）",
+          "text": "「事実を確かめる」→「法定代理人に伝える」→「取り消す」→「やり直す」の流れよ。"
+        },
+        "location": {
+          "speaker": "三島 梓（先輩）",
+          "text": "協議書の法定代理人の欄が空白だったわね。だれが入るべき欄かしら。",
+          "evidenceId": "ev-agreement"
+        }
+      },
+      "explanation": "戸籍で相続人と年齢を確かめ、法定代理人の母に伝え、取消しの意思を書面で示したうえで、母が法定代理人として遺産分割協議をやり直す、という流れで整理する（監修前ドラフト。協議のやり直しの手続きの細部は監修確認待ち）。"
+    },
+    {
+      "type": "dialogue",
+      "id": "resolve-wrap",
+      "phase": "解決",
+      "background": "town",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "由美さんと陽斗くんの名前で、協議書を取り消すという手紙を、おじさんに送った。"
+        },
+        {
+          "speaker": "森 剛（電話）",
+          "text": "（数日後の電話）……悪かった。商売がうまくいかなくて、あの家を売って金にしようと思ったんだ。陽斗をだますつもりは……いや、だましたんだな。すまん。",
+          "offscreen": true
+        },
+        {
+          "speaker": "森 陽斗",
+          "character": "haruto",
+          "expression": "normal",
+          "text": "おじさん……。じいちゃんの家のこと、今度はちゃんと、みんなで話そうよ。"
+        },
+        {
+          "speaker": "森 由美（電話）",
+          "text": "（電話）わたしも同席します。陽斗の母として、法定代理人として。",
+          "offscreen": true
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "おじさんも、困っていたのね。お金のことは、別に相談に乗れるかもしれないわ。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "normal",
+          "text": "商売の立て直しなら、わしの知り合いの信用金庫を紹介してやろう。親戚どうしでいがみ合うのは、じいさんも悲しむだろうからな。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "ending-1",
+      "phase": "結末・確認",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "ひと月後。由美さんが陽斗くんの法定代理人となって、遺産分割の話し合いがやり直された。家は陽斗くんが相続し、おじさんには、おじいさんの預金の多くを分けることでまとまった。"
+        },
+        {
+          "speaker": "森 陽斗",
+          "character": "haruto",
+          "expression": "smile",
+          "text": "縁側の落書き、残しておきます。大人になったら、ここに住みたいんです。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "ひとつ覚えておいて。今回は、お母さんが相続人ではなかったから、お母さんが陽斗くんの代わりに話し合いに加われたの。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "もしお母さんも同じ相続の相続人だったら、親子で利益がぶつかるでしょう。その場合は、家庭裁判所に「特別代理人」を選んでもらう必要があるわ。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "未成年者を守るしくみが、何重にもあるんですね。"
+        },
+        {
+          "speaker": "森 陽斗",
+          "character": "haruto",
+          "expression": "normal",
+          "text": "取り消せるのって、いつまでなんですか？ ずっと先でもいいんでしょうか。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "取消権には期限があるの。追認できるようになった時から五年、行為の時から二十年のどちらかが過ぎると、時効で消えてしまうわ。だから、早めに動くのが大事なのよ。"
+        },
+        {
+          "speaker": "森 陽斗",
+          "character": "haruto",
+          "expression": "smile",
+          "text": "あの日、勇気を出して相談に来てよかったです。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "normal",
+          "text": "それと、「代襲相続」だったか。親が先に亡くなっていたら、孫が代わりに相続人になる。わしも覚えておこう。"
+        },
+        {
+          "speaker": "森 陽斗",
+          "character": "haruto",
+          "expression": "smile",
+          "text": "ぼく、法律の勉強をしてみようかな。宅建って、高校生でも受けられるんですか？"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "年齢の制限はないわよ。じゃあ最後に、通常の問題の形で確かめておきましょう。"
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "confirm-1",
+      "phase": "結末・確認",
+      "questionId": "takken-kenri-koui-002",
+      "confirmation": true
+    },
+    {
+      "type": "question",
+      "id": "confirm-2",
+      "phase": "結末・確認",
+      "questionId": "takken-kenri-ishi-002",
+      "confirmation": true
+    },
+    {
+      "type": "question",
+      "id": "confirm-3",
+      "phase": "結末・確認",
+      "questionId": "takken-kenri-dairi-002",
+      "confirmation": true
+    },
+    {
+      "type": "dialogue",
+      "id": "confirm-wrap",
+      "phase": "結末・確認",
+      "lines": [
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "おつかれさま。未成年者、詐欺と強迫、無権代理。どれも「だれを守るための決まりか」で考えると分かりやすいわ。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "smile",
+          "text": "守られる人と、取引の相手。両方のバランスなんですね。"
+        },
+        {
+          "speaker": "森 陽斗",
+          "character": "haruto",
+          "expression": "smile",
+          "text": "今日のこと、ノートにまとめておきます。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "smile",
+          "text": "おう、勉強熱心だな。宅建の試験を受けるときは、うちで問題集を貸してやるぞ。"
+        },
+        {
+          "speaker": "森 陽斗",
+          "character": "haruto",
+          "expression": "smile",
+          "text": "本当ですか！ じゃあ、ときどき事務所に寄ってもいいですか？ じいちゃんの家のこと、これからも相談したいので。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "いつでもどうぞ。お母さんも一緒にね。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "ending-2",
+      "phase": "結末・確認",
+      "background": "office-evening",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "夕方。こむぎ堂の小野さんが、青い顔で事務所に飛びこんできた。"
+        },
+        {
+          "speaker": "小野 さくら",
+          "character": "sakura",
+          "expression": "troubled",
+          "text": "たいへんなんです！ 二号店のために買う約束をした土地を、売主さんがほかの人にも売っていたって……！"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "surprised",
+          "text": "なに、二重に売ったというのか。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "surprised",
+          "text": "同じ土地を、二人に……？ どっちの物になるんですか？"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "権利関係の、いちばん大事な論点のひとつね。――その⬜︎、次も一緒に埋めましょう。"
+        }
+      ]
+    }
+  ]
+}
