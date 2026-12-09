@@ -6,9 +6,6 @@
     "room",
     "town"
   ],
-  "characterImages": false,
-  "missingCharacters": [
-    "fumi-normal",
-    "fumi-smile"
-  ]
+  "characterImages": true,
+  "missingCharacters": []
 }
