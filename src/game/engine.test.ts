@@ -265,9 +265,18 @@ describe('証拠提示', () => {
   });
 });
 
-describe('choiceOrder（再挑戦時の選択肢の並べ替え）', () => {
-  it('1回目は元の並び', () => {
-    expect(choiceOrder('resolve-1', 0, 4)).toEqual([0, 1, 2, 3]);
+describe('choiceOrder（選択肢の並べ替え）', () => {
+  it('1回目もデータの並びのままにしない（正解の位置が先頭に固まらない）', () => {
+    for (const id of ['resolve-1', 'resolve-2', 'q-a', 'q-b']) {
+      const order = choiceOrder(id, 0, 4);
+      expect([...order].sort()).toEqual([0, 1, 2, 3]);
+      expect(order).not.toEqual([0, 1, 2, 3]);
+    }
+  });
+
+  it('多くのステップで、元の1番目（正解）が画面の1番目以外にも散らばる', () => {
+    const firstPos = Array.from({ length: 100 }, (_, i) => choiceOrder(`step-${i}`, 0, 4).indexOf(0));
+    for (const pos of [0, 1, 2, 3]) expect(firstPos.filter((p) => p === pos).length).toBeGreaterThan(10);
   });
 
   it('同じステップ・同じ回数なら毎回同じ並び（再読み込みしても変わらない）', () => {

@@ -211,7 +211,7 @@ button.small-button {
 .game-header .phases li { padding: 1px 6px; white-space: nowrap; }
 .game-header .header-actions { flex-wrap: nowrap; gap: 4px; margin-top: 6px; }
 .game-header .small-button { min-height: 32px; padding: 3px 8px; font-size: 0.72rem; white-space: nowrap; }
-.game-header .chapter-name { font-size: 0.92rem; }
+.game-header .chapter-name { font-size: 0.92rem; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .game-header .sound-control input[type="range"] { width: 60px; }
 
 /* PC幅では立ち絵を少し大きく */

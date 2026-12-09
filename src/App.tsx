@@ -12,6 +12,7 @@ import {
   addEvidence as addEvidenceTo,
   advance,
   canLeaveExplore,
+  choiceOrder,
   collectEvidence,
   createEmptySave,
   isMastered,
@@ -522,7 +523,7 @@ export default function App() {
     <Stage scene={scene} headerHeight={headerHeight}>
       <header className="game-header" ref={headerRef}>
         <div className="header-row">
-          <p className="chapter-name">
+          <p className="chapter-name" title={`第${chapter.number}章「${chapter.title}」`}>
             第{chapter.number}章「{chapter.title}」
           </p>
           {soundControl}
@@ -565,7 +566,7 @@ export default function App() {
       {step.type === 'choice' && !feedback && (
         <section className="overlay">
           <h2>{step.prompt}</h2>
-          {step.options.map((opt, i) => (
+          {choiceOrder(`${step.id}#options`, 0, step.options.length).map((i) => ({ opt: step.options[i], i })).map(({ opt, i }) => (
             <button
               key={i}
               className="option"

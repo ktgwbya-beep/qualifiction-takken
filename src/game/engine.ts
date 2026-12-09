@@ -149,25 +149,37 @@ export function isFirstTryCorrect(save: SaveData, stepId: string, answerIndex: n
 // 同じステップ・同じ回数なら必ず同じ並びになり（再読み込みしても変わらない）、直前の回とは違う並びになる
 export function choiceOrder(stepId: string, attemptNo: number, count: number): number[] {
   const identity = Array.from({ length: count }, (_, i) => i);
-  if (attemptNo <= 0 || count < 2) return identity;
-  const rand = seededRandom(`${stepId}#${attemptNo}`);
-  const order = [...identity];
-  for (let i = order.length - 1; i > 0; i--) {
-    const j = Math.floor(rand() * (i + 1));
-    [order[i], order[j]] = [order[j], order[i]];
+  if (count < 2) return identity;
+  const n = Math.max(0, attemptNo);
+  // 1回目はデータの並び（正解が先頭に寄りがち）と同じにしない。2回目以降は直前の回と同じにしない。
+  // 同じになったら混ぜ直す（回して避けると、正解が最後に寄るため）
+  const prev = n === 0 ? identity : choiceOrder(stepId, n - 1, count);
+  const rand = seededRandom(`${stepId}#${n}`);
+  let order = identity;
+  for (let tries = 0; tries < 20 && order.every((v, i) => v === prev[i]); tries++) {
+    order = [...identity];
+    for (let i = order.length - 1; i > 0; i--) {
+      const j = Math.floor(rand() * (i + 1));
+      [order[i], order[j]] = [order[j], order[i]];
+    }
   }
-  const prev = choiceOrder(stepId, attemptNo - 1, count);
-  if (order.every((v, i) => v === prev[i])) order.push(order.shift()!);
+  if (order.every((v, i) => v === prev[i])) order = [...order.slice(1), order[0]];
   return order;
 }
 
-// 文字列から決まる疑似乱数（FNV-1a ハッシュ ＋ mulberry32）
+// 文字列から決まる疑似乱数（FNV-1a ハッシュ ＋ 仕上げの混ぜ ＋ mulberry32）
 function seededRandom(seed: string): () => number {
   let h = 2166136261;
   for (let i = 0; i < seed.length; i++) {
     h ^= seed.charCodeAt(i);
     h = Math.imul(h, 16777619);
   }
+  // 似た文字列（step-1 と step-2 など）でも結果がばらけるよう、最後によく混ぜる
+  h ^= h >>> 16;
+  h = Math.imul(h, 0x85ebca6b);
+  h ^= h >>> 13;
+  h = Math.imul(h, 0xc2b2ae35);
+  h ^= h >>> 16;
   let a = h >>> 0;
   return () => {
     a = (a + 0x6d2b79f5) >>> 0;
