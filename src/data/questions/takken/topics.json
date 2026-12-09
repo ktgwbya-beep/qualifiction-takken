@@ -33,5 +33,15 @@
     "code": "shakuya",
     "subject": "kenri",
     "name": "借地借家法（建物賃貸借）"
+  },
+  {
+    "code": "toshi",
+    "subject": "seigen",
+    "name": "都市計画法（区域区分・用途地域）"
+  },
+  {
+    "code": "kenchiku",
+    "subject": "seigen",
+    "name": "建築基準法（道路・接道・建蔽率）"
   }
 ]
