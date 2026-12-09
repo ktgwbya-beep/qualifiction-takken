@@ -47,6 +47,7 @@ qualifiction-takken/
     playtest/          # プレイテストの記録（TEMPLATE.md をコピーして使う）
     roadmap.md         # Phase 0〜4・チェックリスト・未決定事項・ハードストップ
     image-generation.md # 画像生成の手順（無料経路優先）
+    review-ch01.md / review-ch02.md # 章ごとの監修確認リスト
   src/
     config.ts          # APP_TITLE 等の定数（タイトルはここに集約）
     App.tsx            # 画面・進行ロジック（サウンドノベル形式）
@@ -54,6 +55,7 @@ qualifiction-takken/
     audio/sound.ts     # WebAudio生成BGM/SEエンジン
     game/types.ts      # シナリオデータの型（演出フィールド含む）
     game/engine.ts     # 進行・採点・ヒントなどの純粋関数
+    game/chapterData.ts # 章データの読み込み・章ごとの保存キー・次の章
     game/staging.ts    # 演出の定数と、場面の背景・BGM・立ち絵の決め方
     game/validate*.ts  # 章データ・問題データの検証
     learning/review.ts # 復習（間隔反復）の計算。習熟度・次に出す日・今日出す問題
@@ -63,6 +65,7 @@ qualifiction-takken/
       chapters.json    # 全14章＋最終章マップ
       forbidden-phrases.json # 効果を保証する表現の一覧（検証とフックで共有）
       chapter01.json   # 第1章シナリオ（台詞・聞き取り・証拠・どの問題をどの場面で出すか）
+      chapter02.json   # 第2章「消えた手付金」（クーリング・オフ・手付）
       review.json      # 後日談（復習）の短い会話（論点ごと）
       questions/takken/
         subjects.json  # 科目の一覧（科目コード・名前）
