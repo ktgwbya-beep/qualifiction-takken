@@ -113,5 +113,15 @@
     "code": "kouji",
     "subject": "zei",
     "name": "地価公示"
+  },
+  {
+    "code": "kokoku",
+    "subject": "gyoho",
+    "name": "広告の規制"
+  },
+  {
+    "code": "houshu",
+    "subject": "gyoho",
+    "name": "報酬額の制限"
   }
 ]
