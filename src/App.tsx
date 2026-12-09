@@ -1,7 +1,13 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { APP_SHORT_TITLE, APP_TITLE, CATCH_COPY, SAVE_KEY } from './config';
-import chapter01Json from './data/chapter01.json';
-import chaptersJson from './data/chapters.json';
+import { APP_SHORT_TITLE, APP_TITLE, CATCH_COPY } from './config';
+import {
+  FIRST_CHAPTER_ID,
+  LAST_CHAPTER_KEY,
+  chapterById,
+  chapterMap,
+  nextPlayableChapter,
+  saveKeyOf,
+} from './game/chapterData';
 import {
   addEvidence as addEvidenceTo,
   advance,
@@ -46,29 +52,34 @@ import {
 import type { AttemptStatus } from './game/engine';
 import type {
   BgmMood,
-  Chapter,
-  ChapterSummary,
   Evidence,
   ExploreSpot,
   Expression,
   SaveData,
 } from './game/types';
 
-const chapter = chapter01Json as unknown as Chapter;
-const chapters = chaptersJson as ChapterSummary[];
 const PHASES = ['導入', '聞き取り', '探索・調査', '解決', '結末・確認'] as const;
 
-const emptySave: SaveData = createEmptySave(chapter.id);
-const chapterEvidence = collectEvidence(chapter);
-
-function loadSave(): SaveData {
+// 章ごとの保存データを読む。壊れていたら空のデータ（消しはしない）
+function loadSave(chapterId: string): SaveData {
   try {
-    const raw = localStorage.getItem(SAVE_KEY);
-    if (!raw) return emptySave;
-    return normalizeSave(JSON.parse(raw), chapter.id);
+    const raw = localStorage.getItem(saveKeyOf(chapterId));
+    if (!raw) return createEmptySave(chapterId);
+    return normalizeSave(JSON.parse(raw), chapterId);
   } catch {
-    return emptySave;
+    return createEmptySave(chapterId);
   }
+}
+
+// 最後に遊んだ章（なければ第1章）
+function loadLastChapter(): string {
+  try {
+    const id = localStorage.getItem(LAST_CHAPTER_KEY);
+    if (id && chapterById[id]) return id;
+  } catch {
+    // 読めなくても第1章から始める
+  }
+  return FIRST_CHAPTER_ID;
 }
 
 // 解きかけ・解いた後の立ち絵の表情（間違えたら困り顔、解けたら笑顔）
@@ -89,7 +100,12 @@ export default function App() {
   const [screen, setScreen] = useState<'title' | 'chapters' | 'game' | 'review' | 'report'>('title')
   // 弱点レポートから始めた特訓（ないときは通常の後日談）
   const [drill, setDrill] = useState<{ title: string; questionIds: string[] } | null>(null);
-  const [save, setSave] = useState<SaveData>(loadSave);
+  // 遊んでいる章。章ごとに保存データを分ける
+  const [chapterId, setChapterId] = useState<string>(loadLastChapter);
+  const chapter = chapterById[chapterId];
+  const [save, setSave] = useState<SaveData>(() => loadSave(chapterId));
+  const emptySave = useMemo(() => createEmptySave(chapter.id), [chapter]);
+  const chapterEvidence = useMemo(() => collectEvidence(chapter), [chapter]);
   const [feedback, setFeedback] = useState<string | null>(null);
   const [picked, setPicked] = useState<number | null>(null);
   // 調べている最中のスポット（本文をテキストボックスに出している間）
@@ -124,7 +140,7 @@ export default function App() {
 
   useEffect(() => {
     try {
-      localStorage.setItem(SAVE_KEY, JSON.stringify(save));
+      localStorage.setItem(saveKeyOf(save.chapterId), JSON.stringify(save));
     } catch {
       // 保存できない環境でも遊びは止めない
     }
@@ -165,7 +181,7 @@ export default function App() {
       : undefined;
   const evidence = useMemo(
     () => chapterEvidence.filter((e) => save.evidenceIds.includes(e.id)),
-    [save.evidenceIds],
+    [chapterEvidence, save.evidenceIds],
   );
 
   // ---- 今の場面の演出（背景・BGM・立ち絵） ----
@@ -276,6 +292,20 @@ export default function App() {
     setScreen(nextScreen);
   };
 
+  // 章を開く（その章の保存データの続きから）
+  const openChapter = (id: string) => {
+    const nextSave = loadSave(id);
+    setChapterId(id);
+    setSave(nextSave);
+    setLine({ step: nextSave.stepIndex, index: 0 });
+    try {
+      localStorage.setItem(LAST_CHAPTER_KEY, id);
+    } catch {
+      // 覚えておけなくても遊べる
+    }
+    goScreen('game');
+  };
+
   const updateSound = (nextSettings: SoundSettings) => {
     setSoundSettings(nextSettings);
     sound.setSettings(nextSettings);
@@ -327,7 +357,7 @@ export default function App() {
             事件ファイルを開く
           </button>
           {save.stepIndex > 0 && !save.cleared && (
-            <button onClick={() => goScreen('game')}>続きから（第1章）</button>
+            <button onClick={() => goScreen('game')}>続きから（第{chapter.number}章）</button>
           )}
         </section>
       </Stage>
@@ -410,10 +440,10 @@ export default function App() {
           <h1>{APP_SHORT_TITLE}</h1>
           <p className="catch">章の⬜︎を埋めていこう。</p>
           <ul className="chapter-list">
-            {chapters.map((c) => (
+            {chapterMap.map((c) => (
               <li key={c.id}>
-                <button className="chapter" disabled={!c.playable} onClick={() => goScreen('game')}>
-                  <span className="blank-state">{c.id === 'ch01' && save.cleared ? '✓' : '⬜︎'}</span>
+                <button className="chapter" disabled={!c.playable} onClick={() => openChapter(c.id)}>
+                  <span className="blank-state">{c.playable && loadSave(c.id).cleared ? '✓' : '⬜︎'}</span>
                   <span>
                     第{c.number}章「{c.title}」
                     <small>
@@ -436,6 +466,7 @@ export default function App() {
   // チャプタークリア
   if (!step || !scene) {
     const mastered = isMastered(save);
+    const nextChapter = nextPlayableChapter(chapter.id);
     return (
       <Stage scene={{ background: 'office-evening', characters: PAIR }}>
         {topBar}
@@ -466,11 +497,16 @@ export default function App() {
               </dl>
             </section>
           )}
-          <button className="primary" onClick={() => goScreen('chapters')}>
+          {nextChapter && (
+            <button className="primary" onClick={() => openChapter(nextChapter.id)}>
+              第{nextChapter.number}章「{nextChapter.title}」へ進む
+            </button>
+          )}
+          <button className={nextChapter ? undefined : 'primary'} onClick={() => goScreen('chapters')}>
             章選択へ
           </button>
           {reviewButton}
-          <button onClick={restart}>第1章を最初から</button>
+          <button onClick={restart}>第{chapter.number}章を最初から</button>
         </section>
         {restartDialog}
       </Stage>

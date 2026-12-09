@@ -1,11 +1,13 @@
 // E2E 共通の操作。正解は章JSONから読むので、台詞を変えてもテストは壊れにくい。
 import { expect, type Page } from '@playwright/test';
 import chapter01 from '../src/data/chapter01.json' with { type: 'json' };
+import chapter02 from '../src/data/chapter02.json' with { type: 'json' };
 import gyoho from '../src/data/questions/takken/gyoho.json' with { type: 'json' };
 import { createBank, resolveQuestion } from '../src/game/questionBank';
 import type { Chapter, OrderStep, Question, QuestionStep, Step } from '../src/game/types';
 
 export const chapter = chapter01 as unknown as Chapter;
+export const chapter2 = chapter02 as unknown as Chapter;
 const bank = createBank(gyoho as Question[]);
 
 // 場面の問題を、問題データから表示用に組み立てる（選択肢・正解・解説）
@@ -18,15 +20,16 @@ export function button(page: Page, name: string) {
   return page.getByRole('button', { name, exact: true });
 }
 
-// タイトル → 章選択 → 第1章を開く
-export async function openChapter1(page: Page) {
+// タイトル → 章選択 → 指定の章を開く（省略時は第1章）
+export async function openChapter(page: Page, ch: Chapter = chapter) {
   await page.goto('/');
   await button(page, '事件ファイルを開く').click();
-  await page.locator('button.chapter', { hasText: chapter.title }).click();
+  await page.locator('button.chapter', { hasText: ch.title }).click();
 }
+export const openChapter1 = (page: Page) => openChapter(page, chapter);
 
 // 1ステップを「正しく」進める（question は answerOverride で誤答も選べる）
-export async function playStep(page: Page, step: Step, answerOverride?: number) {
+export async function playStep(page: Page, step: Step, answerOverride?: number, ch: Chapter = chapter) {
   switch (step.type) {
     case 'dialogue':
       // テキストボックスを1行ずつタップして読み進める
@@ -48,7 +51,7 @@ export async function playStep(page: Page, step: Step, answerOverride?: number) 
       await button(page, '次へ').click();
       break;
     case 'present': {
-      const label = evidenceLabel(step.answerEvidenceId);
+      const label = evidenceLabel(step.answerEvidenceId, ch);
       await page.locator('button.evidence-choice', { hasText: label }).click();
       await button(page, '次へ').click();
       break;
@@ -100,8 +103,8 @@ export async function placeCards(page: Page, step: OrderStep, order: string[]) {
 }
 
 // 章内の証拠IDからラベルを引く
-export function evidenceLabel(id: string): string {
-  for (const s of chapter.steps) {
+export function evidenceLabel(id: string, ch: Chapter = chapter): string {
+  for (const s of ch.steps) {
     if (s.type === 'choice' && s.evidence?.id === id) return s.evidence.label;
     if (s.type === 'explore') {
       const spot = s.spots.find((sp) => sp.evidence?.id === id);
