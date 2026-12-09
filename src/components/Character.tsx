@@ -8,10 +8,11 @@ const CHARACTER_LABEL: Record<CharacterId, string> = {
   president: '大林社長',
 };
 
+const PNG_SPRITES = new Set<string>(['azusa_normal', 'azusa_smile', 'azusa_surprised', 'azusa_troubled', 'fumi_normal', 'fumi_smile', 'fumi_surprised', 'fumi_troubled', 'hero_normal', 'hero_smile', 'hero_surprised', 'hero_troubled', 'president_normal', 'president_smile', 'president_surprised', 'president_troubled', 'yamada_normal', 'yamada_smile', 'yamada_surprised', 'yamada_troubled']);
+
 /**
  * 立ち絵イラスト表示コンポーネント。
- * public/images/characters/{id}_{expression}.svg を参照する。
- * 今後、透過PNG等へ差し替える場合は拡張子・パスを差し替えるだけで反映できる。
+ * public/images/characters/ に透過PNGがある場合はPNGを、未生成の差分はSVGを表示する。
  */
 export default function Character({
   id,
@@ -22,10 +23,12 @@ export default function Character({
   expression?: Expression;
   dimmed?: boolean;
 }) {
+  const key = `${id}_${expression}`;
+  const ext = PNG_SPRITES.has(key) ? 'png' : 'svg';
   return (
     <img
       className={`character${dimmed ? ' dimmed' : ''}`}
-      src={`/images/characters/${id}_${expression}.svg`}
+      src={`/images/characters/${key}.${ext}`}
       alt={CHARACTER_LABEL[id]}
       draggable={false}
     />
