@@ -692,6 +692,7 @@ export default function App() {
         <div className="overlay learning">
           <OrderView
             key={step.id}
+            draft={chapter.reviewed === false}
             step={step}
             attempts={orderAttempts}
             hintLevel={save.hintsUsed[step.id] ?? 0}
@@ -714,6 +715,7 @@ export default function App() {
         <div className="overlay learning">
           <PresentView
             key={step.id}
+            draft={chapter.reviewed === false}
             step={step}
             evidence={evidence}
             attempts={presentAttempts}

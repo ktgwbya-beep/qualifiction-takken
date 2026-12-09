@@ -16,6 +16,8 @@ export interface ResolvedQuestion {
   explanation: string;
   // 選択肢ごとの「なぜ正しいか／なぜ違うか」（choices と同じ並び）
   choiceExplanations: string[];
+  // 監修済みか（false のあいだ、解説の下に共通の注意書きを出す）
+  reviewed: boolean;
 }
 
 // 場面の問いかけ（prompt）があればそれを、なければ通常形式の stem を出す
@@ -29,6 +31,7 @@ export function resolveQuestion(step: QuestionStep, b: QuestionBank): ResolvedQu
     answerIndex: q.answerIndex,
     explanation: q.explanation.summary,
     choiceExplanations: q.explanation.choices,
+    reviewed: q.review.reviewed,
   };
 }
 

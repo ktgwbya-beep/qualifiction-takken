@@ -12,6 +12,12 @@ describe('validateQuestionBank（検証ロジック）', () => {
     expect(validateQuestionBank(questions, topics).errors).toEqual([]);
   });
 
+  it('解説に「監修前ドラフト」を書くとエラー（画面の共通の注記にまとめる）', () => {
+    const q = one();
+    q.explanation.summary += '（監修前ドラフト）';
+    expect(errorsOf(q)).toContain('監修前ドラフト');
+  });
+
   it('問題IDの重複はエラー', () => {
     expect(validateQuestionBank([one(), one()], topics).errors.join('\n')).toContain('重複');
   });

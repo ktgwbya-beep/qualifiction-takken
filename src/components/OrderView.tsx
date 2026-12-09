@@ -8,6 +8,7 @@ import {
   lockedCardCount,
   orderStatus,
 } from '../game/engine';
+import { DraftNote } from './DraftNote';
 import type { OrderStep } from '../game/types';
 
 interface Props {
@@ -17,9 +18,11 @@ interface Props {
   onSubmit: (order: string[]) => void;
   onHint: () => void;
   onNext: () => void;
+  // 章が監修前なら、解説の下に共通の注意書きを出す
+  draft?: boolean;
 }
 
-export function OrderView({ step, attempts, hintLevel, onSubmit, onHint, onNext }: Props) {
+export function OrderView({ step, attempts, hintLevel, onSubmit, onHint, onNext, draft = false }: Props) {
   const [placed, setPlaced] = useState<string[]>([]);
   const [retrying, setRetrying] = useState(false);
   const status = orderStatus(attempts, step.answer);
@@ -74,6 +77,7 @@ export function OrderView({ step, attempts, hintLevel, onSubmit, onHint, onNext 
           ))}
         </ol>
         <p className="feedback">{'正解。その⬜︎、埋まった。\n' + step.explanation}</p>
+          {draft && <DraftNote />}
         <button className="primary" onClick={onNext}>
           次へ
         </button>

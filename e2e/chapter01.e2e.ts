@@ -1,4 +1,5 @@
 // 第1章プロトタイプの画面確認（390px幅）
+import { DRAFT_EXPLANATION_NOTE } from '../src/config';
 import { expect, test } from '@playwright/test';
 import {
   SAVE_KEY,
@@ -411,4 +412,15 @@ test('確認問題を間違えても、物語の中の一発正解には入ら�
   }
   await expect(page.getByText('物語の中の一発正解：5 / 5')).toBeVisible();
   await expect(page.getByText(/確認問題：2 \/ 3/)).toBeVisible();
+});
+
+test('監修前の解説の下に共通の注意書きが出て、本文には「監修前ドラフト」が出ない', async ({ page }) => {
+  await openChapter1(page);
+  for (const step of chapter.steps.slice(0, firstQuestionIndex)) await playStep(page, step);
+  const step = chapter.steps[firstQuestionIndex];
+  if (step.type !== 'question') throw new Error('question がない');
+  const q = questionOf(step);
+  await button(page, q.choices[q.answerIndex]).click();
+  await expect(page.locator('.draft-note')).toHaveText(DRAFT_EXPLANATION_NOTE);
+  await expect(page.locator('.feedback')).not.toContainText('監修前ドラフト');
 });

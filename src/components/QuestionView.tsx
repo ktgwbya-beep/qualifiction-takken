@@ -3,6 +3,7 @@
 // 確認問題：1回だけ。答え合わせで正解と自分の答えに印を付けて解説。
 import { useState } from 'react';
 import { MAX_HINT_LEVEL, choiceOrder, statusOf, twoChoiceKeep } from '../game/engine';
+import { DraftNote } from './DraftNote';
 import type { ResolvedQuestion } from '../game/questionBank';
 import type { QuestionStep } from '../game/types';
 
@@ -127,6 +128,7 @@ export function QuestionView({ step, question, attempts, hintLevel, onAttempt, o
               </ul>
             </details>
           )}
+          {!question.reviewed && <DraftNote />}
           <button className="primary" onClick={onNext}>
             次へ
           </button>

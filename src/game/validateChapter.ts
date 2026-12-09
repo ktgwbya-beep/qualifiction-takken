@@ -51,6 +51,10 @@ export function validateChapter(
   if (chapter.reviewed === false && !chapter.draftNotice?.includes('監修前ドラフト')) {
     errors.push(`${where()}: 未監修なのに draftNotice に「監修前ドラフト」の表記がありません`);
   }
+  // 「監修前ドラフト」は draftNotice と画面の共通の注意書きにまとめる。台詞・解説などの本文には書かない
+  if (JSON.stringify(chapter.steps ?? []).includes('監修前ドラフト')) {
+    errors.push(`${where()}: 本文に「監修前ドラフト」が書かれています。共通の注意書き（draftNotice・解説の下の注記）にまとめてください`);
+  }
   if (!Array.isArray(chapter.steps) || chapter.steps.length === 0) {
     errors.push(`${where()}: steps がありません`);
     return { errors, warnings, stats: { dialogueChars: 0, spots: 0, storyQuestions: 0, confirmationQuestions: 0 } };

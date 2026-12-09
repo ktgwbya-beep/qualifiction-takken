@@ -3,6 +3,7 @@
 // 誤答 → 反応（「不正解」とは出さない）→ 先輩のひとこと → 並べ替えて再挑戦。正解後に解説。
 import { useState } from 'react';
 import { MAX_HINT_LEVEL, choiceOrder, keepTwoIds, presentStatus } from '../game/engine';
+import { DraftNote } from './DraftNote';
 import type { Evidence, PresentStep } from '../game/types';
 
 interface Props {
@@ -14,9 +15,11 @@ interface Props {
   onPresent: (evidenceId: string) => void;
   onHint: () => void;
   onNext: () => void;
+  // 章が監修前なら、解説の下に共通の注意書きを出す
+  draft?: boolean;
 }
 
-export function PresentView({ step, evidence, attempts, hintLevel, onPresent, onHint, onNext }: Props) {
+export function PresentView({ step, evidence, attempts, hintLevel, onPresent, onHint, onNext, draft = false }: Props) {
   const [retrying, setRetrying] = useState(false);
   const [openId, setOpenId] = useState<string | null>(null);
   const status = presentStatus(attempts, step.answerEvidenceId);
@@ -129,6 +132,7 @@ export function PresentView({ step, evidence, attempts, hintLevel, onPresent, on
       {answered && (
         <>
           <p className="feedback">{'正解。その⬜︎、埋まった。\n' + step.explanation}</p>
+          {draft && <DraftNote />}
           <button className="primary" onClick={onNext}>
             次へ
           </button>

@@ -44,6 +44,10 @@ export function validateQuestionBank(
 
     // ID：資格-科目-論点-連番、全体で一意
     if (seen.has(q.id)) errors.push(`${at}: 問題IDが重複しています`);
+    // 画面に出る文（問題文・選択肢・解説）には「監修前ドラフト」を書かない。監修前の注意は画面の共通の注記で出す
+    if (JSON.stringify([q.stem, q.choices, q.explanation]).includes('監修前ドラフト')) {
+      errors.push(`${at}: 画面に出る文に「監修前ドラフト」が書かれています（共通の注記にまとめる）`);
+    }
     seen.add(q.id);
     const m = /^([a-z]+)-([a-z]+)-([a-z0-9-]+)-(\d{3})$/.exec(q.id ?? '');
     if (!m) errors.push(`${at}: 問題IDの形が「${QUALIFICATION_PREFIX}-科目-論点-3桁連番」になっていません`);

@@ -157,6 +157,13 @@ describe('validateChapter（検証ロジック）', () => {
     expect(validateChapter(c, map).errors.join('\n')).toContain('確認問題が 1 問');
   });
 
+  it('台詞や解説の本文に「監修前ドラフト」を書くとエラー（共通の注意書きにまとめる）', () => {
+    const c = base();
+    const line = c.steps.find((s) => s.type === 'dialogue')!;
+    if (line.type === 'dialogue') line.lines[0].text += '（監修前ドラフト）';
+    expect(validateChapter(c, map).errors.join('\n')).toContain('本文に「監修前ドラフト」');
+  });
+
   it('未監修なのに「監修前ドラフト」表記がないとエラー', () => {
     const c = base();
     c.draftNotice = '試作です';

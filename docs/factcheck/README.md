@@ -23,3 +23,5 @@
 | 15 | ch15.md | 最終章。8種制限・一団の土地など横断論点 |
 
 監修の確認リスト（全問・優先順）：[docs/review-request.md](../review-request.md)
+
+本文から外した「監修前ドラフト」表記の一覧：[draft-labels.md](draft-labels.md)
