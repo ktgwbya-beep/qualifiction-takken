@@ -22,6 +22,7 @@ import {
   takeHint,
   choiceOrder,
   isFirstTryCorrect,
+  storyScore,
   recordAttempt,
   visitSpot,
 } from './engine';
@@ -65,6 +66,8 @@ describe('recordAttempt / isMastered', () => {
     expect(s.correctCount).toBe(2);
     expect(s.confirmationTotal).toBe(2);
     expect(s.confirmationCorrect).toBe(1);
+    // 物語内だけの成績は、確認問題を除いた 1問中1問
+    expect(storyScore(s)).toEqual({ correct: 1, total: 1 });
   });
 
   it('物語内の問題は、誤答のあと正解するまで再挑戦でき、再挑戦の正解は成績に数えない', () => {

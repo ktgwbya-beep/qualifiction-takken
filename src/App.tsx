@@ -24,6 +24,7 @@ import {
   recordOrderAttempt,
   recordPresentAttempt,
   statusOf,
+  storyScore,
   takeHint,
   visitSpot,
 } from './game/engine';
@@ -478,7 +479,9 @@ export default function App() {
           <p>第{chapter.number}章「{chapter.title}」解決。その⬜︎、埋まった。</p>
           <section className="card">
             <h2>結果</h2>
-            <p>一発正解：{save.correctCount} / {save.answeredCount}</p>
+            <p>
+              物語の中の一発正解：{storyScore(save).correct} / {storyScore(save).total}
+            </p>
             <p>ヒント使用：{hintedQuestionCount(save)}問</p>
             <p>
               確認問題：{save.confirmationCorrect} / {save.confirmationTotal}

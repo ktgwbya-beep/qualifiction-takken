@@ -141,6 +141,14 @@ export function recordAttempt(
   };
 }
 
+// 物語の中の問題（解決の4択・証拠提示・並べ替え）だけの成績。確認問題は別に数えるので引く
+export function storyScore(save: SaveData): { correct: number; total: number } {
+  return {
+    correct: Math.max(0, save.correctCount - save.confirmationCorrect),
+    total: Math.max(0, save.answeredCount - save.confirmationTotal),
+  };
+}
+
 export function isFirstTryCorrect(save: SaveData, stepId: string, answerIndex: number): boolean {
   return save.attempts[stepId]?.[0] === answerIndex;
 }

@@ -27,7 +27,7 @@ test('第1章を最初から最後まで通しで遊べ、全問正解で「習�
   }
   await expect(page.getByRole('heading', { name: 'チャプタークリア' })).toBeVisible();
   await expect(page.getByText('確認問題：3 / 3（習得）')).toBeVisible();
-  await expect(page.getByText('一発正解：8 / 8')).toBeVisible();
+  await expect(page.getByText('物語の中の一発正解：5 / 5')).toBeVisible();
   // この章で出会った用語が一覧で出る
   await expect(page.getByRole('heading', { name: `この章で出会った用語（${chapter.terms!.length}語）` })).toBeVisible();
   for (const t of chapter.terms!) await expect(page.locator('.terms dt', { hasText: t.word }).first()).toBeVisible();
@@ -206,7 +206,7 @@ test('再挑戦して正解しても、一発正解には数えない', async ({
       await playStep(page, step);
     }
   }
-  await expect(page.getByText('一発正解：7 / 8')).toBeVisible();
+  await expect(page.getByText('物語の中の一発正解：4 / 5')).toBeVisible();
 });
 
 test('確認問題は再挑戦なしで、正解と自分の答えに印が付く', async ({ page }) => {
@@ -275,7 +275,7 @@ test('ヒントは再読み込みしても残り、成績は減らさずに使�
     }
     await playStep(page, step);
   }
-  await expect(page.getByText('一発正解：8 / 8')).toBeVisible();
+  await expect(page.getByText('物語の中の一発正解：5 / 5')).toBeVisible();
   await expect(page.getByText('ヒント使用：1問')).toBeVisible();
 });
 
@@ -397,4 +397,18 @@ test('証拠提示：ヒント3で証拠が2つに絞られる', async ({ page }
   for (let h = 1; h <= 3; h++) await button(page, `ヒントを見る（${h} / 3）`).click();
   await expect(page.locator('button.evidence-choice')).toHaveCount(2);
   await expect(page.locator('button.evidence-choice', { hasText: evidenceLabel(step.answerEvidenceId) })).toBeVisible();
+});
+
+test('確認問題を間違えても、物語の中の一発正解には入らず、確認問題の行だけが減る', async ({ page }) => {
+  await openChapter1(page);
+  const confirmIndex = chapter.steps.findIndex((s) => s.type === 'question' && s.confirmation);
+  for (const [i, step] of chapter.steps.entries()) {
+    if (i === confirmIndex && step.type === 'question') {
+      await playStep(page, step, (questionOf(step).answerIndex + 1) % 4);
+    } else {
+      await playStep(page, step);
+    }
+  }
+  await expect(page.getByText('物語の中の一発正解：5 / 5')).toBeVisible();
+  await expect(page.getByText(/確認問題：2 \/ 3/)).toBeVisible();
 });
