@@ -18,7 +18,7 @@ export const HISTORY_LIMIT = 20;
 
 const DAY = 24 * 60 * 60 * 1000;
 
-export type ReviewSource = 'story' | 'confirmation' | 'review';
+export type ReviewSource = 'story' | 'confirmation' | 'review' | 'drill';
 
 export interface ReviewResult {
   correct: boolean;

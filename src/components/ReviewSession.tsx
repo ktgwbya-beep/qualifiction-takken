@@ -50,11 +50,17 @@ interface Props {
   onRecord: (questionId: string, r: ReviewResult) => void;
   onExit: () => void;
   se: (name: SeName) => void;
+  // 特訓（弱点レポートから）のときに渡す。期限に関係なく、この問題を出す
+  drill?: { title: string; questionIds: string[] };
+  exitLabel?: string;
 }
 
-export function ReviewSession({ review, topBar, onRecord, onExit, se }: Props) {
+export function ReviewSession({ review, topBar, onRecord, onExit, se, drill, exitLabel = '章選択へ' }: Props) {
+  const title = drill?.title ?? data.title;
   // 始めた時点で期限が来ている問題を、上限まで（途中で記録が変わっても並びは変えない）
-  const [queue] = useState(() => dueItems(review, Date.now()).slice(0, SESSION_SIZE).map((i) => i.questionId));
+  const [queue] = useState(
+    () => drill?.questionIds ?? dueItems(review, Date.now()).slice(0, SESSION_SIZE).map((i) => i.questionId),
+  );
   const [index, setIndex] = useState(0);
   const [lineIndex, setLineIndex] = useState(0);
   const [part, setPart] = useState<'talk' | 'question'>('talk');
@@ -90,11 +96,11 @@ export function ReviewSession({ review, topBar, onRecord, onExit, se }: Props) {
         {topBar}
         <TextBox speaker={data.empty[0].speaker} text={data.empty[0].text} />
         <section className="overlay review-panel">
-          <h2>{data.title}</h2>
+          <h2>{title}</h2>
           <p>今日の後日談：0件</p>
           {next !== null && <p className="note">次の後日談：{new Date(next).toLocaleDateString('ja-JP')} から</p>}
           <button className="primary" onClick={onExit}>
-            章選択へ
+            {exitLabel}
           </button>
         </section>
       </Stage>
@@ -109,13 +115,13 @@ export function ReviewSession({ review, topBar, onRecord, onExit, se }: Props) {
         {topBar}
         <TextBox speaker={last.speaker} text={last.text} />
         <section className="overlay review-panel">
-          <h2>{data.title}：おわり</h2>
+          <h2>{title}：おわり</h2>
           <p>
             正解：{correct} / {queue.length}
           </p>
           <p className="note">{data.draftNotice}</p>
           <button className="primary" onClick={onExit}>
-            章選択へ
+            {exitLabel}
           </button>
         </section>
       </Stage>
@@ -162,7 +168,7 @@ export function ReviewSession({ review, topBar, onRecord, onExit, se }: Props) {
       {topBar}
       <div className="overlay learning">
         <p className="note review-progress">
-          {data.title} {index + 1} / {queue.length}
+          {title} {index + 1} / {queue.length}
         </p>
         <QuestionView
           key={step.id + index}
@@ -177,7 +183,7 @@ export function ReviewSession({ review, topBar, onRecord, onExit, se }: Props) {
             se(ok ? 'correct' : 'wrong');
             setAttempts([i]);
             if (ok) setCorrect((c) => c + 1);
-            onRecord(questionId, { correct: ok, hinted: false, ms: Date.now() - shownAt, source: 'review' });
+            onRecord(questionId, { correct: ok, hinted: false, ms: Date.now() - shownAt, source: drill ? 'drill' : 'review' });
           }}
           onNext={() => {
             se('advance');

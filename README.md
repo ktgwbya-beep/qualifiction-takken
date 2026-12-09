@@ -49,19 +49,21 @@ qualifiction-takken/
   src/
     config.ts          # APP_TITLE 等の定数（タイトルはここに集約）
     App.tsx            # 画面・進行ロジック（サウンドノベル形式）
-    components/        # Background / Character / TextBox / Stage（演出）、QuestionView / OrderView / PresentView（出題）、ReviewSession（後日談）
+    components/        # Background / Character / TextBox / Stage（演出）、QuestionView / OrderView / PresentView（出題）、ReviewSession（後日談・特訓）、WeaknessReport（弱点レポート）
     audio/sound.ts     # WebAudio生成BGM/SEエンジン
     game/types.ts      # シナリオデータの型（演出フィールド含む）
     game/engine.ts     # 進行・採点・ヒントなどの純粋関数
     game/staging.ts    # 演出の定数と、場面の背景・BGM・立ち絵の決め方
     game/validate*.ts  # 章データ・問題データの検証
     learning/review.ts # 復習（間隔反復）の計算。習熟度・次に出す日・今日出す問題
+    learning/weakness.ts # 弱点レポートの計算（科目別・論点別の正答率、習得まであと何問）
     learning/storage.ts # 復習記録の保存（章の保存とは別のキー）
     data/
       chapters.json    # 全14章＋最終章マップ
       chapter01.json   # 第1章シナリオ（台詞・聞き取り・証拠・どの問題をどの場面で出すか）
       review.json      # 後日談（復習）の短い会話（論点ごと）
       questions/takken/
+        subjects.json  # 科目の一覧（科目コード・名前）
         topics.json    # 論点の一覧（論点コード・科目・名前）
         gyoho.json     # 宅建業法の問題（問題文・4択・正解・解説・出典・監修フラグ・対象年度）
   .claude/skills/      # question-converter / scenario-writer / chapter-validator / image-generation

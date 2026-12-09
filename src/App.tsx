@@ -30,6 +30,7 @@ import { sound, type SeName, type SoundSettings } from './audio/sound';
 import { resolveQuestion } from './game/questionBank';
 import { dueItems, recordResult, type ReviewResult, type ReviewState } from './learning/review';
 import { ReviewSession } from './components/ReviewSession';
+import { WeaknessReport } from './components/WeaknessReport';
 import { loadReviewState, saveReviewState } from './learning/storage';
 import { bank } from './game/questionData';
 import {
@@ -85,7 +86,9 @@ const PAIR: StagedCharacter[] = [
 ];
 
 export default function App() {
-  const [screen, setScreen] = useState<'title' | 'chapters' | 'game' | 'review'>('title');
+  const [screen, setScreen] = useState<'title' | 'chapters' | 'game' | 'review' | 'report'>('title')
+  // 弱点レポートから始めた特訓（ないときは通常の後日談）
+  const [drill, setDrill] = useState<{ title: string; questionIds: string[] } | null>(null);
   const [save, setSave] = useState<SaveData>(loadSave);
   const [feedback, setFeedback] = useState<string | null>(null);
   const [picked, setPicked] = useState<number | null>(null);
@@ -185,7 +188,7 @@ export default function App() {
   }
 
   // BGM を場面に合わせる（鳴らし始めはユーザーの操作のあと）
-  const bgmMood: BgmMood = screen === 'review' ? 'warm' : screen !== 'game' ? 'bright' : (scene?.bgm ?? 'warm');
+  const bgmMood: BgmMood = screen === 'review' || screen === 'report' ? 'warm' : screen !== 'game' ? 'bright' : (scene?.bgm ?? 'warm');
   useEffect(() => {
     sound.setBgm(bgmMood);
   }, [bgmMood]);
@@ -334,26 +337,67 @@ export default function App() {
   // 今日の後日談（期限が来た復習）の件数
   const dueCount = dueItems(review, Date.now()).length;
   const reviewButton = (
-    <button className="review-entry" onClick={() => goScreen('review')}>
+    <button
+      className="review-entry"
+      onClick={() => {
+        setDrill(null);
+        goScreen('review');
+      }}
+    >
       後日談（復習）：今日 {dueCount}件
     </button>
   );
 
+  const reportButton = (
+    <button className="review-entry" onClick={() => goScreen('report')}>
+      弱点レポート
+    </button>
+  );
+  // 後日談・特訓・レポートの上部バー（やめる／音量）
+  const quitBar = (to: typeof screen) => (
+    <div className="top-bar">
+      <button
+        className="small-button"
+        onClick={() => {
+          setDrill(null);
+          goScreen(to);
+        }}
+      >
+        やめる
+      </button>
+      {soundControl}
+    </div>
+  );
+
   if (screen === 'review') {
+    const back = drill ? 'report' : 'chapters';
     return (
       <ReviewSession
+        key={drill?.title ?? 'review'}
         review={review}
-        topBar={
-          <div className="top-bar">
-            <button className="small-button" onClick={() => goScreen('chapters')}>
-              やめる
-            </button>
-            {soundControl}
-          </div>
-        }
+        topBar={quitBar(back)}
         onRecord={recordReview}
-        onExit={() => goScreen('chapters')}
+        onExit={() => {
+          setDrill(null);
+          goScreen(back);
+        }}
+        exitLabel={drill ? '弱点レポートへ' : '章選択へ'}
+        drill={drill ?? undefined}
         se={se}
+      />
+    );
+  }
+
+  if (screen === 'report') {
+    return (
+      <WeaknessReport
+        review={review}
+        topBar={quitBar('chapters')}
+        onDrill={(d) => {
+          setDrill(d);
+          goScreen('review');
+        }}
+        onExit={() => goScreen('chapters')}
       />
     );
   }
@@ -382,6 +426,7 @@ export default function App() {
             ))}
           </ul>
           {reviewButton}
+          {reportButton}
           <button onClick={() => goScreen('title')}>タイトルへ戻る</button>
         </section>
       </Stage>
