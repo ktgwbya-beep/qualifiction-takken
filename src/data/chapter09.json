@@ -1,0 +1,1215 @@
+{
+  "id": "ch09",
+  "number": 9,
+  "title": "雨漏りのする家",
+  "subject": "権利関係",
+  "topic": "契約不適合責任、担保責任",
+  "sourceMemo": "論点は買主の追完請求（民法562条）、代金減額請求（563条）、損害賠償・解除との関係（564条・415条・541条・542条）、品質等の不適合の期間の制限（566条）、担保責任を負わない旨の特約（572条）、業者が売主の場合の特約の制限（宅建業法40条）。2026-12 に e-Gov の現行条文と照合済み・監修確認待ち。「通知」に訴えの提起までは要らないという点、物件状況報告書の扱いは実務・解釈の整理で監修確認待ち。過去問本文は転載していない。",
+  "reviewed": false,
+  "draftNotice": "監修前ドラフト：宅建の一般的な基礎知識の範囲で書いた試作シナリオです。条文・数値・期限の最終確定は監修者確認を経てください。",
+  "terms": [
+    {
+      "id": "term-ch09-1",
+      "word": "契約不適合責任",
+      "meaning": "引き渡された物が、種類・品質・数量などについて契約の内容に合っていないときに、売主が負う責任。"
+    },
+    {
+      "id": "term-ch09-2",
+      "word": "履行の追完",
+      "meaning": "修補、代わりの物の引渡し、不足分の引渡しなどで、約束どおりの状態にすること。買主が売主に求められる。"
+    },
+    {
+      "id": "term-ch09-3",
+      "word": "修補",
+      "meaning": "壊れているところや、不具合のあるところを直すこと。"
+    },
+    {
+      "id": "term-ch09-4",
+      "word": "代金減額請求",
+      "meaning": "相当の期間を定めて追完を求めても応じてもらえないときなどに、不適合の程度に応じて代金を減らすよう求めること。"
+    },
+    {
+      "id": "term-ch09-5",
+      "word": "損害賠償",
+      "meaning": "相手の債務不履行などで生じた損害を、お金でつぐなってもらうこと。"
+    },
+    {
+      "id": "term-ch09-6",
+      "word": "解除",
+      "meaning": "契約をなかったことにすること。契約不適合でも、決まりに沿って解除できる場合がある。"
+    },
+    {
+      "id": "term-ch09-7",
+      "word": "通知の期間",
+      "meaning": "品質などの不適合では、買主が不適合を知った時から1年以内に売主へ通知しないと、原則として責任を問えなくなる。"
+    },
+    {
+      "id": "term-ch09-8",
+      "word": "担保の責任を負わない旨の特約",
+      "meaning": "売主の責任をなくしたり軽くしたりする約束。売主が知りながら告げなかった事実については、特約があっても責任を免れない。"
+    },
+    {
+      "id": "term-ch09-9",
+      "word": "物件状況報告書",
+      "meaning": "売主が、建物の雨漏りや設備の故障などの状態を書いて買主に渡す書類。"
+    }
+  ],
+  "steps": [
+    {
+      "type": "dialogue",
+      "id": "intro-1",
+      "phase": "導入",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "台風が過ぎた朝。事務所の電話が鳴りやまない。屋根が飛んだ、窓が割れた、という相談ばかりだ。"
+        },
+        {
+          "speaker": "佐々木 健",
+          "character": "sasaki",
+          "expression": "troubled",
+          "text": "すみません、佐々木です。……山田さんから買った家の、北側の部屋で、雨漏りがして。天井にしみができて、ぽたぽた落ちてくるんです。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "surprised",
+          "text": "佐々木さん。引渡しから、どれくらいたちましたっけ。"
+        },
+        {
+          "speaker": "佐々木 健",
+          "character": "sasaki",
+          "expression": "troubled",
+          "text": "八か月です。引渡しのときは、天井はきれいでした。ぼくも、内覧のときに見たんですけど……。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "troubled",
+          "text": "台風のせいなら、だれのせいでもないだろう。運が悪かったな。"
+        },
+        {
+          "speaker": "佐々木 健",
+          "character": "sasaki",
+          "expression": "troubled",
+          "text": "でも、屋根屋さんが「これは前から傷んでいた跡がある」って言うんです。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "intro-2",
+      "phase": "導入",
+      "lines": [
+        {
+          "speaker": "佐々木 健",
+          "character": "sasaki",
+          "expression": "troubled",
+          "text": "両親がもうすぐ引っ越してくるのに、こんな家じゃ……。修理には、百万円近くかかるそうです。"
+        },
+        {
+          "speaker": "佐々木 健",
+          "character": "sasaki",
+          "expression": "troubled",
+          "text": "山田さんには、とてもお世話になったので、言いにくくて。契約書には「引渡しから三か月で責任はおしまい」みたいなことが書いてあった気もしますし。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "第1章で、ぼくたちが仲介した取引ですよね。山田さんご夫婦は、本当にいい人たちでした。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "normal",
+          "text": "三か月で終わりと書いてあるなら、それまでだ。個人どうしの売買は、そういう約束もできるからな。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "社長、その約束がいつも通るとは限りません。売主さんが知っていたことを告げなかった場合など、例外があるんです。"
+        },
+        {
+          "speaker": "佐々木 健",
+          "character": "sasaki",
+          "expression": "surprised",
+          "text": "例外……？"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "intro-3",
+      "phase": "導入",
+      "lines": [
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "引き渡された物が、契約の内容に合っていなかったとき、売主さんが負う責任を「契約不適合責任」というの。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "約束どおりの家じゃなかったら、売主さんが責任を持つ……ということですね。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "そう。ただし、条件や期間があるわ。新人くん、聞き取りをお願い。佐々木さんがいつ気づいたか、何を約束していたか、よ。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "smile",
+          "text": "はい。佐々木さん、雨漏りに気づいたときのことから教えてください。"
+        },
+        {
+          "speaker": "佐々木 健",
+          "character": "sasaki",
+          "expression": "normal",
+          "text": "お願いします。山田さんとは、けんかにしたくないんです。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "わたしたちもよ。だからこそ、事実をきちんと集めましょう。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "hearing-intro",
+      "phase": "聞き取り",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "聞き取りのポイントは三つ。いつ気づいたか。どんな約束をしていたか。売主さんが何を知っていたか。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "気づいた日、約束、売主さんの知っていたこと……。メモします。"
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "id": "hearing-1",
+      "phase": "聞き取り",
+      "character": "sasaki",
+      "prompt": "佐々木さんへの聞き取り。最初に確かめることは？",
+      "options": [
+        {
+          "correct": true,
+          "text": "雨漏りに初めて気づいたのは、いつか",
+          "feedback": "佐々木 健：二週間前の大雨の夜です。北側の部屋の天井から、ぽたっと音がして。それで気づきました。今回の台風で、ひどくなったんです。――気づいたのは二週間前。期間を考えるときの起点になる。"
+        },
+        {
+          "correct": false,
+          "text": "雨漏りの水は、何色だったか",
+          "feedback": "三島先輩：水の色より、いつ気づいたかが大事ね。"
+        },
+        {
+          "correct": false,
+          "text": "ご両親は、北側の部屋を使う予定か",
+          "feedback": "三島先輩：ご家族の予定も大事だけれど、今は気づいた時期を聞きましょう。"
+        }
+      ],
+      "evidence": {
+        "id": "ev-notice-memo",
+        "label": "聞き取りメモ：気づいた時期",
+        "summary": "雨漏りに初めて気づいたのは2週間前の大雨の夜（佐々木さんの話）。"
+      }
+    },
+    {
+      "type": "choice",
+      "id": "hearing-2",
+      "phase": "聞き取り",
+      "character": "sasaki",
+      "prompt": "次は、売買のときの約束について聞こう。何を確かめる？",
+      "options": [
+        {
+          "correct": true,
+          "text": "契約書に、雨漏りや責任の期間について何と書いてあったか",
+          "feedback": "佐々木 健：特約の欄に「売主は、雨漏りなどの不具合について、引渡しから三か月以内に通知されたものに限り責任を負う」とあったと思います。――責任の期間を短くする特約だ。"
+        },
+        {
+          "correct": false,
+          "text": "契約書の紙は、何枚あったか",
+          "feedback": "三島先輩：枚数より、中身よ。責任について何と書いてあったかを聞いて。"
+        },
+        {
+          "correct": false,
+          "text": "契約の日は、晴れていたか",
+          "feedback": "三島先輩：天気は関係ないわね。約束の中身を確かめましょう。"
+        }
+      ],
+      "evidence": {
+        "id": "ev-tokuyaku-memo",
+        "label": "聞き取りメモ：特約",
+        "summary": "契約書の特約に「不具合は引渡しから3か月以内に通知されたものに限り責任を負う」とある（佐々木さんの話）。"
+      }
+    },
+    {
+      "type": "choice",
+      "id": "hearing-3",
+      "phase": "聞き取り",
+      "character": "sasaki",
+      "prompt": "最後に、売主さんが知っていたことについて聞こう。何を確かめる？",
+      "options": [
+        {
+          "correct": true,
+          "text": "売るときに、山田さんから建物の状態について書面をもらったか",
+          "feedback": "佐々木 健：「物件状況報告書」というのをもらいました。雨漏りの欄は「なし」に丸がついていました。だから安心して買ったんです。――売主さん自身が書いた、建物の状態の記録がある。"
+        },
+        {
+          "correct": false,
+          "text": "山田さんは、どんな花を育てていたか",
+          "feedback": "三島先輩：思い出話はあとで。建物の状態についての記録を聞きましょう。"
+        },
+        {
+          "correct": false,
+          "text": "山田さんの今の住所はどこか",
+          "feedback": "三島先輩：連絡先はあとで確かめられるわ。今は売るときの説明よ。"
+        }
+      ],
+      "evidence": {
+        "id": "ev-report-memo",
+        "label": "聞き取りメモ：物件状況報告書",
+        "summary": "売主が書いた物件状況報告書では、雨漏りの欄が「なし」（佐々木さんの話）。"
+      }
+    },
+    {
+      "type": "dialogue",
+      "id": "hearing-wrap",
+      "phase": "聞き取り",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "気づいたのは二週間前。特約は三か月。報告書では雨漏りは「なし」……。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "いい聞き取りよ。じゃあ、書類と現場を確かめましょう。それから、山田さんにも話を聞かないとね。"
+        },
+        {
+          "speaker": "佐々木 健",
+          "character": "sasaki",
+          "expression": "normal",
+          "text": "書類は、家にまとめてあります。屋根屋さんの見積もりもあります。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "normal",
+          "text": "山田さんのところへは、わしも行こう。あの夫婦とは、昔なじみだからな。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "山田さんご夫婦は、家を売ったあと、駅の近くの小さなマンションに移ったんでしたよね。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "normal",
+          "text": "ああ。エレベーターのある家がいいと言ってな。正一さんは、最近は体をこわして入院しとると聞いた。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "それなら、なおさら丁寧に話を聞きましょう。責めるためではなく、事実を確かめるために。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "explore-intro",
+      "phase": "探索・調査",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "確かめることは三つ。雨漏りは、いつからのものか。契約書の特約の中身。そして、山田さんが雨漏りを知っていたかどうか。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "知っていたかどうかで、特約が効くかどうかが変わるんですね。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "そういうこと。思いこみではなく、記録で確かめるのよ。"
+        }
+      ]
+    },
+    {
+      "type": "explore",
+      "id": "explore-1",
+      "phase": "探索・調査",
+      "prompt": "雨漏りのする家を調べよう。必須の調査をすべて終えると解決パートへ進める。",
+      "spots": [
+        {
+          "id": "spot-roof",
+          "label": "屋根屋さんの見積もりを読む",
+          "required": true,
+          "background": "room",
+          "character": "sasaki",
+          "text": "見積書には「北側の屋根の下地が腐っている。少なくとも一年以上前から、雨水がしみこんでいた跡がある。古いブルーシートとバケツの跡も残っている」とある。修理費は九十五万円。台風だけが原因ではないらしい。",
+          "evidence": {
+            "id": "ev-roof",
+            "label": "屋根屋の見積もり：1年以上前からの傷み",
+            "summary": "北側の屋根の下地が腐食。1年以上前から雨水がしみこんだ跡と、古いブルーシート・バケツの跡。修理費95万円。"
+          }
+        },
+        {
+          "id": "spot-contract",
+          "label": "売買契約書の特約を読む",
+          "required": true,
+          "background": "office",
+          "character": "azusa",
+          "text": "特約の欄。「売主は、引き渡した建物の種類または品質に関する不適合について、引渡しから三か月以内に通知されたものに限り、責任を負う」。売主も買主も個人で、業者が売主の取引ではない。",
+          "evidence": {
+            "id": "ev-contract",
+            "label": "契約書：3か月の特約",
+            "summary": "「不適合は引渡しから3か月以内に通知されたものに限り責任を負う」との特約。売主・買主とも個人。"
+          }
+        },
+        {
+          "id": "spot-report",
+          "label": "物件状況報告書を見る",
+          "required": true,
+          "background": "office",
+          "character": "sasaki",
+          "text": "山田さんの字で書かれた報告書。「雨漏り：なし」に丸。日付は、売買契約の一週間前。「シロアリ：なし」「給排水の故障：なし」にも丸がついている。",
+          "evidence": {
+            "id": "ev-report",
+            "label": "物件状況報告書：雨漏り「なし」",
+            "summary": "売主が契約の1週間前に作成。雨漏りの欄は「なし」に丸。"
+          }
+        },
+        {
+          "id": "spot-diary",
+          "label": "山田さんの家計簿を見せてもらう",
+          "required": true,
+          "background": "room",
+          "character": "yamada",
+          "text": "新しい住まいをたずねると、山田さんが古い家計簿を見せてくれた。去年の秋の欄に「北の部屋 雨もり ブルーシート代 二千円 バケツ 五百円」とある。夫の正一さんが、自分で応急の手当てをしたらしい。",
+          "evidence": {
+            "id": "ev-diary",
+            "label": "家計簿：去年の秋の雨もり",
+            "summary": "去年の秋に「北の部屋 雨もり ブルーシート代・バケツ代」の記載。売主は雨漏りを知っていた。"
+          }
+        },
+        {
+          "id": "spot-photo",
+          "label": "引渡しのときの写真を見る",
+          "required": false,
+          "background": "room",
+          "character": "sasaki",
+          "text": "引渡しの日に撮った写真。北側の部屋の天井は、きれいに見える。でも、よく見ると、天井の板のすみが少しだけ色が違う。新しく張り替えたあとのようにも見える。",
+          "evidence": {
+            "id": "ev-photo",
+            "label": "引渡しの写真：天井のすみの色違い",
+            "summary": "引渡し時の写真で、北側の部屋の天井のすみの板だけ色が違う。"
+          }
+        },
+        {
+          "id": "spot-street",
+          "label": "近所の人に話を聞く",
+          "required": false,
+          "background": "town",
+          "character": "sasaki",
+          "text": "となりの家の奥さん「去年の秋ごろ、山田さんのご主人が屋根にのぼってるのを見たわよ。危ないからやめなさいって言ったの」。――話としては合っている。でも、記録としては家計簿のほうがはっきりしている。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "explore-wrap",
+      "phase": "探索・調査",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "雨漏りは一年以上前から。山田さんは去年の秋に雨漏りを知っていた。それなのに、報告書は「なし」……。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "引き渡された家は、雨漏りがない家、という契約の内容に合っていなかった。品質に関する「契約不適合」ね。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "でも、特約では三か月……。八か月たった今では、もうだめなんでしょうか。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "そこで大事なのが、売主さんが知っていたかどうかよ。責任を負わない、あるいは軽くする特約をしても、知りながら告げなかった事実については、責任を免れられない決まりがあるの。"
+        },
+        {
+          "speaker": "佐々木 健",
+          "character": "sasaki",
+          "expression": "surprised",
+          "text": "じゃあ、まだ山田さんに修理を頼めるかもしれないんですね。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "troubled",
+          "text": "山田さんが、知っていて黙っとったとはなあ……。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "悪気があったかどうかは、まだ分かりません。話を聞いてみましょう。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "resolve-intro",
+      "phase": "解決",
+      "background": "room",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "山田さんの新しい住まいで、ご夫婦と向き合った。正一さんは入院中で、電話での参加になった。"
+        },
+        {
+          "speaker": "山田 正一（電話）",
+          "text": "（電話）佐々木さん、申し訳ない。だが、雨漏りはわしが直したんだ。ブルーシートをかけて、天井も張り替えた。直したから「なし」と書いたんだよ。",
+          "offscreen": true
+        },
+        {
+          "speaker": "山田 正一（電話）",
+          "text": "それに、三か月の約束だったろう。もう八か月だ。今になって言われても……。",
+          "offscreen": true
+        }
+      ]
+    },
+    {
+      "type": "present",
+      "id": "resolve-present",
+      "phase": "解決",
+      "background": "room",
+      "character": "yamada",
+      "expression": "troubled",
+      "claim": {
+        "speaker": "山田 正一（電話）",
+        "text": "雨漏りは、わしがちゃんと直した。だから「なし」と書いたんだ。知っていて隠したわけじゃない。"
+      },
+      "prompt": "正一さんの言い分に、事件ファイルの証拠で反論しよう。どの証拠を突きつける？",
+      "answerEvidenceId": "ev-roof",
+      "wrongFeedback": {
+        "default": [
+          {
+            "speaker": "山田 正一（電話）",
+            "text": "それが、わしが直したかどうかと何の関係がある？"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "正一さんは「ちゃんと直した」と言っているわ。直っていなかったことを示す記録は？"
+          }
+        ],
+        "ev-diary": [
+          {
+            "speaker": "山田 正一（電話）",
+            "text": "家計簿？ それは、わしが手当てをしたという記録だろう。だから直したと言っとる。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "手当てをしたことは確かね。問題は、それで直っていたかどうかよ。"
+          }
+        ],
+        "ev-report": [
+          {
+            "speaker": "山田 正一（電話）",
+            "text": "報告書に「なし」と書いたのは、直したと思っとったからだ。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "思っていたことと、実際の屋根の状態は別ね。専門家が見た記録は？"
+          }
+        ]
+      },
+      "hints": {
+        "direction": {
+          "speaker": "三島 梓（先輩）",
+          "text": "争っているのは「本当に直っていたか」よ。屋根を専門家が見た記録は？"
+        },
+        "location": {
+          "speaker": "三島 梓（先輩）",
+          "text": "佐々木さんが持っていた書類。屋根の下地は、どうなっていたかしら。"
+        }
+      },
+      "explanation": "屋根屋の見積もりに、北側の屋根の下地が1年以上前から腐食し、古いブルーシートの跡があるとある。応急の手当てでは直っておらず、雨漏りの原因は引渡しの前からあった。売主は雨漏りの事実を知りながら報告書で「なし」と告げており、責任を軽くする特約があっても、知りながら告げなかった事実については責任を免れない（民法572条）、という整理（監修前ドラフト）。"
+    },
+    {
+      "type": "dialogue",
+      "id": "present-wrap",
+      "phase": "解決",
+      "background": "room",
+      "lines": [
+        {
+          "speaker": "山田 正一（電話）",
+          "text": "（電話）……下地が、腐っとったのか。わしは、上からシートをかけて、天井の板を一枚張り替えただけだった。",
+          "offscreen": true
+        },
+        {
+          "speaker": "山田 和子",
+          "character": "yamada",
+          "expression": "troubled",
+          "text": "あなた、だから業者さんに見てもらおうって言ったのに……。佐々木さん、本当にごめんなさい。"
+        },
+        {
+          "speaker": "山田 和子",
+          "character": "yamada",
+          "expression": "troubled",
+          "text": "あの家を高く売りたいなんて、思っていなかったの。ただ、主人が「直した」と言うから、それを信じて……。"
+        },
+        {
+          "speaker": "佐々木 健",
+          "character": "sasaki",
+          "expression": "normal",
+          "text": "山田さん、責めたいわけじゃないんです。ただ、両親が来る前に、ちゃんと直したくて。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "どんな手順で話を進めるか、決まりに沿って整理しましょう。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "yamada-talk",
+      "phase": "解決",
+      "background": "room",
+      "lines": [
+        {
+          "speaker": "山田 和子",
+          "character": "yamada",
+          "expression": "normal",
+          "text": "あの家はね、主人とふたりで四十年暮らした家なの。屋根も壁も、主人がいつも自分で手入れしていたのよ。"
+        },
+        {
+          "speaker": "山田 和子",
+          "character": "yamada",
+          "expression": "troubled",
+          "text": "去年の秋、北の部屋で雨もりがしたときも、主人が「わしが直す」って屋根にのぼって。わたしは下でバケツを持っていたわ。"
+        },
+        {
+          "speaker": "山田 和子",
+          "character": "yamada",
+          "expression": "troubled",
+          "text": "それで直ったと思っていたの。家を売るときも、主人が「もう大丈夫だ、なしでいい」と言うから、わたしが丸をつけたのよ。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "山田さんにとっては、「直した雨漏り」だったんですね。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "気持ちはよく分かります。でも、買う人にとっては、直したかどうかも含めて知っておきたい事実なんです。「去年の秋に雨漏りがあり、応急の手当てをした」と書いてあれば、佐々木さんは屋根を調べてから買えたはずよ。"
+        },
+        {
+          "speaker": "山田 和子",
+          "character": "yamada",
+          "expression": "troubled",
+          "text": "……そうよね。「なし」じゃなくて、正直に書けばよかったわ。"
+        },
+        {
+          "speaker": "佐々木 健",
+          "character": "sasaki",
+          "expression": "normal",
+          "text": "山田さん、ぼくも、内覧のときに天井のすみの色まで気づけませんでした。これからは一緒に、ちゃんと直しましょう。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "resolve-rights",
+      "phase": "解決",
+      "background": "room",
+      "lines": [
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "normal",
+          "text": "よし、わしにも分かるように整理してくれ。佐々木さんは、山田さんに何を求められるんだ。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "家は、雨漏りのない家という約束でした。その約束に合っていない部分を、どうしてもらえるか、ですね。"
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "resolve-1",
+      "phase": "解決",
+      "background": "office",
+      "questionId": "takken-kenri-futekigo-001",
+      "prompt": "引き渡された家が、品質に関して契約の内容に適合しなかった。買主がまず求められることとして、正しいものは？",
+      "wrongFeedback": {
+        "1": [
+          {
+            "speaker": "山田 正一（電話）",
+            "text": "（電話の声を思い出す）「売った以上、あとのことは知らん」"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "引き渡した物が約束に合っていなければ、売主は責任を負うの。まず、約束どおりにしてもらうことを求められるわ。"
+          }
+        ],
+        "2": [
+          {
+            "speaker": "大林 源造（社長）",
+            "text": "気に入らんなら、すぐに契約をなかったことにすればいい。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "解除も方法の一つだけれど、まず考えるのは、約束どおりに直してもらうことね。"
+          }
+        ],
+        "3": [
+          {
+            "speaker": "佐々木 健",
+            "text": "代金を返してもらうには、裁判しかないんでしょうか……。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "裁判の前に、売主に修補を求めることができるの。それが基本よ。"
+          }
+        ]
+      },
+      "hints": {
+        "direction": {
+          "speaker": "三島 梓（先輩）",
+          "text": "「履行の追完」。目的物の修補などで、約束どおりの状態にしてもらうことよ。"
+        },
+        "location": {
+          "speaker": "三島 梓（先輩）",
+          "text": "事件ファイルの「屋根屋の見積もり」を見て。何をすれば約束どおりになるかしら。",
+          "evidenceId": "ev-roof"
+        }
+      }
+    },
+    {
+      "type": "dialogue",
+      "id": "period-talk",
+      "phase": "解決",
+      "background": "room",
+      "lines": [
+        {
+          "speaker": "山田 正一（電話）",
+          "text": "（電話）だが、期間の話はどうなる。三か月の特約がなかったとしても、法律にも期限はあるんだろう？",
+          "offscreen": true
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "たしかに。いつまでも責任を問えるわけじゃないですよね。"
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "resolve-2",
+      "phase": "解決",
+      "background": "office",
+      "questionId": "takken-kenri-futekigo-002",
+      "prompt": "品質に関する不適合について、民法の原則では、買主はいつまでに売主に何をしなければならない？",
+      "wrongFeedback": {
+        "1": [
+          {
+            "speaker": "山田 正一（電話）",
+            "text": "（電話の声を思い出す）「引渡しから三か月だろう」"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "それは特約の話。民法の原則は、起点も長さも違うわ。"
+          }
+        ],
+        "2": [
+          {
+            "speaker": "大林 源造（社長）",
+            "text": "引渡しから一年、と聞いたことがあるぞ。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "社長、起点は引渡しではないんです。買主がいつ気づいたか、よ。"
+          }
+        ],
+        "3": [
+          {
+            "speaker": "佐々木 健",
+            "text": "一年以内に、裁判を起こさないといけないんですか？"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "一年以内にするのは「通知」よ。裁判まで起こす必要はないとされているわ。"
+          }
+        ]
+      },
+      "hints": {
+        "direction": {
+          "speaker": "三島 梓（先輩）",
+          "text": "起点は「買主が不適合を知った時」。そこから、どれだけの期間に、何をするか。"
+        },
+        "location": {
+          "speaker": "三島 梓（先輩）",
+          "text": "事件ファイルの「気づいた時期」を見て。佐々木さんが気づいたのはいつだった？",
+          "evidenceId": "ev-notice-memo"
+        }
+      }
+    },
+    {
+      "type": "dialogue",
+      "id": "tokuyaku-talk",
+      "phase": "解決",
+      "background": "room",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "民法の原則なら、気づいてから一年以内の通知で間に合います。でも、契約書には三か月の特約がありました。"
+        },
+        {
+          "speaker": "山田 和子",
+          "character": "yamada",
+          "expression": "troubled",
+          "text": "個人どうしの売買なら、そういう約束もできるって、あのとき聞いた気がするわ。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "ええ、できます。ただし……。新人くん、例外を答えてみて。"
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "resolve-3",
+      "phase": "解決",
+      "background": "office",
+      "questionId": "takken-kenri-futekigo-003",
+      "prompt": "売主の責任を負わない（軽くする）特約があっても、売主が責任を免れない場合は？",
+      "wrongFeedback": {
+        "1": [
+          {
+            "speaker": "山田 正一（電話）",
+            "text": "（電話の声を思い出す）「特約がある以上、もう関係ない」"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "特約があっても、売主が知りながら告げなかった事実は別よ。"
+          }
+        ],
+        "2": [
+          {
+            "speaker": "大林 源造（社長）",
+            "text": "買主が気づかなかったなら、買主の落ち度だろう。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "買主が気づけたかどうかではなく、売主が知っていたのに告げなかったかどうかが決め手なの。"
+          }
+        ],
+        "3": [
+          {
+            "speaker": "佐々木 健",
+            "text": "特約が無効になるのは、業者さんが売主のときだけなんですか？"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "業者が売主のときの決まりもあるけれど、それとは別に、民法にも例外があるの。"
+          }
+        ]
+      },
+      "hints": {
+        "direction": {
+          "speaker": "三島 梓（先輩）",
+          "text": "「知りながら告げなかった事実」。民法は、この場合に特約で逃げることを許していないわ。"
+        },
+        "location": {
+          "speaker": "三島 梓（先輩）",
+          "text": "事件ファイルの「家計簿」と「物件状況報告書」を並べて見て。",
+          "evidenceId": "ev-diary"
+        }
+      }
+    },
+    {
+      "type": "dialogue",
+      "id": "tokuyaku-wrap",
+      "phase": "解決",
+      "background": "room",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "山田さんは雨漏りを知っていたのに、報告書で「なし」と告げていた。だから、三か月の特約があっても、責任は免れない……。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "そう。佐々木さんは、気づいてから二週間。一年以内の通知にも間に合う。まずは修補を求めましょう。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "もし、相当の期間を決めて修補を求めても直してもらえなければ、不適合の程度に応じて代金を減らすよう求めることもできるわ。損害の賠償や、解除の決まりもある。"
+        },
+        {
+          "speaker": "佐々木 健",
+          "character": "sasaki",
+          "expression": "normal",
+          "text": "ぼくは、屋根さえ直してもらえれば十分です。"
+        },
+        {
+          "speaker": "山田 和子",
+          "character": "yamada",
+          "expression": "smile",
+          "text": "もちろん直させてもらうわ。主人の手当てで済ませてしまって、本当に申し訳なかった。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "order-intro",
+      "phase": "解決",
+      "background": "room",
+      "lines": [
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "最後に、ここからの段取りを整理しましょう。お互いに気持ちよく終われるように。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "けんかにしないで、でも、記録はきちんと残す。"
+        },
+        {
+          "speaker": "佐々木 健",
+          "character": "sasaki",
+          "expression": "smile",
+          "text": "あなたの並べたとおりに進めます。"
+        }
+      ]
+    },
+    {
+      "type": "order",
+      "id": "resolve-order",
+      "phase": "解決",
+      "background": "office",
+      "prompt": "雨漏りの問題を解決する段取りを、正しい順番に並べよう。カードをタップすると上の⬜︎に入る。",
+      "cards": [
+        {
+          "id": "card-check",
+          "text": "屋根屋さんの調査で、引渡し前からの不具合だと確かめる"
+        },
+        {
+          "id": "card-notice",
+          "text": "雨漏りがあることを、山田さんに書面で通知する"
+        },
+        {
+          "id": "card-repair",
+          "text": "山田さんに、屋根の修補を求める"
+        },
+        {
+          "id": "card-confirm",
+          "text": "修理が終わったら、雨漏りが止まったかを一緒に確かめる"
+        }
+      ],
+      "answer": [
+        "card-check",
+        "card-notice",
+        "card-repair",
+        "card-confirm"
+      ],
+      "wrongFeedback": {
+        "card-check": [
+          {
+            "speaker": "屋根屋さん（電話）",
+            "text": "（電話）原因を調べないうちに、何を直すか決められませんよ。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "まず、引渡し前からの不具合かどうかを確かめないとね。"
+          }
+        ],
+        "card-notice": [
+          {
+            "speaker": "山田 正一（電話）",
+            "text": "（電話）口で言われただけでは、いつ言われたのか分からなくなるぞ。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "不適合を知った時から一年以内の通知が大事。記録に残る形で伝えましょう。"
+          }
+        ],
+        "card-repair": [
+          {
+            "speaker": "山田 和子",
+            "text": "直してもらう前に、確かめることなんてあるのかしら。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "修理が終わってから、本当に直ったかを確かめるのよ。"
+          }
+        ]
+      },
+      "hints": {
+        "direction": {
+          "speaker": "三島 梓（先輩）",
+          "text": "「原因を確かめる」→「通知する」→「修補を求める」→「直ったかを確かめる」の流れよ。"
+        },
+        "location": {
+          "speaker": "三島 梓（先輩）",
+          "text": "屋根屋さんの見積もりには、原因と修理の方法が書いてあったわね。",
+          "evidenceId": "ev-roof"
+        }
+      },
+      "explanation": "原因が引渡し前からの不具合であることを確かめ、不適合を知った時から1年以内に売主へ通知し、修補（履行の追完）を求め、修理後に状態を確かめる、という流れで整理する（監修前ドラフト）。"
+    },
+    {
+      "type": "dialogue",
+      "id": "resolve-wrap",
+      "phase": "解決",
+      "background": "town",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "その日のうちに、佐々木さんの名前で、雨漏りを通知する書面を山田さんに送った。"
+        },
+        {
+          "speaker": "山田 和子",
+          "character": "yamada",
+          "expression": "normal",
+          "text": "（数日後）屋根屋さんに、修理をお願いしたわ。費用は、わたしたちが払います。"
+        },
+        {
+          "speaker": "山田 正一（電話）",
+          "text": "（電話）佐々木さん、迷惑をかけた。退院したら、ご両親にもあいさつに行かせてくれ。",
+          "offscreen": true
+        },
+        {
+          "speaker": "佐々木 健",
+          "character": "sasaki",
+          "expression": "smile",
+          "text": "ありがとうございます。両親も、山田さんのお話を聞きたがっていました。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "smile",
+          "text": "やれやれ。昔なじみどうしが、けんかにならずにすんでよかった。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "ending-1",
+      "phase": "結末・確認",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "三週間後。屋根の下地が張り替えられ、次の大雨でも、北側の部屋は乾いたままだった。"
+        },
+        {
+          "speaker": "佐々木 健",
+          "character": "sasaki",
+          "expression": "smile",
+          "text": "天井のしみも、きれいにしてもらいました。両親の部屋は、ここにします。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "ひとつ覚えておいて。今回は個人どうしの売買だったから、三か月の特約そのものはできたの。もし業者が売主なら、話は違うわ。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "第2章で出てきた、業者が売主のときの決まりですね。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "そう。業者が売主のときは、通知の期間を引渡しから二年以上とする特約を除いて、民法より買主に不利な特約はできないの。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "normal",
+          "text": "それに、物件状況報告書は大事だな。うちが仲介するときは、売主さんに「直したつもり」でも正直に書いてもらうよう、念を押さんといかん。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "そうですね。直したことも含めて書いてもらえば、買主さんも安心できます。"
+        },
+        {
+          "speaker": "山田 和子",
+          "character": "yamada",
+          "expression": "smile",
+          "text": "（電話で）わたしたちも、次に何かを売るときは、正直に全部書くわ。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "じゃあ最後に、通常の問題の形で確かめておきましょう。"
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "confirm-1",
+      "phase": "結末・確認",
+      "questionId": "takken-kenri-futekigo-004",
+      "confirmation": true
+    },
+    {
+      "type": "question",
+      "id": "confirm-2",
+      "phase": "結末・確認",
+      "questionId": "takken-kenri-futekigo-005",
+      "confirmation": true
+    },
+    {
+      "type": "question",
+      "id": "confirm-3",
+      "phase": "結末・確認",
+      "questionId": "takken-gyoho-tanpo-001",
+      "confirmation": true
+    },
+    {
+      "type": "dialogue",
+      "id": "confirm-wrap",
+      "phase": "結末・確認",
+      "lines": [
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "おつかれさま。追完、減額、損害賠償、解除。それに期間と特約。契約不適合責任は、セットで覚えてね。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "smile",
+          "text": "約束どおりの物を渡す。当たり前のことを守るための決まりなんですね。仲介するぼくたちも、売主さんの話をよく聞いて、書類に正直に残してもらうことが大事なんだと分かりました。"
+        },
+        {
+          "speaker": "佐々木 健",
+          "character": "sasaki",
+          "expression": "smile",
+          "text": "家が直って、やっと両親を呼べます。ありがとうございました。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "smile",
+          "text": "引っ越しの日は、わしも手伝いに行こう。田村のじいさんの大根も持ってな。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "ending-2",
+      "phase": "結末・確認",
+      "background": "office-evening",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "夕方。田村さんが、深刻な顔で事務所に入ってきた。"
+        },
+        {
+          "speaker": "田村 耕作",
+          "character": "tamura",
+          "expression": "troubled",
+          "text": "源造さん、また相談だ。畑の一部を売りたいんだが、農地はかんたんには売れんと言われてな。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "surprised",
+          "text": "農地を売る？ 田村のじいさんが、畑を手放すのか。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "surprised",
+          "text": "農地って、ふつうの土地と売り方が違うんですか？"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "法令上の制限の、農地法のお話ね。――その⬜︎、次も一緒に埋めましょう。"
+        }
+      ]
+    }
+  ]
+}

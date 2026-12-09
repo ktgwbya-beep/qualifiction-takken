@@ -68,5 +68,15 @@
     "code": "jimusho",
     "subject": "gyoho",
     "name": "事務所・案内所の規制、宅建士の設置"
+  },
+  {
+    "code": "futekigo",
+    "subject": "kenri",
+    "name": "契約不適合責任"
+  },
+  {
+    "code": "tanpo",
+    "subject": "gyoho",
+    "name": "担保責任の特約の制限（8種制限）"
   }
 ]
