@@ -1,0 +1,1171 @@
+{
+  "id": "ch15",
+  "number": 15,
+  "title": "ひかり町再開発計画（最終章）",
+  "subject": "全科目横断",
+  "topic": "総合判断（本番形式）",
+  "sourceMemo": "論点は手付の額の制限（宅建業法39条）と手付金等の保全（41条、施行令3条の5：1000万円）、事務所等以外の場所での申込みの撤回（37条の2、施行規則16条の5：案内所は土地に定着する建物内のものに限る、16条の6）、国土利用計画法の事後届出と一団の土地（23条1項・2項1号）、区分所有法の分離処分の禁止（22条）、区分所有建物の重要事項（宅建業法35条1項6号、施行規則16条の2）、抵当権の設定の登記の登録免許税（登録免許税法別表第一第1号（5））。2026-12 に e-Gov の現行条文と照合済み・監修確認待ち。過去問本文は転載していない。",
+  "reviewed": false,
+  "draftNotice": "監修前ドラフト：宅建の一般的な基礎知識の範囲で書いた試作シナリオです。条文・数値・期限の最終確定は監修者確認を経てください。",
+  "terms": [
+    {
+      "id": "term-ch15-1",
+      "word": "再開発",
+      "meaning": "古くなった町の区域で、土地や建物をまとめて新しくし、使いやすい町にすること。"
+    },
+    {
+      "id": "term-ch15-2",
+      "word": "8種制限",
+      "meaning": "業者が自ら売主となり、業者でない人に売るときにかかる、買主を守るための8つの制限。"
+    },
+    {
+      "id": "term-ch15-3",
+      "word": "手付金等の保全措置",
+      "meaning": "業者が自ら売主のとき、一定の額をこえる手付金等を受け取る前に、銀行等の保証や保険などで返せるようにしておく措置。"
+    },
+    {
+      "id": "term-ch15-4",
+      "word": "工事完了前",
+      "meaning": "建物の建築などの工事が終わっていない状態。保全措置の基準額が、完成した物件より低い。"
+    },
+    {
+      "id": "term-ch15-5",
+      "word": "クーリング・オフ",
+      "meaning": "事務所等以外の場所で申込みや契約をした買主が、一定の期間、書面で無条件に申込みの撤回や契約の解除ができる制度。"
+    },
+    {
+      "id": "term-ch15-6",
+      "word": "事務所等",
+      "meaning": "クーリング・オフができない場所。事務所のほか、宅建士を置くべき案内所（土地に定着する建物内のものに限る）など。"
+    },
+    {
+      "id": "term-ch15-7",
+      "word": "一団の土地",
+      "meaning": "国土利用計画法で、つながりのある複数の土地をまとめて取得する場合の考え方。合計の面積で届出が要るかを判断する。"
+    },
+    {
+      "id": "term-ch15-8",
+      "word": "敷地利用権",
+      "meaning": "区分所有の建物の部屋を持つために、その建物の敷地について持つ権利。原則として部屋と切り離して売れない。"
+    },
+    {
+      "id": "term-ch15-9",
+      "word": "宅地建物取引士",
+      "meaning": "重要事項の説明などをする、宅建業の専門家。試験に合格し、登録をして、宅建士証の交付を受ける。"
+    }
+  ],
+  "steps": [
+    {
+      "type": "dialogue",
+      "id": "intro-1",
+      "phase": "導入",
+      "background": "town",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "日曜日。商店街の奥の空き地に、白いテントが張られていた。看板には「ひかり町再開発計画　ひかりスクエア　説明会場」。"
+        },
+        {
+          "speaker": "田村 耕作",
+          "character": "tamura",
+          "expression": "normal",
+          "text": "あの空き地は、大川さんの倉庫の隣だな。ひかり開発が、まとめて買ったらしい。"
+        },
+        {
+          "speaker": "中井 修",
+          "character": "nakai",
+          "expression": "troubled",
+          "text": "わしが大川さんに売った工場も、今はひかり開発のものだそうだ。大川さんは、もっと広い倉庫に移ったと聞いた。"
+        },
+        {
+          "speaker": "小野 さくら",
+          "character": "sakura",
+          "expression": "troubled",
+          "text": "それより、聞いてください。きのう、このテントで「ひかりスクエアの一階のお店の区画」の申込書を書いちゃったんです。今日、手付金を払うことになっていて……。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "surprised",
+          "text": "申込書を書いた？ 小野さん、二号店の土地はどうするんだ。"
+        },
+        {
+          "speaker": "小野 さくら",
+          "character": "sakura",
+          "expression": "troubled",
+          "text": "光岡さんという部長さんが「二号店の場所は計画の線の中だから、どうせ立ち退くことになる。今のうちに新しいビルのお店を押さえたほうがいい」って。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "intro-2",
+      "phase": "導入",
+      "background": "town",
+      "lines": [
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "小野さん、二号店の土地は、小野さんが買って登記した土地ですよね。第7章で、一緒に確かめました。"
+        },
+        {
+          "speaker": "小野 さくら",
+          "character": "sakura",
+          "expression": "normal",
+          "text": "はい。登記は、ちゃんと小野 さくらの名前です。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "それなら、再開発の計画の線が引かれただけで、勝手に取り上げられることはありません。売るかどうかを決めるのは、持ち主の小野さんです。"
+        },
+        {
+          "speaker": "小野 さくら",
+          "character": "sakura",
+          "expression": "surprised",
+          "text": "そうなんですか……。わたし、「どうせ立ち退く」と言われて、あせってしまって。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "ここまでの事件で出てきたことが、全部つながっている気がします。登記、手付、クーリング・オフ、国土利用計画法……。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "そう。最後の事件は、これまでの知識を全部使う「本番」よ。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "intro-3",
+      "phase": "導入",
+      "background": "town",
+      "lines": [
+        {
+          "speaker": "黒田 隼人",
+          "character": "kuroda",
+          "expression": "normal",
+          "text": "あおぞら不動産さん、ちょうどよかった。おれも、このテントのやり方が気になっていたんです。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "surprised",
+          "text": "黒田くんか。どうした。"
+        },
+        {
+          "speaker": "黒田 隼人",
+          "character": "kuroda",
+          "expression": "normal",
+          "text": "ひかり開発には、チラシの件でせかされたこともある。今度は、商店街の人にどんな売り方をしているのか、見ておきたくて。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "心強いです。業者の目で見てもらえると助かります。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "smile",
+          "text": "よし。ひかり町の⬜︎を、みんなで埋めよう。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "hearing-intro",
+      "phase": "聞き取り",
+      "background": "town",
+      "lines": [
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "聞き取りのポイントは三つ。申込書をどこで書いたか。買おうとしているものと支払いの条件。ひかり開発が集めた土地のこと。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "場所、条件、土地……。小野さん、中井さん、教えてください。"
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "id": "hearing-1",
+      "phase": "聞き取り",
+      "character": "sakura",
+      "prompt": "小野さんへの聞き取り。最初に確かめることは？",
+      "options": [
+        {
+          "correct": true,
+          "text": "申込書は、どこで書いたか。契約はどこで結ぶ予定か",
+          "feedback": "小野 さくら：このテントの中で、きのう書きました。契約は来週、ひかり開発の本社でする予定です。テントの中で、「やめられる」という説明の紙はもらっていません。――申込みをしたのは、テントの中だ。"
+        },
+        {
+          "correct": false,
+          "text": "申込書は、何色のペンで書いたか",
+          "feedback": "三島先輩：ペンの色より、どこで申込みをしたかが大事よ。"
+        },
+        {
+          "correct": false,
+          "text": "テントの中は、暑かったか",
+          "feedback": "三島先輩：暑さより、申込みをした場所を確かめましょう。"
+        }
+      ],
+      "evidence": {
+        "id": "ev-place-memo",
+        "label": "聞き取りメモ：申込みの場所",
+        "summary": "買受けの申込みは、説明会場のテントでした。契約は来週、ひかり開発の本社の予定。撤回できることの説明の書面はもらっていない（小野さんの話）。"
+      }
+    },
+    {
+      "type": "choice",
+      "id": "hearing-2",
+      "phase": "聞き取り",
+      "character": "sakura",
+      "prompt": "次は、買おうとしているものと支払いの条件について聞こう。何を確かめる？",
+      "options": [
+        {
+          "correct": true,
+          "text": "区画の代金と、手付金の額、建物の完成の時期",
+          "feedback": "小野 さくら：一階のお店の区画で、代金は六千万円。手付金は二割の千二百万円を、今日現金でと言われました。ビルの完成は、三年後の春だそうです。――まだ建っていない建物に、大きな手付金を払う話だ。"
+        },
+        {
+          "correct": false,
+          "text": "お店の区画は、何色の壁か",
+          "feedback": "三島先輩：壁の色は、あとで選べるわ。今はお金と完成の時期よ。"
+        },
+        {
+          "correct": false,
+          "text": "お店の区画の前に、木を植えるか",
+          "feedback": "三島先輩：植木より、代金と手付金の条件を聞きましょう。"
+        }
+      ],
+      "evidence": {
+        "id": "ev-pay-memo",
+        "label": "聞き取りメモ：支払いの条件",
+        "summary": "店舗区画の代金6000万円、手付金は2割の1200万円を今日現金で。完成は3年後の春（小野さんの話）。"
+      }
+    },
+    {
+      "type": "choice",
+      "id": "hearing-3",
+      "phase": "聞き取り",
+      "character": "nakai",
+      "prompt": "最後に、ひかり開発が集めた土地について聞こう。何を確かめる？",
+      "options": [
+        {
+          "correct": true,
+          "text": "ひかり開発は、どの土地を、どれくらいの広さで買ったか",
+          "feedback": "中井 修：大川さんの倉庫の土地が千五百平方メートル、隣の空き地が九百平方メートルだそうだ。小松さんが「どちらも二千平方メートルに届かないから、国土法の届出は要らない」と話しとった。――二つの土地は、隣どうしだ。"
+        },
+        {
+          "correct": false,
+          "text": "ひかり開発の本社は、何階建てか",
+          "feedback": "三島先輩：本社の大きさより、買った土地の広さよ。"
+        },
+        {
+          "correct": false,
+          "text": "倉庫の屋根は、何色だったか",
+          "feedback": "三島先輩：屋根の色は関係ないわね。面積を聞きましょう。"
+        }
+      ],
+      "evidence": {
+        "id": "ev-land-memo",
+        "label": "聞き取りメモ：集めた土地",
+        "summary": "ひかり開発は、倉庫の土地1500平方メートルと隣の空き地900平方メートルを買った。小松さんは「どちらも2000平方メートル未満だから届出は不要」と話した（中井さんの話）。"
+      }
+    },
+    {
+      "type": "dialogue",
+      "id": "hearing-wrap",
+      "phase": "聞き取り",
+      "background": "town",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "申込みはテントで。代金六千万円、手付金千二百万円、完成は三年後。ひかり開発は、隣どうしの土地を合わせて二千四百平方メートル買った……。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "いい聞き取りよ。テントの様子と、パンフレットと、登記と、市役所の地図を確かめましょう。"
+        },
+        {
+          "speaker": "黒田 隼人",
+          "character": "kuroda",
+          "expression": "normal",
+          "text": "テントの中は、おれが見てきます。業者が見れば、すぐ分かることもある。"
+        },
+        {
+          "speaker": "田村 耕作",
+          "character": "tamura",
+          "expression": "normal",
+          "text": "市役所なら、わしも行こう。農地のときに、すっかり顔なじみになった。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "explore-intro",
+      "phase": "探索・調査",
+      "background": "town",
+      "lines": [
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "ひかり開発は宅建業者で、自分が売主になる。相手の小野さんは業者ではない。だから、業者が売主のときの特別な決まりが、全部かかるの。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "第2章で習った「8種制限」ですね。クーリング・オフ、手付の上限、手付金等の保全……。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "そう。それに、法令上の制限と、権利関係も。全部の科目を見渡して確かめましょう。"
+        },
+        {
+          "speaker": "小野 さくら",
+          "character": "sakura",
+          "expression": "normal",
+          "text": "わたしも、自分の目で見ます。もう、あせって決めたりしません。"
+        }
+      ]
+    },
+    {
+      "type": "explore",
+      "id": "explore-1",
+      "phase": "探索・調査",
+      "prompt": "ひかり町再開発計画を調べよう。必須の調査をすべて終えると解決パートへ進める。",
+      "spots": [
+        {
+          "id": "spot-tent",
+          "label": "説明会場のテントを見る",
+          "required": true,
+          "background": "town",
+          "character": "kuroda",
+          "text": "空き地に、くいとロープで張った白いテント。机といすが並び、ひかり開発の社員が申込書を配っている。建物ではない、一時的な会場だ。黒田さん「土地に定着した建物の中の案内所ではないですね」。",
+          "evidence": {
+            "id": "ev-tent",
+            "label": "説明会場の様子",
+            "summary": "空き地に張った一時的なテント。土地に定着する建物ではない。ここで申込書を受け付けている。"
+          }
+        },
+        {
+          "id": "spot-pamphlet",
+          "label": "ひかりスクエアのパンフレットを読む",
+          "required": true,
+          "background": "office",
+          "character": "azusa",
+          "text": "パンフレットには「売主：ひかり開発株式会社（宅地建物取引業者）」「建築確認済み」「完成予定　三年後の春」「店舗区画　六千万円　手付金二割」とある。手付金の保証や保険については、どこにも書いていない。",
+          "evidence": {
+            "id": "ev-pamphlet",
+            "label": "パンフレット",
+            "summary": "売主はひかり開発（宅建業者）。建築確認済み・完成は3年後の春（工事完了前）。店舗区画6000万円、手付金2割。手付金の保全措置（保証・保険）についての記載がない。"
+          }
+        },
+        {
+          "id": "spot-touki",
+          "label": "小野さんの二号店の登記を確かめる",
+          "required": true,
+          "background": "office",
+          "character": "sakura",
+          "text": "二号店の土地の登記。所有者は「小野 さくら」。第7章の事件のあと、きちんと移転の登記がされている。",
+          "evidence": {
+            "id": "ev-touki",
+            "label": "二号店の登記",
+            "summary": "二号店の土地の所有者は小野 さくら。所有権移転の登記がされている。"
+          }
+        },
+        {
+          "id": "spot-map",
+          "label": "市役所で、ひかり開発の土地を地図で確かめる",
+          "required": true,
+          "background": "cityhall",
+          "character": "tamura",
+          "text": "都市計画図では、倉庫の土地も空き地も市街化区域。二つの土地は境を接していて、ひかり開発は一つのビルの敷地として使う計画だ。",
+          "evidence": {
+            "id": "ev-map",
+            "label": "都市計画図",
+            "summary": "倉庫の土地（1500平方メートル）と空き地（900平方メートル）は、どちらも市街化区域で、隣り合っている。ひかり開発は一つのビルの敷地にする計画。"
+          }
+        },
+        {
+          "id": "spot-yamada",
+          "label": "山田さんに電話で話を聞く",
+          "required": false,
+          "background": "office",
+          "character": "yamada",
+          "text": "山田 和子：マンションの建替えでもね、説明会で数字をしっかり聞いたの。急がされたら、まず立ち止まることよ。"
+        },
+        {
+          "id": "spot-neighbor",
+          "label": "商店街の人に話を聞く",
+          "required": false,
+          "background": "town",
+          "character": "tamura",
+          "text": "八百屋さん：うちにも「立ち退きになる」って言いに来たよ。でも、うちは借りている店だから、大家さんと話してからにするって答えたんだ。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "explore-wrap",
+      "phase": "探索・調査",
+      "background": "town",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "申込みは、土地に定着していないテントで。ビルはまだ工事前で、手付金の保全措置の記載がない。二号店の土地は小野さんのもの。ひかり開発の土地は、隣どうしで合わせて二千四百平方メートル……。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "気になるところが三つあるわ。手付金の受け取り方、申込みの撤回、それに国土利用計画法の届出。"
+        },
+        {
+          "speaker": "黒田 隼人",
+          "character": "kuroda",
+          "expression": "troubled",
+          "text": "テントで申込みを受けて、保証もなしに千二百万円を受け取る。業者として、それはまずいですよ。"
+        },
+        {
+          "speaker": "小野 さくら",
+          "character": "sakura",
+          "expression": "troubled",
+          "text": "わたし、今日お金を持ってくるところでした……。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "normal",
+          "text": "光岡部長に会おう。町の未来に関わる話だ。筋を通してもらわんといかん。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "resolve-intro",
+      "phase": "解決",
+      "background": "town",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "テントの奥。ひかり開発の光岡部長が、契約書の束を前に座っていた。"
+        },
+        {
+          "speaker": "光岡（ひかり開発 部長）",
+          "text": "小野さん、お待ちしていました。手付金の千二百万円、お持ちいただけましたか。",
+          "offscreen": true
+        },
+        {
+          "speaker": "光岡（ひかり開発 部長）",
+          "text": "手付金は代金の二割まで受け取れると、法律で決まっています。二割ちょうどですから、何の問題もありませんよ。",
+          "offscreen": true
+        }
+      ]
+    },
+    {
+      "type": "present",
+      "id": "resolve-present",
+      "phase": "解決",
+      "background": "town",
+      "character": "sakura",
+      "expression": "troubled",
+      "claim": {
+        "speaker": "光岡（ひかり開発 部長）",
+        "text": "手付金は代金の二割までなら、法律上なんの問題もない。今日、千二百万円を現金で払えば、区画を確保できる。"
+      },
+      "prompt": "光岡部長の言い分に、事件ファイルの証拠で反論しよう。どの証拠を突きつける？",
+      "answerEvidenceId": "ev-pamphlet",
+      "wrongFeedback": {
+        "default": [
+          {
+            "speaker": "光岡（ひかり開発 部長）",
+            "text": "それが、手付金と何の関係があるんです？"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "二割という上限は守っているわ。でも、まだ建っていない建物の手付金には、別の決まりがあったはず。建物の状態と、保証の有無が分かる記録は？"
+          }
+        ],
+        "ev-pay-memo": [
+          {
+            "speaker": "光岡（ひかり開発 部長）",
+            "text": "ええ、六千万円の二割で千二百万円。計算どおりでしょう。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "金額は二割以内ね。問題は、受け取る前に何をしないといけないかよ。建物の状態が分かる記録は？"
+          }
+        ],
+        "ev-tent": [
+          {
+            "speaker": "光岡（ひかり開発 部長）",
+            "text": "テントで話すのが、何か問題ですか？"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "テントのことは、あとで大事になるわ。でも今は、手付金を受け取る前の決まりの話よ。"
+          }
+        ],
+        "ev-place-memo": [
+          {
+            "speaker": "光岡（ひかり開発 部長）",
+            "text": "申込書は、小野さんがご自分で書いたものですよ。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "申込みの撤回の話は、あとで確かめましょう。今は手付金の受け取り方よ。"
+          }
+        ]
+      },
+      "hints": {
+        "direction": {
+          "speaker": "三島 梓（先輩）",
+          "text": "争っているのは「手付金を受け取る前に、何が必要か」よ。工事の状態と保証の有無が分かる資料は？"
+        },
+        "location": {
+          "speaker": "三島 梓（先輩）",
+          "text": "ひかり開発が配っていた冊子を思い出して。",
+          "evidenceId": "ev-pamphlet"
+        }
+      },
+      "explanation": "パンフレットによると、建物は工事完了前で、手付金の保全措置の記載がない。業者が自ら売主となる工事完了前の物件では、手付金等が代金の5％をこえるか1000万円をこえるときは、銀行等の保証や保険などの保全措置を講じた後でなければ受け取れない（宅建業法41条、施行令3条の5）。1200万円は代金の20％で、1000万円もこえる。手付の額が2割以内（39条）でも、保全措置がなければ受け取れない、という整理（監修前ドラフト）。"
+    },
+    {
+      "type": "dialogue",
+      "id": "present-wrap",
+      "phase": "解決",
+      "background": "town",
+      "lines": [
+        {
+          "speaker": "光岡（ひかり開発 部長）",
+          "text": "……保全措置ですか。それは、銀行の保証の手続が間に合わなくて、あとでやるつもりで……。",
+          "offscreen": true
+        },
+        {
+          "speaker": "黒田 隼人",
+          "character": "kuroda",
+          "expression": "normal",
+          "text": "光岡さん、あとではだめなんです。保全措置を講じた後でなければ、受け取れない。業者なら、みんな知っていることですよ。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "もしひかり開発に何かあってビルが建たなかったら、小野さんの千二百万円は戻ってこないかもしれない。それを防ぐための決まりです。"
+        },
+        {
+          "speaker": "小野 さくら",
+          "character": "sakura",
+          "expression": "troubled",
+          "text": "千二百万円……。お店の何年分の売上でしょう。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "normal",
+          "text": "光岡部長、ほかのことも、一緒に確かめさせてもらおう。"
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "resolve-1",
+      "phase": "解決",
+      "background": "office",
+      "questionId": "takken-gyoho-tetsuke-003",
+      "prompt": "工事完了前のひかりスクエアの店舗区画（代金6000万円）を、宅建業者のひかり開発が自ら売主として、業者でない小野さんに売る。手付金1200万円の受け取りについて、宅建業法の規定に照らして正しいものは？",
+      "wrongFeedback": {
+        "1": [
+          {
+            "speaker": "光岡（ひかり開発 部長）",
+            "text": "（さっきの言い分）「代金の二割までなら、法律上なんの問題もない」"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "二割以内でも、工事完了前で5％か1000万円をこえるなら、先に保全措置が要るのよ。"
+          }
+        ],
+        "2": [
+          {
+            "speaker": "光岡（ひかり開発 部長）",
+            "text": "保全措置は、引渡しの前までにすればいいんでしょう。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "保全措置は、手付金等を受け取る前に講じるの。あとからでは遅いわ。"
+          }
+        ],
+        "3": [
+          {
+            "speaker": "小野 さくら",
+            "text": "手付金を少しだけ減らして、千万円ちょうどにすれば、保全措置はいらないんですか？"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "工事完了前なら、代金の5％、つまり三百万円をこえれば保全措置が要るの。千万円でも足りないわ。"
+          }
+        ]
+      },
+      "hints": {
+        "direction": {
+          "speaker": "三島 梓（先輩）",
+          "text": "工事完了前の物件は、代金の5％か1000万円をこえる手付金等を受け取るなら、その前に保全措置。手付の上限は2割よ。"
+        },
+        "location": {
+          "speaker": "三島 梓（先輩）",
+          "text": "事件ファイルの「パンフレット」を見て。建物は完成していたかしら。",
+          "evidenceId": "ev-pamphlet"
+        }
+      }
+    },
+    {
+      "type": "dialogue",
+      "id": "cooling-talk",
+      "phase": "解決",
+      "background": "town",
+      "lines": [
+        {
+          "speaker": "小野 さくら",
+          "character": "sakura",
+          "expression": "normal",
+          "text": "もうひとつ、心配なことがあります。わたし、きのう申込書を書いてしまったんです。もう、取り消せないんでしょうか。"
+        },
+        {
+          "speaker": "光岡（ひかり開発 部長）",
+          "text": "契約は来週、本社で結ぶ予定です。本社は事務所ですから、クーリング・オフはできませんよ。",
+          "offscreen": true
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "resolve-2",
+      "phase": "解決",
+      "background": "office",
+      "questionId": "takken-gyoho-cooling-off-005",
+      "prompt": "小野さんは、土地に定着しないテントの会場で買受けの申込みをし、契約は来週ひかり開発の本社（事務所）で結ぶ予定。撤回できる旨を書面で告げられてはいない。クーリング・オフについて、宅建業法の規定に照らして正しいものは？",
+      "wrongFeedback": {
+        "1": [
+          {
+            "speaker": "光岡（ひかり開発 部長）",
+            "text": "（さっきの言い分）「契約は本社で結ぶから、クーリング・オフはできない」"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "クーリング・オフができるかは、申込みをした場所で決まるの。申込みはテントでしたわ。"
+          }
+        ],
+        "2": [
+          {
+            "speaker": "小松（ひかり開発）",
+            "text": "テントも、うちの会社の案内所の一つです。案内所なら、クーリング・オフはできないはずです。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "クーリング・オフができない案内所は、土地に定着する建物の中のものに限られるの。テントは当たらないわ。"
+          }
+        ],
+        "3": [
+          {
+            "speaker": "光岡（ひかり開発 部長）",
+            "text": "申込みから八日たったら、もうできないでしょう。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "八日は、撤回できることを書面で告げられた日から数えるの。まだ告げられていないなら、始まってもいないわ。"
+          }
+        ]
+      },
+      "hints": {
+        "direction": {
+          "speaker": "三島 梓（先輩）",
+          "text": "申込みの場所で判断する。テントは事務所等に当たらない。八日は、書面で告げられた日から数えるのよ。"
+        },
+        "location": {
+          "speaker": "三島 梓（先輩）",
+          "text": "事件ファイルの「説明会場の様子」を見て。テントは建物だったかしら。",
+          "evidenceId": "ev-tent"
+        }
+      }
+    },
+    {
+      "type": "dialogue",
+      "id": "cooling-wrap",
+      "phase": "解決",
+      "background": "town",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "申込みはテントで、撤回できることも告げられていない。小野さんは、書面で申込みを撤回できますね。"
+        },
+        {
+          "speaker": "小野 さくら",
+          "character": "sakura",
+          "expression": "normal",
+          "text": "書面で……。では、今日のうちに書いて出します。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "撤回の効力は、書面を発した時に生じます。ひかり開発は、受け取ったお金をすぐに返さないといけないし、損害賠償や違約金を求めることもできません。"
+        },
+        {
+          "speaker": "光岡（ひかり開発 部長）",
+          "text": "……分かりました。申込みの撤回、受け付けます。",
+          "offscreen": true
+        },
+        {
+          "speaker": "小野 さくら",
+          "character": "sakura",
+          "expression": "normal",
+          "text": "ビルのお店がいやなわけじゃないんです。完成のめどが立って、保証もきちんとしてから、もう一度考えます。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "kokudo-talk",
+      "phase": "解決",
+      "background": "town",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "最後に、ひかり開発が買った土地のことです。倉庫の土地が千五百平方メートル、隣の空き地が九百平方メートル。どちらも市街化区域です。"
+        },
+        {
+          "speaker": "小松（ひかり開発）",
+          "text": "どちらも、市街化区域の基準の二千平方メートルに届きません。だから、国土利用計画法の届出は出していないんです。",
+          "offscreen": true
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "resolve-3",
+      "phase": "解決",
+      "background": "office",
+      "questionId": "takken-seigen-kokudo-003",
+      "prompt": "ひかり開発は、市街化区域内で隣り合う土地を、一つのビルの敷地にするため、Aから1500平方メートル、Bから900平方メートル、それぞれ売買で取得した。国土利用計画法の事後届出について、正しいものは？",
+      "wrongFeedback": {
+        "1": [
+          {
+            "speaker": "小松（ひかり開発）",
+            "text": "（さっきの言い分）「どちらも二千平方メートルに届かないから、届出は要らない」"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "一団の土地を合わせて二千平方メートル以上取得するなら、一つずつの契約が小さくても届出が要るの。"
+          }
+        ],
+        "2": [
+          {
+            "speaker": "光岡（ひかり開発 部長）",
+            "text": "届出は、売った大川さんたちがするものでしょう。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "届け出るのは、権利を取得したひかり開発よ。"
+          }
+        ],
+        "3": [
+          {
+            "speaker": "小松（ひかり開発）",
+            "text": "まとめて一回、最後の土地を買ったあとに届ければいいんじゃないですか。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "届出は、それぞれの契約を結んだ日から二週間以内よ。"
+          }
+        ]
+      },
+      "hints": {
+        "direction": {
+          "speaker": "三島 梓（先輩）",
+          "text": "一団の土地で合計が基準以上なら、それぞれの契約ごとに、取得した人が二週間以内に届け出るのよ。"
+        },
+        "location": {
+          "speaker": "三島 梓（先輩）",
+          "text": "事件ファイルの「都市計画図」を見て。二つの土地は、どんな関係だったかしら。",
+          "evidenceId": "ev-map"
+        }
+      }
+    },
+    {
+      "type": "dialogue",
+      "id": "kokudo-wrap",
+      "phase": "解決",
+      "background": "town",
+      "lines": [
+        {
+          "speaker": "小松（ひかり開発）",
+          "text": "……一団の土地、ですか。農地のときに教わった面積の基準だけを覚えていて、合わせて考えることを忘れていました。",
+          "offscreen": true
+        },
+        {
+          "speaker": "県の担当者（電話）",
+          "text": "（電話）ひかり開発さん、届出の期限を過ぎていますね。すぐに届け出てください。届出をしないことには、罰則もありますよ。",
+          "offscreen": true
+        },
+        {
+          "speaker": "光岡（ひかり開発 部長）",
+          "text": "すぐに出します。……計画を急ぐあまり、決まりを後回しにしていました。",
+          "offscreen": true
+        },
+        {
+          "speaker": "田村 耕作",
+          "character": "tamura",
+          "expression": "normal",
+          "text": "光岡さん、町を新しくするのは悪いことじゃない。だが、決まりを守らんと、町の人はついてこんぞ。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "mitsuoka-talk",
+      "phase": "解決",
+      "background": "town",
+      "lines": [
+        {
+          "speaker": "光岡（ひかり開発 部長）",
+          "text": "……わたしも、この町の生まれなんです。子どものころ、この商店街でコロッケを買って、川の土手で食べていました。",
+          "offscreen": true
+        },
+        {
+          "speaker": "光岡（ひかり開発 部長）",
+          "text": "人が減って、シャッターの閉まった店が増えた。だから、大きなビルで町を元気にしたかった。会社でも、早く結果を出せとせかされて……。",
+          "offscreen": true
+        },
+        {
+          "speaker": "中井 修",
+          "character": "nakai",
+          "expression": "normal",
+          "text": "町を元気にしたいのは、わしらも同じだ。だから、わしは工場を移しても、この町の若い職人を雇うつもりでおる。"
+        },
+        {
+          "speaker": "小野 さくら",
+          "character": "sakura",
+          "expression": "normal",
+          "text": "わたしのパン屋も、町の人に支えてもらって、二号店を出せました。ビルができるなら、商店街の人と一緒に考えてほしいんです。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "光岡さん。手続をきちんと踏むことは、遠回りに見えて、町の人に信じてもらう一番の近道だと思います。"
+        },
+        {
+          "speaker": "光岡（ひかり開発 部長）",
+          "text": "……新人さんに教えられるとは。分かりました。説明会を、一からやり直します。",
+          "offscreen": true
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "order-intro",
+      "phase": "解決",
+      "background": "town",
+      "lines": [
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "最後に、ひかり開発がこれからすることを整理しましょう。"
+        },
+        {
+          "speaker": "光岡（ひかり開発 部長）",
+          "text": "この順番で、会社に報告します。",
+          "offscreen": true
+        }
+      ]
+    },
+    {
+      "type": "order",
+      "id": "resolve-order",
+      "phase": "解決",
+      "background": "office",
+      "prompt": "ひかり開発が手続をやり直す段取りを、正しい順番に並べよう。カードをタップすると上の⬜︎に入る。",
+      "cards": [
+        {
+          "id": "card-report",
+          "text": "買った土地の国土利用計画法の届出を、すぐに県へ出す"
+        },
+        {
+          "id": "card-tettai",
+          "text": "テントで受けた申込みの撤回を受け付け、受け取ったお金を返す"
+        },
+        {
+          "id": "card-hosho",
+          "text": "銀行等と保証の契約を結び、保証の書面を用意する"
+        },
+        {
+          "id": "card-setsumei",
+          "text": "事務所で宅地建物取引士が重要事項を説明してから、改めて契約する"
+        }
+      ],
+      "answer": [
+        "card-report",
+        "card-tettai",
+        "card-hosho",
+        "card-setsumei"
+      ],
+      "wrongFeedback": {
+        "card-report": [
+          {
+            "speaker": "県の担当者（電話）",
+            "text": "（電話）期限を過ぎた届出は、何よりも先に出してください。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "法律の期限を過ぎているものが、いちばん急ぎよ。"
+          }
+        ],
+        "card-tettai": [
+          {
+            "speaker": "小野 さくら",
+            "text": "新しい契約の話の前に、わたしの申込みを片づけてほしいです。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "撤回の書面を受けたら、すぐにお金を返すのが決まりよ。"
+          }
+        ],
+        "card-hosho": [
+          {
+            "speaker": "黒田 隼人",
+            "text": "保証がないまま説明しても、手付金は受け取れませんよ。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "保全措置を整えてから、契約と手付金の話に進むの。"
+          }
+        ]
+      },
+      "hints": {
+        "direction": {
+          "speaker": "三島 梓（先輩）",
+          "text": "「遅れた届出」→「申込みの撤回の受付」→「保全措置の準備」→「重要事項の説明と契約」の流れよ。"
+        },
+        "location": {
+          "speaker": "三島 梓（先輩）",
+          "text": "パンフレットには、手付金の保証の記載がなかったわね。",
+          "evidenceId": "ev-pamphlet"
+        }
+      },
+      "explanation": "期限を過ぎた国土利用計画法の届出をすぐに出し、事務所等以外で受けた申込みの撤回を受け付けて受領した金銭を返し、手付金等の保全措置を整え、宅建士による重要事項の説明をしてから契約する、という流れで整理する（監修前ドラフト）。"
+    },
+    {
+      "type": "dialogue",
+      "id": "resolve-wrap",
+      "phase": "解決",
+      "background": "town",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "その夜。小野さんは、申込みを撤回する書面を書いて、ひかり開発に送った。"
+        },
+        {
+          "speaker": "光岡（ひかり開発 部長）",
+          "text": "（数日後）小野さん、申込みの撤回を受け付けました。説明会は、商店街の集会所で、建物の中でやり直します。保証の書面も、きちんと用意します。",
+          "offscreen": true
+        },
+        {
+          "speaker": "小松（ひかり開発）",
+          "text": "県への届出も出しました。遅れたことは、正直に報告しました。",
+          "offscreen": true
+        },
+        {
+          "speaker": "黒田 隼人",
+          "character": "kuroda",
+          "expression": "smile",
+          "text": "光岡さん、やり直す気があるなら、おれも手伝いますよ。正直なチラシの作り方なら、最近覚えたところです。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "smile",
+          "text": "やれやれ。これで、ひかり町の⬜︎が、ようやく全部埋まったな。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "ending-1",
+      "phase": "結末・確認",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "一か月後。商店街の集会所で、説明会が開かれた。田村さんも、中井さんも、小野さんも、山田さんも、いちばん前の席に座っていた。"
+        },
+        {
+          "speaker": "光岡（ひかり開発 部長）",
+          "text": "ひかりスクエアの一階には、商店街の皆さんのお店が入れるよう、区画を用意します。売るかどうか、入るかどうかは、皆さんに決めていただきます。",
+          "offscreen": true
+        },
+        {
+          "speaker": "小野 さくら",
+          "character": "sakura",
+          "expression": "smile",
+          "text": "二号店は、今の場所で続けます。でも、ビルの一階に三号店を出すのも、ちょっと考えてみようかな。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "ひとつ覚えておいて。ビルのお店の区画は「区分所有」になるの。お店の部屋と、敷地の権利は、原則として切り離して売れないのよ。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "区分所有の建物を売るときは、重要事項の説明で、修繕積立金や管理費のことも説明するんでしたね。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "normal",
+          "text": "それに、ビルを建てるためにお金を借りれば、抵当権の登記にも税金がかかる。全部、つながっとるな。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "そう。全部の科目は、一つの町の中でつながっているの。じゃあ最後に、通常の問題の形で確かめておきましょう。"
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "confirm-1",
+      "phase": "結末・確認",
+      "questionId": "takken-kenri-kubun-006",
+      "confirmation": true
+    },
+    {
+      "type": "question",
+      "id": "confirm-2",
+      "phase": "結末・確認",
+      "questionId": "takken-gyoho-juyo-jiko-005",
+      "confirmation": true
+    },
+    {
+      "type": "question",
+      "id": "confirm-3",
+      "phase": "結末・確認",
+      "questionId": "takken-zei-toumen-003",
+      "confirmation": true
+    },
+    {
+      "type": "dialogue",
+      "id": "confirm-wrap",
+      "phase": "結末・確認",
+      "lines": [
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "おつかれさま。宅建業法、権利関係、法令上の制限、税・その他。全部の科目を使って、町の事件を解いたわね。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "smile",
+          "text": "最初は、重要事項説明のことも、登記のことも、何も分かりませんでした。でも、事件のひとつひとつが、問題の答えになっていたんですね。"
+        },
+        {
+          "speaker": "田村 耕作",
+          "character": "tamura",
+          "expression": "smile",
+          "text": "新人さんは、ずいぶん頼もしくなったな。わしの畑の話も、ちゃんと聞いてくれた。"
+        },
+        {
+          "speaker": "中井 修",
+          "character": "nakai",
+          "expression": "smile",
+          "text": "借りたものはきれいに返す。あんたらに教わったことは、新しい工場でも忘れんよ。"
+        },
+        {
+          "speaker": "小野 さくら",
+          "character": "sakura",
+          "expression": "smile",
+          "text": "パンを焼くのも、試験の勉強も、毎日の積み重ねですよね。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "ending-2",
+      "phase": "結末・確認",
+      "background": "town",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "十月の日曜日。ぼくは、宅建試験の会場の前に立っていた。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "忘れ物はない？ 受験票、鉛筆、消しゴム。それと、これまでの事件簿。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "smile",
+          "text": "結果がどうでも、うちの事務所の仕事は山ほどある。気負わずに、いつもどおりやってこい。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "はい。どの問題の向こうにも、町の誰かの困りごとがある。そう思って解いてきます。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "いってらっしゃい。――最後の⬜︎は、あなた自身で埋めてね。"
+        }
+      ]
+    }
+  ]
+}

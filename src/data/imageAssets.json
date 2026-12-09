@@ -1,0 +1,17 @@
+{
+  "backgrounds": [
+    "cityhall",
+    "office",
+    "office-evening",
+    "room",
+    "town"
+  ],
+  "characterImages": true,
+  "missingCharacters": [
+    "tamura",
+    "sakura",
+    "haruto",
+    "kuroda",
+    "nakai"
+  ]
+}

@@ -1,0 +1,1227 @@
+{
+  "id": "ch12",
+  "number": 12,
+  "title": "税金はいくらかかる",
+  "subject": "税・その他",
+  "topic": "不動産取得税、登録免許税、地価公示",
+  "sourceMemo": "論点は不動産取得税の納税義務者（地方税法73条の2）、相続の非課税（73条の7）、課税標準（73条の13・73条の21）、標準税率（73条の15）と住宅・土地の3％の特例（附則11条の2、2027年3月31日まで）、宅地の課税標準の2分の1の特例（附則11条の5、同）、免税点（73条の15の2、2026年4月1日から土地16万円・建築66万円・その他34万円に改正）、普通徴収（73条の17）、住宅用土地の減額（73条の24）。登録免許税の税率（登録免許税法9条・別表第一）、土地の売買の軽減（租税特別措置法72条、2029年3月31日まで）、住宅用家屋の軽減（同法72条の2・73条、2027年3月31日まで）。地価公示（地価公示法1条の2・2条・6条）。2026-12 に e-Gov の現行条文と照合済み・監修確認待ち。特例の期限と免税点は改正が多いので、出題年度ごとに監修で確認する。過去問本文は転載していない。",
+  "reviewed": false,
+  "draftNotice": "監修前ドラフト：宅建の一般的な基礎知識の範囲で書いた試作シナリオです。条文・数値・期限の最終確定は監修者確認を経てください。",
+  "terms": [
+    {
+      "id": "term-ch12-1",
+      "word": "不動産取得税",
+      "meaning": "不動産を取得した人に、その不動産のある都道府県が課す税金。納税通知書で納める。"
+    },
+    {
+      "id": "term-ch12-2",
+      "word": "登録免許税",
+      "meaning": "登記を受けるときに納める国の税金。登記の種類ごとに税率が決まっている。"
+    },
+    {
+      "id": "term-ch12-3",
+      "word": "課税標準",
+      "meaning": "税金を計算するときの元になる金額。不動産取得税では、取得した時の不動産の価格。"
+    },
+    {
+      "id": "term-ch12-4",
+      "word": "標準税率",
+      "meaning": "法律で定められた、ふつうの税率。不動産取得税は4％。"
+    },
+    {
+      "id": "term-ch12-5",
+      "word": "普通徴収",
+      "meaning": "役所から届く納税通知書によって税金を納める方法。不動産取得税はこの方法で納める。"
+    },
+    {
+      "id": "term-ch12-6",
+      "word": "免税点",
+      "meaning": "課税標準がこの額に満たないと、税金が課されない基準の額。"
+    },
+    {
+      "id": "term-ch12-7",
+      "word": "固定資産課税台帳",
+      "meaning": "市町村が、土地や家屋の価格などを登録している帳簿。不動産取得税の価格の元になる。"
+    },
+    {
+      "id": "term-ch12-8",
+      "word": "評価証明書",
+      "meaning": "固定資産課税台帳に登録された価格を証明する書類。"
+    },
+    {
+      "id": "term-ch12-9",
+      "word": "地価公示",
+      "meaning": "土地鑑定委員会が、標準地の正常な価格を毎年1回判定して、官報で公示すること。"
+    },
+    {
+      "id": "term-ch12-10",
+      "word": "標準地",
+      "meaning": "地価公示で価格を判定する、その地域で標準的な土地。"
+    }
+  ],
+  "steps": [
+    {
+      "type": "dialogue",
+      "id": "intro-1",
+      "phase": "導入",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "翌朝。佐々木さんは、県のマークが入った封筒と、司法書士さんの領収書を机に並べた。"
+        },
+        {
+          "speaker": "佐々木 健",
+          "character": "sasaki",
+          "expression": "troubled",
+          "text": "これが届いた「不動産取得税の納税通知書」です。二十七万円……。家を買ったときにも、登記のときに税金を払ったんです。二回も取られるなんて、おかしくないですか。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "normal",
+          "text": "家を買うと、税金はひとつではないからな。わしも最初の家のときは、驚いたもんだ。"
+        },
+        {
+          "speaker": "佐々木 健",
+          "character": "sasaki",
+          "expression": "troubled",
+          "text": "会社の先輩は「二重に来たなら役所の間違いだ。払わなくていい」と言うんです。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "佐々木さん、その前に確かめましょう。登記のときに払った税金と、今回届いた税金は、名前も、払う先も違うかもしれません。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "intro-2",
+      "phase": "導入",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "税金の名前と、払う先……。国の税金と、県の税金がある、ということですか。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "そう。不動産を買うと、登記をするときにかかる税金と、取得したことにかかる税金があるの。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "normal",
+          "text": "それに、毎年かかる固定資産税もあるな。今回は、買ったときの税金の話だ。"
+        },
+        {
+          "speaker": "佐々木 健",
+          "character": "sasaki",
+          "expression": "normal",
+          "text": "両親の部屋の修理も終わって、やっと落ち着いたと思ったのに……。でも、払わないといけないものなら、ちゃんと払います。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "いい心がけです。まずは、何の税金を、いくら、どうして払うのかをはっきりさせましょう。払わなくていいものを払う必要もありませんから。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "intro-3",
+      "phase": "導入",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "税・その他の分野は、数字がたくさん出てきて、苦手なんです……。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "数字は、仕組みを分かってから覚えると楽よ。誰が、何に対して、どんな方法で払うのか。そこから始めましょう。"
+        },
+        {
+          "speaker": "佐々木 健",
+          "character": "sasaki",
+          "expression": "normal",
+          "text": "よろしくお願いします。封筒も、領収書も、全部持ってきました。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "smile",
+          "text": "よし。佐々木さんの家の「お金の事件簿」だな。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "hearing-intro",
+      "phase": "聞き取り",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "聞き取りのポイントは三つ。今回の通知は、どこからの何の税金か。登記のときに払ったのは何か。家と土地の中身。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "通知、登記のとき、家と土地……。佐々木さん、教えてください。"
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "id": "hearing-1",
+      "phase": "聞き取り",
+      "character": "sasaki",
+      "prompt": "佐々木さんへの聞き取り。最初に確かめることは？",
+      "options": [
+        {
+          "correct": true,
+          "text": "今回の通知は、どこから届いた、何という税金か",
+          "feedback": "佐々木 健：差出人は県税事務所です。「不動産取得税」と書いてあります。家を買ってから、半年くらいたって届きました。――県の税金だ。"
+        },
+        {
+          "correct": false,
+          "text": "封筒は、何色だったか",
+          "feedback": "三島先輩：封筒の色より、差出人と税金の名前よ。"
+        },
+        {
+          "correct": false,
+          "text": "通知は、ポストに入っていたか",
+          "feedback": "三島先輩：届き方より、どこからの何の税金かを確かめましょう。"
+        }
+      ],
+      "evidence": {
+        "id": "ev-notice-memo",
+        "label": "聞き取りメモ：今回の通知",
+        "summary": "県税事務所から「不動産取得税」の納税通知書が届いた。家を買って約半年後（佐々木さんの話）。"
+      }
+    },
+    {
+      "type": "choice",
+      "id": "hearing-2",
+      "phase": "聞き取り",
+      "character": "sasaki",
+      "prompt": "次は、登記のときに払ったお金について聞こう。何を確かめる？",
+      "options": [
+        {
+          "correct": true,
+          "text": "登記のときに、誰に、何の名目で払ったか",
+          "feedback": "佐々木 健：司法書士さんに「登記の費用」としてまとめて払いました。中に税金が入っていると言われましたが、名前は覚えていません。――領収書を見れば、税金の名前が分かるはずだ。"
+        },
+        {
+          "correct": false,
+          "text": "司法書士さんの事務所は、どこにあるか",
+          "feedback": "三島先輩：場所より、何の名目で払ったかよ。"
+        },
+        {
+          "correct": false,
+          "text": "登記には、何時間かかったか",
+          "feedback": "三島先輩：時間は関係ないわね。払ったお金の中身を聞きましょう。"
+        }
+      ],
+      "evidence": {
+        "id": "ev-paid-memo",
+        "label": "聞き取りメモ：登記のときの支払い",
+        "summary": "登記のとき、司法書士に「登記の費用」をまとめて払った。中に税金が入っていた（佐々木さんの話）。"
+      }
+    },
+    {
+      "type": "choice",
+      "id": "hearing-3",
+      "phase": "聞き取り",
+      "character": "sasaki",
+      "prompt": "最後に、買った家と土地について聞こう。何を確かめる？",
+      "options": [
+        {
+          "correct": true,
+          "text": "何を、どんな原因で取得したか",
+          "feedback": "佐々木 健：山田さんから、土地と、築四十年の家を売買で買いました。代金は二千万円です。住むための家で、引っ越してすぐ住民票も移しました。――売買で、土地と住宅を取得した。"
+        },
+        {
+          "correct": false,
+          "text": "家の間取りは、どうなっているか",
+          "feedback": "三島先輩：間取りより、何をどうやって取得したかが大事よ。"
+        },
+        {
+          "correct": false,
+          "text": "家の前の道は、何メートルか",
+          "feedback": "三島先輩：道路の幅は第5章で調べたわね。今は取得の中身よ。"
+        }
+      ],
+      "evidence": {
+        "id": "ev-buy-memo",
+        "label": "聞き取りメモ：取得の中身",
+        "summary": "山田さんから、土地と築40年の住宅を売買で取得。代金2000万円。自分で住んでいる（佐々木さんの話）。"
+      }
+    },
+    {
+      "type": "dialogue",
+      "id": "hearing-wrap",
+      "phase": "聞き取り",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "今回の通知は県の不動産取得税。登記のときは司法書士さんに税金込みで払った。土地と住宅を売買で取得……。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "いい聞き取りよ。じゃあ、通知書と、領収書と、評価の書類を確かめましょう。"
+        },
+        {
+          "speaker": "佐々木 健",
+          "character": "sasaki",
+          "expression": "normal",
+          "text": "司法書士さんの電話番号も、ここに書いてあります。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "normal",
+          "text": "県税事務所にも、わしが聞いてみよう。顔なじみの職員がおる。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "explore-intro",
+      "phase": "探索・調査",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "まず、登記のときに払った税金の名前を確かめましょう。それが分かれば、今回の税金との違いが見えるわ。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "それから、通知書の計算の中身ですね。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "そう。税金は「何に」「いくらの価格で」「何パーセント」か。この三つで決まるのよ。"
+        },
+        {
+          "speaker": "佐々木 健",
+          "character": "sasaki",
+          "expression": "normal",
+          "text": "電卓も持ってきました。"
+        }
+      ]
+    },
+    {
+      "type": "explore",
+      "id": "explore-1",
+      "phase": "探索・調査",
+      "prompt": "佐々木さんの書類を調べよう。必須の調査をすべて終えると解決パートへ進める。",
+      "spots": [
+        {
+          "id": "spot-receipt",
+          "label": "司法書士の領収書を読む",
+          "required": true,
+          "background": "office",
+          "character": "sasaki",
+          "text": "領収書の内訳に「登録免許税（所有権移転：土地）」「登録免許税（所有権移転：建物）」とある。登記を申請するときに納める、国の税金だ。報酬とは別に書かれている。",
+          "evidence": {
+            "id": "ev-receipt",
+            "label": "司法書士の領収書",
+            "summary": "内訳に「登録免許税（所有権移転：土地・建物）」とある。登記のときに納めた国の税金で、司法書士の報酬とは別。"
+          }
+        },
+        {
+          "id": "spot-notice",
+          "label": "納税通知書の計算を読む",
+          "required": true,
+          "background": "office",
+          "character": "azusa",
+          "text": "通知書の計算欄。土地：価格千二百万円、宅地なので課税標準はその二分の一の六百万円、税率三パーセントで十八万円。家屋：価格三百万円、住宅なので税率三パーセントで九万円。合わせて二十七万円。",
+          "evidence": {
+            "id": "ev-notice",
+            "label": "納税通知書",
+            "summary": "県の不動産取得税。土地：価格1200万円×1/2＝600万円×3％＝18万円。家屋（住宅）：価格300万円×3％＝9万円。合計27万円。"
+          }
+        },
+        {
+          "id": "spot-hyoka",
+          "label": "固定資産の評価証明書を見る",
+          "required": true,
+          "background": "office",
+          "character": "azusa",
+          "text": "市役所の評価証明書。土地は千二百万円、家屋は三百万円と登録されている。代金の二千万円とは違う金額だ。",
+          "evidence": {
+            "id": "ev-hyoka",
+            "label": "評価証明書",
+            "summary": "固定資産課税台帳の価格は、土地1200万円、家屋300万円。売買代金2000万円とは別の金額。"
+          }
+        },
+        {
+          "id": "spot-kenzei",
+          "label": "県税事務所に電話で聞く",
+          "required": true,
+          "background": "office",
+          "character": "president",
+          "text": "県税事務所の職員：不動産取得税は、県が、不動産を取得した人に課す税金です。登記のときの登録免許税とは別ですよ。住宅の土地には減額の決まりもあるので、当てはまるか確かめてください。",
+          "evidence": {
+            "id": "ev-kenzei",
+            "label": "県税事務所の説明",
+            "summary": "不動産取得税は県が取得者に課す税。登録免許税とは別。住宅用の土地には減額の決まりがあり、要件に当たるかの確認をすすめられた。"
+          }
+        },
+        {
+          "id": "spot-yamada",
+          "label": "山田さんに電話で聞く",
+          "required": false,
+          "background": "office",
+          "character": "yamada",
+          "text": "山田 和子：わたしたちが家を買ったときも、あとから県の税金の通知が来たわ。主人が「二回も取られる」って怒っていたのを思い出すわね。"
+        },
+        {
+          "id": "spot-koji",
+          "label": "地価公示の資料を見る",
+          "required": false,
+          "background": "office",
+          "character": "azusa",
+          "text": "国土交通省の地価公示。佐々木さんの家の近くの標準地の価格が載っている。1平方メートルあたりの価格を比べると、二千万円の代金は、まわりの相場から大きく外れてはいないようだ。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "explore-wrap",
+      "phase": "探索・調査",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "登記のときに払ったのは「登録免許税」。国の税金です。今回の通知は「不動産取得税」。県の税金ですね。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "名前も、払う先も、かかる理由も違う。二重に取られているわけではないの。"
+        },
+        {
+          "speaker": "佐々木 健",
+          "character": "sasaki",
+          "expression": "surprised",
+          "text": "そうだったんですか。ぼくは、同じ税金を二回払うんだと思っていました。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "計算の元になる価格も、代金の二千万円ではなく、評価証明書の金額なんですね。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "そう。不動産取得税は、固定資産課税台帳に登録された価格をもとに決めるの。だから代金より低いことも多いわ。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "normal",
+          "text": "だが、県税事務所は「住宅の土地には減額がある」と言っとった。これも確かめんとな。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "resolve-intro",
+      "phase": "解決",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "その日の夕方。佐々木さんの会社の先輩から、電話がかかってきた。"
+        },
+        {
+          "speaker": "会社の先輩（電話）",
+          "text": "（電話）佐々木から聞いたよ。登記のときに税金を払ったんだろう？ それが不動産取得税だよ。",
+          "offscreen": true
+        },
+        {
+          "speaker": "会社の先輩（電話）",
+          "text": "（電話）同じ家に二回も税金が来るなんて、役所の間違いに決まってる。払わなくていいって。",
+          "offscreen": true
+        }
+      ]
+    },
+    {
+      "type": "present",
+      "id": "resolve-present",
+      "phase": "解決",
+      "background": "office",
+      "character": "sasaki",
+      "expression": "troubled",
+      "claim": {
+        "speaker": "会社の先輩（電話）",
+        "text": "登記のときに払ったのが不動産取得税だよ。二重に来たなら役所の間違いだ。払わなくていい。"
+      },
+      "prompt": "先輩の言い分に、事件ファイルの証拠で反論しよう。どの証拠を突きつける？",
+      "answerEvidenceId": "ev-receipt",
+      "wrongFeedback": {
+        "default": [
+          {
+            "speaker": "会社の先輩（電話）",
+            "text": "（電話）それが、登記のときの税金と何の関係があるの？"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "先輩は「登記のときに払ったのが不動産取得税」と言っているわ。登記のときに払った税金の名前を示す記録は？"
+          }
+        ],
+        "ev-notice": [
+          {
+            "speaker": "会社の先輩（電話）",
+            "text": "（電話）その通知が間違いだって言ってるんだよ。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "通知書は、今回の税金の記録ね。登記のときに払ったものが何だったかを示す記録が要るわ。"
+          }
+        ],
+        "ev-paid-memo": [
+          {
+            "speaker": "会社の先輩（電話）",
+            "text": "（電話）ほら、佐々木も税金を払ったって言ってるじゃないか。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "払ったことは確かね。問題は、その税金の名前よ。書類で確かめましょう。"
+          }
+        ]
+      },
+      "hints": {
+        "direction": {
+          "speaker": "三島 梓（先輩）",
+          "text": "争っているのは「登記のときに払った税金は何か」よ。名前が書いてある書類は？"
+        },
+        "location": {
+          "speaker": "三島 梓（先輩）",
+          "text": "司法書士さんに払ったときにもらった書類を思い出して。",
+          "evidenceId": "ev-receipt"
+        }
+      },
+      "explanation": "司法書士の領収書には「登録免許税」とある。登録免許税は、登記を受けるときに納める国の税金で、不動産取得税は、不動産の取得に対して、その不動産のある都道府県が取得者に課す税金。別の税金なので、二重に課されているわけではない、という整理（監修前ドラフト）。"
+    },
+    {
+      "type": "dialogue",
+      "id": "present-wrap",
+      "phase": "解決",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "会社の先輩（電話）",
+          "text": "（電話）……登録免許税？ 不動産取得税じゃなかったのか。ごめん、ぼくの思い違いだった。",
+          "offscreen": true
+        },
+        {
+          "speaker": "会社の先輩（電話）",
+          "text": "（電話）ぼくが家を買ったときは、会社の人が全部やってくれて、税金の名前なんて見ていなかったんだ。",
+          "offscreen": true
+        },
+        {
+          "speaker": "佐々木 健",
+          "character": "sasaki",
+          "expression": "normal",
+          "text": "先輩、ありがとうございます。払わないでいたら、あとで困るところでした。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "不動産取得税を納めないままだと、延滞金がかかることもあります。納期限までに納めましょう。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "normal",
+          "text": "よし。二つの税金の違いを、決まりに沿って整理してくれ。"
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "resolve-1",
+      "phase": "解決",
+      "background": "office",
+      "questionId": "takken-zei-shutoku-001",
+      "prompt": "佐々木さんに届いた不動産取得税について、地方税法の規定に照らして正しいものは？",
+      "wrongFeedback": {
+        "1": [
+          {
+            "speaker": "会社の先輩（電話）",
+            "text": "（さっきの言い分）「登記のときに払ったのが不動産取得税だよ」"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "登記のときに納めるのは登録免許税。不動産取得税は、県が取得した人に課す別の税金よ。"
+          }
+        ],
+        "2": [
+          {
+            "speaker": "佐々木 健",
+            "text": "自分で計算して、県に申告して納めるものなんですか？"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "不動産取得税は、県から届く納税通知書で納める「普通徴収」よ。"
+          }
+        ],
+        "3": [
+          {
+            "speaker": "大林 源造（社長）",
+            "text": "山田さんが売ったんだから、売った山田さんにかかる税金じゃないのか。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "不動産取得税は、取得した人にかかるの。佐々木さんが納める税金よ。"
+          }
+        ]
+      },
+      "hints": {
+        "direction": {
+          "speaker": "三島 梓（先輩）",
+          "text": "不動産取得税は、不動産のある都道府県が、取得した人に課す税金よ。"
+        },
+        "location": {
+          "speaker": "三島 梓（先輩）",
+          "text": "事件ファイルの「県税事務所の説明」を見て。誰が誰に課す税金かしら。",
+          "evidenceId": "ev-kenzei"
+        }
+      }
+    },
+    {
+      "type": "dialogue",
+      "id": "toumen-talk",
+      "phase": "解決",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "次は、登記のときの登録免許税です。佐々木さんの領収書を見ると、土地と建物で分かれていました。"
+        },
+        {
+          "speaker": "司法書士（電話）",
+          "text": "（電話）登録免許税は、登記の種類ごとに税率が決まっています。売買による所有権の移転は、もともとの税率が千分の二十です。",
+          "offscreen": true
+        },
+        {
+          "speaker": "佐々木 健",
+          "character": "sasaki",
+          "expression": "normal",
+          "text": "千分の二十……二パーセントですね。でも、領収書の金額は、それより少なかった気がします。"
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "resolve-2",
+      "phase": "解決",
+      "background": "office",
+      "questionId": "takken-zei-toumen-001",
+      "prompt": "登記のときに納めた登録免許税について、登録免許税法などの規定に照らして正しいものは？",
+      "wrongFeedback": {
+        "1": [
+          {
+            "speaker": "佐々木 健",
+            "text": "登録免許税は、県に納める税金なんですか？"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "登録免許税は国の税金よ。県の不動産取得税とは、そこも違うの。"
+          }
+        ],
+        "2": [
+          {
+            "speaker": "大林 源造（社長）",
+            "text": "税率は、代金の二千万円にかけるんだろう。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "課税標準は「不動産の価額」。売買の代金そのものではないわ。"
+          }
+        ],
+        "3": [
+          {
+            "speaker": "司法書士（電話）",
+            "text": "（電話）相続でも売買でも、所有権の移転なら税率は同じだと思われがちですが……。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "相続による移転は千分の四。売買などの移転は千分の二十。原因で税率が違うのよ。"
+          }
+        ]
+      },
+      "hints": {
+        "direction": {
+          "speaker": "三島 梓（先輩）",
+          "text": "登録免許税は国の税金。売買による所有権移転は本来千分の二十で、土地には軽減の特例があるわ。"
+        },
+        "location": {
+          "speaker": "三島 梓（先輩）",
+          "text": "事件ファイルの「司法書士の領収書」を見て。何の登記に、何の税金を払ったかしら。",
+          "evidenceId": "ev-receipt"
+        }
+      }
+    },
+    {
+      "type": "dialogue",
+      "id": "toumen-wrap",
+      "phase": "解決",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "司法書士（電話）",
+          "text": "（電話）土地の売買による所有権の移転は、いまは特例で千分の十五です。建物は、個人が自分で住む一定の住宅なら、特例で千分の三になります。",
+          "offscreen": true
+        },
+        {
+          "speaker": "司法書士（電話）",
+          "text": "（電話）佐々木さんの家は、その要件に当たるとして、取得から一年以内に登記しました。だから、領収書の金額が少なかったんです。",
+          "offscreen": true
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "特例には期限があるんですよね。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "そう。特例は、いつまでの登記が対象か決まっているから、毎年の改正に気をつけるの。"
+        },
+        {
+          "speaker": "佐々木 健",
+          "character": "sasaki",
+          "expression": "normal",
+          "text": "住宅ローンを借りたときの、抵当権の登記にも税金がかかったんでしょうか。"
+        },
+        {
+          "speaker": "司法書士（電話）",
+          "text": "（電話）はい。抵当権の設定の登記は、債権金額をもとに、もともと千分の四です。佐々木さんはローンを組んでいないので、今回はかかっていません。",
+          "offscreen": true
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "中井さんのときに出てきた抵当権も、登記のたびに税金がかかるんですね。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "そうよ。何の登記かで、課税標準も税率も変わる。だから領収書の内訳を見るのが大事なの。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "keisan-talk",
+      "phase": "解決",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "最後に、不動産取得税の計算です。通知書では、土地は価格の二分の一、税率は三パーセントでした。"
+        },
+        {
+          "speaker": "佐々木 健",
+          "character": "sasaki",
+          "expression": "troubled",
+          "text": "法律の税率は四パーセントだと、ネットで見ました。三パーセントは、まちがいじゃないんですか。"
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "resolve-3",
+      "phase": "解決",
+      "background": "office",
+      "questionId": "takken-zei-shutoku-002",
+      "prompt": "佐々木さんの不動産取得税の計算について、地方税法の規定に照らして正しいものは？（取得は2026年とする）",
+      "wrongFeedback": {
+        "1": [
+          {
+            "speaker": "佐々木 健",
+            "text": "（さっきの心配）「法律の税率は四パーセントだと見ました」"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "四パーセントは標準税率。住宅と土地の取得には、期限つきで三パーセントにする特例があるの。"
+          }
+        ],
+        "2": [
+          {
+            "speaker": "大林 源造（社長）",
+            "text": "課税標準は、売買の代金の二千万円だろう。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "課税標準は、取得した時の不動産の価格。原則として固定資産課税台帳の価格をもとにするわ。"
+          }
+        ],
+        "3": [
+          {
+            "speaker": "会社の先輩（電話）",
+            "text": "（電話）家も土地も、価格を半分にしてくれるんじゃないの？"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "価格を二分の一にするのは、宅地などの土地の特例よ。家屋には使えないわ。"
+          }
+        ]
+      },
+      "hints": {
+        "direction": {
+          "speaker": "三島 梓（先輩）",
+          "text": "標準税率は四パーセント。住宅と土地は特例で三パーセント。宅地は課税標準を二分の一にする特例もあるわ。"
+        },
+        "location": {
+          "speaker": "三島 梓（先輩）",
+          "text": "事件ファイルの「納税通知書」を見て。土地と家屋で、計算はどう違っていたかしら。",
+          "evidenceId": "ev-notice"
+        }
+      }
+    },
+    {
+      "type": "dialogue",
+      "id": "keisan-wrap",
+      "phase": "解決",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "土地は、千二百万円の二分の一で六百万円。その三パーセントで十八万円。家屋は、三百万円の三パーセントで九万円。通知書のとおりです。"
+        },
+        {
+          "speaker": "佐々木 健",
+          "character": "sasaki",
+          "expression": "smile",
+          "text": "計算が合いました。県の間違いじゃなかったんですね。"
+        },
+        {
+          "speaker": "県税事務所の職員",
+          "text": "（電話）それから、住宅の土地の減額です。要件に当たれば、税額から一定の額が減ります。申告の書類をお送りしますね。",
+          "offscreen": true
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "減額が受けられるかどうかで、実際に納める額が変わるかもしれません。書類を出してから、納めましょう。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "koji-talk",
+      "phase": "解決",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "佐々木 健",
+          "character": "sasaki",
+          "expression": "normal",
+          "text": "それから、もうひとつ気になっていたんです。二千万円で買ったのは、高すぎなかったのかなって。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "そんなときの目安になるのが「地価公示」よ。国の土地鑑定委員会が、毎年一回、標準地の正常な価格を公示しているの。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "調査のときに見た資料ですね。近くの標準地の一平方メートルあたりの価格と比べると、大きく外れてはいませんでした。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "ええ。土地の取引をする人は、公示価格を指標にして取引するよう努めることになっているの。ただし、その価格で売り買いしなさいという決まりではないわ。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "normal",
+          "text": "土地には、それぞれの形や道路の具合があるからな。公示価格は、あくまで物差しだ。"
+        },
+        {
+          "speaker": "佐々木 健",
+          "character": "sasaki",
+          "expression": "smile",
+          "text": "物差しで測って、大きく外れていないなら安心です。山田さんにも、気持ちよくお礼が言えます。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "sasaki-talk",
+      "phase": "解決",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "佐々木 健",
+          "character": "sasaki",
+          "expression": "normal",
+          "text": "家を買うって、代金を払ったら終わりじゃないんですね。登記の税金、取得の税金、毎年の固定資産税……。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "normal",
+          "text": "そうだ。だから、うちでは買う前に「諸費用」の見積もりを出すんだ。代金だけで予算を組むと、あとで苦しくなる。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "ぼくも、お客さんに説明できるようにならないといけませんね。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "ええ。税金の細かい計算は税理士さんや役所の仕事だけれど、どんな税金がかかるかを伝えるのは、わたしたちにもできることよ。"
+        },
+        {
+          "speaker": "佐々木 健",
+          "character": "sasaki",
+          "expression": "smile",
+          "text": "次に家を買う人には、ぼくからも教えてあげます。「税金は二回来るけど、別の税金だよ」って。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "order-intro",
+      "phase": "解決",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "最後に、佐々木さんがこれからすることを整理しましょう。"
+        },
+        {
+          "speaker": "佐々木 健",
+          "character": "sasaki",
+          "expression": "normal",
+          "text": "順番どおりにやります。"
+        }
+      ]
+    },
+    {
+      "type": "order",
+      "id": "resolve-order",
+      "phase": "解決",
+      "background": "office",
+      "prompt": "不動産取得税の通知への対応を、正しい順番に並べよう。カードをタップすると上の⬜︎に入る。",
+      "cards": [
+        {
+          "id": "card-name",
+          "text": "通知書と領収書で、税金の名前と払う先を確かめる"
+        },
+        {
+          "id": "card-calc",
+          "text": "評価証明書の価格で、通知書の計算を確かめる"
+        },
+        {
+          "id": "card-genkaku",
+          "text": "住宅の土地の減額の要件に当たるか確かめて、申告する"
+        },
+        {
+          "id": "card-pay",
+          "text": "決まった税額を、納期限までに納める"
+        }
+      ],
+      "answer": [
+        "card-name",
+        "card-calc",
+        "card-genkaku",
+        "card-pay"
+      ],
+      "wrongFeedback": {
+        "card-name": [
+          {
+            "speaker": "会社の先輩（電話）",
+            "text": "（電話）名前を確かめないで、何を調べるっていうの？"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "まず、どの税金かを確かめる。今回の出発点よ。"
+          }
+        ],
+        "card-calc": [
+          {
+            "speaker": "佐々木 健",
+            "text": "減額の申告をする前に、計算が合っているか知りたいです。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "そう。先に計算の元になる価格を確かめるの。"
+          }
+        ],
+        "card-genkaku": [
+          {
+            "speaker": "県税事務所の職員",
+            "text": "（電話）減額の申告は、納める前に出してくださいね。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "減額が決まってから、その額を納めるのよ。"
+          }
+        ]
+      },
+      "hints": {
+        "direction": {
+          "speaker": "三島 梓（先輩）",
+          "text": "「税金の名前を確かめる」→「計算を確かめる」→「減額を申告」→「納期限までに納める」の流れよ。"
+        },
+        "location": {
+          "speaker": "三島 梓（先輩）",
+          "text": "県税事務所の説明に、減額の話があったわね。",
+          "evidenceId": "ev-kenzei"
+        }
+      },
+      "explanation": "通知書と領収書で税金の種類を確かめ、固定資産課税台帳の価格で計算を確かめ、住宅用の土地の減額（地方税法73条の24）の要件を確認して申告し、決まった税額を納期限までに納める、という流れで整理する（監修前ドラフト）。"
+    },
+    {
+      "type": "dialogue",
+      "id": "resolve-wrap",
+      "phase": "解決",
+      "background": "town",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "佐々木さんは、住宅の土地の減額の申告書を県税事務所に出した。"
+        },
+        {
+          "speaker": "県税事務所の職員",
+          "text": "（数週間後、電話）要件に当たりましたので、土地の分の税額を減額しました。新しい通知書をお送りします。",
+          "offscreen": true
+        },
+        {
+          "speaker": "佐々木 健",
+          "character": "sasaki",
+          "expression": "smile",
+          "text": "減額されました！ 納める額が、ずいぶん少なくなりました。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "smile",
+          "text": "やれやれ。払わなくていいものを払わず、払うべきものはきちんと払う。それが一番だ。"
+        },
+        {
+          "speaker": "会社の先輩（電話）",
+          "text": "（電話）佐々木、減額されたんだって？ ぼくも自分の家の書類を見直してみるよ。今度、あおぞら不動産さんに相談に行ってもいいかな。",
+          "offscreen": true
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "smile",
+          "text": "もちろんです。書類を全部持ってきてください。一緒に確かめましょう。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "ending-1",
+      "phase": "結末・確認",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "納期限の前の日。佐々木さんは、銀行で不動産取得税を納めた。"
+        },
+        {
+          "speaker": "佐々木 健",
+          "character": "sasaki",
+          "expression": "smile",
+          "text": "先輩にも、ちゃんと説明しておきました。今度、先輩の家の書類も一緒に見てあげるつもりです。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "ひとつ覚えておいて。不動産取得税には「免税点」があるの。課税標準が一定の額に満たないときは、課されないのよ。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "免税点の金額は、覚えておかないといけませんね。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "そう。それに免税点は、最近の改正で金額が上がったの。古い参考書の数字のまま覚えないように気をつけて。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "normal",
+          "text": "それに、相続で家を受け継いだときは、不動産取得税はかからんのだったな。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "そうです。相続は、形式的な移転として非課税なんです。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "じゃあ最後に、通常の問題の形で確かめておきましょう。"
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "confirm-1",
+      "phase": "結末・確認",
+      "questionId": "takken-zei-shutoku-003",
+      "confirmation": true
+    },
+    {
+      "type": "question",
+      "id": "confirm-2",
+      "phase": "結末・確認",
+      "questionId": "takken-zei-toumen-002",
+      "confirmation": true
+    },
+    {
+      "type": "question",
+      "id": "confirm-3",
+      "phase": "結末・確認",
+      "questionId": "takken-zei-kouji-001",
+      "confirmation": true
+    },
+    {
+      "type": "dialogue",
+      "id": "confirm-wrap",
+      "phase": "結末・確認",
+      "lines": [
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "おつかれさま。登録免許税は国の税金で登記のとき。不動産取得税は県の税金で取得のあと。地価公示は、土地の値段の目安。セットで覚えてね。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "smile",
+          "text": "税金の名前と、払う先と、計算の元。そこを分ければ、数字も覚えやすくなる気がします。法律が変わる数字には、特に気をつけます。"
+        },
+        {
+          "speaker": "佐々木 健",
+          "character": "sasaki",
+          "expression": "smile",
+          "text": "これで、家のことは全部片づきました。修理も税金も、ひとりでは分からないことばかりでした。本当にありがとうございました。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "smile",
+          "text": "おう。困ったら、いつでも来い。待っとるぞ。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "ending-2",
+      "phase": "結末・確認",
+      "background": "office-evening",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "夕方。商店街の掲示板に、派手なチラシが貼られていた。「駅徒歩三分！ 日本一安い！ 今だけ特別価格！」"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "troubled",
+          "text": "黒田のところのチラシだな。駅から三分だと？ あそこは、歩いたら十五分はかかるぞ。"
+        },
+        {
+          "speaker": "黒田 隼人",
+          "character": "kuroda",
+          "expression": "normal",
+          "text": "おや、あおぞら不動産さん。広告ってのは、目立ってなんぼですよ。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "surprised",
+          "text": "でも、本当のことと違うことを書いても、いいんですか？"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "宅建業法の、広告の決まりのお話ね。――その⬜︎、次も一緒に埋めましょう。"
+        }
+      ]
+    }
+  ]
+}

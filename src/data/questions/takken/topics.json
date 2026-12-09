@@ -1,0 +1,137 @@
+[
+  {
+    "code": "juyo-jiko",
+    "subject": "gyoho",
+    "name": "重要事項説明（35条書面）"
+  },
+  {
+    "code": "keiyaku-shomen",
+    "subject": "gyoho",
+    "name": "契約書面（37条書面）"
+  },
+  {
+    "code": "cooling-off",
+    "subject": "gyoho",
+    "name": "クーリング・オフ"
+  },
+  {
+    "code": "tetsuke",
+    "subject": "gyoho",
+    "name": "手付（解約手付・手付の上限）"
+  },
+  {
+    "code": "jiko",
+    "subject": "kenri",
+    "name": "取得時効"
+  },
+  {
+    "code": "taiko",
+    "subject": "kenri",
+    "name": "対抗要件（登記）"
+  },
+  {
+    "code": "shakuya",
+    "subject": "kenri",
+    "name": "借地借家法（建物賃貸借）"
+  },
+  {
+    "code": "toshi",
+    "subject": "seigen",
+    "name": "都市計画法（区域区分・用途地域）"
+  },
+  {
+    "code": "kenchiku",
+    "subject": "seigen",
+    "name": "建築基準法（道路・接道・建蔽率）"
+  },
+  {
+    "code": "koui",
+    "subject": "kenri",
+    "name": "制限行為能力者"
+  },
+  {
+    "code": "ishi",
+    "subject": "kenri",
+    "name": "意思表示（詐欺・強迫など）"
+  },
+  {
+    "code": "dairi",
+    "subject": "kenri",
+    "name": "代理（無権代理など）"
+  },
+  {
+    "code": "menkyo",
+    "subject": "gyoho",
+    "name": "免許"
+  },
+  {
+    "code": "jimusho",
+    "subject": "gyoho",
+    "name": "事務所・案内所の規制、宅建士の設置"
+  },
+  {
+    "code": "futekigo",
+    "subject": "kenri",
+    "name": "契約不適合責任"
+  },
+  {
+    "code": "tanpo",
+    "subject": "gyoho",
+    "name": "担保責任の特約の制限（8種制限）"
+  },
+  {
+    "code": "nochi",
+    "subject": "seigen",
+    "name": "農地法"
+  },
+  {
+    "code": "kokudo",
+    "subject": "seigen",
+    "name": "国土利用計画法"
+  },
+  {
+    "code": "teito",
+    "subject": "kenri",
+    "name": "抵当権"
+  },
+  {
+    "code": "neteito",
+    "subject": "kenri",
+    "name": "根抵当権"
+  },
+  {
+    "code": "shutoku",
+    "subject": "zei",
+    "name": "不動産取得税"
+  },
+  {
+    "code": "toumen",
+    "subject": "zei",
+    "name": "登録免許税"
+  },
+  {
+    "code": "kouji",
+    "subject": "zei",
+    "name": "地価公示"
+  },
+  {
+    "code": "kokoku",
+    "subject": "gyoho",
+    "name": "広告の規制"
+  },
+  {
+    "code": "houshu",
+    "subject": "gyoho",
+    "name": "報酬額の制限"
+  },
+  {
+    "code": "kubun",
+    "subject": "kenri",
+    "name": "区分所有法"
+  },
+  {
+    "code": "kyoyu",
+    "subject": "kenri",
+    "name": "共有"
+  }
+]

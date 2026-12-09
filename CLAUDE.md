@@ -17,6 +17,10 @@ docs/roadmap.md（進め方・ハードストップ）, docs/image-generation.md
 - 大きな変更は先に計画を出し、承認後に実装する（Plan -> Implement -> Test -> Commit）
 - 1回の変更は小さく。終わるごとにテストを実行し、結果を報告する
 - 章データを変えたら chapter-validator の観点で自己確認する
+- フック（.claude/settings.json → .claude/hooks/）が自動で次を行う。止められたら理由を読んで直す
+  - 書き込み前：プロジェクト外は確認、秘密情報のファイルは拒否、src/data の効果保証表現は拒否
+  - 書き込み後：src/data の JSON を変えたらデータ検証テストを実行し、失敗を返す
+- プレイテストのメモは docs/playtest/ に置き、/playtest-reviewer で整理する（P-10）
 
 ## 禁止事項
 - 過去問の本文をそのまま転載しない。論点を自分の言葉で事件化する
@@ -31,4 +35,6 @@ docs/roadmap.md（進め方・ハードストップ）, docs/image-generation.md
 
 ## コマンド
 - 開発: npm run dev / テスト: npm test / 型確認: npm run typecheck / ビルド: npm run build
+- 画面テスト: npm run e2e（Playwright・390px幅。スクリーンショットは e2e-results/screens/）
 - 画面確認: 390px幅を第一優先にする
+- 試遊プレビュー: npm run preview:build のあと、README の slug に publish し直す（非公開のまま。共有設定は変えない）

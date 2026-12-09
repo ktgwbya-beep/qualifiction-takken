@@ -1,0 +1,1226 @@
+{
+  "id": "ch04",
+  "number": 4,
+  "title": "大家さんと店子さん",
+  "subject": "権利関係",
+  "topic": "借地借家法、更新・解約",
+  "sourceMemo": "論点は建物賃貸借の更新拒絶の通知時期と法定更新（借地借家法26条）、解約申入れ（27条）、正当事由（28条）、期間1年未満の扱い（29条）、強行規定（30条）、対抗力（31条）、造作買取請求（33条）、定期建物賃貸借（38条）。2026-12 に e-Gov の現行条文と照合済み・監修確認待ち。過去問本文は転載していない。",
+  "reviewed": false,
+  "draftNotice": "監修前ドラフト：宅建の一般的な基礎知識の範囲で書いた試作シナリオです。条文・数値・期限の最終確定は監修者確認を経てください。",
+  "terms": [
+    {
+      "id": "term-ch04-1",
+      "word": "借地借家法",
+      "meaning": "建物の所有を目的とする土地の貸し借りと、建物の貸し借りについて、借りる人を守る決まりを定めた法律。"
+    },
+    {
+      "id": "term-ch04-2",
+      "word": "建物賃貸借",
+      "meaning": "建物を借りて使う契約。お店や住まいを借りるときの契約。"
+    },
+    {
+      "id": "term-ch04-3",
+      "word": "更新をしない旨の通知",
+      "meaning": "期間の定めがある建物の賃貸借で、期間満了の1年前から6か月前までの間に、更新しないと相手に知らせること。"
+    },
+    {
+      "id": "term-ch04-4",
+      "word": "法定更新",
+      "meaning": "決まった時期に更新しない旨の通知がないときなどに、前の契約と同じ条件で更新したものとみなされること。期間は定めがないものになる。"
+    },
+    {
+      "id": "term-ch04-5",
+      "word": "正当事由",
+      "meaning": "大家さんが更新を拒んだり解約を申し入れたりするのに必要な、もっともな理由。両者の事情などを比べて判断する。"
+    },
+    {
+      "id": "term-ch04-6",
+      "word": "立退料",
+      "meaning": "大家さんが、明け渡してもらう条件として借りている人に払うお金など。正当事由を考える材料の一つ。"
+    },
+    {
+      "id": "term-ch04-7",
+      "word": "解約の申入れ",
+      "meaning": "期間の定めがない建物の賃貸借で、契約を終わらせると申し入れること。大家さんからの場合は、申入れから6か月で終わる（正当事由が必要）。"
+    },
+    {
+      "id": "term-ch04-8",
+      "word": "定期建物賃貸借",
+      "meaning": "更新がないと決めた建物の賃貸借。書面での契約と、あらかじめ別の書面を交付しての説明が必要。"
+    },
+    {
+      "id": "term-ch04-9",
+      "word": "建物の引渡し",
+      "meaning": "建物を借りている人が、実際に建物を受け取ること。引渡しがあれば、登記がなくても新しい持ち主に借りる権利を主張できる。"
+    },
+    {
+      "id": "term-ch04-10",
+      "word": "造作買取請求",
+      "meaning": "大家さんの同意を得て付けた設備（造作）を、契約が終わるときに時価で買い取るよう求めること。"
+    }
+  ],
+  "steps": [
+    {
+      "type": "dialogue",
+      "id": "intro-1",
+      "phase": "導入",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "朝、事務所の前を通ると、焼きたてのパンのにおいがした。商店街の「こむぎ堂」だ。"
+        },
+        {
+          "speaker": "久保ふみ",
+          "character": "fumi",
+          "expression": "troubled",
+          "text": "おはよう。昨日はばたばたして、ちゃんと話せなかったわね。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "久保さん、店子さんのことでご相談、でしたよね。"
+        },
+        {
+          "speaker": "久保ふみ",
+          "character": "fumi",
+          "expression": "troubled",
+          "text": "ええ。こむぎ堂の小野さくらさん。うちの建物の一階を借りて、パン屋さんをしているの。三年前からよ。"
+        },
+        {
+          "speaker": "久保ふみ",
+          "character": "fumi",
+          "expression": "troubled",
+          "text": "それがね、東京にいる息子が、さくらさんに「次は更新しません。期間が終わったら出て行ってください」って手紙を送ってしまったの。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "surprised",
+          "text": "なに、誠くんがか。久保さんに相談もなしに？"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "intro-2",
+      "phase": "導入",
+      "lines": [
+        {
+          "speaker": "久保ふみ",
+          "character": "fumi",
+          "expression": "troubled",
+          "text": "誠はね、建物が古いから、建て替えてアパートにしたほうがいいって言うの。わたしの老後のためだって。"
+        },
+        {
+          "speaker": "久保ふみ",
+          "character": "fumi",
+          "expression": "troubled",
+          "text": "気持ちはありがたいのよ。でも、さくらさんのパンは商店街のみんなが楽しみにしているし……。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "小野さんは、手紙を受け取ってどうしているんですか？"
+        },
+        {
+          "speaker": "久保ふみ",
+          "character": "fumi",
+          "expression": "troubled",
+          "text": "今日、ここに来てもらうことにしたの。わたしひとりじゃ、どう話していいか分からなくて。"
+        },
+        {
+          "speaker": "小野 さくら",
+          "character": "sakura",
+          "expression": "troubled",
+          "text": "こんにちは……。こむぎ堂の小野です。久保さん、手紙のこと、本当なんですか？"
+        },
+        {
+          "speaker": "小野 さくら",
+          "character": "sakura",
+          "expression": "troubled",
+          "text": "オーブンも、久保さんに許してもらって入れたんです。あと三か月で出て行けなんて、どうしたら……。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "troubled",
+          "text": "うーむ。大家が「出て行け」と言ったら、店子は出て行くもんだと、昔は言ったもんだが……。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "intro-3",
+      "phase": "導入",
+      "lines": [
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "社長、建物の貸し借りには、借りている人を守る法律があります。借地借家法です。大家さんの一言だけでは終わりません。"
+        },
+        {
+          "speaker": "久保ふみ",
+          "character": "fumi",
+          "expression": "surprised",
+          "text": "そうなの？ じゃあ、息子の手紙は……。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "それを確かめましょう。どんな契約で、いつ、どんな知らせが届いたのか。それによって答えが変わります。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "新人くん、聞き取りをお願い。大家さんと店子さん、どちらの味方でもなく、事実を集めるのよ。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "どちらの味方でもなく……。はい。小野さん、久保さん、順番にお話を聞かせてください。"
+        },
+        {
+          "speaker": "小野 さくら",
+          "character": "sakura",
+          "expression": "smile",
+          "text": "お願いします。パンの話なら、いくらでもできるんですけど。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "hearing-intro",
+      "phase": "聞き取り",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "聞き取りのポイントは三つ。契約の期間。手紙が届いた日。そして、お店の使い方。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "期間、届いた日、使い方……。日付が大事になりそうですね。"
+        },
+        {
+          "speaker": "久保ふみ",
+          "character": "fumi",
+          "expression": "normal",
+          "text": "契約のことは、さくらさんのほうがよく覚えているかもしれないわね。"
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "id": "hearing-1",
+      "phase": "聞き取り",
+      "character": "sakura",
+      "prompt": "小野さんへの聞き取り。最初に確かめることは？",
+      "options": [
+        {
+          "correct": true,
+          "text": "契約の期間は何年で、いつ終わるか",
+          "feedback": "小野 さくら：三年の契約です。三年前の春に借りて、期間が終わるのは今度の三月末。あと三か月です。――期間の定めがある建物の賃貸借。終わる日は三月末だ。"
+        },
+        {
+          "correct": false,
+          "text": "いちばん売れているパンは何か",
+          "feedback": "三島先輩：とても気になるけれど、それは事件のあとで聞きましょう。まずは契約の中身よ。"
+        },
+        {
+          "correct": false,
+          "text": "家賃をいくらにしてほしいか",
+          "feedback": "三島先輩：家賃の相談も大事だけれど、今は「契約が続くかどうか」を確かめる事実が先ね。"
+        }
+      ],
+      "evidence": {
+        "id": "ev-term-memo",
+        "label": "聞き取りメモ：契約の期間",
+        "summary": "期間3年の建物賃貸借。三月末に期間が満了する（小野さんの話）。"
+      }
+    },
+    {
+      "type": "choice",
+      "id": "hearing-2",
+      "phase": "聞き取り",
+      "character": "sakura",
+      "prompt": "次は、手紙について聞こう。何を確かめる？",
+      "options": [
+        {
+          "correct": true,
+          "text": "更新しないという手紙が、いつ届いたか",
+          "feedback": "小野 さくら：届いたのは先週です。年の瀬の忙しいときで、手が震えました。封筒はとってあります。――満了の三か月前に届いた。日付が決め手になるかもしれない。"
+        },
+        {
+          "correct": false,
+          "text": "手紙の字は、きれいだったか",
+          "feedback": "三島先輩：字のきれいさは関係ないわね。大事なのは「いつ」届いたか、よ。"
+        },
+        {
+          "correct": false,
+          "text": "息子さんに、会ったことがあるか",
+          "feedback": "三島先輩：人となりより、手紙が届いた時期を確かめましょう。"
+        }
+      ],
+      "evidence": {
+        "id": "ev-letter-memo",
+        "label": "聞き取りメモ：手紙が届いた日",
+        "summary": "更新しないという手紙が届いたのは先週。満了の約3か月前（小野さんの話）。"
+      }
+    },
+    {
+      "type": "choice",
+      "id": "hearing-3",
+      "phase": "聞き取り",
+      "character": "fumi",
+      "prompt": "最後に久保さんへ。お店の使い方について、何を確かめる？",
+      "options": [
+        {
+          "correct": true,
+          "text": "オーブンなどの設備を、大家として認めて入れてもらったか",
+          "feedback": "久保ふみ：ええ。大きなオーブンを入れたいと相談されて、わたしが「いいわよ」と言ったの。工事のときは、わたしも見に行ったわ。――大家さんの同意を得て入れた設備。あとで大事になるかもしれない。"
+        },
+        {
+          "correct": false,
+          "text": "お店の看板の色は、気に入っているか",
+          "feedback": "三島先輩：看板の色は、契約が続くかどうかには関係ないわね。"
+        },
+        {
+          "correct": false,
+          "text": "息子さんは、小さいころどんな子だったか",
+          "feedback": "三島先輩：思い出話は、あとでゆっくり。今は、お店の使い方よ。"
+        }
+      ],
+      "evidence": {
+        "id": "ev-oven-memo",
+        "label": "聞き取りメモ：オーブンの設置",
+        "summary": "大家の久保さんの同意を得て、大型オーブンを設置した（久保さんの話）。"
+      }
+    },
+    {
+      "type": "dialogue",
+      "id": "hearing-wrap",
+      "phase": "聞き取り",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "期間三年で三月末に満了。手紙は満了の三か月前。オーブンは大家さんの同意あり……。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "よく集めたわね。でも、記憶だけでは足りないわ。契約書と封筒を見せてもらいましょう。"
+        },
+        {
+          "speaker": "小野 さくら",
+          "character": "sakura",
+          "expression": "normal",
+          "text": "契約書も封筒も、お店の金庫にしまってあります。取ってきますね。"
+        },
+        {
+          "speaker": "久保ふみ",
+          "character": "fumi",
+          "expression": "normal",
+          "text": "建物のことなら、わたしの家に図面と書類があるわ。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "normal",
+          "text": "ふむ。わしは誠くんの言うことにも一理あると思うがな。古い建物だ。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "explore-intro",
+      "phase": "探索・調査",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "確かめることは三つ。どんな種類の契約か。手紙は、決まった時期に届いたか。建物と、お店の今の様子はどうか。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "契約の種類？ 貸し借りの契約は、みんな同じじゃないんですか？"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "更新がない、と決めておく特別な契約もあるの。もし誠さんがそれだと思っているなら、話が変わるわ。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "normal",
+          "text": "建物の古さなら、わしも気になっとった。見に行こう。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "契約書、封筒、建物、お店。順番に調べます。"
+        }
+      ]
+    },
+    {
+      "type": "explore",
+      "id": "explore-1",
+      "phase": "探索・調査",
+      "prompt": "こむぎ堂の契約と建物を調べよう。必須の調査をすべて終えると解決パートへ進める。",
+      "spots": [
+        {
+          "id": "spot-contract",
+          "label": "建物賃貸借契約書を読む",
+          "required": true,
+          "background": "office",
+          "character": "sakura",
+          "text": "契約書の題名は「建物賃貸借契約書」。貸主は久保ふみ、借主は小野さくら。期間は三年、満了は今度の三月末。どこを読んでも「契約の更新がない」という定めはない。逆に「期間満了の際は協議のうえ更新できる」と書いてある。",
+          "evidence": {
+            "id": "ev-contract",
+            "label": "契約書：普通の建物賃貸借",
+            "summary": "期間3年・三月末満了。「更新がない」定めはなく、更新を前提にした書き方。"
+          }
+        },
+        {
+          "id": "spot-letter",
+          "label": "手紙の封筒の消印を見る",
+          "required": true,
+          "background": "office",
+          "character": "sakura",
+          "text": "封筒の消印は、十二月の半ば。中の手紙には「三月末の期間満了をもって更新しません。明け渡してください。久保 誠」とある。満了日まで、およそ三か月半。理由は「建物の老朽化のため」と一行だけ。",
+          "evidence": {
+            "id": "ev-letter",
+            "label": "手紙：満了の約3か月半前",
+            "summary": "消印は12月半ば。満了の約3か月半前に「更新しない」と通知。理由は老朽化の一行のみ。"
+          }
+        },
+        {
+          "id": "spot-calendar",
+          "label": "カレンダーで通知の時期を確かめる",
+          "required": true,
+          "background": "office",
+          "character": "azusa",
+          "text": "三月末の満了日から、さかのぼって数える。一年前は、去年の三月末。六か月前は、九月末。通知を出すべき時期は、その間だ。十二月の手紙は、その時期を過ぎてから届いている。指で何度も数え直した。",
+          "evidence": {
+            "id": "ev-window",
+            "label": "カレンダー：通知の時期",
+            "summary": "通知すべき時期は満了の1年前（去年3月末）から6か月前（9月末）まで。12月の手紙は時期を過ぎている。"
+          }
+        },
+        {
+          "id": "spot-building",
+          "label": "久保さんの建物を見る",
+          "required": true,
+          "background": "room",
+          "character": "fumi",
+          "text": "築四十年の二階建て。壁にひびはあるが、去年の耐震診断の書類には「補強工事をすれば、使い続けられる」と書いてある。今すぐ壊さないと危ない、というほどではないようだ。二階は物置になっている。",
+          "evidence": {
+            "id": "ev-building",
+            "label": "耐震診断：補強すれば使える",
+            "summary": "築40年。診断では補強工事で使い続けられるとの結果。すぐに危険な状態ではない。"
+          }
+        },
+        {
+          "id": "spot-shop",
+          "label": "こむぎ堂の店内を見る",
+          "required": false,
+          "background": "town",
+          "character": "sakura",
+          "text": "朝七時から行列ができる。奥には、壁に固定した大型オーブン。小野さん「これがないと、うちのパンは焼けないんです」。大家さんの同意を得て入れた設備は、契約が終わるとき、時価で買い取るよう求められる場合がある、と三島先輩が教えてくれた。",
+          "evidence": {
+            "id": "ev-shop",
+            "label": "店内：大型オーブン",
+            "summary": "大家の同意を得て設置したオーブン。契約終了のとき、時価での買取りを求められる場合がある（造作買取請求）。"
+          }
+        },
+        {
+          "id": "spot-street",
+          "label": "商店街で話を聞く",
+          "required": false,
+          "background": "town",
+          "character": "fumi",
+          "text": "魚屋のご主人「こむぎ堂がなくなったら困るよ。うちの孫は、あそこのメロンパンが目当てで遊びに来るんだ」。――お店が愛されているのはよく分かる。でも、それだけで契約の答えが決まるわけではない。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "explore-wrap",
+      "phase": "探索・調査",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "普通の建物賃貸借で、更新しないという知らせは、決まった時期を過ぎて届いていた……。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "そう。期間の定めがある建物の賃貸借では、大家さんが「更新をしない旨の通知」をするなら、時期が決まっているの。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "その時期を過ぎたら、どうなるんですか？"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "契約は、前と同じ条件で更新されたものとみなされる。これを「法定更新」というわ。"
+        },
+        {
+          "speaker": "小野 さくら",
+          "character": "sakura",
+          "expression": "surprised",
+          "text": "じゃあ、三月末に出て行かなくてもいいんですか……？"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "落ち着いて。時期の問題だけじゃなく、大家さんの側に「正当事由」が必要、という決まりもある。順番に確かめましょう。"
+        },
+        {
+          "speaker": "久保ふみ",
+          "character": "fumi",
+          "expression": "normal",
+          "text": "正当事由……。むずかしい言葉ね。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "大家さんが出て行ってほしいと言える、もっともな理由のことです。あとで一緒に見ていきましょう。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "resolve-intro",
+      "phase": "解決",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "久保さんと小野さんの前で、誠さんに電話をかけた。"
+        },
+        {
+          "speaker": "久保 誠（電話）",
+          "text": "はい、久保です。……ああ、母がお世話になっています。こむぎ堂さんの件ですね。",
+          "offscreen": true
+        },
+        {
+          "speaker": "久保 誠（電話）",
+          "text": "あの契約は、期間が終わったら終わりの契約ですよ。更新はありません。三月末で明け渡してもらうだけです。",
+          "offscreen": true
+        }
+      ]
+    },
+    {
+      "type": "present",
+      "id": "resolve-present",
+      "phase": "解決",
+      "background": "office",
+      "character": "sakura",
+      "expression": "troubled",
+      "claim": {
+        "speaker": "久保 誠（電話）",
+        "text": "あの契約は、期間が来たら終わる契約です。更新なんて最初からありません。三月末で出て行ってもらうのは当然でしょう。"
+      },
+      "prompt": "誠さんの言い分に、事件ファイルの証拠で反論しよう。どの証拠を突きつける？",
+      "answerEvidenceId": "ev-contract",
+      "wrongFeedback": {
+        "default": [
+          {
+            "speaker": "久保 誠（電話）",
+            "text": "それが、契約の種類と何の関係があるんです？"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "誠さんは「更新がない契約だ」と言っているわ。契約の中身が書いてある書類は？"
+          }
+        ],
+        "ev-term-memo": [
+          {
+            "speaker": "久保 誠（電話）",
+            "text": "期間三年なのは知っています。だから三年で終わりだと言っているんです。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "期間があることと、更新がないことは別の話よ。「更新」について書いてある書類はどれ？"
+          }
+        ],
+        "ev-letter": [
+          {
+            "speaker": "久保 誠（電話）",
+            "text": "手紙なら、ぼくが出したものです。それで何が言いたいんですか？"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "それは、あとで大事になる証拠ね。今は契約の種類を示すものを。"
+          }
+        ]
+      },
+      "hints": {
+        "direction": {
+          "speaker": "三島 梓（先輩）",
+          "text": "争っているのは「更新がない契約かどうか」よ。契約の中身を示す書類は？"
+        },
+        "location": {
+          "speaker": "三島 梓（先輩）",
+          "text": "小野さんが金庫から持ってきた書類。題名と、更新についての書き方を見て。"
+        }
+      },
+      "explanation": "契約書は普通の「建物賃貸借契約書」で、更新がないという定めはない。更新がない契約（定期建物賃貸借）にするには、書面で契約し、あらかじめ別の書面を交付して説明するなどの手続きが要る（借地借家法38条）。今回の契約は、更新のある普通の建物賃貸借、という整理（監修前ドラフト）。"
+    },
+    {
+      "type": "dialogue",
+      "id": "present-wrap",
+      "phase": "解決",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "久保 誠（電話）",
+          "text": "……契約書の写真を見ました。「協議のうえ更新できる」、か。ぼくは、てっきり期間が来たら終わりだと思っていました。",
+          "offscreen": true
+        },
+        {
+          "speaker": "久保 誠（電話）",
+          "text": "でも、更新しないと手紙で伝えたんですから、それで十分でしょう。",
+          "offscreen": true
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "電話を切ると、小野さんがほっと息をついた。でも、まだ終わりではない。"
+        },
+        {
+          "speaker": "小野 さくら",
+          "character": "sakura",
+          "expression": "troubled",
+          "text": "手紙で伝えれば十分、って……。じゃあ、やっぱり三月末で終わりなんでしょうか。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "手紙を出したこと自体は確かね。問題は、それがいつ届いたか。決まった時期に出していなければ、手紙の効き目は違ってくるの。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "次は、その手紙が決まった時期に届いたか、ね。"
+        },
+        {
+          "speaker": "久保ふみ",
+          "character": "fumi",
+          "expression": "troubled",
+          "text": "誠も、悪気はなかったのよ。不動産のことは何も知らないの。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "resolve-window",
+      "phase": "解決",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "normal",
+          "text": "よし、わしにも分かるように整理してくれ。更新しないという知らせは、いつまでに出せばよかったんだ。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "満了は三月末。手紙が届いたのは十二月です。カレンダーで数えた時期と比べます。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "起点は満了の日。そこから、いつからいつまでの間か、よ。"
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "resolve-1",
+      "phase": "解決",
+      "background": "office",
+      "questionId": "takken-kenri-shakuya-001",
+      "prompt": "期間の定めがある建物の賃貸借で、大家さんが更新をしない旨の通知をする時期は？",
+      "wrongFeedback": {
+        "1": [
+          {
+            "speaker": "久保ふみ",
+            "text": "一か月前でいいなら、まだ間に合ったのね。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "もっと前よ。借りている人が次の場所を探せるだけの余裕が必要なの。"
+          }
+        ],
+        "2": [
+          {
+            "speaker": "大林 源造（社長）",
+            "text": "いつでもいいなら、誠くんの手紙でも十分だな。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "時期の決まりがあるんです、社長。カレンダーで数えたのは、その期間だったわ。"
+          }
+        ],
+        "3": [
+          {
+            "speaker": "小野 さくら",
+            "text": "二年前から……そんなに前に言われていたら、心の準備ができたのに。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "始まりは二年前ではないわ。カレンダーの数字を見直して。"
+          }
+        ]
+      },
+      "hints": {
+        "direction": {
+          "speaker": "三島 梓（先輩）",
+          "text": "満了の「一年前」と「六か月前」。この二つの日付がカギよ。"
+        },
+        "location": {
+          "speaker": "三島 梓（先輩）",
+          "text": "事件ファイルの「カレンダー」を見て。通知すべき時期は、いつからいつまでだった？",
+          "evidenceId": "ev-window"
+        }
+      }
+    },
+    {
+      "type": "question",
+      "id": "resolve-2",
+      "phase": "解決",
+      "background": "office",
+      "questionId": "takken-kenri-shakuya-002",
+      "prompt": "決まった時期に更新しない旨の通知がなかった。契約はどうなる？",
+      "wrongFeedback": {
+        "1": [
+          {
+            "speaker": "久保 誠（電話）",
+            "text": "（電話の声を思い出す）「期間が来たら終わりでしょう」"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "通知の時期を過ぎたら、終わりではなく更新されたとみなされる、という決まりよ。"
+          }
+        ],
+        "2": [
+          {
+            "speaker": "大林 源造（社長）",
+            "text": "更新されるなら、また三年だな。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "条件は前と同じ。でも期間については、別の扱いになるの。"
+          }
+        ],
+        "3": [
+          {
+            "speaker": "小野 さくら",
+            "text": "大家さんが家賃を決め直すことになるんですか？"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "前と同じ条件で更新、というのが決まりよ。家賃も、ひとまず前のとおり。"
+          }
+        ]
+      },
+      "hints": {
+        "direction": {
+          "speaker": "三島 梓（先輩）",
+          "text": "「前と同じ条件で更新したものとみなす」。ただし、期間には特別な扱いがあったわ。"
+        },
+        "location": {
+          "speaker": "三島 梓（先輩）",
+          "text": "契約書の期間の欄と、手紙の日付をもう一度並べて考えて。",
+          "evidenceId": "ev-letter"
+        }
+      }
+    },
+    {
+      "type": "dialogue",
+      "id": "reason-talk",
+      "phase": "解決",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "久保 誠（電話）",
+          "text": "（その夜の電話）通知の時期が過ぎていたのは分かりました。じゃあ、今から解約を申し入れます。それならいいでしょう？",
+          "offscreen": true
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "surprised",
+          "text": "解約の申入れ……。法定更新のあとの契約は、期間の定めがないんでしたよね。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "そう。だから、大家さんから解約の申入れをすることはできる。でも、それにも決まりがあるの。"
+        },
+        {
+          "speaker": "久保ふみ",
+          "character": "fumi",
+          "expression": "troubled",
+          "text": "わたしは、さくらさんに出て行ってほしいなんて、思っていないのに……。"
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "resolve-3",
+      "phase": "解決",
+      "background": "office",
+      "questionId": "takken-kenri-shakuya-003",
+      "prompt": "大家さんが建物の賃貸借の解約を申し入れる場合について、正しいものは？",
+      "wrongFeedback": {
+        "1": [
+          {
+            "speaker": "久保 誠（電話）",
+            "text": "（電話の声を思い出す）「大家が申し入れたら、一か月で出て行ってもらえますよね」"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "申入れから終了までの期間は、もっと長いわ。借りている人の生活や商売がかかっているもの。"
+          }
+        ],
+        "2": [
+          {
+            "speaker": "大林 源造（社長）",
+            "text": "建物が古いという理由があれば、それだけで十分だろう。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "古さだけで決まるわけではないの。大家さんと借りている人、両方の事情を比べるのよ。"
+          }
+        ],
+        "3": [
+          {
+            "speaker": "小野 さくら",
+            "text": "立退料さえ払えば、どんな理由でも出て行かないといけないんですか？"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "立退料は、正当事由を考えるときの材料の一つ。それだけで決まるものではないわ。"
+          }
+        ]
+      },
+      "hints": {
+        "direction": {
+          "speaker": "三島 梓（先輩）",
+          "text": "解約の申入れには「正当事由」が要るわ。何と何を比べて決めるのかを思い出して。"
+        },
+        "location": {
+          "speaker": "三島 梓（先輩）",
+          "text": "事件ファイルの「耐震診断」を見て。建物の今の状態も、判断の材料の一つよ。",
+          "evidenceId": "ev-building"
+        }
+      }
+    },
+    {
+      "type": "dialogue",
+      "id": "reason-wrap",
+      "phase": "解決",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "正当事由は、大家さんと借りている人の、建物を使う必要を比べて考える……。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "そのほかに、これまでのいきさつ、建物の使われ方や今の状態、それから大家さんが出す「立退料」なども考え合わせる、と決められているの。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "normal",
+          "text": "診断では、補強すれば使えるんだったな。こむぎ堂は毎朝行列だ。……誠くんの理由だけでは、弱そうだな。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "それに、小野さんは大家さんの同意を得てオーブンを入れていました。契約が終わるときには、時価で買い取るよう求めることができる、という「造作買取請求」の決まりもあります。"
+        },
+        {
+          "speaker": "小野 さくら",
+          "character": "sakura",
+          "expression": "surprised",
+          "text": "あのオーブン、そんなふうに守られていたんですね……。"
+        },
+        {
+          "speaker": "久保ふみ",
+          "character": "fumi",
+          "expression": "smile",
+          "text": "誠にも、ちゃんと分かるように話してあげなくちゃね。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "order-intro",
+      "phase": "解決",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "最後に、ここからの段取りを整理しましょう。誠さんにも、小野さんにも、納得してもらえるように。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "けんかにしたくないですよね。久保さんは、親子なんですから。"
+        },
+        {
+          "speaker": "久保ふみ",
+          "character": "fumi",
+          "expression": "smile",
+          "text": "ありがとう。あなたが並べてくれたとおりに話すわ。"
+        }
+      ]
+    },
+    {
+      "type": "order",
+      "id": "resolve-order",
+      "phase": "解決",
+      "background": "office",
+      "prompt": "こむぎ堂の契約を整理する段取りを、正しい順番に並べよう。カードをタップすると上の⬜︎に入る。",
+      "cards": [
+        {
+          "id": "card-kind",
+          "text": "契約書で、普通の建物賃貸借で満了日が三月末だと確かめる"
+        },
+        {
+          "id": "card-time",
+          "text": "手紙が届いた日が、通知の時期を過ぎていたと確かめる"
+        },
+        {
+          "id": "card-tell",
+          "text": "法定更新になることを、誠さんと小野さんに書面で伝える"
+        },
+        {
+          "id": "card-talk",
+          "text": "建て替えの話は、正当事由や立退料も含めて改めて話し合う"
+        }
+      ],
+      "answer": [
+        "card-kind",
+        "card-time",
+        "card-tell",
+        "card-talk"
+      ],
+      "wrongFeedback": {
+        "card-kind": [
+          {
+            "speaker": "久保 誠（電話）",
+            "text": "（電話）そもそも、どういう契約だったんですか？"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "まず契約の種類と満了日をはっきりさせないと、時期も数えられないわ。"
+          }
+        ],
+        "card-time": [
+          {
+            "speaker": "小野 さくら",
+            "text": "法定更新って言われても、本当にそうなのか不安です……。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "伝える前に、通知の時期を過ぎていたことを確かめておかないとね。"
+          }
+        ],
+        "card-tell": [
+          {
+            "speaker": "久保ふみ",
+            "text": "建て替えの相談の前に、今の契約がどうなっているか、みんなで分かっておいたほうがいいわね。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "今の契約の状態を共有してから、これからの話し合いね。"
+          }
+        ]
+      },
+      "hints": {
+        "direction": {
+          "speaker": "三島 梓（先輩）",
+          "text": "「契約の種類」→「時期」→「今どうなっているかを伝える」→「これからの相談」の流れよ。"
+        },
+        "location": {
+          "speaker": "三島 梓（先輩）",
+          "text": "手紙の日付と、カレンダーの通知の時期を見比べて。",
+          "evidenceId": "ev-window"
+        }
+      },
+      "explanation": "契約の種類と満了日を確かめ、通知が期間内だったかを確かめ、法定更新になったことを共有したうえで、建て替えは正当事由や立退料も含めて話し合う、という流れで整理する（監修前ドラフト）。"
+    },
+    {
+      "type": "dialogue",
+      "id": "resolve-wrap",
+      "phase": "解決",
+      "background": "town",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "週末、誠さんが東京から帰ってきた。事務所で、久保さんと小野さんと、四人で話をした。"
+        },
+        {
+          "speaker": "久保 誠（電話）",
+          "text": "……法律のこと、何も知らずに手紙を出してしまいました。小野さん、申し訳ありません。",
+          "offscreen": true
+        },
+        {
+          "speaker": "久保 誠（電話）",
+          "text": "母のことが心配で、早く建物をなんとかしたかったんです。でも、補強工事という手もあるんですね。",
+          "offscreen": true
+        },
+        {
+          "speaker": "小野 さくら",
+          "character": "sakura",
+          "expression": "smile",
+          "text": "わたしも、建物が古いのは気になっていました。工事のあいだお店を休むことになっても、相談させてください。"
+        },
+        {
+          "speaker": "久保ふみ",
+          "character": "fumi",
+          "expression": "smile",
+          "text": "よかった……。みんなで話せば、ちゃんと道があるのね。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "ending-1",
+      "phase": "結末・確認",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "ひと月後。こむぎ堂の契約は、前と同じ条件で続いている。春には補強工事をすることになった。"
+        },
+        {
+          "speaker": "小野 さくら",
+          "character": "sakura",
+          "expression": "smile",
+          "text": "工事のあいだは、久保さんの店先を借りて、パンを売ることにしたんです。"
+        },
+        {
+          "speaker": "久保ふみ",
+          "character": "fumi",
+          "expression": "smile",
+          "text": "さくらさんのパンがあると、わたしの店にもお客さんが来てくれるのよ。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "ひとつ覚えておいて。もし最初から「更新がない契約」にしたいなら、定期建物賃貸借という方法がある。でも、書面で契約して、前もって別の書面で説明しないといけないの。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "手続きを守らないと、「更新がない」という決まりは無効になるんでしたね。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "normal",
+          "text": "それと、建物を借りている人は、建物の引渡しを受けていれば、大家が建物を売っても新しい持ち主に借りる権利を主張できる。たとえ建て替えのために建物を売ったとしても、同じことだ。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "さすが社長。借地借家法は、借りている人の暮らしと商売を守る法律なんです。"
+        },
+        {
+          "speaker": "小野 さくら",
+          "character": "sakura",
+          "expression": "smile",
+          "text": "知らないことばかりでした。ちゃんと勉強しておきます。"
+        },
+        {
+          "speaker": "久保ふみ",
+          "character": "fumi",
+          "expression": "troubled",
+          "text": "でもね、もし契約書に「大家が言ったら、いつでもすぐ出て行く」と書いてあったら、どうなっていたのかしら。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "建物の賃貸借の更新や解約についての決まりより、借りている人に不利な約束は無効、とされているんです。書いてあっても、その部分は効きません。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "決まりを、契約の書き方で外すことはできないんですね。だから、手紙ひとつで終わらせることもできなかった。"
+        },
+        {
+          "speaker": "小野 さくら",
+          "character": "sakura",
+          "expression": "smile",
+          "text": "法律が、わたしみたいな小さなお店も守ってくれているんですね。"
+        },
+        {
+          "speaker": "久保ふみ",
+          "character": "fumi",
+          "expression": "smile",
+          "text": "わたしも大家として、ちゃんと知っておかなくちゃ。誠にも教えてあげるわ。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "じゃあ最後に、通常の問題の形で確かめておきましょう。"
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "confirm-1",
+      "phase": "結末・確認",
+      "questionId": "takken-kenri-shakuya-004",
+      "confirmation": true
+    },
+    {
+      "type": "question",
+      "id": "confirm-2",
+      "phase": "結末・確認",
+      "questionId": "takken-kenri-shakuya-005",
+      "confirmation": true
+    },
+    {
+      "type": "question",
+      "id": "confirm-3",
+      "phase": "結末・確認",
+      "questionId": "takken-kenri-shakuya-006",
+      "confirmation": true
+    },
+    {
+      "type": "dialogue",
+      "id": "confirm-wrap",
+      "phase": "結末・確認",
+      "lines": [
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "おつかれさま。通知の時期、正当事由、定期建物賃貸借。この三つはセットで覚えてね。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "smile",
+          "text": "大家さんと店子さん、どちらの暮らしも大事なんだって分かりました。"
+        },
+        {
+          "speaker": "小野 さくら",
+          "character": "sakura",
+          "expression": "smile",
+          "text": "今度、事務所にもパンを届けますね。"
+        },
+        {
+          "speaker": "久保ふみ",
+          "character": "fumi",
+          "expression": "smile",
+          "text": "わたしからも、お礼にお茶をいれるわ。こむぎ堂のパンには、うちの番茶がよく合うのよ。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "ending-2",
+      "phase": "結末・確認",
+      "background": "office-evening",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "夕方。第1章で家を買った佐々木さんから電話があった。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "normal",
+          "text": "はい、あおぞら不動産。……ほう、空いている土地に家を建てたいが、役所で「ここには建てられない」と言われた？"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "surprised",
+          "text": "建てられない土地……。次は、法令上の制限のお話ね。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "surprised",
+          "text": "自分の土地なのに、家を建てられないことがあるんですか？"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "それを確かめるのが、わたしたちの仕事よ。――その⬜︎、次も一緒に埋めましょう。"
+        }
+      ]
+    }
+  ]
+}

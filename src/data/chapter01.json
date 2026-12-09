@@ -1,36 +1,219 @@
 {
-  "draftNotice": "監修前ドラフト：宅建の一般的な基礎知識の範囲で書いた試作シナリオです。条文・数値・期限の最終確定は監修者確認を経てください。",
   "id": "ch01",
   "number": 1,
+  "title": "初めての契約書",
+  "subject": "宅建業法",
+  "topic": "重要事項説明、契約書面",
   "reviewed": false,
-  "sourceMemo": "論点は重要事項説明（35条書面）と契約書面（37条書面）の役割の違い。過去問本文は転載していない。",
+  "draftNotice": "監修前ドラフト：宅建の一般的な基礎知識の範囲で書いた試作シナリオです。条文・数値・期限の最終確定は監修者確認を経てください。",
+  "sourceMemo": "論点は重要事項説明（35条書面）と契約書面（37条書面）の役割の違い。登記簿の甲区・乙区、宅建士証の提示、重要事項説明書の宅建士の記名欄は基礎的な整理として扱う（監修確認待ち）。過去問本文は転載していない。",
+  "terms": [
+    {
+      "id": "term-juyo-jiko",
+      "word": "重要事項説明",
+      "meaning": "契約を結ぶ前に、宅建士が物件や取引の大事な点を、書面を使って買主などに説明すること。"
+    },
+    {
+      "id": "term-35jo",
+      "word": "35条書面",
+      "meaning": "重要事項説明で使う書面。「重要事項説明書」とも呼ぶ。"
+    },
+    {
+      "id": "term-37jo",
+      "word": "37条書面",
+      "meaning": "契約が成立したあとに交付する、契約の内容を書いた書面。"
+    },
+    {
+      "id": "term-takkenshi",
+      "word": "宅建士",
+      "meaning": "宅地建物取引士の略。試験に合格し、登録を受けて宅建士証の交付を受けた人。重要事項の説明などを担う。"
+    },
+    {
+      "id": "term-takkenshi-sho",
+      "word": "宅建士証",
+      "meaning": "宅建士であることを示すカード。重要事項を説明するとき、相手に示す。"
+    },
+    {
+      "id": "term-tokibo",
+      "word": "登記簿",
+      "meaning": "土地や建物について、持ち主や権利を記録した公的な記録。法務局で内容を確かめられる。"
+    },
+    {
+      "id": "term-kouku",
+      "word": "甲区",
+      "meaning": "登記簿のうち、所有権（持ち主）に関することが書かれた欄。"
+    },
+    {
+      "id": "term-otsuku",
+      "word": "乙区",
+      "meaning": "登記簿のうち、抵当権など所有権以外の権利が書かれた欄。"
+    },
+    {
+      "id": "term-teitoken",
+      "word": "抵当権",
+      "meaning": "お金を借りたとき、返せなくなったら土地や建物から返してもらえるようにしておく権利。住宅ローンでよく使われる。"
+    },
+    {
+      "id": "term-kyoyu",
+      "word": "共有",
+      "meaning": "一つの土地や建物を、複数の人が一緒に持っていること。"
+    },
+    {
+      "id": "term-yoto-chiiki",
+      "word": "用途地域",
+      "meaning": "都市計画で決める地域の区分。地域ごとに、建てられる建物の種類などの決まりがある。"
+    }
+  ],
   "steps": [
     {
+      "type": "dialogue",
       "id": "intro-1",
+      "phase": "導入",
       "lines": [
         {
-          "speaker": "三島 梓（先輩）",
-          "text": "おはよう。今日は山田夫妻の自宅売却、来週が買主さんとの契約日よ。初めての売買契約、段取りは大丈夫？",
-          "character": "azusa",
+          "speaker": "大林 源造（社長）",
+          "text": "おう、来たか新人。今日からは見学じゃない。お客さんの前に立ってもらうぞ。",
+          "character": "president",
           "expression": "smile"
         },
         {
           "speaker": "主人公",
-          "text": "契約書を作ればいいんですよね……？ 正直、何をいつ説明するのか、まだ整理できていなくて。",
+          "text": "よ、よろしくお願いします！ 宅建の勉強も、まだ始めたばかりですけど……。",
           "character": "hero",
+          "expression": "surprised"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "text": "大丈夫。分からないことは、分からないと言えばいいの。調べ方は一緒に覚えましょう。",
+          "character": "azusa",
+          "expression": "smile"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "text": "駅の向こうに大手のチェーン店ができてからというもの、うちは客が減る一方だ。一件一件、きっちり決めていかんとな。",
+          "character": "president",
           "expression": "troubled"
         },
         {
           "speaker": "三島 梓（先輩）",
-          "text": "そこが事件の始まりね。まず山田夫妻に事情を聞いて、書類を調べて。それから判断しましょう。",
-          "character": "azusa",
-          "expression": "normal"
+          "text": "今日は山田さんご夫妻がいらっしゃるわ。ご自宅を売りたいって。買主さんはもう見つかっていて、来週が契約日よ。",
+          "character": "azusa"
+        },
+        {
+          "speaker": "主人公",
+          "text": "もう買主さんまで決まってるんですか。じゃあ、あとは契約書を作るだけ……ですよね？",
+          "character": "hero"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "text": "……その「だけ」が、今日の事件の始まりかもしれないわね。",
+          "character": "azusa"
         }
-      ],
-      "phase": "導入",
+      ]
+    },
+    {
       "type": "dialogue",
-      "background": "office",
-      "bgm": "bright"
+      "id": "intro-2",
+      "phase": "導入",
+      "lines": [
+        {
+          "speaker": "山田夫妻",
+          "text": "ごめんください。あおぞら不動産さん、今日はよろしくお願いします。",
+          "character": "yamada",
+          "expression": "smile"
+        },
+        {
+          "speaker": "主人公",
+          "text": "いらっしゃいませ！ どうぞ、こちらの席へ。",
+          "character": "hero"
+        },
+        {
+          "speaker": "山田夫妻",
+          "text": "主人と二人で、四十年住んだ家なんです。娘が隣の市にいて、近くに越してこないかって言ってくれて。",
+          "character": "yamada",
+          "expression": "smile"
+        },
+        {
+          "speaker": "山田夫妻",
+          "text": "ただ、こういう手続きは初めてで……。さっき買主の佐々木さんからも電話があったんですよ。「契約の前に、家のことをきちんと説明してもらえるんですよね」って。",
+          "character": "yamada",
+          "expression": "troubled"
+        },
+        {
+          "speaker": "主人公",
+          "text": "説明……ですか？（契約書を渡せば終わりだと思ってた。いつ、誰が、何を説明するんだろう）",
+          "character": "hero",
+          "expression": "troubled"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "text": "説明なんぞ、契約の日に契約書を読み上げりゃいい。昔はそれで十分だったんだ。",
+          "character": "president"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "text": "社長、それで本当に大丈夫か、確かめてからにしましょう。――新人くん、まずはご夫妻にお話を聞いて。聞き漏らすと、あとで調べることが増えるわよ。",
+          "character": "azusa"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "intro-3",
+      "phase": "導入",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "text": "そのとき、事務所の電話が鳴った。受話器を取ると、若い男の人の声がした。",
+          "character": "hero",
+          "expression": "surprised"
+        },
+        {
+          "speaker": "佐々木 健（買主）",
+          "text": "あ、あおぞら不動産さんですか。山田さんの家を買う予定の佐々木です。来週の契約のことで、ちょっと心配になって……。",
+          "offscreen": true
+        },
+        {
+          "speaker": "佐々木 健（買主）",
+          "text": "抵当権？とか、建物の傷みとか、ネットで調べたら「契約する前に説明がある」って書いてあって。僕、ちゃんと聞いてから決めたいんです。",
+          "offscreen": true
+        },
+        {
+          "speaker": "主人公",
+          "text": "は、はい！ 確認して、こちらからご連絡します！（……契約する前？ 契約の日じゃなくて？）",
+          "character": "hero",
+          "expression": "surprised"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "text": "今の電話、佐々木さんね。――いい質問をくれたわ。その答えを、この事件で一緒に探しましょう。",
+          "character": "azusa",
+          "expression": "smile"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "hearing-intro",
+      "phase": "聞き取り",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "text": "あの、山田さん。いくつか、お話を聞かせていただいてもいいですか？",
+          "character": "hero"
+        },
+        {
+          "speaker": "山田夫妻",
+          "text": "ええ、もちろん。何でも聞いてくださいな。分からないことだらけなので、かえって助かります。",
+          "character": "yamada",
+          "expression": "smile"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "text": "（小声で）新人くん、何を聞くかが大事よ。買主さんが「買うかどうか」を決めるのに、知っておきたいことは何かしら。",
+          "character": "azusa"
+        }
+      ]
     },
     {
       "evidence": {
@@ -42,27 +225,24 @@
       "options": [
         {
           "correct": true,
-          "feedback": "山田夫妻：数年前に屋根を直しました。雨漏りの跡も正直に伝えてほしいんです。――不具合の有無は、買主へ伝えるべき大事な情報だ。",
-          "text": "売却の理由と、物件の不具合や修繕歴があるか"
+          "text": "売却の理由と、建物の不具合や修繕歴があるか",
+          "feedback": "山田夫妻：娘の近くに越すために売るんです。それと、数年前に屋根を直しました。雨漏りの跡も、買主さんに正直に伝えてほしいんです。――不具合や修繕の有無は、買主へ伝えるべき大事な情報だ。メモに残しておこう。"
         },
         {
           "correct": false,
-          "feedback": "三島先輩：価格も大事だけど、まず物件そのものの事情よ。聞き漏らすと後で調査が増える。",
-          "text": "近所で一番高い売却価格はいくらか"
+          "text": "引っ越し先の新しい住所と電話番号",
+          "feedback": "三島先輩：連絡先は、あとで書類に書いてもらえば十分よ。今は買主さんに伝えるべき「この家の事情」から聞いて。"
         },
         {
           "correct": false,
-          "feedback": "三島先輩：それは今聞くことじゃないわ。物件と売主側の事情から確認して。",
-          "text": "買主さんの職業と年収"
+          "text": "この辺りで一番高く売れた家の値段",
+          "feedback": "三島先輩：価格はもう買主さんと決まっているわ。今は物件そのものの事情を聞いて。聞き漏らすと、あとで調査が増えるわよ。"
         }
       ],
       "phase": "聞き取り",
-      "prompt": "山田夫妻への聞き取り。最初に確認すべきことは？",
-      "type": "choice",
-      "background": "office",
-      "bgm": "bright",
       "character": "yamada",
-      "expression": "troubled"
+      "prompt": "山田夫妻への聞き取り。最初に確認すべきことは？",
+      "type": "choice"
     },
     {
       "evidence": {
@@ -74,225 +254,865 @@
       "options": [
         {
           "correct": true,
-          "feedback": "山田夫妻：ローンは少し残っています。登記簿を見れば分かると思います。――権利関係は調査で裏付けよう。",
-          "text": "住宅ローンなど、物件に残っている借入や権利関係"
+          "text": "住宅ローンなど、この家に残っている借入や権利",
+          "feedback": "山田夫妻：ローンは少しだけ残っています。売ったお金で返すつもりで……。銀行の方にも、そう話してあります。――権利のことは、本人の話だけでなく、調査で記録を確かめよう。"
         },
         {
           "correct": false,
-          "feedback": "三島先輩：それは契約の判断材料にならないわ。権利関係を確認して。",
-          "text": "引っ越し先の家具の配置"
+          "text": "引っ越しの日程の希望",
+          "feedback": "三島先輩：日程も大事だけど、それは契約のあとでも相談できるわ。先に、この家に残っている「権利」を確かめて。"
         },
         {
           "correct": false,
-          "feedback": "久保ふみさんなら喜ぶけど、今は契約の確認が先よ。",
-          "text": "商店街のおすすめのお店"
+          "text": "庭の植木を残していくかどうか",
+          "feedback": "三島先輩：植木の話は、引渡しの準備のときでいいわ。今は、買主さんが買うかどうかの判断に関わることを聞いて。"
         }
       ],
       "phase": "聞き取り",
-      "prompt": "もうひとつ、契約前に確認しておくべきことは？",
-      "type": "choice",
-      "background": "office",
-      "bgm": "bright",
       "character": "yamada",
-      "expression": "normal"
+      "prompt": "もうひとつ。契約の前に確認しておくべきことは？",
+      "type": "choice"
     },
     {
-      "id": "explore-1",
-      "phase": "探索・調査",
-      "prompt": "契約前に資料を調べよう。必須の調査をすべて終えると解決パートへ進める。",
-      "spots": [
+      "type": "choice",
+      "id": "hearing-3",
+      "phase": "聞き取り",
+      "character": "yamada",
+      "prompt": "最後にもうひとつ。登記簿で確かめる前に、聞いておくとよいことは？",
+      "options": [
         {
-          "evidence": {
-            "id": "ev-registry",
-            "label": "登記簿：抵当権の記載",
-            "summary": "乙区に抵当権の記載あり。権利関係として説明対象になる（監修前ドラフト）。"
-          },
-          "id": "spot-registry",
-          "label": "登記簿を確認する",
-          "required": true,
-          "text": "登記簿の乙区に抵当権の記載があった。ローン残存の申告と一致する。買主へ説明すべき権利関係として記録した。",
-          "background": "office",
-          "character": "hero",
-          "expression": "surprised"
+          "correct": true,
+          "text": "この家と土地の名義が、誰になっているか",
+          "feedback": "山田夫妻：家も土地も、主人と私の二人の名義にしてあります。家を建てたとき、二人でお金を出したので。――名義人が誰なのか、登記簿で確かめよう。"
         },
         {
-          "evidence": {
-            "id": "ev-documents",
-            "label": "物件資料：修繕記録",
-            "summary": "屋根修繕の明細を確認。建物の状態の説明材料。"
-          },
-          "id": "spot-documents",
-          "label": "物件資料と修繕記録を見る",
-          "required": true,
-          "text": "修繕記録に屋根工事の明細があった。聞き取り内容と一致する。建物の状態として整理しておこう。",
-          "background": "room",
-          "character": "hero",
-          "expression": "normal"
+          "correct": false,
+          "text": "家を建てた工務店の名前",
+          "feedback": "三島先輩：建てた会社が分かると助かることもあるけど、今は「この家が誰のものか」を確かめるのが先よ。"
         },
         {
-          "evidence": {
-            "id": "ev-checklist",
-            "label": "35条書面チェック表",
-            "summary": "重要事項として説明すべき項目を整理するチェック表（監修前ドラフト）。"
-          },
-          "id": "spot-cityhall",
-          "label": "市役所で法令制限を確認する",
-          "required": true,
-          "text": "市役所で用途地域などの制限を確認した。先輩が「35条書面の項目チェック表」を渡してくれた。",
-          "background": "cityhall",
-          "character": "azusa",
-          "expression": "smile"
-        },
-        {
-          "id": "spot-street",
-          "label": "商店街で噂話を聞く（任意）",
-          "required": false,
-          "text": "久保ふみさん：山田さんの家は日当たりがいいのよ。――町の生活感は伝わるが、契約判断の証拠にはならない。",
-          "background": "town",
-          "character": "fumi",
-          "expression": "smile"
+          "correct": false,
+          "text": "ご近所との付き合いで困っていないか",
+          "feedback": "三島先輩：気になるところだけど、今は記録で確かめられることから聞きましょう。"
         }
       ],
-      "type": "explore",
-      "background": "town",
-      "bgm": "quiet",
-      "character": "hero",
-      "expression": "normal"
+      "evidence": {
+        "id": "ev-owner",
+        "label": "聞き取りメモ：名義はご夫妻の共有",
+        "summary": "家も土地もご夫妻二人の名義との申告。登記簿で確認する。"
+      }
     },
     {
-      "answerIndex": 0,
-      "explanation": "重要事項説明は宅建士が行う業務として位置づけられる、というのが基礎の整理（監修前ドラフト）。だからこそ、説明の段取りを先に整える必要があった。",
-      "id": "resolve-1",
-      "options": [
-        "宅地建物取引士（宅建士）が行う",
-        "売主である山田夫妻が行う",
-        "買主が自分で書面を読めばよい",
-        "誰が行ってもかまわない"
-      ],
-      "phase": "解決",
-      "prompt": "契約当日。重要事項説明は、誰が行うべき？",
-      "type": "question",
-      "background": "room",
-      "bgm": "tense",
-      "character": "azusa",
-      "expression": "normal"
-    },
-    {
-      "answerIndex": 1,
-      "explanation": "重要事項説明は、買主が契約するかどうかを判断できるよう、契約成立前に行うのが基本（監修前ドラフト）。集めた証拠は、この説明のためにあった。",
-      "id": "resolve-2",
-      "options": [
-        "契約が成立した後でよい",
-        "契約が成立する前に行う",
-        "引渡しが終わった後に行う",
-        "登記が終わった後に行う"
-      ],
-      "phase": "解決",
-      "prompt": "重要事項説明を行うタイミングとして正しいのは？",
-      "type": "question",
-      "background": "room",
-      "bgm": "tense",
-      "character": "azusa",
-      "expression": "normal"
-    },
-    {
-      "answerIndex": 2,
-      "explanation": "「35条＝契約前に説明する書面」「37条＝契約成立後に交付する書面」と役割で分けて覚えるのが入門の整理（監修前ドラフト）。",
-      "id": "resolve-3",
-      "options": [
-        "35条書面は契約後の交付、37条書面は契約前の説明に使う",
-        "どちらも同じ書面で、呼び方が違うだけ",
-        "35条書面は契約前の説明、37条書面は契約成立後に交付する書面",
-        "37条書面は口頭説明で代用できる"
-      ],
-      "phase": "解決",
-      "prompt": "35条書面（重要事項説明書）と37条書面（契約書面）の違いとして正しいのは？",
-      "type": "question",
-      "background": "room",
-      "bgm": "tense",
-      "character": "hero",
-      "expression": "surprised"
-    },
-    {
-      "id": "ending-1",
+      "type": "dialogue",
+      "id": "hearing-wrap",
+      "phase": "聞き取り",
       "lines": [
         {
+          "speaker": "主人公",
+          "text": "屋根を直したこと、ローンが少し残っていること、名義はお二人の共有……。聞いたことは、全部メモに残しました。",
+          "character": "hero"
+        },
+        {
           "speaker": "山田夫妻",
-          "text": "修繕のことまで正直に伝えてもらえて、安心して契約できました。ありがとう。",
+          "text": "こうして並べてもらうと、自分の家なのに知らないことも多いものですね。主人なんて、ローンの残りがいくらかも覚えていないんですよ。",
+          "character": "yamada",
+          "expression": "smile"
+        },
+        {
+          "speaker": "山田夫妻",
+          "text": "この家で娘を育てて、孫が遊びに来て……。次に住む佐々木さんにも、いい家だったと思ってもらいたいんです。",
           "character": "yamada",
           "expression": "smile"
         },
         {
           "speaker": "三島 梓（先輩）",
-          "text": "その⬜︎、埋まったわね。35条は契約前の説明、37条は契約後の書面。最後に通常形式で確認しましょう。",
+          "text": "そのお気持ちは、きちんと買主さんに届けます。そのためにも、今のお話を記録で確かめてきますね。",
+          "character": "azusa",
+          "expression": "smile"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "text": "まったく、慎重なことだ。……まあ、梓くんがそう言うなら、そうなんだろう。",
+          "character": "president",
+          "expression": "troubled"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "explore-intro",
+      "phase": "探索・調査",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "三島 梓（先輩）",
+          "text": "聞き取りで分かったことは、事件ファイルに入っているわね。次は、それを「記録」で確かめる番よ。",
+          "character": "azusa"
+        },
+        {
+          "speaker": "主人公",
+          "text": "記録……。山田さんのお話を疑うんですか？",
+          "character": "hero",
+          "expression": "surprised"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "text": "疑うんじゃないの。買主さんに説明するとき、「ご本人がそう言っていました」だけでは足りないでしょう？ 登記簿、物件の資料、市役所の情報。調べる順番は自由よ。",
+          "character": "azusa"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "text": "登記簿は、甲区に「所有権」のこと、乙区に「所有権以外の権利」のことが書いてある。まずはそれだけ覚えておいて。",
+          "character": "azusa"
+        },
+        {
+          "speaker": "主人公",
+          "text": "甲区が持ち主のこと、乙区がそれ以外……。よし、メモしました。",
+          "character": "hero",
+          "expression": "smile"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "text": "法務局に市役所か。足を使うのは若いもんの仕事だ。気をつけて行ってこい。",
+          "character": "president"
+        },
+        {
+          "speaker": "主人公",
+          "text": "はい、行ってきます！ 必ず、確かめてきます。",
+          "character": "hero",
+          "expression": "smile"
+        }
+      ]
+    },
+    {
+      "id": "explore-1",
+      "phase": "探索・調査",
+      "prompt": "契約前に、記録を調べよう。必須の調査をすべて終えると解決パートへ進める。",
+      "spots": [
+        {
+          "id": "spot-registry",
+          "label": "登記簿を確認する",
+          "required": true,
+          "text": "法務局で取った登記簿を広げる。甲区には、山田さんご夫妻二人の名前が並んでいた。名義は聞き取りどおり共有だ。乙区には、銀行の名前と「抵当権設定」の文字がある。「ローンが少し残っている」というお話と一致した。",
+          "evidence": {
+            "id": "ev-registry",
+            "label": "登記簿：抵当権の記載",
+            "summary": "乙区に銀行の抵当権の記載あり。甲区の名義はご夫妻の共有。",
+            "document": {
+              "title": "登記事項証明書（抜粋）",
+              "rows": [
+                {
+                  "label": "【甲区】所有権",
+                  "value": "山田さんご夫妻の共有（2名）"
+                },
+                {
+                  "label": "【乙区】抵当権設定",
+                  "value": "抵当権者　ひかり銀行"
+                }
+              ],
+              "note": "甲区は「持ち主はだれか」、乙区は「持ち主以外の権利（抵当権など）」を記録する欄。"
+            }
+          },
+          "background": "cityhall",
+          "character": "azusa"
+        },
+        {
+          "id": "spot-documents",
+          "label": "物件資料と修繕記録を見る",
+          "required": true,
+          "text": "事務所に預かった物件資料の束をめくる。修繕記録に、数年前の屋根工事の明細があった。工事した場所と日付、工事をした会社の名前も書いてある。聞き取りの内容と一致する。建物の状態として整理しておこう。",
+          "evidence": {
+            "id": "ev-documents",
+            "label": "物件資料：修繕記録",
+            "summary": "数年前の屋根工事の明細。場所と日付を確認。",
+            "document": {
+              "title": "修繕記録",
+              "rows": [
+                {
+                  "label": "工事の場所",
+                  "value": "屋根（居間の上あたり）"
+                },
+                {
+                  "label": "時期",
+                  "value": "数年前（明細に日付の記載あり）"
+                },
+                {
+                  "label": "工事をした会社",
+                  "value": "明細に会社名の記載あり"
+                }
+              ],
+              "note": "聞き取りの内容と一致。建物の状態として整理する。"
+            }
+          },
+          "background": "office",
+          "character": "azusa"
+        },
+        {
+          "id": "spot-cityhall",
+          "label": "市役所で法令上の制限を確認する",
+          "required": true,
+          "text": "市役所の窓口で、用途地域などの法令上の制限を確認した。担当の人が地図を広げて「このあたりは住宅向けの地域ですね」と教えてくれた。帰り道、三島先輩が「35条書面の項目チェック表」を渡してくれた。契約の前に説明する項目が、ずらりと並んでいる。「今日調べたことが、この表のどこに入るか考えてみて」",
+          "evidence": {
+            "id": "ev-checklist",
+            "label": "35条書面チェック表",
+            "summary": "契約の前に説明する項目を並べたチェック表（監修前ドラフト）。",
+            "document": {
+              "title": "35条書面　項目チェック表（監修前ドラフト）",
+              "rows": [
+                {
+                  "label": "☐ 登記された権利",
+                  "value": "種類と内容（登記簿で確認）"
+                },
+                {
+                  "label": "☐ 法令上の制限",
+                  "value": "用途地域など（市役所で確認）"
+                },
+                {
+                  "label": "☐ 建物の状態",
+                  "value": "修繕の記録など（物件資料で確認）"
+                }
+              ],
+              "note": "契約の前に、宅建士が説明する項目の一部。"
+            }
+          },
+          "background": "cityhall",
+          "character": "azusa",
+          "expression": "smile"
+        },
+        {
+          "id": "spot-site",
+          "label": "山田さんの家を見に行く（任意）",
+          "required": false,
+          "text": "居間の天井に、うっすらと雨じみが残っていた。修繕記録の場所と同じだ。奥さん「直してからは、一度も漏れていないんですよ」。――今の状態を、ありのまま伝えることが大切だ。",
+          "background": "room",
+          "character": "yamada",
+          "expression": "smile"
+        },
+        {
+          "id": "spot-office",
+          "label": "事務所の書類棚を調べる（任意）",
+          "required": false,
+          "text": "「重要事項説明書」のひな形が見つかった。最後に、宅建士の名前を書く欄がある。三島先輩「書類にも、説明した人の名前が残るのよ」。（監修前ドラフト）",
+          "background": "office",
+          "character": "azusa"
+        },
+        {
+          "id": "spot-president",
+          "label": "社長に昔の話を聞く（任意）",
+          "required": false,
+          "text": "大林社長「わしが若い頃はな、契約書一枚でなんでも済んだもんだ……と思っとったが、さて、どうだったかな」。社長は少し気まずそうに笑った。「梓くんに任せておけば間違いない。大手に負けんよう、頼むぞ」。",
+          "background": "office",
+          "character": "president",
+          "expression": "troubled"
+        },
+        {
+          "id": "spot-street",
+          "label": "商店街で噂話を聞く（任意）",
+          "required": false,
+          "text": "久保ふみさん「山田さんの家は日当たりがいいのよ。駅前に大きなチェーン店ができてから、商店街もちょっと寂しくてね。あおぞらさん、がんばってちょうだい」。――町の様子は伝わるが、契約の判断の証拠にはならない。",
+          "background": "town",
+          "character": "fumi",
+          "expression": "smile"
+        }
+      ],
+      "type": "explore"
+    },
+    {
+      "type": "dialogue",
+      "id": "explore-wrap",
+      "phase": "探索・調査",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "text": "調べたこと、整理してみます。甲区の名義はご夫妻の共有。乙区には銀行の抵当権。屋根の修繕記録もある。それから、先輩にもらったチェック表……。",
+          "character": "hero"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "text": "いいわね。聞き取りで聞いたことが、ひとつずつ記録で裏付けられた。これが「調べる」ということよ。",
+          "character": "azusa",
+          "expression": "smile"
+        },
+        {
+          "speaker": "主人公",
+          "text": "でも、これを全部、契約書に書けばいいんですか？ それとも、契約の日に読み上げる……？",
+          "character": "hero",
+          "expression": "troubled"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "text": "そこを決めるのが、次の仕事。誰が、いつ、何を使って説明するのか。チェック表をよく見ておいて。",
+          "character": "azusa"
+        },
+        {
+          "speaker": "主人公",
+          "text": "チェック表には「契約の前に説明する項目」って書いてある……。契約書とは、別の書類なんですね。",
+          "character": "hero"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "resolve-intro",
+      "phase": "解決",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "三島 梓（先輩）",
+          "text": "必要な記録はそろったわね。これで買主さんに説明する材料ができた。",
+          "character": "azusa"
+        },
+        {
+          "speaker": "主人公",
+          "text": "あとは段取りを決めるだけですね。……あれ、社長が何か言いたそうです。",
+          "character": "hero",
+          "expression": "surprised"
+        }
+      ]
+    },
+    {
+      "type": "present",
+      "id": "resolve-present",
+      "phase": "解決",
+      "background": "office",
+      "character": "president",
+      "expression": "normal",
+      "claim": {
+        "speaker": "大林 源造（社長）",
+        "text": "抵当権？ ローンなんてもう、ほとんど残っておらんのだろう。わざわざ買主さんに言うことはない。"
+      },
+      "prompt": "社長の言い分に、事件ファイルの証拠で反論しよう。どの証拠を突きつける？",
+      "answerEvidenceId": "ev-registry",
+      "wrongFeedback": {
+        "default": [
+          {
+            "speaker": "大林 源造（社長）",
+            "text": "それが抵当権と何の関係があるんだ？"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "社長の言い分を崩せるのは、抵当権が「ある」と記録で分かるものよ。調査で何を見たかしら。"
+          }
+        ],
+        "ev-loan": [
+          {
+            "speaker": "大林 源造（社長）",
+            "text": "本人が「少し残ってる」と言っただけだろう。もう払い終わっとるかもしれんぞ。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "申告だけじゃ弱いわね。公的な記録で確かめたものがあったはずよ。"
+          }
+        ]
+      },
+      "hints": {
+        "direction": {
+          "speaker": "三島 梓（先輩）",
+          "text": "社長は「ほとんど残っていない」と言っているわ。言葉じゃなく、記録で反論できるものは？"
+        },
+        "location": {
+          "speaker": "三島 梓（先輩）",
+          "text": "調査で見た書類の中に、権利関係を記録したものがあったわね。"
+        }
+      },
+      "explanation": "登記簿の乙区に抵当権の記載があった。ローンが「ほとんど残っていない」かどうかではなく、記録に残る権利は買主が契約するか判断する大事な情報として、重要事項説明で扱う項目の整理に入る（監修前ドラフト）。"
+    },
+    {
+      "type": "dialogue",
+      "id": "present-wrap",
+      "phase": "解決",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "大林 源造（社長）",
+          "text": "……乙区に、銀行の名前がはっきり書いてあるな。ほとんど残っとらん、では済まんか。",
+          "character": "president",
+          "expression": "troubled"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "text": "残っている金額の大小ではなく、記録に権利が載っていることが大事なんです。買主さんにとっては、買うかどうかを決める材料ですから。",
+          "character": "azusa"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "text": "わかった、わかった。わしの「昔はこうだった」は、今日はしまっておこう。",
+          "character": "president",
+          "expression": "smile"
+        },
+        {
+          "speaker": "主人公",
+          "text": "（社長の思い込みを、記録でひっくり返せた。調べておいてよかった……！）",
+          "character": "hero",
+          "expression": "smile"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "resolve-day",
+      "phase": "解決",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "text": "そして、契約の当日。応接室には、山田さんご夫妻と、買主の佐々木さんがそろった。",
+          "character": "hero"
+        },
+        {
+          "speaker": "山田夫妻",
+          "text": "佐々木さん、今日はわざわざありがとうございます。古い家ですけど、大事に住んできたんですよ。",
+          "character": "yamada",
+          "expression": "smile"
+        },
+        {
+          "speaker": "佐々木 健（買主）",
+          "text": "今日はよろしくお願いします。家を買うのは初めてで、正直、何を聞けばいいのかも分からなくて……。",
+          "character": "sasaki",
+          "expression": "troubled"
+        },
+        {
+          "speaker": "佐々木 健（買主）",
+          "text": "電話で聞いたこと、今日ちゃんと説明してもらえるんですよね。それを聞いてから、決めたいと思っています。",
+          "character": "sasaki"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "text": "ご安心ください。順番にご説明します。――新人くん、今日の段取りを確かめるわよ。",
+          "character": "azusa"
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "resolve-1",
+      "phase": "解決",
+      "background": "office",
+      "questionId": "takken-gyoho-juyo-jiko-001",
+      "prompt": "契約当日。重要事項説明は、誰が行うべき？",
+      "wrongFeedback": {
+        "1": [
+          {
+            "speaker": "山田夫妻",
+            "text": "えっ、私たちが説明するんですか？ 専門的なことは、とても……。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "売主さんに任せていい説明かしら。この説明を「誰が」担うのか、35条書面のチェック表を見直して。"
+          }
+        ],
+        "2": [
+          {
+            "speaker": "佐々木 健（買主）",
+            "text": "書類を渡されて「読んでおいてください」だけですか？ 正直、不安です……。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "読めば分かる、で済むなら説明の場はいらないわね。説明する人に何が求められているか、思い出して。"
+          }
+        ],
+        "3": [
+          {
+            "speaker": "大林 源造（社長）",
+            "text": "昔はな、手の空いてる者が説明しとったもんだ。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "社長、今のルールで確かめましょう。――説明する人に条件がないなら、段取りに悩む必要もないはずよ。"
+          }
+        ]
+      },
+      "hints": {
+        "direction": {
+          "speaker": "三島 梓（先輩）",
+          "text": "説明する「人」に注目して。誰がやってもいい仕事かしら？"
+        },
+        "location": {
+          "speaker": "三島 梓（先輩）",
+          "text": "事件ファイルの「35条書面チェック表」。説明する人について、何か書いてなかった？",
+          "evidenceId": "ev-checklist"
+        }
+      }
+    },
+    {
+      "type": "question",
+      "id": "resolve-2",
+      "phase": "解決",
+      "background": "office",
+      "questionId": "takken-gyoho-juyo-jiko-002",
+      "prompt": "重要事項説明を行うタイミングとして正しいのは？",
+      "wrongFeedback": {
+        "0": [
+          {
+            "speaker": "佐々木 健（買主）",
+            "text": "契約書にハンコを押したあとで説明を聞いても……もう引き返せないですよね？"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "説明を聞いて「やめます」と言えるのはいつかしら。この説明が何のためにあるかを考えて。"
+          }
+        ],
+        "2": [
+          {
+            "speaker": "山田夫妻",
+            "text": "鍵を渡したあとで抵当権の話をされたら、買主さん、怒りませんか……？"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "引渡しのあとでは、買主さんは判断のしようがないわね。登記簿で見つけた抵当権、いつ伝えるべき情報？"
+          }
+        ],
+        "3": [
+          {
+            "speaker": "大林 源造（社長）",
+            "text": "登記さえ済めば一件落着だ。説明はそのあとでいい。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "登記まで待っていたら、買主さんが「契約するかどうか」を決める場面はもう過ぎているわ。"
+          }
+        ]
+      },
+      "hints": {
+        "direction": {
+          "speaker": "三島 梓（先輩）",
+          "text": "買主さんが「この家を買うかどうか」を決めるのは、どの時点かしら。"
+        },
+        "location": {
+          "speaker": "三島 梓（先輩）",
+          "text": "登記簿で見つけた抵当権の記載。買主さんがそれを知っておくべきなのは、いつ？",
+          "evidenceId": "ev-registry"
+        }
+      }
+    },
+    {
+      "type": "question",
+      "id": "resolve-3",
+      "phase": "解決",
+      "background": "office",
+      "questionId": "takken-gyoho-keiyaku-shomen-001",
+      "prompt": "35条書面（重要事項説明書）と37条書面（契約書面）の違いとして正しいのは？",
+      "wrongFeedback": {
+        "0": [
+          {
+            "speaker": "佐々木 健（買主）",
+            "text": "え、説明の書類は契約のあとにもらうんですか？ 先に知りたかったな……。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "前と後が逆になっていないかしら。どちらが契約の前でどちらが後か、事件ファイルのチェック表で確かめて。"
+          }
+        ],
+        "1": [
+          {
+            "speaker": "大林 源造（社長）",
+            "text": "35条も37条も、どうせ同じ紙だろう。一枚で済ませりゃいい。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "渡すタイミングと目的、本当に同じかしら。それぞれ何のためにある書面か、考えて。"
+          }
+        ],
+        "3": [
+          {
+            "speaker": "山田夫妻",
+            "text": "口で言ってもらえば十分ですよ。紙なんて大げさじゃないかしら。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "約束した内容を、あとで確かめられる形で残すのはなぜか。口頭だけで足りるか、もう一度考えて。"
+          }
+        ]
+      },
+      "hints": {
+        "direction": {
+          "speaker": "三島 梓（先輩）",
+          "text": "35条と37条を、それぞれ「いつ」使う書面かで分けてみて。"
+        },
+        "location": {
+          "speaker": "三島 梓（先輩）",
+          "text": "チェック表は「契約の前に説明する項目」の一覧だったわね。それはどちらの書面？",
+          "evidenceId": "ev-checklist"
+        }
+      }
+    },
+    {
+      "type": "dialogue",
+      "id": "order-intro",
+      "phase": "解決",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "三島 梓（先輩）",
+          "text": "誰が、いつ、何の書面を使うか。ここまでで材料はそろったわね。",
+          "character": "azusa"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "text": "最後に、今日の流れを頭から並べてみて。順番を間違えると、佐々木さんは「聞く前に決めさせられた」ことになってしまうわ。",
+          "character": "azusa"
+        },
+        {
+          "speaker": "主人公",
+          "text": "はい。カードにして、ひとつずつ並べてみます。",
+          "character": "hero"
+        }
+      ]
+    },
+    {
+      "type": "order",
+      "id": "resolve-order",
+      "phase": "解決",
+      "background": "office",
+      "prompt": "契約当日の段取りを、正しい順番に並べよう。カードをタップすると上の⬜︎に入る。",
+      "cards": [
+        {
+          "id": "card-license",
+          "text": "宅建士が、宅建士証を買主に示す"
+        },
+        {
+          "id": "card-35",
+          "text": "35条書面を渡して、重要事項を説明する"
+        },
+        {
+          "id": "card-contract",
+          "text": "買主が納得したうえで、売買契約を結ぶ"
+        },
+        {
+          "id": "card-37",
+          "text": "37条書面（契約内容の書面）を交付する"
+        }
+      ],
+      "answer": [
+        "card-license",
+        "card-35",
+        "card-contract",
+        "card-37"
+      ],
+      "wrongFeedback": {
+        "card-license": [
+          {
+            "speaker": "佐々木 健（買主）",
+            "text": "説明を始める前に……ええと、どなたが説明してくださるんでしたっけ？"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "説明する人が誰なのか、最初に買主さんに示しておく必要があるわね。"
+          }
+        ],
+        "card-35": [
+          {
+            "speaker": "山田夫妻",
+            "text": "抵当権のこと、まだ買主さんに伝えていないのに……もう先へ進めていいの？"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "買主さんが判断する材料は、どの手続きの前に渡すべきかしら。"
+          }
+        ],
+        "card-contract": [
+          {
+            "speaker": "佐々木 健（買主）",
+            "text": "契約内容の書面をもらいましたけど、まだ契約するって決めてないですよ？"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "37条書面は、契約の「前」と「後」のどちら側の書面だったかしら。"
+          }
+        ]
+      },
+      "hints": {
+        "direction": {
+          "speaker": "三島 梓（先輩）",
+          "text": "最初にやるのは「説明する人が誰か」をはっきりさせること。そこから順に考えて。"
+        },
+        "location": {
+          "speaker": "三島 梓（先輩）",
+          "text": "チェック表は契約の前に使うもの。契約内容の書面は、その後ね。",
+          "evidenceId": "ev-checklist"
+        }
+      },
+      "explanation": "宅建士証を示して35条書面で説明 → 契約 → 37条書面の交付、という流れで整理する（監修前ドラフト）。順番の根拠は、35条書面が契約前の説明、37条書面が契約成立後の書面という役割の違いにある。"
+    },
+    {
+      "type": "dialogue",
+      "id": "resolve-wrap",
+      "phase": "解決",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "text": "段取りどおり、三島先輩はまず宅建士証を佐々木さんに見せた。",
+          "character": "hero"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "text": "宅地建物取引士の三島です。これから、この家について大切なことをご説明します。分からないところは、その場で止めてくださいね。",
+          "character": "azusa"
+        },
+        {
+          "speaker": "主人公",
+          "text": "先輩はチェック表に沿って、登記簿の抵当権のこと、屋根の修繕のこと、市役所で確かめた制限のことを、ひとつずつ説明していった。",
+          "character": "hero"
+        },
+        {
+          "speaker": "佐々木 健（買主）",
+          "text": "抵当権は、売ったお金で返済していただく……ということですね。屋根も、直した記録があるなら安心です。",
+          "character": "sasaki",
+          "expression": "smile"
+        },
+        {
+          "speaker": "主人公",
+          "text": "佐々木さんがうなずいて、契約書に名前を書いた。その後、先輩は契約の内容をまとめた書面を手渡した。",
+          "character": "hero"
+        }
+      ]
+    },
+    {
+      "id": "ending-1",
+      "lines": [
+        {
+          "speaker": "佐々木 健（買主）",
+          "text": "抵当権のことも、屋根を直したことも、先に聞けてよかったです。納得して契約できます。",
+          "character": "sasaki",
+          "expression": "smile"
+        },
+        {
+          "speaker": "山田夫妻",
+          "text": "修繕のことまで正直に伝えてもらえて、安心しました。四十年分の思い出を、気持ちよく引き継いでもらえます。",
+          "character": "yamada",
+          "expression": "smile"
+        },
+        {
+          "speaker": "佐々木 健（買主）",
+          "text": "山田さん、お庭の柿の木、大切にしますね。子どもが大きくなったら、一緒に実をとります。",
+          "character": "sasaki",
+          "expression": "smile"
+        },
+        {
+          "speaker": "山田夫妻",
+          "text": "まあ、うれしい。あの木は、娘が生まれた年に植えたんですよ。",
+          "character": "yamada",
+          "expression": "smile"
+        },
+        {
+          "speaker": "主人公",
+          "text": "佐々木さん、柿の実がなったら、ぜひ事務所にも見せに来てくださいね。",
+          "character": "hero",
+          "expression": "smile"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "text": "……契約書を読み上げるだけじゃ、こうはいかんかったな。新人、よくやった。",
+          "character": "president",
+          "expression": "smile"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "text": "整理しておきましょう。物語の言葉で言うと、「買うかどうかを決める前に、宅建士が家の事情を説明する」のが35条。「決まった約束を、あとで確かめられる書面にする」のが37条よ。",
+          "character": "azusa",
+          "expression": "smile"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "text": "試験の言葉では、35条書面が重要事項説明書、37条書面が契約の内容を書いた書面。いつ・誰が・何のための書面かで分けて覚えるの。",
+          "character": "azusa"
+        },
+        {
+          "speaker": "主人公",
+          "text": "⬜︎が、ひとつ埋まった気がします。",
+          "character": "hero",
+          "expression": "smile"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "text": "その⬜︎、埋まったわね。最後に、物語なしの問題で確かめてみましょう。",
           "character": "azusa",
           "expression": "smile"
         }
       ],
       "phase": "結末・確認",
-      "type": "dialogue",
-      "background": "office-evening",
-      "bgm": "warm"
+      "type": "dialogue"
     },
     {
-      "answerIndex": 1,
-      "confirmation": true,
-      "explanation": "宅建士が契約成立前に行う、が基本の整理（監修前ドラフト）。",
+      "type": "question",
       "id": "confirm-1",
-      "options": [
-        "契約成立後に行えばよい",
-        "宅建士が、契約成立前に行う",
-        "売主が行うのが原則である",
-        "口頭のみで書面は不要である"
-      ],
       "phase": "結末・確認",
-      "prompt": "重要事項説明に関する記述として、最も適切なものは？",
-      "type": "question",
-      "background": "office-evening",
-      "bgm": "warm",
-      "character": "azusa",
-      "expression": "smile"
+      "questionId": "takken-gyoho-juyo-jiko-003",
+      "confirmation": true
     },
     {
-      "answerIndex": 0,
-      "confirmation": true,
-      "explanation": "37条書面は契約成立後に交付する書面（監修前ドラフト）。",
+      "type": "question",
       "id": "confirm-2",
-      "options": [
-        "契約成立後に交付する契約書面",
-        "契約前の重要事項説明書",
-        "広告の原稿",
-        "登記申請書そのもの"
-      ],
       "phase": "結末・確認",
-      "prompt": "37条書面の位置づけとして、最も適切なものは？",
-      "type": "question",
-      "background": "office-evening",
-      "bgm": "warm",
-      "character": "azusa",
-      "expression": "normal"
+      "questionId": "takken-gyoho-keiyaku-shomen-002",
+      "confirmation": true
     },
     {
-      "answerIndex": 1,
-      "confirmation": true,
-      "explanation": "権利関係は買主の判断材料になるため、説明の対象として整理する（監修前ドラフト）。",
-      "id": "confirm-3",
-      "options": [
-        "商店街の評判づくり",
-        "買主への権利関係の説明",
-        "引っ越し業者の手配",
-        "家具の配置決め"
-      ],
-      "phase": "結末・確認",
-      "prompt": "調査で確認した抵当権の記載は、主にどの場面で重要になる？",
       "type": "question",
-      "background": "office-evening",
-      "bgm": "warm",
-      "character": "hero",
-      "expression": "smile"
+      "id": "confirm-3",
+      "phase": "結末・確認",
+      "questionId": "takken-gyoho-juyo-jiko-004",
+      "confirmation": true
+    },
+    {
+      "type": "dialogue",
+      "id": "confirm-wrap",
+      "phase": "結末・確認",
+      "lines": [
+        {
+          "speaker": "三島 梓（先輩）",
+          "text": "おつかれさま。物語がなくても答えられたなら、今日の事件はちゃんと身についているわ。",
+          "character": "azusa",
+          "expression": "smile"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "text": "間違えたところがあっても大丈夫。あとで「後日談」として、もう一度出会えるようにしておくから。",
+          "character": "azusa"
+        },
+        {
+          "speaker": "主人公",
+          "text": "はい。山田さんの家のこと、たぶん、ずっと忘れないと思います。",
+          "character": "hero",
+          "expression": "smile"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "ending-2",
+      "phase": "結末・確認",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "text": "契約が終わって、山田さんご夫妻と佐々木さんを見送った。ひと息ついたそのとき――事務所の電話が、また鳴った。",
+          "character": "hero",
+          "expression": "surprised"
+        },
+        {
+          "speaker": "電話の声",
+          "text": "もしもし、あおぞら不動産さんですか？ よその会社で家の契約をしたんですけど……やっぱり、やめたいんです。",
+          "offscreen": true
+        },
+        {
+          "speaker": "電話の声",
+          "text": "払った手付金、返してもらえないんでしょうか。契約したのは、駅前の喫茶店だったんですけど……。",
+          "offscreen": true
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "text": "よその会社の契約か。うちには関係……いや、困っている人を放ってはおけんな。",
+          "character": "president",
+          "expression": "troubled"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "text": "……次の事件ね。新人くん、メモの用意を。「どこで」契約したのか、それが鍵になりそうよ。",
+          "character": "azusa"
+        }
+      ]
     }
-  ],
-  "subject": "宅建業法",
-  "title": "初めての契約書",
-  "topic": "重要事項説明、契約書面"
+  ]
 }

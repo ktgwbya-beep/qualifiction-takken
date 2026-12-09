@@ -1,0 +1,1261 @@
+{
+  "id": "ch05",
+  "number": 5,
+  "title": "建てられない家",
+  "subject": "法令上の制限",
+  "topic": "都市計画法、建築基準法（用途・建蔽率）",
+  "sourceMemo": "論点は区域区分（都市計画法7条）、用途地域（同9条）、建築基準法の道路（建築基準法42条）、接道義務（43条）、建蔽率と角地の緩和（53条1項・3項）。2026-12 に e-Gov の現行条文と照合済み・監修確認待ち。接道義務の例外（43条2項の認定・許可）、建築確認の手続きの細部、高さの制限は監修確認待ち。過去問本文は転載していない。",
+  "reviewed": false,
+  "draftNotice": "監修前ドラフト：宅建の一般的な基礎知識の範囲で書いた試作シナリオです。条文・数値・期限の最終確定は監修者確認を経てください。",
+  "terms": [
+    {
+      "id": "term-ch05-1",
+      "word": "法令上の制限",
+      "meaning": "町全体のために、土地の使い方や建物の建て方について法律で決められた制限。"
+    },
+    {
+      "id": "term-ch05-2",
+      "word": "市街化区域",
+      "meaning": "すでに市街地になっている区域と、おおむね10年以内に優先的・計画的に市街化を図る区域。"
+    },
+    {
+      "id": "term-ch05-3",
+      "word": "市街化調整区域",
+      "meaning": "市街化を抑える区域。原則として、建物を建てるための開発がきびしく制限される。"
+    },
+    {
+      "id": "term-ch05-4",
+      "word": "用途地域",
+      "meaning": "住まい・お店・工場など、建ててよい建物の種類を地域ごとに分けて定めたもの。第一種低層住居専用地域など13種類ある。"
+    },
+    {
+      "id": "term-ch05-5",
+      "word": "第一種低層住居専用地域",
+      "meaning": "低い住宅の、良い住まいの環境を守るために定める用途地域。"
+    },
+    {
+      "id": "term-ch05-6",
+      "word": "接道義務",
+      "meaning": "建物の敷地は、原則として建築基準法の道路に2m以上接していなければならないという決まり。"
+    },
+    {
+      "id": "term-ch05-7",
+      "word": "建築基準法の道路",
+      "meaning": "原則として幅4m以上の道路法の道路など。幅4m未満でも、特定行政庁の指定で道路とみなされる道（2項道路）がある。"
+    },
+    {
+      "id": "term-ch05-8",
+      "word": "建蔽率",
+      "meaning": "敷地面積に対する建築面積（一階部分などの広さ）の割合。用途地域ごとに上限がある。"
+    },
+    {
+      "id": "term-ch05-9",
+      "word": "容積率",
+      "meaning": "敷地面積に対する延べ面積（各階の床面積の合計）の割合。"
+    },
+    {
+      "id": "term-ch05-10",
+      "word": "建築確認",
+      "meaning": "建物を建てる前に、計画が法令に合っているかを確かめてもらう手続き。"
+    }
+  ],
+  "steps": [
+    {
+      "type": "dialogue",
+      "id": "intro-1",
+      "phase": "導入",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "月曜の朝。事務所の扉を開けたのは、山田さんの家を買った佐々木さんだった。"
+        },
+        {
+          "speaker": "佐々木 健",
+          "character": "sasaki",
+          "expression": "troubled",
+          "text": "おはようございます。あのときはお世話になりました。……今日は、別の相談なんです。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "佐々木さん、お久しぶりです。山田さんのお家での暮らしはどうですか？"
+        },
+        {
+          "speaker": "佐々木 健",
+          "character": "sasaki",
+          "expression": "smile",
+          "text": "最高です。ただ、田舎の両親を呼び寄せたくて。祖母が残してくれた土地に、両親の家を建てようと思ったんです。"
+        },
+        {
+          "speaker": "佐々木 健",
+          "character": "sasaki",
+          "expression": "troubled",
+          "text": "ところが、工務店さんと市役所に相談に行ったら、「この土地には、このままでは家を建てられません」と言われてしまって。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "surprised",
+          "text": "なに？ 自分の土地なのに、家が建てられんだと？"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "intro-2",
+      "phase": "導入",
+      "lines": [
+        {
+          "speaker": "佐々木 健",
+          "character": "sasaki",
+          "expression": "troubled",
+          "text": "工務店の親方は「昔から家が建っていた土地だから大丈夫」って言うんです。でも、市役所は首を横にふるばかりで。"
+        },
+        {
+          "speaker": "佐々木 健",
+          "character": "sasaki",
+          "expression": "troubled",
+          "text": "理由を聞いても、「道路が」「割合が」と言われて、何がなんだか……。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "道路と、割合……？"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "normal",
+          "text": "わしの若いころは、自分の土地なら好きに建てたもんだがなあ。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "社長、今は町全体のために、土地の使い方や建物の建て方に、いろいろな決まりがあるんです。法令上の制限、といいます。"
+        },
+        {
+          "speaker": "佐々木 健",
+          "character": "sasaki",
+          "expression": "troubled",
+          "text": "両親には、もう「家を建てるから来て」と言ってしまったんです。なんとかなりませんか。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "intro-3",
+      "phase": "導入",
+      "lines": [
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "まずは、何がだめだと言われたのかを、正確に確かめましょう。都市計画の決まりなのか、建物の決まりなのか。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "決まりの種類で、やることが変わるんですね。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "そう。新人くん、聞き取りをお願い。佐々木さんが役所で言われたことを、一つずつ記録に変えるのよ。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "smile",
+          "text": "はい。佐々木さん、土地のことから教えてください。"
+        },
+        {
+          "speaker": "佐々木 健",
+          "character": "sasaki",
+          "expression": "smile",
+          "text": "よろしくお願いします。今回も頼りにしています。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "hearing-intro",
+      "phase": "聞き取り",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "聞き取りのポイントは三つ。土地の形と場所。建てたい家の大きさ。そして、役所で言われたことの中身。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "形、大きさ、役所の言葉……。メモします。"
+        },
+        {
+          "speaker": "佐々木 健",
+          "character": "sasaki",
+          "expression": "normal",
+          "text": "土地の図面と、工務店さんの図面は持ってきました。"
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "id": "hearing-1",
+      "phase": "聞き取り",
+      "character": "sasaki",
+      "prompt": "佐々木さんへの聞き取り。最初に確かめることは？",
+      "options": [
+        {
+          "correct": true,
+          "text": "土地は、どんな形で、どこで道に面しているか",
+          "feedback": "佐々木 健：奥に広い土地があって、細い通路で前の道につながっているんです。旗みたいな形だって言われました。――いわゆる旗竿地だ。道との接し方が問題になりそうだ。"
+        },
+        {
+          "correct": false,
+          "text": "おばあさんは、どんな人だったか",
+          "feedback": "三島先輩：思い出は大切ね。でも今は、土地そのものの事実を集めましょう。"
+        },
+        {
+          "correct": false,
+          "text": "ご両親は、何歳か",
+          "feedback": "三島先輩：ご家族の事情はあとで。まず、建てられるかどうかを左右する事実よ。"
+        }
+      ],
+      "evidence": {
+        "id": "ev-lot-memo",
+        "label": "聞き取りメモ：土地の形",
+        "summary": "奥に広い部分があり、細い通路で前の道につながる旗竿地（佐々木さんの話）。"
+      }
+    },
+    {
+      "type": "choice",
+      "id": "hearing-2",
+      "phase": "聞き取り",
+      "character": "sasaki",
+      "prompt": "次は、建てたい家について聞こう。何を確かめる？",
+      "options": [
+        {
+          "correct": true,
+          "text": "家の一階の広さ（建築面積）と、土地全体の広さ",
+          "feedback": "佐々木 健：工務店さんの図面だと、一階が八十平方メートル。土地は、通路も入れて全部で百四十平方メートルです。両親がゆったり暮らせるように、と思って。――建物と土地の広さ。「割合」と言われたのは、このことかもしれない。"
+        },
+        {
+          "correct": false,
+          "text": "壁紙の色を、何色にしたいか",
+          "feedback": "三島先輩：楽しい相談だけれど、あとにしましょう。今は、建てられる大きさに関わる事実よ。"
+        },
+        {
+          "correct": false,
+          "text": "工事は、何月に始めたいか",
+          "feedback": "三島先輩：予定も大事ね。でも、建てられるかどうかが先よ。"
+        }
+      ],
+      "evidence": {
+        "id": "ev-plan-memo",
+        "label": "聞き取りメモ：建てたい家",
+        "summary": "計画は1階80㎡。土地は通路を含めて140㎡（佐々木さんの話）。"
+      }
+    },
+    {
+      "type": "choice",
+      "id": "hearing-3",
+      "phase": "聞き取り",
+      "character": "sasaki",
+      "prompt": "最後に、役所で言われたことを聞こう。何を確かめる？",
+      "options": [
+        {
+          "correct": true,
+          "text": "役所のどの窓口で、何が足りないと言われたか",
+          "feedback": "佐々木 健：建築指導課という窓口です。「敷地が道路に接する長さが足りない」と「建物が大きすぎる」の二つを言われました。――接する長さと、建物の大きさ。二つの問題がある。"
+        },
+        {
+          "correct": false,
+          "text": "窓口の人の名前は、何だったか",
+          "feedback": "三島先輩：名前より、言われた中身が大事ね。"
+        },
+        {
+          "correct": false,
+          "text": "役所の駐車場は、混んでいたか",
+          "feedback": "三島先輩：それは関係ないわね。何が足りないと言われたか、を聞いて。"
+        }
+      ],
+      "evidence": {
+        "id": "ev-city-memo",
+        "label": "聞き取りメモ：役所で言われたこと",
+        "summary": "建築指導課で「道路に接する長さが足りない」「建物が大きすぎる」と言われた（佐々木さんの話）。"
+      }
+    },
+    {
+      "type": "dialogue",
+      "id": "hearing-wrap",
+      "phase": "聞き取り",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "旗竿地で、一階八十平方メートルの計画。役所では、道路に接する長さと、建物の大きさを指摘された……。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "いい聞き取りね。じゃあ、それぞれを記録で確かめに行きましょう。市役所と、現地ね。"
+        },
+        {
+          "speaker": "佐々木 健",
+          "character": "sasaki",
+          "expression": "normal",
+          "text": "現地なら案内します。田村さんの畑の近くなんですよ。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "normal",
+          "text": "なに、田村のじいさんの近所か。それなら、わしも一緒に行こう。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "役所の言葉は短いけれど、どの法律のどの決まりの話なのかが分かれば、やることが見えてくるわ。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "「道路が」「割合が」の中身を、ちゃんと確かめます。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "explore-intro",
+      "phase": "探索・調査",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "確かめることは三つ。その土地に、どんな都市計画の決まりがかかっているか。前の道は、法律上の「道路」か。そして、通路の幅は何メートルか。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "道は、道路じゃないこともあるんですか？"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "建築基準法には、建物を建てるときの「道路」の決まりがあるの。見た目が道でも、そうとは限らないわ。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "normal",
+          "text": "巻尺なら、わしが持っとるぞ。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "市役所の図面と、現地の長さ。両方そろえます。"
+        }
+      ]
+    },
+    {
+      "type": "explore",
+      "id": "explore-1",
+      "phase": "探索・調査",
+      "prompt": "佐々木さんの土地を調べよう。必須の調査をすべて終えると解決パートへ進める。",
+      "spots": [
+        {
+          "id": "spot-zoning",
+          "label": "市役所で都市計画図を見る",
+          "required": true,
+          "background": "cityhall",
+          "character": "azusa",
+          "text": "都市計画図で、佐々木さんの土地を探す。市街化区域の中で、用途地域は「第一種低層住居専用地域」。低い住宅の、静かな住まいの環境を守るための地域だ。欄外に「建蔽率十分の五、容積率十分の十」とある。",
+          "evidence": {
+            "id": "ev-zoning",
+            "label": "都市計画図：第一種低層住居専用地域",
+            "summary": "市街化区域。用途地域は第一種低層住居専用地域。建蔽率5/10、容積率10/10。"
+          }
+        },
+        {
+          "id": "spot-road",
+          "label": "市役所で道路の記録を見る",
+          "required": true,
+          "background": "cityhall",
+          "character": "azusa",
+          "text": "道路の担当の窓口で、前の道を調べてもらう。幅四メートルの市道で、道路法の道路。建築基準法の「道路」にもあたる、と説明を受けた。道路そのものには問題がない。",
+          "evidence": {
+            "id": "ev-road",
+            "label": "道路の記録：幅4mの市道",
+            "summary": "前の道は幅4mの市道（道路法の道路）。建築基準法の道路にあたる。"
+          }
+        },
+        {
+          "id": "spot-survey",
+          "label": "現地で通路の幅を測る",
+          "required": true,
+          "background": "room",
+          "character": "president",
+          "text": "社長と巻尺を引っぱる。前の道から奥の土地まで、通路の長さは十五メートル。幅は……一・八メートル。何度測っても同じだ。通路のとなりは、田村さんの家の庭になっている。",
+          "evidence": {
+            "id": "ev-survey",
+            "label": "現地の測量：通路の幅1.8m",
+            "summary": "通路は長さ15m、幅1.8m。道路に接する部分も1.8m。となりは田村さんの庭。"
+          }
+        },
+        {
+          "id": "spot-plan",
+          "label": "工務店の図面を見る",
+          "required": true,
+          "background": "office",
+          "character": "sasaki",
+          "text": "工務店の図面には、一階の建築面積八十平方メートルと書いてある。敷地面積は百四十平方メートル。八十を百四十で割ると、およそ十分の五・七。図面のすみに、親方の字で「昔はこれで建った」と書きこみがある。",
+          "evidence": {
+            "id": "ev-plan",
+            "label": "図面：建築面積80㎡",
+            "summary": "敷地140㎡に対し、建築面積80㎡。割合はおよそ5.7/10。"
+          }
+        },
+        {
+          "id": "spot-neighbor",
+          "label": "田村さんに話を聞く",
+          "required": false,
+          "background": "town",
+          "character": "tamura",
+          "text": "田村 耕作「この通路のとなりの庭かい？ 前はここにも小さな家があったんだ。古い家で、とうに取り壊されたがな」。昔は建っていた、というのは本当らしい。でも、今建てられるかどうかは、今の決まりで決まる。",
+          "evidence": {
+            "id": "ev-neighbor",
+            "label": "田村さんの話：昔の家",
+            "summary": "通路の奥には昔、家が建っていた（取り壊し済み）。"
+          }
+        },
+        {
+          "id": "spot-street",
+          "label": "近所を歩いてみる",
+          "required": false,
+          "background": "town",
+          "character": "sasaki",
+          "text": "まわりは二階建ての家ばかりで、背の高い建物はない。庭の広い家が多い。佐々木さん「静かでいいところですね。両親も気に入ると思います」。――町並みは、用途地域の決まりとも関係がありそうだ。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "explore-wrap",
+      "phase": "探索・調査",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "前の道は道路。でも、土地が道路に接しているのは一・八メートル。建物の割合も、十分の五を超えている……。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "そう。建築基準法には「接道義務」という決まりがあるの。建物の敷地は、道路に決まった長さ以上、接していないといけない。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "surprised",
+          "text": "火事や急病のとき、消防車や救急車が入れるように、ですね。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "その考え方よ。それから、敷地の広さに対する建物の一階部分の割合、「建蔽率」にも上限があるの。"
+        },
+        {
+          "speaker": "佐々木 健",
+          "character": "sasaki",
+          "expression": "troubled",
+          "text": "じゃあ、両親の家は、建てられないんでしょうか……。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "あきらめるのは早いわ。足りないものが分かれば、足す方法を考えられる。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "normal",
+          "text": "ふむ。昔は建った、では通らんということか。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "resolve-intro",
+      "phase": "解決",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "工務店の親方に電話をして、調べた結果を伝えた。"
+        },
+        {
+          "speaker": "工務店の親方（電話）",
+          "text": "なんだって？ あそこは昔、家が建っとった土地だぞ。今さら建てられんなんて、役所の言いがかりだ。",
+          "offscreen": true
+        },
+        {
+          "speaker": "工務店の親方（電話）",
+          "text": "前の道は立派な市道だ。道に面しとるんだから、それで十分だろう。",
+          "offscreen": true
+        }
+      ]
+    },
+    {
+      "type": "present",
+      "id": "resolve-present",
+      "phase": "解決",
+      "background": "office",
+      "character": "sasaki",
+      "expression": "troubled",
+      "claim": {
+        "speaker": "工務店の親方（電話）",
+        "text": "道に面しとるんだから、建てられるに決まっとる。細かい長さなんて、昔はだれも気にせんかった。"
+      },
+      "prompt": "親方の言い分に、事件ファイルの証拠で反論しよう。どの証拠を突きつける？",
+      "answerEvidenceId": "ev-survey",
+      "wrongFeedback": {
+        "default": [
+          {
+            "speaker": "工務店の親方（電話）",
+            "text": "それが、道に面しとるかどうかと何の関係がある？"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "親方は「道に面しているから十分」と言っているわ。どれだけ面しているかを示すものは？"
+          }
+        ],
+        "ev-road": [
+          {
+            "speaker": "工務店の親方（電話）",
+            "text": "そうだろう、立派な道路だ。だから建てられると言っとるんだ。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "道路そのものは問題ないの。問題は、土地が道路にどれだけ接しているか、よ。"
+          }
+        ],
+        "ev-neighbor": [
+          {
+            "speaker": "工務店の親方（電話）",
+            "text": "ほら見ろ、昔は家が建っとったんだ。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "昔建っていたことと、今の決まりを満たしているかは別ね。測った数字があったはずよ。"
+          }
+        ]
+      },
+      "hints": {
+        "direction": {
+          "speaker": "三島 梓（先輩）",
+          "text": "争っているのは「道路にどれだけ接しているか」よ。数字で示せる記録は？"
+        },
+        "location": {
+          "speaker": "三島 梓（先輩）",
+          "text": "社長と巻尺で測ったもの。通路の幅は何メートルだった？"
+        }
+      },
+      "explanation": "現地で測った通路の幅は1.8m。建築物の敷地は道路に2m以上接しなければならない（建築基準法43条1項）ので、このままでは接道義務を満たさない、という整理（監修前ドラフト。特定行政庁の認定・許可による例外は監修確認待ち）。"
+    },
+    {
+      "type": "dialogue",
+      "id": "present-wrap",
+      "phase": "解決",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "工務店の親方（電話）",
+          "text": "……一・八メートルか。昔の家は、今の決まりができる前に建ったもんだったんだな。わしの勘違いだ。",
+          "offscreen": true
+        },
+        {
+          "speaker": "工務店の親方（電話）",
+          "text": "だが、二十センチ足りんだけだろう。どうにかならんのか。",
+          "offscreen": true
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "電話を切った。二十センチ。その差が、家を建てられるかどうかを分けている。"
+        },
+        {
+          "speaker": "佐々木 健",
+          "character": "sasaki",
+          "expression": "troubled",
+          "text": "たった二十センチなのに……。両親に、なんて言えばいいんだろう。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "佐々木さん、まだあきらめないでください。足りない長さが分かったんですから。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "たった二十センチだからこそ、方法があるかもしれないわ。まずは、決まりを正確に確かめましょう。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "resolve-road",
+      "phase": "解決",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "normal",
+          "text": "よし、わしにも分かるように整理してくれ。家を建てるには、道路にどれだけ接していればいいんだ。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "前の道は幅四メートルの市道で、法律上の道路でした。問題は、接している長さです。"
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "resolve-1",
+      "phase": "解決",
+      "background": "office",
+      "questionId": "takken-seigen-kenchiku-001",
+      "prompt": "建物の敷地は、建築基準法の道路に何メートル以上接していなければならない？（原則）",
+      "wrongFeedback": {
+        "1": [
+          {
+            "speaker": "工務店の親方（電話）",
+            "text": "（電話の声を思い出す）「一メートルもあれば、人は通れるだろう」"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "人が通れるかどうかではなく、決まった長さがあるの。一・八メートルでも足りなかったのよ。"
+          }
+        ],
+        "2": [
+          {
+            "speaker": "大林 源造（社長）",
+            "text": "四メートルか。それなら、通路を倍以上に広げんといかんな。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "社長、四メートルは「道路の幅」の基準ですよ。接する長さの基準は、別の数字です。"
+          }
+        ],
+        "3": [
+          {
+            "speaker": "佐々木 健",
+            "text": "道に面していれば、長さは関係ないんですか？"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "長さの決まりがあるから、役所で「足りない」と言われたのよ。"
+          }
+        ]
+      },
+      "hints": {
+        "direction": {
+          "speaker": "三島 梓（先輩）",
+          "text": "一・八メートルでは「足りない」と言われたわ。あと二十センチで届く数字よ。"
+        },
+        "location": {
+          "speaker": "三島 梓（先輩）",
+          "text": "事件ファイルの「現地の測量」を見て。足りないのは何センチだった？",
+          "evidenceId": "ev-survey"
+        }
+      }
+    },
+    {
+      "type": "dialogue",
+      "id": "road-talk",
+      "phase": "解決",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "佐々木 健",
+          "character": "sasaki",
+          "expression": "normal",
+          "text": "あの、前の道が幅四メートルより狭かったら、どうなっていたんですか？"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "いい質問ね。建築基準法の「道路」になるには、幅の決まりもあるの。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "古い町並みには、狭い道もたくさんありますよね。そういう道に面した家は、どうなるんでしょう。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "そこにも決まりがあるわ。新人くん、考えてみて。"
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "resolve-2",
+      "phase": "解決",
+      "background": "office",
+      "questionId": "takken-seigen-kenchiku-002",
+      "prompt": "建築基準法の「道路」について、正しいものは？（原則）",
+      "wrongFeedback": {
+        "1": [
+          {
+            "speaker": "大林 源造（社長）",
+            "text": "車が通れれば、どんな道でも道路だろう。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "建築基準法の道路には、幅の決まりがあるんです、社長。"
+          }
+        ],
+        "2": [
+          {
+            "speaker": "工務店の親方（電話）",
+            "text": "（電話の声を思い出す）「道は道だ」"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "幅四メートル未満の道でも、特定行政庁の指定で道路とみなされるものがあるわ。その場合は、道の中心線から二メートル下がった線が境界線とみなされるの。"
+          }
+        ],
+        "3": [
+          {
+            "speaker": "佐々木 健",
+            "text": "私道は、道路にはならないんですか？"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "私道でも、決まった手続きで道路になるものがあるわ。持ち主が公か私かだけでは決まらないの。"
+          }
+        ]
+      },
+      "hints": {
+        "direction": {
+          "speaker": "三島 梓（先輩）",
+          "text": "原則の幅は何メートル以上だったかしら。市役所で見た前の道と同じ数字よ。"
+        },
+        "location": {
+          "speaker": "三島 梓（先輩）",
+          "text": "事件ファイルの「道路の記録」を見て。前の道は、幅何メートルの道だった？",
+          "evidenceId": "ev-road"
+        }
+      }
+    },
+    {
+      "type": "dialogue",
+      "id": "ratio-talk",
+      "phase": "解決",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "道路のほうは分かりました。でも、もう一つ。「建物が大きすぎる」と言われたほうです。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "建蔽率ね。都市計画図には、いくつと書いてあったかしら。"
+        },
+        {
+          "speaker": "佐々木 健",
+          "character": "sasaki",
+          "expression": "troubled",
+          "text": "両親のために、広い家にしたかったんですけど……。"
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "resolve-3",
+      "phase": "解決",
+      "background": "office",
+      "questionId": "takken-seigen-kenchiku-003",
+      "prompt": "敷地面積140㎡、建蔽率の上限が10分の5。建築面積は最大何㎡まで？（緩和などはないものとする）",
+      "wrongFeedback": {
+        "1": [
+          {
+            "speaker": "工務店の親方（電話）",
+            "text": "（電話の声を思い出す）「八十平方メートルなら、ちょうどいい広さだ」"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "八十を百四十で割ると、十分の五を超えてしまうわ。計算し直して。"
+          }
+        ],
+        "2": [
+          {
+            "speaker": "大林 源造（社長）",
+            "text": "百四十の半分なら……ええと、百四十か？"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "社長、それは敷地全部に建てる計算になってしまいます。"
+          }
+        ],
+        "3": [
+          {
+            "speaker": "佐々木 健",
+            "text": "容積率が十分の十だから、百四十平方メートルまで建てられるんじゃ……。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "容積率は延べ面積の割合。ここで問われているのは、一階部分の建築面積よ。"
+          }
+        ]
+      },
+      "hints": {
+        "direction": {
+          "speaker": "三島 梓（先輩）",
+          "text": "建蔽率は「建築面積 ÷ 敷地面積」。上限の割合を敷地面積にかけてみて。"
+        },
+        "location": {
+          "speaker": "三島 梓（先輩）",
+          "text": "事件ファイルの「都市計画図」を見て。建蔽率は十分のいくつだった？",
+          "evidenceId": "ev-zoning"
+        }
+      }
+    },
+    {
+      "type": "dialogue",
+      "id": "ratio-wrap",
+      "phase": "解決",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "百四十かける十分の五で、七十平方メートル。今の図面より十平方メートル小さくしないといけません。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "そうね。でも、二階建てにすれば、延べ面積は増やせるわ。延べ面積の割合、「容積率」は十分の十。百四十平方メートルまでよ。"
+        },
+        {
+          "speaker": "佐々木 健",
+          "character": "sasaki",
+          "expression": "smile",
+          "text": "一階を七十にして、二階も使えば、両親の部屋も十分とれますね！"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "ただ、第一種低層住居専用地域は、低い住宅の住まいの環境を守る地域。高さの決まりもあるから、工務店さんとよく相談してね。"
+        },
+        {
+          "speaker": "佐々木 健",
+          "character": "sasaki",
+          "expression": "normal",
+          "text": "高さの決まり、ですか？"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "第一種低層住居専用地域では、建物の高さは十メートルか十二メートルのうち、都市計画で決めた高さまで。二階建ての住宅なら、ふつうは収まるわね。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "容積率のほうは、道路の幅にも関係するって聞いたことがあります。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "よく知っているわね。前の道路の幅が十二メートル未満なら、道路の幅に決まった数をかけた割合も上限になるの。この地域なら、四メートル×十分の四で十分の十六。都市計画の十分の十のほうが小さいから、十分の十が上限になるわ。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "troubled",
+          "text": "数字ばかりで、頭がくらくらしてきたわい。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "小さいほうが上限、とだけ覚えておけば大丈夫ですよ、社長。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "あとは、二十センチ足りない通路ですね。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "smile",
+          "text": "それなら、話のつけ方に心当たりがある。となりは田村のじいさんの庭だろう？"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "order-intro",
+      "phase": "解決",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "ここからの段取りを整理しましょう。家を建てる前に、そろえるべきものがあるわ。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "通路を広げて、図面を直して……。順番を間違えると、また役所で止められそうです。"
+        },
+        {
+          "speaker": "佐々木 健",
+          "character": "sasaki",
+          "expression": "smile",
+          "text": "あなたの並べたとおりに進めます。"
+        }
+      ]
+    },
+    {
+      "type": "order",
+      "id": "resolve-order",
+      "phase": "解決",
+      "background": "office",
+      "prompt": "佐々木さんが家を建てるまでの段取りを、正しい順番に並べよう。カードをタップすると上の⬜︎に入る。",
+      "cards": [
+        {
+          "id": "card-buy",
+          "text": "田村さんから通路のとなりの土地を少し買い、道路に2m以上接するようにする"
+        },
+        {
+          "id": "card-register",
+          "text": "買った部分を登記して、敷地として確かなものにする"
+        },
+        {
+          "id": "card-redraw",
+          "text": "建蔽率に収まるよう、一階を70㎡以下にして図面を直す"
+        },
+        {
+          "id": "card-apply",
+          "text": "直した図面で、建築確認を申請する"
+        }
+      ],
+      "answer": [
+        "card-buy",
+        "card-register",
+        "card-redraw",
+        "card-apply"
+      ],
+      "wrongFeedback": {
+        "card-buy": [
+          {
+            "speaker": "市役所の窓口（電話）",
+            "text": "（電話）敷地が道路に二メートル接していないので、このままでは受け付けられません。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "まず足りない二十センチを手当てしないと、ほかのことを進めても止まってしまうわ。"
+          }
+        ],
+        "card-register": [
+          {
+            "speaker": "田村 耕作",
+            "text": "口約束だけでいいのかい？ わしも年だから、ちゃんとしておいたほうがいいと思うがな。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "買った土地は、登記をして初めて安心して敷地にできるわ。"
+          }
+        ],
+        "card-redraw": [
+          {
+            "speaker": "市役所の窓口（電話）",
+            "text": "（電話）建蔽率を超えている図面では、確認できませんよ。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "申請の前に、図面を決まりに合わせておかないとね。"
+          }
+        ]
+      },
+      "hints": {
+        "direction": {
+          "speaker": "三島 梓（先輩）",
+          "text": "「接する長さを足す」→「土地を確かなものにする」→「図面を直す」→「申請する」の流れよ。"
+        },
+        "location": {
+          "speaker": "三島 梓（先輩）",
+          "text": "現地の測量と、都市計画図の数字を並べて考えて。",
+          "evidenceId": "ev-survey"
+        }
+      },
+      "explanation": "道路に2m以上接するよう隣地の一部を取得して登記し、建蔽率に収まるよう計画を直してから建築確認を申請する、という流れで整理する（監修前ドラフト。手続きの細部は監修確認待ち）。"
+    },
+    {
+      "type": "dialogue",
+      "id": "resolve-wrap",
+      "phase": "解決",
+      "background": "town",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "翌日、社長と佐々木さんと、田村さんの家をたずねた。"
+        },
+        {
+          "speaker": "田村 耕作",
+          "character": "tamura",
+          "expression": "smile",
+          "text": "通路のとなりの庭を、少し分けてほしい？ ……二十センチでいいのかい。それくらいなら、お安いご用だ。"
+        },
+        {
+          "speaker": "田村 耕作",
+          "character": "tamura",
+          "expression": "smile",
+          "text": "このあいだは、わしの畑を守ってもらったからな。今度はわしの番だ。"
+        },
+        {
+          "speaker": "佐々木 健",
+          "character": "sasaki",
+          "expression": "smile",
+          "text": "田村さん、ありがとうございます！ 両親にも、ちゃんと紹介させてください。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "smile",
+          "text": "ほれ見ろ。話のつけ方に心当たりがある、と言っただろう。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "ending-1",
+      "phase": "結末・確認",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "ふた月後。通路は二メートル十センチになり、一階七十平方メートルの二階建てで、建築確認がおりた。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "建築確認の通知を受け取った佐々木さんは、その場でご両親に電話をかけていた。"
+        },
+        {
+          "speaker": "佐々木 健",
+          "character": "sasaki",
+          "expression": "smile",
+          "text": "来年の春には、両親がこっちに来ます。田村さんの畑の野菜を食べられるって、母が喜んでいました。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "ひとつ覚えておいて。佐々木さんの土地は市街化区域だったから、家を建てる話ができたの。市街化を抑える市街化調整区域だったら、話はもっとむずかしかったわ。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "都市計画法の決まりが土台にあって、その上に建築基準法の決まりがある、という感じですね。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "normal",
+          "text": "それに、角の土地だと建蔽率がゆるくなることもあるんだったな。わしも昔、聞いたことがある。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "そうです。特定行政庁が指定する角地などでは、十分の一を加えられる決まりがあります。"
+        },
+        {
+          "speaker": "佐々木 健",
+          "character": "sasaki",
+          "expression": "smile",
+          "text": "土地を買う前に、こういうことを調べておかないといけないんですね。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "第1章で習った重要事項説明にも、こういう法令上の制限の説明がありました。買う人が知らずに困らないように、なんですね。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "そのとおり。都市計画法や建築基準法の制限の概要は、重要事項として説明する項目よ。今回の調べ方は、そのまま仕事に使えるわ。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "normal",
+          "text": "親方にも、今の決まりを勉強し直すよう言っておかんとな。わしも人のことは言えんが。"
+        },
+        {
+          "speaker": "田村 耕作",
+          "character": "tamura",
+          "expression": "smile",
+          "text": "わしの庭の二十センチが、若い家族の役に立ったなら本望だよ。大根も分けてやろう。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "じゃあ最後に、通常の問題の形で確かめておきましょう。"
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "confirm-1",
+      "phase": "結末・確認",
+      "questionId": "takken-seigen-toshi-001",
+      "confirmation": true
+    },
+    {
+      "type": "question",
+      "id": "confirm-2",
+      "phase": "結末・確認",
+      "questionId": "takken-seigen-toshi-002",
+      "confirmation": true
+    },
+    {
+      "type": "question",
+      "id": "confirm-3",
+      "phase": "結末・確認",
+      "questionId": "takken-seigen-kenchiku-004",
+      "confirmation": true
+    },
+    {
+      "type": "dialogue",
+      "id": "confirm-wrap",
+      "phase": "結末・確認",
+      "lines": [
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "おつかれさま。法令上の制限は数字が多いから、何度も確かめてね。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "smile",
+          "text": "二メートル、四メートル、十分の五……。数字の意味が分かると、覚えやすいです。救急車が入れるように、町の環境を守るように、って。"
+        },
+        {
+          "speaker": "佐々木 健",
+          "character": "sasaki",
+          "expression": "smile",
+          "text": "家が建ったら、みなさんも遊びに来てください。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "smile",
+          "text": "おう、田村のじいさんの大根と、こむぎ堂のパンを持って行こう。にぎやかな引っ越し祝いになるな。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "ending-2",
+      "phase": "結末・確認",
+      "background": "office-evening",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "夕方。制服姿の男の子が、事務所の前で立ち止まっていた。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "surprised",
+          "text": "あら、どうしたの？ 中に入って。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "normal",
+          "text": "……なに、亡くなったおじいさんの家のことで、親戚から書類にはんこを押せと言われとる？ きみは高校生だろう。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "surprised",
+          "text": "未成年の人が、家の相続の書類に……？"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "権利関係の、また大事なお話ね。――その⬜︎、次も一緒に埋めましょう。"
+        }
+      ]
+    }
+  ]
+}

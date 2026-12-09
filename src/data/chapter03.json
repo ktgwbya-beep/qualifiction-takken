@@ -1,0 +1,1219 @@
+{
+  "id": "ch03",
+  "number": 3,
+  "title": "隣の土地は誰のもの",
+  "subject": "権利関係",
+  "topic": "時効取得、境界、登記",
+  "sourceMemo": "論点は所有権の取得時効（民法162条）、占有の態様の推定（186条）、占有の承継（187条）、時効の効力と援用（144条・145条）、不動産物権変動の対抗要件（177条）、筆界特定（不動産登記法123条・131条）。2026-12 に e-Gov の現行条文と照合済み。時効完成後の第三者との関係（登記で決まる）は判例による整理で、監修確認待ち。分筆・登記の手続きの細部も監修確認待ち。過去問本文は転載していない。",
+  "reviewed": false,
+  "draftNotice": "監修前ドラフト：宅建の一般的な基礎知識の範囲で書いた試作シナリオです。条文・数値・期限の最終確定は監修者確認を経てください。",
+  "terms": [
+    {
+      "id": "term-ch03-1",
+      "word": "取得時効",
+      "meaning": "他人の物でも、自分の物として一定の期間使い続けた人が、その所有権などを手に入れるしくみ。"
+    },
+    {
+      "id": "term-ch03-2",
+      "word": "所有の意思",
+      "meaning": "自分の物として持つつもり。借りている人には、所有の意思がないとされる。"
+    },
+    {
+      "id": "term-ch03-3",
+      "word": "平穏・公然",
+      "meaning": "力ずくではなく（平穏）、隠さずに（公然）使うこと。取得時効の条件の一つ。"
+    },
+    {
+      "id": "term-ch03-4",
+      "word": "善意・無過失",
+      "meaning": "善意は事情を知らないこと。無過失は、知らないことに落ち度がないこと。使い始めたときにそろっていれば、期間が10年になる。"
+    },
+    {
+      "id": "term-ch03-5",
+      "word": "占有の承継",
+      "meaning": "前の人から占有を引き継いだ人が、前の人の期間を合わせて主張できること。合わせるなら、前の人の落ち度なども引き継ぐ。"
+    },
+    {
+      "id": "term-ch03-6",
+      "word": "時効の援用",
+      "meaning": "時効で利益を受ける人が、時効を使うと示すこと。援用がないと、裁判所は時効で裁判をしない。"
+    },
+    {
+      "id": "term-ch03-7",
+      "word": "時効の効力",
+      "meaning": "時効の効力は、起算日（使い始めた日）にさかのぼる。"
+    },
+    {
+      "id": "term-ch03-8",
+      "word": "対抗要件",
+      "meaning": "権利を第三者に主張するために必要なもの。不動産では、原則として登記。"
+    },
+    {
+      "id": "term-ch03-9",
+      "word": "筆界",
+      "meaning": "登記された土地と土地の境。持ち主どうしの話し合いや時効では動かない。"
+    },
+    {
+      "id": "term-ch03-10",
+      "word": "分筆",
+      "meaning": "一つの土地を、登記の上で二つ以上の土地に分けること。"
+    }
+  ],
+  "steps": [
+    {
+      "type": "dialogue",
+      "id": "intro-1",
+      "phase": "導入",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "秋晴れの朝。事務所の裏手から、鍬で土を起こす音が聞こえてくる。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "normal",
+          "text": "あれは田村のじいさんだ。もう何十年も、裏の畑を耕しとる。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "昨日の電話の件ですよね。空き地の持ち主が分からない、という。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "surprised",
+          "text": "あ、田村さんがこっちに来ます。……なんだか、手紙を握りしめてますよ。"
+        },
+        {
+          "speaker": "田村 耕作",
+          "character": "tamura",
+          "expression": "troubled",
+          "text": "ごめんよ、朝から。源造さん、これを見てくれんか。ゆうべ、うちのポストに入っとった。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "surprised",
+          "text": "どれどれ。「畑として使用している土地は当家の所有地です。来月末までに明け渡してください。宮下」……なんだと？"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "intro-2",
+      "phase": "導入",
+      "lines": [
+        {
+          "speaker": "田村 耕作",
+          "character": "tamura",
+          "expression": "troubled",
+          "text": "あの畑はな、親父が三十六年前にこの家を買ったときから、うちの土地だと思って耕してきたんだ。"
+        },
+        {
+          "speaker": "田村 耕作",
+          "character": "tamura",
+          "expression": "troubled",
+          "text": "石垣のところまでがうちの土地だと、売ってくれた人に言われてな。親父はそこにフェンスも立てた。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "それなのに、宮下さんという人が「うちの土地だ」と言ってきたんですね。"
+        },
+        {
+          "speaker": "田村 耕作",
+          "character": "tamura",
+          "expression": "troubled",
+          "text": "宮下さんは、空き地の持ち主だった家だ。じいさんはとうに亡くなって、孫が東京で暮らしとるらしい。"
+        },
+        {
+          "speaker": "田村 耕作",
+          "character": "tamura",
+          "expression": "troubled",
+          "text": "孫の亮さんは、空き地をまとめて開発会社に売るつもりだそうだ。畑の分も、宮下家の土地だと言うんだよ。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "troubled",
+          "text": "登記簿に宮下の名前があるなら、宮下の土地だろう。わしは長年この商売をやっとるが、登記がすべてだ。"
+        },
+        {
+          "speaker": "田村 耕作",
+          "character": "tamura",
+          "expression": "troubled",
+          "text": "そんな……。親父が石を一つずつどけて作った畑なんだ。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "intro-3",
+      "phase": "導入",
+      "lines": [
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "社長、待ってください。登記簿の名前だけでは決まらないこともあります。長いあいだ、自分の物として使い続けた人を守るしくみがあるんです。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "surprised",
+          "text": "長いあいだ使うと、自分の物になる……？ そんなことがあるんですか？"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "条件がそろえばね。何年、どんなつもりで、どんなふうに使ってきたか。それを証拠で示せるかどうかよ。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "新人くん、今回も聞き取りからお願い。田村さんの三十六年を、記録に変えるの。"
+        },
+        {
+          "speaker": "田村 耕作",
+          "character": "tamura",
+          "expression": "smile",
+          "text": "若いのに悪いな。じいさんの昔話に付き合ってくれ。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "smile",
+          "text": "はい。田村さん、畑のことを最初から教えてください。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "hearing-intro",
+      "phase": "聞き取り",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "今回の聞き取りで大事なのは三つ。いつから使っているか。どんなつもりで使っているか。途切れずに続いているか。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "いつから、どんなつもりで、途切れずに……。メモします。"
+        },
+        {
+          "speaker": "田村 耕作",
+          "character": "tamura",
+          "expression": "smile",
+          "text": "なんでも聞いておくれ。畑のことなら、毎日のことだからよく覚えとる。"
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "id": "hearing-1",
+      "phase": "聞き取り",
+      "character": "tamura",
+      "prompt": "田村さんへの聞き取り。最初に確かめることは？",
+      "options": [
+        {
+          "correct": true,
+          "text": "畑として使い始めたのは、いつからか",
+          "feedback": "田村 耕作：親父がこの家を買った年だから、三十六年前だな。引っ越してすぐ、石をどけて畑にした。その秋には大根がとれたよ。――使い始めたのは三十六年前。起点になる大事な事実だ。"
+        },
+        {
+          "correct": false,
+          "text": "畑で、どんな野菜を育てているか",
+          "feedback": "三島先輩：野菜の種類は、土地がだれの物かには関わらないわね。まずは「いつから」を聞きましょう。"
+        },
+        {
+          "correct": false,
+          "text": "宮下さんの孫は、どんな人か",
+          "feedback": "三島先輩：相手の人柄で権利は決まらないわ。田村さんの側の事実から集めて。"
+        }
+      ],
+      "evidence": {
+        "id": "ev-start-memo",
+        "label": "聞き取りメモ：使い始めた時期",
+        "summary": "36年前、父が家を買った年から畑として使い始めた（田村さんの話）。"
+      }
+    },
+    {
+      "type": "choice",
+      "id": "hearing-2",
+      "phase": "聞き取り",
+      "character": "tamura",
+      "prompt": "次は「どんなつもりで」使っていたかを聞こう。何を確かめる？",
+      "options": [
+        {
+          "correct": true,
+          "text": "自分の土地だと思って使っていたか。地代を払ったことはあるか",
+          "feedback": "田村 耕作：自分の土地だと思っとったさ。宮下さんに地代を払ったことなんて一度もない。借りとるつもりなら、毎年お礼に行っとるよ。――借りているのではなく、自分の物として使ってきた。ここが肝心だ。"
+        },
+        {
+          "correct": false,
+          "text": "畑仕事は、朝と夕方のどちらにしているか",
+          "feedback": "三島先輩：時間帯は関係ないわね。知りたいのは、田村さんが「だれの土地」として使っていたか、よ。"
+        },
+        {
+          "correct": false,
+          "text": "宮下さんの家とは、仲がよかったか",
+          "feedback": "三島先輩：仲のよさより、「借りていた」のか「自分の物として」なのか、を聞きましょう。"
+        }
+      ],
+      "evidence": {
+        "id": "ev-intent-memo",
+        "label": "聞き取りメモ：使っていたつもり",
+        "summary": "自分の土地だと思って使ってきた。地代を払ったことはない（田村さんの話）。"
+      }
+    },
+    {
+      "type": "choice",
+      "id": "hearing-3",
+      "phase": "聞き取り",
+      "character": "tamura",
+      "prompt": "最後に「途切れず」使ってきたかを聞こう。何を確かめる？",
+      "options": [
+        {
+          "correct": true,
+          "text": "お父さんが亡くなったあと、畑はどうなったか",
+          "feedback": "田村 耕作：親父は十八年前に亡くなった。この家も畑も、わしが継いだ。一年も休まず耕しとるよ。――お父さんの十八年と、田村さんの十八年。合わせて三十六年、途切れていない。"
+        },
+        {
+          "correct": false,
+          "text": "畑のとなりに、物置を建てたいか",
+          "feedback": "三島先輩：これからの予定より、これまでの使い方を聞きたいわね。"
+        },
+        {
+          "correct": false,
+          "text": "開発会社から、いくらで買うと言われたか",
+          "feedback": "三島先輩：お金の話は、権利がはっきりしてからね。今は「途切れずに使ってきたか」よ。"
+        }
+      ],
+      "evidence": {
+        "id": "ev-continue-memo",
+        "label": "聞き取りメモ：途切れず使ってきた",
+        "summary": "父が18年使い、亡くなったあと田村さんが相続して18年。休まず耕してきた（田村さんの話）。"
+      }
+    },
+    {
+      "type": "dialogue",
+      "id": "hearing-wrap",
+      "phase": "聞き取り",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "三十六年前から、自分の土地だと思って、親子で途切れずに使ってきた……。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "いい聞き取りよ。でも、これも全部「田村さんの記憶」。宮下さんに見せられる記録に変えないとね。"
+        },
+        {
+          "speaker": "田村 耕作",
+          "character": "tamura",
+          "expression": "normal",
+          "text": "記録か……。古いアルバムなら押し入れにあるが、役に立つかのう。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "normal",
+          "text": "ふん。わしは登記がすべてだと思うがな。まあ、調べてみい。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "smile",
+          "text": "はい。田村さん、アルバムも見せてください。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "explore-intro",
+      "phase": "探索・調査",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "確かめることは三つ。登記簿にはだれの名前があるか。境はどこか。そして、使い始めた時期を記録で示せるか。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "境、ですか？ 石垣のところが境じゃないんですか？"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "田村さんはそう聞いていた。でも、法務局にある図面が同じとは限らないわ。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "normal",
+          "text": "法務局なら、わしの顔なじみがおる。登記簿と図面は、そこで取れるぞ。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "よし。法務局と、現地の畑と、田村さんの家。順番に調べます。"
+        }
+      ]
+    },
+    {
+      "type": "explore",
+      "id": "explore-1",
+      "phase": "探索・調査",
+      "prompt": "田村さんの畑と記録を調べよう。必須の調査をすべて終えると解決パートへ進める。",
+      "spots": [
+        {
+          "id": "spot-registry",
+          "label": "法務局で空き地の登記簿を見る",
+          "required": true,
+          "background": "cityhall",
+          "character": "azusa",
+          "text": "空き地の登記簿を取る。甲区の所有者の欄には「宮下 一郎」。亮さんのおじいさんの名前だ。亡くなったあとの相続の登記は、まだされていない。畑の部分も、この土地の一部として登記されている。田村さんの名前は、どこにもない。",
+          "evidence": {
+            "id": "ev-registry",
+            "label": "登記簿：名義は宮下 一郎",
+            "summary": "空き地の所有者は宮下 一郎（故人）のまま。畑の部分もこの土地に含まれる。"
+          }
+        },
+        {
+          "id": "spot-map",
+          "label": "法務局で地積測量図を見る",
+          "required": true,
+          "background": "cityhall",
+          "character": "azusa",
+          "text": "土地の形と境を示した地積測量図を広げる。田村さんの家の土地と空き地の境の線は、石垣よりも三メートル内側を通っていた。石垣から境までの細長い部分、約六十平方メートルが、ちょうど畑になっているところだ。",
+          "evidence": {
+            "id": "ev-map",
+            "label": "地積測量図：境は石垣の3m内側",
+            "summary": "登記上の境（筆界）は石垣より3m内側。畑の約60㎡は空き地側に入っている。"
+          }
+        },
+        {
+          "id": "spot-wall",
+          "label": "現地で石垣とフェンスを見る",
+          "required": true,
+          "background": "town",
+          "character": "tamura",
+          "text": "畑のはしに、苔むした石垣が続いている。その上には、さびたフェンス。田村さん「親父が引っ越した年に立てたんだ。ここまでがうちの土地だ、ってな」。フェンスの内側は、だれが見ても田村さんの畑だ。こっそり使っていたわけではない。",
+          "evidence": {
+            "id": "ev-wall",
+            "label": "現地：石垣とフェンス",
+            "summary": "36年前に父が石垣の上にフェンスを設置。内側を、だれの目にも分かる形で畑にしてきた。"
+          }
+        },
+        {
+          "id": "spot-photo",
+          "label": "田村さんの古いアルバムを見る",
+          "required": true,
+          "background": "room",
+          "character": "tamura",
+          "text": "色あせた写真。日付は三十五年前の秋。大根を抱えて笑う、若いころの田村さんとお父さん。後ろに、石垣とフェンスと畑がはっきり写っている。去年の写真にも、同じ畑。前と後ろ、両方の時点で畑を使っていた記録だ。",
+          "evidence": {
+            "id": "ev-photo",
+            "label": "写真：35年前と去年の畑",
+            "summary": "35年前の秋と去年、同じ場所で畑を使っている写真。両方の時点の占有が記録に残る。"
+          }
+        },
+        {
+          "id": "spot-tax",
+          "label": "固定資産税の通知を見る",
+          "required": false,
+          "background": "room",
+          "character": "tamura",
+          "text": "田村さんの固定資産税の通知には、自分の家の土地の面積しか書かれていない。畑の部分の税金は、宮下家に通知が届いていたらしい。三島先輩「税金をどちらが払っていたかだけで、時効が決まるわけではないの。でも、相手が持ち出してきそうな事実ね」。",
+          "evidence": {
+            "id": "ev-tax",
+            "label": "税の通知：畑の分は宮下家に",
+            "summary": "畑の部分の固定資産税は宮下家あてに通知されていた。"
+          }
+        },
+        {
+          "id": "spot-neighbor",
+          "label": "近所の人に話を聞く",
+          "required": false,
+          "background": "town",
+          "character": "tamura",
+          "text": "向かいの家のおばあさん「田村さんの畑？ わたしが嫁に来たころから、ずっとあるわよ。秋になると大根をおすそわけしてくれるの」。――ありがたい話だけれど、写真ほどはっきりした記録ではない。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "explore-wrap",
+      "phase": "探索・調査",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "登記簿の名前は宮下さん。図面の境は石垣の内側。でも、写真には三十五年前から畑が写っている……。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "そう。他人の土地でも、自分の物として長いあいだ使い続けた人が、その土地を手に入れるしくみがあるの。「取得時効」よ。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "surprised",
+          "text": "取得時効……！ でも、ただ長く使えばいいわけじゃないんですよね。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "ええ。「所有の意思」をもって、つまり自分の物として使うこと。それから、力ずくではなく「平穏」に、隠さずに「公然」と使うこと。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "地代を払っていないし、フェンスも立てて、だれの目にも分かる形で畑にしていた……。所有の意思も、平穏・公然も、当てはまりそうです。"
+        },
+        {
+          "speaker": "田村 耕作",
+          "character": "tamura",
+          "expression": "surprised",
+          "text": "わしは、ただ畑を耕しとっただけなんだが……。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "その「ただ耕してきた」毎日が、いちばんの証拠になるんです。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "resolve-intro",
+      "phase": "解決",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "田村さんの許しを得て、宮下 亮さんに電話をかけた。"
+        },
+        {
+          "speaker": "宮下 亮（電話）",
+          "text": "はい、宮下です。……ああ、田村さんの件。手紙のとおりですよ。登記簿には祖父の名前がある。うちの土地です。",
+          "offscreen": true
+        },
+        {
+          "speaker": "宮下 亮（電話）",
+          "text": "それに、田村さんが畑にしたのは最近でしょう。ぼくが子どものころ、あそこはただの空き地でしたよ。",
+          "offscreen": true
+        }
+      ]
+    },
+    {
+      "type": "present",
+      "id": "resolve-present",
+      "phase": "解決",
+      "background": "office",
+      "character": "tamura",
+      "expression": "troubled",
+      "claim": {
+        "speaker": "宮下 亮（電話）",
+        "text": "田村さんが畑にしたのは、ここ数年の話でしょう。昔はただの空き地でした。長く使ったなんて、言いがかりですよ。"
+      },
+      "prompt": "宮下さんの言い分に、事件ファイルの証拠で反論しよう。どの証拠を突きつける？",
+      "answerEvidenceId": "ev-photo",
+      "wrongFeedback": {
+        "default": [
+          {
+            "speaker": "宮下 亮（電話）",
+            "text": "それが、畑がいつからあったかと何の関係があるんです？"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "相手は「最近のことだ」と言っているわ。昔から畑だったと、日付つきで示せるものは？"
+          }
+        ],
+        "ev-start-memo": [
+          {
+            "speaker": "宮下 亮（電話）",
+            "text": "三十六年前？ それは田村さんがそう言っているだけでしょう。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "本人の話だけだと弱いわね。日付が残っている記録はなかった？"
+          }
+        ]
+      },
+      "hints": {
+        "direction": {
+          "speaker": "三島 梓（先輩）",
+          "text": "争っているのは「いつから使っていたか」よ。日付つきで、目に見える記録は？"
+        },
+        "location": {
+          "speaker": "三島 梓（先輩）",
+          "text": "田村さんの押し入れから出てきたもの。大根を抱えた二人が写っていたわね。"
+        }
+      },
+      "explanation": "35年前の秋の写真に、石垣とフェンスと畑が写っている。去年の写真にも同じ畑がある。前後の両方の時点で使っていた証拠があると、そのあいだも続けて使っていたと推定される（民法186条2項）、という整理（監修前ドラフト）。"
+    },
+    {
+      "type": "dialogue",
+      "id": "present-wrap",
+      "phase": "解決",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "宮下 亮（電話）",
+          "text": "……写真を送ってもらいました。たしかに、石垣もフェンスも、今と同じだ。ぼくの記憶違いだったのかな。",
+          "offscreen": true
+        },
+        {
+          "speaker": "宮下 亮（電話）",
+          "text": "でも、だからといって、うちの土地が田村さんの物になるなんて、納得できませんよ。",
+          "offscreen": true
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "電話を切った。田村さんは、写真をじっと見つめている。"
+        },
+        {
+          "speaker": "田村 耕作",
+          "character": "tamura",
+          "expression": "smile",
+          "text": "親父と撮った写真が、こんなところで役に立つとはなあ。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "次は、本当に時効が成り立つかを確かめましょう。期間と、引き継ぎと、それから急ぐべき理由。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "resolve-years",
+      "phase": "解決",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "normal",
+          "text": "よし、わしにも分かるように説明してくれ。何年使えば、その時効とやらになるんだ。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "田村さんは、使い始めたとき「自分の土地だ」と信じていました。でも、図面を確かめたわけではありません。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "そこで期間が変わるのよ。使い始めたときの事情に注意して。"
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "resolve-1",
+      "phase": "解決",
+      "background": "office",
+      "questionId": "takken-kenri-jiko-001",
+      "prompt": "自分の物として、平穏に、公然と使い続けた場合、何年で所有権を取得できる？（使い始めたときの事情は問わない場合）",
+      "wrongFeedback": {
+        "1": [
+          {
+            "speaker": "大林 源造（社長）",
+            "text": "十年か。それならとっくに時効だな。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "社長、十年で足りるのは、使い始めたときに条件がそろっていた場合だけです。どんな条件だったかしら。"
+          }
+        ],
+        "2": [
+          {
+            "speaker": "田村 耕作",
+            "text": "三十年もかかるのかい。わしはぎりぎりだのう。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "民法の決まりは、もっと短い年数よ。数字をもう一度確かめて。"
+          }
+        ],
+        "3": [
+          {
+            "speaker": "宮下 亮（電話）",
+            "text": "（電話を思い出す）「登記簿に名前があるんだから……」"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "登記がなくても所有権を取得できる、というのが時効のしくみ。年数で決まるのよ。"
+          }
+        ]
+      },
+      "hints": {
+        "direction": {
+          "speaker": "三島 梓（先輩）",
+          "text": "使い始めたときに落ち度がなかったかどうかを問わない、長いほうの期間を考えて。"
+        },
+        "location": {
+          "speaker": "三島 梓（先輩）",
+          "text": "事件ファイルの「使い始めた時期」と「写真」を見て。三十六年は、その期間を超えているかしら。",
+          "evidenceId": "ev-photo"
+        }
+      }
+    },
+    {
+      "type": "dialogue",
+      "id": "resolve-succession",
+      "phase": "解決",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "田村 耕作",
+          "character": "tamura",
+          "expression": "troubled",
+          "text": "だがな、わし自身が畑を継いでからは、まだ十八年なんだ。それじゃ足りんのじゃないか？"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "いいところに気がつきましたね。占有を引き継いだ人の扱い、「占有の承継」の話です。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "田村さんは、お父さんから家も畑も相続しました。お父さんの十八年は、消えてしまうのか、それとも数えられるのか。新人くん、どう思う？"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "troubled",
+          "text": "うーん……。田村さんは、お父さんと同じ畑を、同じように耕し続けてきたわけですし……。"
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "resolve-2",
+      "phase": "解決",
+      "background": "office",
+      "questionId": "takken-kenri-jiko-002",
+      "prompt": "田村さんは、お父さんが使っていた期間をどう扱える？",
+      "wrongFeedback": {
+        "1": [
+          {
+            "speaker": "田村 耕作",
+            "text": "親父の分は、親父が亡くなったときに消えてしまうのか……。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "引き継いだ人は、前の人の期間を合わせて主張できる、という決まりがあるわ。"
+          }
+        ],
+        "2": [
+          {
+            "speaker": "大林 源造（社長）",
+            "text": "登記を移しておかんと、親父さんの分は数えられんのだな。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "占有を合わせるのに、登記は条件になっていないの。条文の言い方を思い出して。"
+          }
+        ],
+        "3": [
+          {
+            "speaker": "宮下 亮（電話）",
+            "text": "（電話の声を思い出す）「合わせられるなら、何でもありじゃないですか」"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "合わせて主張するなら、前の人の占有の事情、たとえば落ち度もいっしょに引き継ぐの。いいとこ取りはできないわ。"
+          }
+        ]
+      },
+      "hints": {
+        "direction": {
+          "speaker": "三島 梓（先輩）",
+          "text": "前の人の占有を「合わせる」ことができるか、そのとき何も引き継ぐか、を考えて。"
+        },
+        "location": {
+          "speaker": "三島 梓（先輩）",
+          "text": "事件ファイルの「途切れず使ってきた」を見て。お父さんから田村さんへ、どうつながっていた？",
+          "evidenceId": "ev-continue-memo"
+        }
+      }
+    },
+    {
+      "type": "dialogue",
+      "id": "resolve-hurry",
+      "phase": "解決",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "お父さんの十八年と合わせて三十六年。二十年はとっくに過ぎています。これで安心ですね！"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "troubled",
+          "text": "まだよ。宮下さんは、空き地を開発会社に売るつもりだったでしょう。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "surprised",
+          "text": "そうだ。もし宮下が、畑の部分ごと開発会社に売ってしもうたら、どうなるんだ。"
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "resolve-3",
+      "phase": "解決",
+      "background": "office",
+      "questionId": "takken-kenri-jiko-003",
+      "prompt": "時効が完成したあと、宮下さんが畑の部分を開発会社に売り、開発会社が先に登記をした。田村さんは開発会社に所有権を主張できる？",
+      "wrongFeedback": {
+        "1": [
+          {
+            "speaker": "田村 耕作",
+            "text": "時効が成り立っとるなら、だれが相手でも負けんのだろう？"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "時効が完成したあとに現れた相手とは、先に登記をしたほうが優先する、と考えられているの（判例）。"
+          }
+        ],
+        "2": [
+          {
+            "speaker": "宮下 亮（電話）",
+            "text": "（電話の声を思い出す）「開発会社は何も知らなかったんですよ」"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "相手が事情を知っていたかどうかで決まる、という整理ではないわ。何が決め手だったかしら。"
+          }
+        ],
+        "3": [
+          {
+            "speaker": "大林 源造（社長）",
+            "text": "年数が長いほうが勝つんじゃないのか。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "年数はもう満たしているの。問題は、開発会社との関係で何が必要か、よ。"
+          }
+        ]
+      },
+      "hints": {
+        "direction": {
+          "speaker": "三島 梓（先輩）",
+          "text": "土地の権利を、あとから現れた人に主張するには何が必要だったかしら。第1章で見た書類よ。"
+        },
+        "location": {
+          "speaker": "三島 梓（先輩）",
+          "text": "事件ファイルの「登記簿」を見て。今、畑の部分の名義はだれのままかしら。",
+          "evidenceId": "ev-registry"
+        }
+      }
+    },
+    {
+      "type": "dialogue",
+      "id": "hurry-wrap",
+      "phase": "解決",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "先に登記をされたら、田村さんは負けてしまうかもしれない……。急がないと！"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "そう。不動産の権利を第三者に主張するには、原則として登記が要る。登記は、権利の「対抗要件」なの。"
+        },
+        {
+          "speaker": "田村 耕作",
+          "character": "tamura",
+          "expression": "troubled",
+          "text": "だが、時効というのは、黙っていても勝手に成り立つもんじゃないのか？"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "いいえ。時効で利益を受ける人が「時効を使います」と言わないと、裁判所はそれで裁判をしないの。「時効の援用」といいます。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "援用すると、いつから田村さんの土地になるんですか？"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "「時効の効力」は、使い始めた日にさかのぼるの。だから、三十六年前から田村さんの土地だった、という扱いになるわ。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "surprised",
+          "text": "なんと……。登記がすべて、というわしの考えは、半分しか合っとらんかったか。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "半分は合っていますよ、社長。だからこそ、急いで登記をするんです。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "order-intro",
+      "phase": "解決",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "ここからやることを、順番に整理しましょう。開発会社との売買の前に、終わらせたいわね。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "境の話もありました。畑の部分は、空き地の土地の一部として登記されているんでしたよね。"
+        },
+        {
+          "speaker": "田村 耕作",
+          "character": "tamura",
+          "expression": "smile",
+          "text": "あんたの並べたとおりにやるよ。親父の畑を守ってくれ。"
+        }
+      ]
+    },
+    {
+      "type": "order",
+      "id": "resolve-order",
+      "phase": "解決",
+      "background": "office",
+      "prompt": "田村さんの畑を守る段取りを、正しい順番に並べよう。カードをタップすると上の⬜︎に入る。",
+      "cards": [
+        {
+          "id": "card-range",
+          "text": "地積測量図と石垣を照らして、使ってきた範囲を確かめる"
+        },
+        {
+          "id": "card-claim",
+          "text": "時効を援用すると、宮下さんに書面で伝える"
+        },
+        {
+          "id": "card-split",
+          "text": "畑の部分を空き地から分ける「分筆」の登記をする"
+        },
+        {
+          "id": "card-register",
+          "text": "畑の部分を、田村さんの名義に移す登記をする"
+        }
+      ],
+      "answer": [
+        "card-range",
+        "card-claim",
+        "card-split",
+        "card-register"
+      ],
+      "wrongFeedback": {
+        "card-range": [
+          {
+            "speaker": "田村 耕作",
+            "text": "どこからどこまでの話をしとるのか、わしにも分からんようになってきた……。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "まずは、どの部分を求めるのかを、図面と現地ではっきりさせないとね。"
+          }
+        ],
+        "card-claim": [
+          {
+            "speaker": "宮下 亮（電話）",
+            "text": "（電話）時効だなんて、こちらは何も聞いていませんよ。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "時効は、利益を受ける人が援用して初めて裁判の決め手になる。まず伝えることが先よ。"
+          }
+        ],
+        "card-split": [
+          {
+            "speaker": "大林 源造（社長）",
+            "text": "空き地の一部だけを名義変えするとして、どうやって登記するんだ？"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "土地の一部だけでは移せないの。先に一つの土地として分けておく必要があるわ。"
+          }
+        ]
+      },
+      "hints": {
+        "direction": {
+          "speaker": "三島 梓（先輩）",
+          "text": "「範囲をはっきりさせる」→「時効を使うと伝える」→「土地を分ける」→「名義を移す」の流れよ。"
+        },
+        "location": {
+          "speaker": "三島 梓（先輩）",
+          "text": "地積測量図を見て。畑は、空き地という一つの土地の一部だったわね。",
+          "evidenceId": "ev-map"
+        }
+      },
+      "explanation": "求める範囲を図面と現地で確かめ、時効を援用し、その部分を分筆してから、時効取得を原因とする所有権移転の登記をする、という流れで整理する（監修前ドラフト。手続きの細部は監修確認待ち）。"
+    },
+    {
+      "type": "dialogue",
+      "id": "resolve-wrap",
+      "phase": "解決",
+      "background": "town",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "三島先輩と田村さんと、宮下さんあての手紙を書いた。時効を援用すること。写真と図面の写しも添えて。"
+        },
+        {
+          "speaker": "宮下 亮（電話）",
+          "text": "（数日後の電話）手紙と写真、拝見しました。……祖父が生きていたら、きっと田村さんの味方をしたと思います。",
+          "offscreen": true
+        },
+        {
+          "speaker": "宮下 亮（電話）",
+          "text": "開発会社には、畑の部分は除いて話をします。分筆と登記も、協力しますよ。",
+          "offscreen": true
+        },
+        {
+          "speaker": "田村 耕作",
+          "character": "tamura",
+          "expression": "smile",
+          "text": "亮さん……。ありがとうよ。今度、うちの大根を送らせておくれ。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "話し合いでまとまって、よかった。あとは登記まで、しっかり見届けましょう。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "ending-1",
+      "phase": "結末・確認",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "ひと月後。畑の部分は空き地から分けられ、田村さんの名義で登記された。"
+        },
+        {
+          "speaker": "田村 耕作",
+          "character": "tamura",
+          "expression": "smile",
+          "text": "見てくれ、登記簿にわしの名前がある。親父に見せてやりたかったなあ。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "smile",
+          "text": "お父さんが立てたフェンスと、アルバムの写真のおかげです。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "ひとつ覚えておいて。図面の上の土地の境、「筆界」は、話し合いや時効では動かないの。だから分筆という手続きが要ったのよ。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "所有権がだれのものかと、登記の上での境は、別の話なんですね。境そのものが分からないときは、どうするんですか？"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "法務局に、筆界の位置をはっきりさせてもらう制度もあるわ。今回は図面がはっきりしていたから使わずにすんだけれど。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "normal",
+          "text": "しかし、もし開発会社が先に登記しとったら、危なかったな。"
+        },
+        {
+          "speaker": "田村 耕作",
+          "character": "tamura",
+          "expression": "normal",
+          "text": "本当だ。手紙が来たとき、すぐに相談してよかったよ。"
+        },
+        {
+          "speaker": "田村 耕作",
+          "character": "tamura",
+          "expression": "troubled",
+          "text": "そういえば、畑の分の固定資産税は、ずっと宮下さんの家が払っとったんだな。悪いことをした。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "これからは、田村さんの名義の土地として税金の通知が届きます。亮さんとも、大根のお礼がてら、きちんと話しておくといいですね。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "smile",
+          "text": "お金のことも、気持ちのことも、きちんと片づける。それも仕事のうちなんですね。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "じゃあ最後に、通常の問題の形で確かめておきましょう。"
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "confirm-1",
+      "phase": "結末・確認",
+      "questionId": "takken-kenri-jiko-004",
+      "confirmation": true
+    },
+    {
+      "type": "question",
+      "id": "confirm-2",
+      "phase": "結末・確認",
+      "questionId": "takken-kenri-jiko-005",
+      "confirmation": true
+    },
+    {
+      "type": "question",
+      "id": "confirm-3",
+      "phase": "結末・確認",
+      "questionId": "takken-kenri-jiko-006",
+      "confirmation": true
+    },
+    {
+      "type": "dialogue",
+      "id": "confirm-wrap",
+      "phase": "結末・確認",
+      "lines": [
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "おつかれさま。時効は、期間と使い方と、援用と登記。セットで覚えておいてね。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "smile",
+          "text": "権利関係って、登記簿だけ見ていても分からないんですね。"
+        },
+        {
+          "speaker": "田村 耕作",
+          "character": "tamura",
+          "expression": "smile",
+          "text": "わしは今日から、胸を張って大根を育てるよ。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "ending-2",
+      "phase": "結末・確認",
+      "background": "office-evening",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "夕方。久保ふみさんが、紙袋を抱えて事務所に入ってきた。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "surprised",
+          "text": "久保さん。どうしたんですか？"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "normal",
+          "text": "手付金の件では世話になったな。……なに、店子さんのことで相談？"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "surprised",
+          "text": "久保さんの貸している店で、何かあったんですか？"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "大家さんと店子さんのお話ね。――その⬜︎、次も一緒に埋めましょう。"
+        }
+      ]
+    }
+  ]
+}

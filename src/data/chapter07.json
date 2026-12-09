@@ -1,0 +1,1259 @@
+{
+  "id": "ch07",
+  "number": 7,
+  "title": "二重に売られた土地",
+  "subject": "権利関係",
+  "topic": "対抗要件、二重譲渡",
+  "sourceMemo": "論点は不動産物権変動の対抗要件（民法177条）、二重譲渡、背信的悪意者と不法占拠者（判例）、共同申請（不動産登記法60条）、仮登記と本登記の順位（同105条・106条）、取消し後の第三者（判例）、借地権の対抗力（借地借家法10条）。2026-12 に e-Gov の現行条文と照合済み・監修確認待ち。判例による整理（悪意者・背信的悪意者・取消し後の第三者）と、仮登記・仮処分などの手段は監修確認待ち。過去問本文は転載していない。",
+  "reviewed": false,
+  "draftNotice": "監修前ドラフト：宅建の一般的な基礎知識の範囲で書いた試作シナリオです。条文・数値・期限の最終確定は監修者確認を経てください。",
+  "terms": [
+    {
+      "id": "term-ch07-1",
+      "word": "二重譲渡",
+      "meaning": "同じ物を、二人以上に譲り渡すこと。売買の契約は、どちらも成り立つ。"
+    },
+    {
+      "id": "term-ch07-2",
+      "word": "対抗要件",
+      "meaning": "権利を第三者に主張するために必要なもの。不動産では、原則として登記。"
+    },
+    {
+      "id": "term-ch07-3",
+      "word": "第三者",
+      "meaning": "当事者（とその相続人など）以外の人のうち、登記がないことを主張する正当な利益がある人。"
+    },
+    {
+      "id": "term-ch07-4",
+      "word": "悪意",
+      "meaning": "法律では、ある事情を「知っている」こと。悪い人という意味ではない。"
+    },
+    {
+      "id": "term-ch07-5",
+      "word": "背信的悪意者",
+      "meaning": "事情を知っているうえに、信義に反する目的などがある人。登記がなくても、この人には権利を主張できるとされる。"
+    },
+    {
+      "id": "term-ch07-6",
+      "word": "不法占拠者",
+      "meaning": "何の権利もなく、勝手に土地や建物を使っている人。登記がなくても、明け渡しを求められる。"
+    },
+    {
+      "id": "term-ch07-7",
+      "word": "共同申請",
+      "meaning": "権利に関する登記は、原則として登記で利益を受ける人と、不利益を受ける人が一緒に申請するという決まり。"
+    },
+    {
+      "id": "term-ch07-8",
+      "word": "所有権移転登記",
+      "meaning": "売買などで所有者が変わったことを記録する登記。"
+    },
+    {
+      "id": "term-ch07-9",
+      "word": "仮登記",
+      "meaning": "本登記の順位を確保するための登記。仮登記だけでは、第三者に権利を主張できない。"
+    },
+    {
+      "id": "term-ch07-10",
+      "word": "権利証",
+      "meaning": "登記が終わったときに渡される、登記識別情報（以前は登記済証）のこと。売主が登記を申請するときに使う。"
+    }
+  ],
+  "steps": [
+    {
+      "type": "dialogue",
+      "id": "intro-1",
+      "phase": "導入",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "小野さんは、事務所の椅子に座るなり、一枚の契約書を机に置いた。"
+        },
+        {
+          "speaker": "小野 さくら",
+          "character": "sakura",
+          "expression": "troubled",
+          "text": "二号店を出すために、駅の北口の小さな土地を買ったんです。売主は、地主の木村さん。代金も全部払いました。"
+        },
+        {
+          "speaker": "小野 さくら",
+          "character": "sakura",
+          "expression": "troubled",
+          "text": "それなのに今朝、知らない不動産屋さんから電話があって。「その土地は、うちが木村さんから買いました。あきらめてください」って……。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "surprised",
+          "text": "同じ土地を、二人に売った、ということね。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "troubled",
+          "text": "なんてこった。木村のじいさんは、昔からの地主で、そんなことをする人じゃなかったはずだが。"
+        },
+        {
+          "speaker": "小野 さくら",
+          "character": "sakura",
+          "expression": "troubled",
+          "text": "パン生地を寝かせる部屋まで、図面を描いてたんです。お客さんにも、春に二号店を開くって言っちゃって……。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "intro-2",
+      "phase": "導入",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "先に買ったのは、小野さんなんですよね？ だったら、小野さんの物じゃないんですか？"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "normal",
+          "text": "わしもそう思う。早い者勝ち、先に契約したほうが勝ちだろう。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "社長、新人くん。土地の権利を、契約していない人に主張するときには、別の決まりがあるの。第3章の田村さんのときにも出てきたわ。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "surprised",
+          "text": "あ……登記、ですか。"
+        },
+        {
+          "speaker": "小野 さくら",
+          "character": "sakura",
+          "expression": "troubled",
+          "text": "登記？ 木村さんに「書類はそのうち渡すから」と言われて、まだ何もしていません……。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "troubled",
+          "text": "そこが問題ね。でも、まだ間に合うかもしれない。急いで事実を確かめましょう。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "intro-3",
+      "phase": "導入",
+      "lines": [
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "新人くん、聞き取りをお願い。今回は、時間との勝負よ。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "時間との勝負……。はい。小野さん、契約の日から順番に教えてください。"
+        },
+        {
+          "speaker": "小野 さくら",
+          "character": "sakura",
+          "expression": "normal",
+          "text": "はい。メモと領収書は、全部ここにあります。パン屋は、計量と記録が命ですから。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "ノートには、日付ごとに、だれと何を話したかが細かく書いてあった。粉の仕入れの記録と同じ書き方だ。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "smile",
+          "text": "こりゃあ、うちの新人よりよほどきちんとしとるな。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "troubled",
+          "text": "しゃ、社長……。でも、本当にそのとおりです。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "頼もしいわね。その記録が、きっと力になるわ。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "hearing-intro",
+      "phase": "聞き取り",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "聞き取りのポイントは三つ。契約と支払いの日付。登記がどうなっているか。そして、もう一人の買主がどんな人か。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "日付、登記、もう一人の買主……。メモします。"
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "id": "hearing-1",
+      "phase": "聞き取り",
+      "character": "sakura",
+      "prompt": "小野さんへの聞き取り。最初に確かめることは？",
+      "options": [
+        {
+          "correct": true,
+          "text": "契約の日と、代金を払い終えた日",
+          "feedback": "小野 さくら：契約は十月一日。代金の千五百万円は、十月十五日に全部払いました。木村さんの手書きの領収書もあります。――契約も支払いも、小野さんのほうが先だ。"
+        },
+        {
+          "correct": false,
+          "text": "二号店で、どんなパンを売りたいか",
+          "feedback": "三島先輩：楽しみな話ね。でも今は、土地がだれの物になるかを決める事実を集めましょう。"
+        },
+        {
+          "correct": false,
+          "text": "土地の広さは、パン工房に足りるか",
+          "feedback": "三島先輩：広さの相談はあとで。まず、日付と支払いの事実よ。"
+        }
+      ],
+      "evidence": {
+        "id": "ev-date-memo",
+        "label": "聞き取りメモ：契約と支払い",
+        "summary": "10月1日に契約、10月15日に代金1,500万円を全額支払い（小野さんの話）。"
+      }
+    },
+    {
+      "type": "choice",
+      "id": "hearing-2",
+      "phase": "聞き取り",
+      "character": "sakura",
+      "prompt": "次は、登記について聞こう。何を確かめる？",
+      "options": [
+        {
+          "correct": true,
+          "text": "登記の書類を受け取ったか。登記の申請をしたか",
+          "feedback": "小野 さくら：まだです。代金を払った日に、木村さんが「印鑑証明を取ってくるから、書類は来週な」って。それきり、連絡がとれなくて……。――登記はまだ。売主の協力がないと、登記の申請は進まない。"
+        },
+        {
+          "correct": false,
+          "text": "木村さんの家に、遊びに行ったことがあるか",
+          "feedback": "三島先輩：つきあいの話より、登記の書類がどうなっているかを聞きましょう。"
+        },
+        {
+          "correct": false,
+          "text": "土地の固定資産税は、いくらか",
+          "feedback": "三島先輩：税金の話はあとで。今は登記の状態よ。"
+        }
+      ],
+      "evidence": {
+        "id": "ev-reg-memo",
+        "label": "聞き取りメモ：登記の状態",
+        "summary": "登記の書類は受け取っておらず、申請もしていない。木村さんと連絡がとれない（小野さんの話）。"
+      }
+    },
+    {
+      "type": "choice",
+      "id": "hearing-3",
+      "phase": "聞き取り",
+      "character": "sakura",
+      "prompt": "最後に、電話をかけてきた不動産屋について聞こう。何を確かめる？",
+      "options": [
+        {
+          "correct": true,
+          "text": "その人は、小野さんが先に買ったことを知っていたか",
+          "feedback": "小野 さくら：知っていました。「小野さんが先に契約したのは聞いてますよ。でも、登記は早い者勝ちですから」って、笑っていたんです。名前は、黒田不動産の黒田さん。――先の売買を知ったうえで買った人だ。"
+        },
+        {
+          "correct": false,
+          "text": "電話の声は、高かったか低かったか",
+          "feedback": "三島先輩：声の高さは関係ないわね。相手が何を知っていたかを聞いて。"
+        },
+        {
+          "correct": false,
+          "text": "その人の事務所は、駅から近いか",
+          "feedback": "三島先輩：場所より、相手の知っていた事情が大事よ。"
+        }
+      ],
+      "evidence": {
+        "id": "ev-kuroda-memo",
+        "label": "聞き取りメモ：もう一人の買主",
+        "summary": "黒田不動産の黒田さん。小野さんが先に契約したことを知ったうえで買った（小野さんの話）。"
+      }
+    },
+    {
+      "type": "dialogue",
+      "id": "hearing-wrap",
+      "phase": "聞き取り",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "契約も支払いも小野さんが先。でも登記はまだ。黒田さんは、それを知っていて買った……。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "すぐに登記簿を確かめましょう。黒田さんが、もう登記をすませていたら、とても苦しくなるわ。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "normal",
+          "text": "法務局なら、今から行けば間に合う。わしの車で行くぞ。"
+        },
+        {
+          "speaker": "小野 さくら",
+          "character": "sakura",
+          "expression": "troubled",
+          "text": "お願いします……。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "車の中で、小野さんはずっとノートを握りしめていた。"
+        },
+        {
+          "speaker": "小野 さくら",
+          "character": "sakura",
+          "expression": "troubled",
+          "text": "木村さん、いつもお店に来てくれて、あんパンが好きだって言ってたんです。どうしてこんなことに……。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "事情は、きっとあるはずよ。でも、まずは土地のこと。気持ちの整理は、そのあとで一緒にしましょう。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "explore-intro",
+      "phase": "探索・調査",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "確かめることは三つ。今の登記の名義はだれか。小野さんが代金を払った記録。そして、木村さんの今の考え。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "木村さんとは、連絡がとれないんでしたよね。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "normal",
+          "text": "木村のじいさんなら、朝はたいてい畑の見回りをしとる。わしが探してみよう。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "お願いします。わたしたちは、法務局と書類を。"
+        }
+      ]
+    },
+    {
+      "type": "explore",
+      "id": "explore-1",
+      "phase": "探索・調査",
+      "prompt": "二重に売られた土地を調べよう。必須の調査をすべて終えると解決パートへ進める。",
+      "spots": [
+        {
+          "id": "spot-registry",
+          "label": "法務局で土地の登記簿を見る",
+          "required": true,
+          "background": "cityhall",
+          "character": "azusa",
+          "text": "登記簿の甲区。所有者は、まだ「木村 正」のままだった。小野さんの名前も、黒田さんの名前もない。受付中の申請もない、と窓口で確かめた。……まだ、どちらも登記をしていない。",
+          "evidence": {
+            "id": "ev-registry",
+            "label": "登記簿：名義は木村さんのまま",
+            "summary": "所有者は木村 正のまま。小野さん・黒田さんとも登記なし。受付中の申請もない。"
+          }
+        },
+        {
+          "id": "spot-contract",
+          "label": "小野さんの売買契約書を読む",
+          "required": true,
+          "background": "office",
+          "character": "sakura",
+          "text": "十月一日付けの売買契約書。売主は木村 正、買主は小野さくら。「売主は、代金全額の受領と引換えに、所有権移転登記に必要な書類を買主に交付する」と書いてある。",
+          "evidence": {
+            "id": "ev-contract",
+            "label": "契約書：登記書類を渡す約束",
+            "summary": "10月1日付け。代金全額と引換えに、登記に必要な書類を買主に渡すと定める。"
+          }
+        },
+        {
+          "id": "spot-receipt",
+          "label": "代金の領収書を見る",
+          "required": true,
+          "background": "office",
+          "character": "sakura",
+          "text": "手書きの領収書。「金千五百万円 土地代金として 全額受領しました 十月十五日 木村 正」。銀行の振込記録とも、金額と日付がぴったり合う。",
+          "evidence": {
+            "id": "ev-receipt",
+            "label": "領収書：代金全額を受領",
+            "summary": "10月15日、木村さんが代金1,500万円を全額受け取ったという領収書。振込記録とも一致。"
+          }
+        },
+        {
+          "id": "spot-kimura",
+          "label": "畑で木村さんを探す",
+          "required": true,
+          "background": "town",
+          "character": "president",
+          "text": "畑の見回りをしていた木村さんを、社長が見つけた。木村さん「黒田という人に、倍の値段で買いたいと言われて、つい判を押してしまった。息子の借金があってな……。小野さんには、本当にすまんことをした」。登記の書類は、まだどちらにも渡していないという。",
+          "evidence": {
+            "id": "ev-kimura",
+            "label": "木村さんの話：まだ書類は渡していない",
+            "summary": "黒田さんに高値をもちかけられ、二重に契約してしまった。登記書類はまだどちらにも渡していない。"
+          }
+        },
+        {
+          "id": "spot-kuroda",
+          "label": "黒田不動産の事務所の前を通る",
+          "required": false,
+          "background": "town",
+          "character": "sakura",
+          "text": "ガラス戸に、派手な色のポスター。「北口の土地、まもなく分譲！」。小野さんが買ったはずの土地の写真が貼ってある。――黒田さんは、すぐに売るつもりらしい。急がないと。",
+          "evidence": {
+            "id": "ev-poster",
+            "label": "ポスター：北口の土地を分譲予定",
+            "summary": "黒田不動産の店先に、北口の土地を分譲する予定のポスター。"
+          }
+        },
+        {
+          "id": "spot-street",
+          "label": "北口の土地を見に行く",
+          "required": false,
+          "background": "town",
+          "character": "sakura",
+          "text": "小さな更地に、小野さんが立てた「こむぎ堂 二号店 予定地」の手作りの看板。小野さん「ここで、朝いちばんのパンを焼きたいんです」。看板を立てても、土地の権利をほかの人に主張することにはならない。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "explore-wrap",
+      "phase": "探索・調査",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "登記は、まだどちらもしていない。小野さんは代金を全部払っていて、木村さんも書類はまだ渡していない……。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "同じ土地を二人に売ることを「二重譲渡」というの。売買の契約は、どちらも成り立っている。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "surprised",
+          "text": "どちらも？ じゃあ、どっちの物になるんですか？"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "不動産の権利を、ほかの人に主張するには登記が要る。登記は「対抗要件」だったわね。先に登記を備えたほうが、相手に勝つの。"
+        },
+        {
+          "speaker": "小野 さくら",
+          "character": "sakura",
+          "expression": "surprised",
+          "text": "じゃあ、今からでも、先に登記をすれば……！"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "そう。まだ、どちらも登記をしていない。今がいちばん大事なときよ。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "normal",
+          "text": "木村のじいさんには、わしから話をつける。書類を、小野さんに渡すようにとな。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "resolve-intro",
+      "phase": "解決",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "事務所に戻ると、派手なスーツの男の人が待っていた。黒田不動産の黒田さんだ。"
+        },
+        {
+          "speaker": "黒田 隼人",
+          "character": "kuroda",
+          "expression": "smile",
+          "text": "どうも、黒田です。小野さん、無駄なことはやめましょう。木村さんとは、ちゃんと契約したんですから。"
+        },
+        {
+          "speaker": "黒田 隼人",
+          "character": "kuroda",
+          "expression": "smile",
+          "text": "それに聞きましたよ。小野さん、まだ代金を払い終えていないそうじゃないですか。木村さんがそう言っていましたよ。"
+        }
+      ]
+    },
+    {
+      "type": "present",
+      "id": "resolve-present",
+      "phase": "解決",
+      "background": "office",
+      "character": "sakura",
+      "expression": "troubled",
+      "claim": {
+        "speaker": "黒田 隼人",
+        "text": "小野さんは、まだ代金を払い終えていない。木村さんの土地を、ちゃんとお金を払って買ったのは、わたしのほうですよ。"
+      },
+      "prompt": "黒田さんの言い分に、事件ファイルの証拠で反論しよう。どの証拠を突きつける？",
+      "answerEvidenceId": "ev-receipt",
+      "wrongFeedback": {
+        "default": [
+          {
+            "speaker": "黒田 隼人",
+            "text": "それが、代金を払ったかどうかと何の関係があるんです？"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "黒田さんは「代金を払っていない」と言っているわ。払ったことを示せる記録は？"
+          }
+        ],
+        "ev-date-memo": [
+          {
+            "speaker": "黒田 隼人",
+            "text": "小野さんがそう言っているだけでしょう。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "本人の話だけでは弱いわね。木村さん本人が書いたものはなかった？"
+          }
+        ],
+        "ev-contract": [
+          {
+            "speaker": "黒田 隼人",
+            "text": "契約書があるのは知っていますよ。問題は、お金を払ったかどうかです。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "契約したことと、払い終えたことは別ね。払ったことを示すものは？"
+          }
+        ]
+      },
+      "hints": {
+        "direction": {
+          "speaker": "三島 梓（先輩）",
+          "text": "争っているのは「代金を払い終えたか」よ。受け取った人が書いた記録は？"
+        },
+        "location": {
+          "speaker": "三島 梓（先輩）",
+          "text": "手書きの書類。振込記録とも、金額と日付が合っていたわね。",
+          "evidenceId": "ev-receipt"
+        }
+      },
+      "explanation": "木村さんの手書きの領収書に、10月15日に代金1,500万円を全額受け取ったとある。振込記録とも一致する。小野さんは代金を払い終えており、契約にもとづいて登記に必要な書類を受け取れる立場にある、という整理（監修前ドラフト）。"
+    },
+    {
+      "type": "dialogue",
+      "id": "present-wrap",
+      "phase": "解決",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "黒田 隼人",
+          "character": "kuroda",
+          "expression": "troubled",
+          "text": "……全額、払ってあったんですか。木村さんも、話を盛ったものだ。"
+        },
+        {
+          "speaker": "黒田 隼人",
+          "character": "kuroda",
+          "expression": "smile",
+          "text": "まあ、いいでしょう。でもね、払ったかどうかは関係ないんですよ。登記は早い者勝ち。わたしは明日の朝いちばんに、法務局へ行きます。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "黒田さんは、そう言って帰っていった。小野さんの手が、ふるえている。"
+        },
+        {
+          "speaker": "小野 さくら",
+          "character": "sakura",
+          "expression": "troubled",
+          "text": "先に契約して、お金も全部払ったのに……それでも負けるかもしれないんですか？"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "落ち着いて。決まりを正確に確かめれば、何をすべきかが分かるわ。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "resolve-rule",
+      "phase": "解決",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "normal",
+          "text": "よし、わしにも分かるように整理してくれ。二重に売られた土地は、だれの物になるんだ。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "契約も支払いも小野さんが先です。でも、黒田さんは「登記は早い者勝ち」と言っていました。"
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "resolve-1",
+      "phase": "解決",
+      "background": "office",
+      "questionId": "takken-kenri-taiko-001",
+      "prompt": "同じ土地が二人に売られた（二重譲渡）。どちらの買主が、相手に所有権を主張できる？",
+      "wrongFeedback": {
+        "1": [
+          {
+            "speaker": "大林 源造（社長）",
+            "text": "先に契約したほうだろう。順番は大事だ。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "社長、契約の順番では決まらないんです。ほかの人に主張するために必要なものがあったはずです。"
+          }
+        ],
+        "2": [
+          {
+            "speaker": "小野 さくら",
+            "text": "お金を先に全部払ったほうじゃないんですか……？"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "支払いの順番でもないの。悔しいけれど、決め手は別のものよ。"
+          }
+        ],
+        "3": [
+          {
+            "speaker": "黒田 隼人",
+            "text": "（さっきの声を思い出す）「高く買ったほうが勝つに決まってるでしょう」"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "代金の高さで決まることはないわ。"
+          }
+        ]
+      },
+      "hints": {
+        "direction": {
+          "speaker": "三島 梓（先輩）",
+          "text": "第3章でも出てきた「対抗要件」を思い出して。不動産では何だったかしら。"
+        },
+        "location": {
+          "speaker": "三島 梓（先輩）",
+          "text": "事件ファイルの「登記簿」を見て。今、名義はだれになっている？",
+          "evidenceId": "ev-registry"
+        }
+      }
+    },
+    {
+      "type": "dialogue",
+      "id": "bad-faith-talk",
+      "phase": "解決",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "小野 さくら",
+          "character": "sakura",
+          "expression": "troubled",
+          "text": "でも、黒田さんは、わたしが先に買ったのを知っていたんですよ。知っていて横取りするなんて、ずるいです。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "知っていた人まで、守られるんでしょうか。"
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "resolve-2",
+      "phase": "解決",
+      "background": "office",
+      "questionId": "takken-kenri-taiko-002",
+      "prompt": "第二の買主が、先に売買があったことを知っていた（悪意）。それでも先に登記をすれば、第一の買主に勝てる？",
+      "wrongFeedback": {
+        "1": [
+          {
+            "speaker": "小野 さくら",
+            "text": "知っていたなら、黒田さんは絶対に負けるんですよね？"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "ただ知っていただけでは、登記の決まりから外れない、と考えられているの。"
+          }
+        ],
+        "2": [
+          {
+            "speaker": "大林 源造（社長）",
+            "text": "知っとったなら、登記があっても無効だろう。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "知っていただけでは無効にならないの。ただし、特にひどい事情がある場合は別よ。"
+          }
+        ],
+        "3": [
+          {
+            "speaker": "黒田 隼人",
+            "text": "（さっきの声を思い出す）「どんなやり方でも、登記したもの勝ちですよ」"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "例外もあるの。相手を困らせるためだけに買ったような、ひどい事情がある人は守られない、とされているわ。"
+          }
+        ]
+      },
+      "hints": {
+        "direction": {
+          "speaker": "三島 梓（先輩）",
+          "text": "「知っていた」だけの人と、「ひどく信義に反する」人。判例は、この二つを分けているわ。"
+        },
+        "location": {
+          "speaker": "三島 梓（先輩）",
+          "text": "事件ファイルの「もう一人の買主」を見て。黒田さんは、何を知っていた？",
+          "evidenceId": "ev-kuroda-memo"
+        }
+      }
+    },
+    {
+      "type": "dialogue",
+      "id": "bad-faith-wrap",
+      "phase": "解決",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "ただ知っていただけなら、先に登記をした人が勝つ。ひどく信義に反する人、「背信的悪意者」だけは別……。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "そう。だから、黒田さんがただ知っていただけなら、明日の朝、黒田さんが先に登記をすれば、小野さんは負けてしまうかもしれない。"
+        },
+        {
+          "speaker": "小野 さくら",
+          "character": "sakura",
+          "expression": "troubled",
+          "text": "じゃあ、今すぐ……！"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "ええ。でも、登記は小野さんひとりではできないの。権利の登記は、原則として売主と買主が共同で申請する決まりだから。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "smile",
+          "text": "そこで、わしの出番だな。木村のじいさんは、自分のしたことを悔やんどった。今夜のうちに、書類をそろえさせる。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "kimura-call",
+      "phase": "解決",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "社長が、木村さんに電話をかけた。スピーカーから、しわがれた声が聞こえる。"
+        },
+        {
+          "speaker": "木村 正（電話）",
+          "text": "源造さんか……。小野さんには、本当に申し訳ないことをした。息子が事業でつまずいてな。黒田さんに倍の値段を言われて、目がくらんでしまった。",
+          "offscreen": true
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "normal",
+          "text": "木村さん、あんたは小野さんから、代金を全部受け取っとるな。契約書には、代金と引換えに登記の書類を渡すと書いてある。"
+        },
+        {
+          "speaker": "木村 正（電話）",
+          "text": "ああ、分かっとる。わしが書類を渡さなかったせいで、こんなことになった。",
+          "offscreen": true
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "木村さん、黒田さんとの契約は、あとで黒田さんと話し合う必要があります。でも、小野さんへの約束は、もう果たせるはずです。"
+        },
+        {
+          "speaker": "木村 正（電話）",
+          "text": "……今夜、うちに来てくれ。印鑑証明も、権利証も、全部そろえておく。",
+          "offscreen": true
+        },
+        {
+          "speaker": "小野 さくら",
+          "character": "sakura",
+          "expression": "smile",
+          "text": "木村さん……ありがとうございます。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "電話が切れた。あとは、時間との勝負だ。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "who-talk",
+      "phase": "解決",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "先輩、登記がないと、だれにも権利を主張できないんですか？ たとえば、勝手に土地に入りこんでいる人にも？"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "いい質問ね。登記がなくても、権利を主張できる相手もいるのよ。"
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "resolve-3",
+      "phase": "解決",
+      "background": "office",
+      "questionId": "takken-kenri-taiko-003",
+      "prompt": "小野さんが登記をしていなくても、土地の所有権を主張できる相手は？",
+      "wrongFeedback": {
+        "1": [
+          {
+            "speaker": "黒田 隼人",
+            "text": "（さっきの声を思い出す）「わたしも木村さんと契約しましたからね」"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "同じ売主から買った第二の買主は、まさに登記で優劣を決める相手よ。"
+          }
+        ],
+        "2": [
+          {
+            "speaker": "大林 源造（社長）",
+            "text": "木村のじいさんから土地を借りた人なら、登記がなくても追い出せるだろう。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "土地を借りて使っている人も、権利のある第三者になりうるの。登記がないと、主張できない場合があるわ。"
+          }
+        ],
+        "3": [
+          {
+            "speaker": "小野 さくら",
+            "text": "木村さんにお金を貸している人には、どうなんでしょう……。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "その土地を差し押さえた債権者などは、第三者にあたるとされているわ。"
+          }
+        ]
+      },
+      "hints": {
+        "direction": {
+          "speaker": "三島 梓（先輩）",
+          "text": "登記の決まりで守られるのは「登記がないことを主張する正当な利益」がある人よ。何の権利もない人は、どうかしら。"
+        },
+        "location": {
+          "speaker": "三島 梓（先輩）",
+          "text": "北口の土地の看板を思い出して。もし、だれかが勝手に入りこんで物を置いていたら？",
+          "evidenceId": "ev-registry"
+        }
+      }
+    },
+    {
+      "type": "dialogue",
+      "id": "order-intro",
+      "phase": "解決",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "ここからの段取りを整理しましょう。今夜から明日の朝まで、勝負よ。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "黒田さんより先に、法務局の窓口に……！"
+        },
+        {
+          "speaker": "小野 さくら",
+          "character": "sakura",
+          "expression": "normal",
+          "text": "お願いします。言われたとおりに動きます。"
+        }
+      ]
+    },
+    {
+      "type": "order",
+      "id": "resolve-order",
+      "phase": "解決",
+      "background": "office",
+      "prompt": "小野さんの土地を守る段取りを、正しい順番に並べよう。カードをタップすると上の⬜︎に入る。",
+      "cards": [
+        {
+          "id": "card-check",
+          "text": "登記簿で、今の名義が木村さんのままか確かめる"
+        },
+        {
+          "id": "card-papers",
+          "text": "代金を払い終えたことを示し、木村さんから登記の書類を受け取る"
+        },
+        {
+          "id": "card-apply",
+          "text": "司法書士と一緒に、所有権移転の登記をすぐに申請する"
+        },
+        {
+          "id": "card-tell",
+          "text": "登記を申請したことを、黒田さんに伝える"
+        }
+      ],
+      "answer": [
+        "card-check",
+        "card-papers",
+        "card-apply",
+        "card-tell"
+      ],
+      "wrongFeedback": {
+        "card-check": [
+          {
+            "speaker": "司法書士（電話）",
+            "text": "（電話）今の名義を確かめないまま申請の準備をしても、無駄になるかもしれませんよ。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "まず、まだ間に合うのかどうかを登記簿で確かめないとね。"
+          }
+        ],
+        "card-papers": [
+          {
+            "speaker": "司法書士（電話）",
+            "text": "（電話）売主さんの書類がそろわないと、申請はできません。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "権利の登記は、原則として売主と買主の共同申請。まず書類をそろえないと。"
+          }
+        ],
+        "card-apply": [
+          {
+            "speaker": "黒田 隼人",
+            "text": "（電話）伝えるのは結構ですが、まだ登記されていないなら、わたしが先に行きますよ。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "相手に伝えるのは、申請を終えてからね。"
+          }
+        ]
+      },
+      "hints": {
+        "direction": {
+          "speaker": "三島 梓（先輩）",
+          "text": "「確かめる」→「書類をそろえる」→「申請する」→「伝える」の流れよ。"
+        },
+        "location": {
+          "speaker": "三島 梓（先輩）",
+          "text": "契約書には、代金と引換えに書類を渡すと書いてあったわね。",
+          "evidenceId": "ev-contract"
+        }
+      },
+      "explanation": "登記簿で名義を確かめ、代金を払い終えたことを示して売主から書類を受け取り、すぐに所有権移転の登記を申請してから相手に伝える、という流れで整理する（監修前ドラフト。仮登記や処分禁止の仮処分などの手段は監修確認待ち）。"
+    },
+    {
+      "type": "dialogue",
+      "id": "resolve-wrap",
+      "phase": "解決",
+      "background": "town",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "その夜、社長と木村さんの家をたずねた。木村さんは、だまって印鑑証明と権利証を差し出した。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "翌朝八時半。法務局の前には、司法書士さんと小野さんと、ぼくたち。開庁と同時に、申請書を出した。"
+        },
+        {
+          "speaker": "黒田 隼人",
+          "character": "kuroda",
+          "expression": "troubled",
+          "text": "（九時すぎの電話）……もう、小野さんの申請が受け付けられていた？ 木村さんが書類を渡さないから、おかしいと思ったんだ。"
+        },
+        {
+          "speaker": "黒田 隼人",
+          "character": "kuroda",
+          "expression": "normal",
+          "text": "今回は、こちらの負けです。でも、木村さんとの契約はどうしてくれるんですかね。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "それは、黒田さんと木村さんのあいだの問題です。木村さんは、黒田さんに対して責任を負うことになるでしょうね。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "ending-1",
+      "phase": "結末・確認",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "十日後。登記が終わり、北口の土地の名義は「小野さくら」になった。"
+        },
+        {
+          "speaker": "小野 さくら",
+          "character": "sakura",
+          "expression": "smile",
+          "text": "登記簿に名前を見たとき、涙が出ちゃいました。春には、ちゃんと二号店を開けます。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "normal",
+          "text": "木村のじいさんは、黒田に手付を倍返しして、話をつけたそうだ。息子の借金のことは、わしが相談に乗ることにした。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "ひとつ覚えておいて。今回は、まだどちらも登記をしていなかったから間に合ったの。もし書類をすぐにもらえないときは、「仮登記」で順位を確保しておく方法もあるわ。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "仮登記だけでは、権利を主張できないんですよね。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "そう。仮登記は順位を守るためのもの。あとで本登記をしたとき、その順位が仮登記の順位になるのよ。"
+        },
+        {
+          "speaker": "小野 さくら",
+          "character": "sakura",
+          "expression": "smile",
+          "text": "パンも登記も、段取りが大事なんですね。"
+        },
+        {
+          "speaker": "黒田 隼人",
+          "character": "kuroda",
+          "expression": "smile",
+          "text": "（帰りぎわに店の前で）……まあ、今回は勉強になりましたよ。あおぞら不動産さん、また会いましょう。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "troubled",
+          "text": "あの男……どうも、まだ何かありそうだな。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "先に契約して、先にお金を払っても、登記をしなければ負けるかもしれない。こわい決まりですね。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "こわいけれど、登記を見ればだれの権利かが分かる、というしくみがあるから、みんな安心して取引ができるの。買った人は、すぐに登記をすること。それが一番の守りよ。"
+        },
+        {
+          "speaker": "小野 さくら",
+          "character": "sakura",
+          "expression": "normal",
+          "text": "次に何かを買うときは、代金を払う日に、登記の書類も受け取るようにします。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "じゃあ最後に、通常の問題の形で確かめておきましょう。"
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "confirm-1",
+      "phase": "結末・確認",
+      "questionId": "takken-kenri-taiko-004",
+      "confirmation": true
+    },
+    {
+      "type": "question",
+      "id": "confirm-2",
+      "phase": "結末・確認",
+      "questionId": "takken-kenri-taiko-005",
+      "confirmation": true
+    },
+    {
+      "type": "question",
+      "id": "confirm-3",
+      "phase": "結末・確認",
+      "questionId": "takken-kenri-taiko-006",
+      "confirmation": true
+    },
+    {
+      "type": "dialogue",
+      "id": "confirm-wrap",
+      "phase": "結末・確認",
+      "lines": [
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "おつかれさま。対抗要件は、権利関係のいろいろな場面に出てくるわ。取消しや解除、時効、借地のときも。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "smile",
+          "text": "「登記で決まる場面」と「登記がなくても主張できる場面」を、分けて覚えます。"
+        },
+        {
+          "speaker": "小野 さくら",
+          "character": "sakura",
+          "expression": "smile",
+          "text": "二号店の最初のパンは、みなさんに届けますね。木村さんにも、あんパンを持っていきます。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "smile",
+          "text": "それがいい。商店街は、助け合いでもっとるんだからな。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "ending-2",
+      "phase": "結末・確認",
+      "background": "office-evening",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "数日後。駅前に、黒田不動産の新しい案内所ができていた。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "troubled",
+          "text": "おい、見てみろ。あの案内所、標識も何も出とらんぞ。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "surprised",
+          "text": "宅建業者の事務所や案内所には、掲げないといけない標識があるはずよね……。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "surprised",
+          "text": "次は、宅建業法の、業者のルールの話になりそうですね。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "そうね。――その⬜︎、次も一緒に埋めましょう。"
+        }
+      ]
+    }
+  ]
+}

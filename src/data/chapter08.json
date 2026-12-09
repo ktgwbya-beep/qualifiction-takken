@@ -1,0 +1,1272 @@
+{
+  "id": "ch08",
+  "number": 8,
+  "title": "事務所の標識がない",
+  "subject": "宅建業法",
+  "topic": "免許、事務所規制、宅建士",
+  "sourceMemo": "論点は免許の区分と有効期間（宅建業法3条）、免許換え（7条）、宅建士の設置（31条の3、施行規則15条の5の2・15条の5の3）、証明書の携帯・従業者名簿（48条）、標識の掲示と案内所の届出（50条、施行規則19条）、更新の申請期間（施行規則3条）。2026-12 に e-Gov の現行条文と照合済み・監修確認待ち。監督処分の内容（指導の扱い）は物語上の設定で、監修確認待ち。過去問本文は転載していない。",
+  "reviewed": false,
+  "draftNotice": "監修前ドラフト：宅建の一般的な基礎知識の範囲で書いた試作シナリオです。条文・数値・期限の最終確定は監修者確認を経てください。",
+  "terms": [
+    {
+      "id": "term-ch08-1",
+      "word": "宅建業の免許",
+      "meaning": "宅地建物取引業を営むために必要な免許。事務所が1つの都道府県だけなら知事、2つ以上の都道府県にあれば国土交通大臣が出す。"
+    },
+    {
+      "id": "term-ch08-2",
+      "word": "免許の有効期間",
+      "meaning": "宅建業の免許の有効期間は5年。続けて営業するには、満了の日の90日前から30日前までに更新の申請をする。"
+    },
+    {
+      "id": "term-ch08-3",
+      "word": "免許換え",
+      "meaning": "事務所の置き方が変わって、免許を出すところが変わるときに、新しく免許を受け直すこと。新しい免許を受けると、前の免許は効力を失う。"
+    },
+    {
+      "id": "term-ch08-4",
+      "word": "事務所",
+      "meaning": "本店や支店など、継続して宅建業を営む拠点。"
+    },
+    {
+      "id": "term-ch08-5",
+      "word": "案内所",
+      "meaning": "分譲などのために、事務所とは別に設ける場所。申込みや契約を受けるなら、決まりがかかる。"
+    },
+    {
+      "id": "term-ch08-6",
+      "word": "専任の宅建士",
+      "meaning": "その事務所や案内所に常勤して、専ら宅建業の業務にあたる成年者の宅建士。事務所では業務に従事する者5人に1人以上、案内所などでは1人以上置く。"
+    },
+    {
+      "id": "term-ch08-7",
+      "word": "標識",
+      "meaning": "業者の名前や免許証番号などを書き、事務所や案内所の見やすい場所に掲げる表示。"
+    },
+    {
+      "id": "term-ch08-8",
+      "word": "案内所の届出",
+      "meaning": "宅建士を置くべき案内所について、業務を始める日の10日前までに、免許を受けた大臣または知事と、所在地の知事に届け出ること。"
+    },
+    {
+      "id": "term-ch08-9",
+      "word": "従業者の証明書",
+      "meaning": "業者の従業者であることを示す証明書。取引の関係者に求められたら見せなければならない。"
+    },
+    {
+      "id": "term-ch08-10",
+      "word": "従業者名簿",
+      "meaning": "事務所ごとに備える、従業者の名前や証明書の番号などを書いた名簿。"
+    }
+  ],
+  "steps": [
+    {
+      "type": "dialogue",
+      "id": "intro-1",
+      "phase": "導入",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "駅前の広場に、のぼり旗がはためいている。「ひかり台 分譲地 全十二区画 好評受付中」。黒田不動産の案内所だ。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "troubled",
+          "text": "やはり、標識が見当たらんな。業者の名前も、免許の番号も、どこにも出とらん。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "あ、作業着の男の人が、案内所から出てきました。……なんだか、困った顔をしていますよ。"
+        },
+        {
+          "speaker": "中井 修",
+          "character": "nakai",
+          "expression": "troubled",
+          "text": "おお、源造さんじゃないか。ちょうどよかった。ちょっと聞いてくれんか。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "smile",
+          "text": "中井くんか。町工場の社長がこんなところで、どうした。"
+        },
+        {
+          "speaker": "中井 修",
+          "character": "nakai",
+          "expression": "troubled",
+          "text": "工場の近くに、従業員の寮を建てようと思ってな。ここの分譲地を見に来たんだ。そしたら、今日中に申込書に判を押せと言われてな。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "intro-2",
+      "phase": "導入",
+      "lines": [
+        {
+          "speaker": "中井 修",
+          "character": "nakai",
+          "expression": "troubled",
+          "text": "「申込金の十万円を払えば、一番いい区画を押さえておける」と言うんだ。だが、説明する人がころころ変わってな。"
+        },
+        {
+          "speaker": "中井 修",
+          "character": "nakai",
+          "expression": "troubled",
+          "text": "「宅建士さんはどなたですか」と聞いたら、「今日は休みです」だと。名刺もくれんかった。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "surprised",
+          "text": "宅建士がいない案内所で、申込みを受けている……？"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "（事務所から駆けつけて）社長、遅くなりました。……この案内所、標識がないわね。"
+        },
+        {
+          "speaker": "中井 修",
+          "character": "nakai",
+          "expression": "troubled",
+          "text": "判を押してしまう前でよかったのか、どうなのか。わしには、さっぱり分からん。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "中井さんの手には、くしゃくしゃになった申込書の控えが握られていた。"
+        },
+        {
+          "speaker": "中井 修",
+          "character": "nakai",
+          "expression": "troubled",
+          "text": "従業員が十人おってな。若いもんが安心して暮らせる寮を、どうしても建ててやりたいんだ。だから、急かされると弱くてなあ。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "normal",
+          "text": "中井くん、まずは事務所でお茶でも飲め。うちの新人と三島が、きちんと調べる。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "intro-3",
+      "phase": "導入",
+      "lines": [
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "宅建業者には、事務所や案内所について、守らないといけない決まりがたくさんあるの。お客さんが、安心して取引できるようにね。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "標識を出すこと、宅建士を置くこと……。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "そう。今回は、業者のルールを確かめる事件よ。新人くん、まず中井さんに聞き取りをお願い。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "smile",
+          "text": "はい。中井さん、案内所でのことを、最初から教えてください。"
+        },
+        {
+          "speaker": "中井 修",
+          "character": "nakai",
+          "expression": "smile",
+          "text": "おう、頼むよ。機械の話ならともかく、不動産はまるで分からんのだ。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "hearing-intro",
+      "phase": "聞き取り",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "聞き取りのポイントは三つ。案内所で何をしたか。だれが説明したか。何を受け取ったか。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "したこと、説明した人、受け取った物……。メモします。"
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "id": "hearing-1",
+      "phase": "聞き取り",
+      "character": "nakai",
+      "prompt": "中井さんへの聞き取り。最初に確かめることは？",
+      "options": [
+        {
+          "correct": true,
+          "text": "案内所で、申込みや契約の手続きを求められたか",
+          "feedback": "中井 修：申込書を出されて、「ここに記入して、申込金を払えば区画を押さえます」と言われた。ほかのお客さんも、その場で書いておったよ。――あの案内所は、申込みを受ける場所として使われている。"
+        },
+        {
+          "correct": false,
+          "text": "のぼり旗は、何色だったか",
+          "feedback": "三島先輩：旗の色は関係ないわね。案内所で何をする場所だったかを聞きましょう。"
+        },
+        {
+          "correct": false,
+          "text": "分譲地からの眺めは、よかったか",
+          "feedback": "三島先輩：眺めは、買うかどうかを決めるときの話ね。今は、案内所でのやりとりよ。"
+        }
+      ],
+      "evidence": {
+        "id": "ev-apply-memo",
+        "label": "聞き取りメモ：案内所でのこと",
+        "summary": "案内所で申込書の記入と申込金の支払いを求められた。ほかの客もその場で申し込んでいた（中井さんの話）。"
+      }
+    },
+    {
+      "type": "choice",
+      "id": "hearing-2",
+      "phase": "聞き取り",
+      "character": "nakai",
+      "prompt": "次は、説明した人について聞こう。何を確かめる？",
+      "options": [
+        {
+          "correct": true,
+          "text": "説明した人は宅建士か。身分を示す証明書を見せたか",
+          "feedback": "中井 修：「宅建士さんは」と聞いたら「今日は休み」。証明書を見せてくれと言ったら、「事務所に置いてきた」だとさ。三人とも、名札もつけとらんかった。――宅建士がいない。証明書も見せてもらえなかった。"
+        },
+        {
+          "correct": false,
+          "text": "説明した人は、何歳くらいか",
+          "feedback": "三島先輩：年齢より、その人がどんな立場の人かが大事ね。"
+        },
+        {
+          "correct": false,
+          "text": "説明した人は、話が上手だったか",
+          "feedback": "三島先輩：話の上手さで、決まりを守っているかは分からないわ。"
+        }
+      ],
+      "evidence": {
+        "id": "ev-staff-memo",
+        "label": "聞き取りメモ：説明した人",
+        "summary": "宅建士は「休み」で不在。係員は従業者の証明書の提示を求められても見せなかった（中井さんの話）。"
+      }
+    },
+    {
+      "type": "choice",
+      "id": "hearing-3",
+      "phase": "聞き取り",
+      "character": "nakai",
+      "prompt": "最後に、受け取った物について聞こう。何を確かめる？",
+      "options": [
+        {
+          "correct": true,
+          "text": "渡された書類に、業者の名前や住所、日付があるか",
+          "feedback": "中井 修：申込書の控えを持たされたぞ。ほれ、右上に「黒田不動産 ひかり台分譲 案内所」のはんこがある。日付は今日だ。――案内所で申込みを受け付けた、という記録になる。"
+        },
+        {
+          "correct": false,
+          "text": "案内所で、お茶は出たか",
+          "feedback": "三島先輩：おもてなしより、受け取った書類のほうが大事よ。"
+        },
+        {
+          "correct": false,
+          "text": "パンフレットの紙は、厚かったか",
+          "feedback": "三島先輩：紙の厚さは関係ないわね。書類に何が書いてあるかを見ましょう。"
+        }
+      ],
+      "evidence": {
+        "id": "ev-form",
+        "label": "申込書の控え：案内所のはんこ",
+        "summary": "「黒田不動産 ひかり台分譲 案内所」のはんこと今日の日付がある申込書の控え。"
+      }
+    },
+    {
+      "type": "dialogue",
+      "id": "hearing-wrap",
+      "phase": "聞き取り",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "案内所で申込みを受けている。宅建士は不在。証明書も見せない。申込書には案内所のはんこ……。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "いい聞き取りよ。中井さん、今日は判を押さずにおいてくださいね。"
+        },
+        {
+          "speaker": "中井 修",
+          "character": "nakai",
+          "expression": "normal",
+          "text": "もちろんだ。こんな話を聞いたら、押す気になれんよ。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "normal",
+          "text": "黒田不動産の免許のことも調べておこう。どこの免許で商売しとるのか。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "黒田さんって、第7章で小野さんの土地を横取りしようとした人ですよね。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "troubled",
+          "text": "ああ。商売熱心なのは悪いことじゃないが、決まりを守らん商売は、いずれ自分の首をしめる。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "わたしたちは、感情ではなく記録で確かめましょう。決まりが守られていれば問題はないし、守られていなければ、それを伝えるだけよ。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "explore-intro",
+      "phase": "探索・調査",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "確かめることは三つ。黒田不動産の免許。案内所が、届出をしているか。そして、案内所の今の様子。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "案内所にも、届出が要るんですか？"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "申込みを受ける案内所なら、決まった届出が要るの。県の担当課に問い合わせましょう。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "normal",
+          "text": "業者の名簿なら、県庁の閲覧コーナーで見られるぞ。"
+        }
+      ]
+    },
+    {
+      "type": "explore",
+      "id": "explore-1",
+      "phase": "探索・調査",
+      "prompt": "黒田不動産の案内所を調べよう。必須の調査をすべて終えると解決パートへ進める。",
+      "spots": [
+        {
+          "id": "spot-list",
+          "label": "業者の名簿で免許を確かめる",
+          "required": true,
+          "background": "cityhall",
+          "character": "azusa",
+          "text": "宅地建物取引業者の名簿を閲覧する。黒田不動産は、となりの県の知事免許。事務所は、となりの県の本店ひとつだけ。この県には、事務所の登録はない。免許の有効期間は、あと二年残っている。",
+          "evidence": {
+            "id": "ev-list",
+            "label": "業者名簿：となりの県の知事免許",
+            "summary": "黒田不動産は隣県の知事免許。事務所は隣県の本店のみ。この県に事務所の登録はない。"
+          }
+        },
+        {
+          "id": "spot-notice",
+          "label": "県の担当課に届出を問い合わせる",
+          "required": true,
+          "background": "cityhall",
+          "character": "azusa",
+          "text": "県の担当課の答え。「黒田不動産から、ひかり台分譲の案内所の届出は出ていませんね。案内所で申込みを受けるなら、業務を始める十日前までに届け出る決まりです」。案内所はもう一週間前から開いている。",
+          "evidence": {
+            "id": "ev-notice",
+            "label": "県の答え：案内所の届出なし",
+            "summary": "ひかり台分譲の案内所の届出は出ていない。案内所は1週間前から営業している。"
+          }
+        },
+        {
+          "id": "spot-booth",
+          "label": "案内所の様子を見に行く",
+          "required": true,
+          "background": "town",
+          "character": "president",
+          "text": "プレハブの案内所。入口にも壁にも、業者の名前や免許の番号を書いた標識はない。机の上には申込書の束。社長が「宅建士の方は？」と聞くと、係員は目をそらして「今日は……」と口ごもった。",
+          "evidence": {
+            "id": "ev-booth",
+            "label": "案内所：標識なし・宅建士不在",
+            "summary": "プレハブの案内所に標識がない。申込書の束が置かれ、宅建士は不在。"
+          }
+        },
+        {
+          "id": "spot-sign",
+          "label": "駅前の看板を見る",
+          "required": true,
+          "background": "town",
+          "character": "azusa",
+          "text": "駅前の大きな看板。「黒田不動産 ひかり支店 オープン！ 売買・賃貸 なんでもご相談ください」。分譲が終わったあとも、ここで商売を続けるつもりらしい。",
+          "evidence": {
+            "id": "ev-sign",
+            "label": "看板：「ひかり支店」として営業予定",
+            "summary": "「黒田不動産 ひかり支店」と掲げ、分譲後も売買・賃貸を続ける予定と宣伝。"
+          }
+        },
+        {
+          "id": "spot-office",
+          "label": "あおぞら不動産の標識を見る",
+          "required": false,
+          "background": "office",
+          "character": "azusa",
+          "text": "自分たちの事務所の壁。商号、免許証番号、代表者の名前、専任の宅建士の名前が書かれた標識が、ちゃんと掲げてある。三島先輩「お客さんが最初に見る場所に、だれが責任を持つ業者かを示すのよ」。",
+          "evidence": {
+            "id": "ev-ours",
+            "label": "あおぞら不動産の標識",
+            "summary": "商号・免許証番号・代表者・専任の宅建士などを記載した標識を事務所に掲示。"
+          }
+        },
+        {
+          "id": "spot-street",
+          "label": "分譲地を見に行く",
+          "required": false,
+          "background": "town",
+          "character": "nakai",
+          "text": "十二区画に区切られた分譲地。中井さん「寮を建てるには、いい場所なんだがなあ」。土地そのものは悪くなさそうだ。問題は、売り方のほうにある。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "explore-wrap",
+      "phase": "探索・調査",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "標識なし、宅建士なし、届出なし。それに、この県に事務所がないのに「支店」の看板……。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "整理しましょう。まず、申込みを受ける案内所には、「成年者である専任の宅建士」を置かないといけない。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "それから、業務を始める前に、案内所の届出をする。そして、見やすい場所に「標識」を掲げる。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "全部、できていなかった……。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "troubled",
+          "text": "「支店」のほうは、もっと大きな話かもしれんな。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "ええ。二つの県に事務所を置くなら、免許そのものが変わるの。順番に確かめましょう。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "resolve-intro",
+      "phase": "解決",
+      "background": "town",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "中井さんと一緒に、案内所の黒田さんをたずねた。"
+        },
+        {
+          "speaker": "黒田 隼人",
+          "character": "kuroda",
+          "expression": "smile",
+          "text": "おや、あおぞら不動産さん。この前はどうも。今日は中井さんの付き添いですか。"
+        },
+        {
+          "speaker": "黒田 隼人",
+          "character": "kuroda",
+          "expression": "smile",
+          "text": "ご心配なく。ここはただのプレハブの休憩所ですよ。申込みなんて受け付けていません。だから、宅建士も標識も届出も、要らないんです。"
+        }
+      ]
+    },
+    {
+      "type": "present",
+      "id": "resolve-present",
+      "phase": "解決",
+      "background": "town",
+      "character": "nakai",
+      "expression": "troubled",
+      "claim": {
+        "speaker": "黒田 隼人",
+        "text": "ここは、お客さんに休んでもらうだけの場所です。申込みなんて受けていません。宅建士も標識も、要りませんよ。"
+      },
+      "prompt": "黒田さんの言い分に、事件ファイルの証拠で反論しよう。どの証拠を突きつける？",
+      "answerEvidenceId": "ev-form",
+      "wrongFeedback": {
+        "default": [
+          {
+            "speaker": "黒田 隼人",
+            "text": "それが、ここで申込みを受けているかと何の関係が？"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "黒田さんは「申込みは受けていない」と言っているわ。ここで申し込んだ記録は？"
+          }
+        ],
+        "ev-apply-memo": [
+          {
+            "speaker": "黒田 隼人",
+            "text": "中井さんの思い違いでしょう。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "本人の話だけでは言い逃れされるわね。黒田さんの会社のはんこがある書類は？"
+          }
+        ],
+        "ev-booth": [
+          {
+            "speaker": "黒田 隼人",
+            "text": "申込書の束？ ただのパンフレットですよ。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "もっとはっきり「案内所で受け付けた」と分かる記録があったはずよ。"
+          }
+        ]
+      },
+      "hints": {
+        "direction": {
+          "speaker": "三島 梓（先輩）",
+          "text": "争っているのは「ここで申込みを受けているか」よ。黒田さんの会社のはんこがある書類は？"
+        },
+        "location": {
+          "speaker": "三島 梓（先輩）",
+          "text": "中井さんが持たされた書類。右上に何のはんこがあった？"
+        }
+      },
+      "explanation": "中井さんが受け取った申込書の控えに「黒田不動産 ひかり台分譲 案内所」のはんこと日付がある。一団の宅地の分譲の案内所で申込みを受けている以上、成年者である専任の宅建士を1人以上置き、届出をし、標識を掲げる必要がある、という整理（宅建業法31条の3・50条、同施行規則15条の5の2・15条の5の3・19条。監修前ドラフト）。"
+    },
+    {
+      "type": "dialogue",
+      "id": "present-wrap",
+      "phase": "解決",
+      "background": "town",
+      "lines": [
+        {
+          "speaker": "黒田 隼人",
+          "character": "kuroda",
+          "expression": "troubled",
+          "text": "……控えを渡したのか。係員には、渡すなと言っておいたのに。"
+        },
+        {
+          "speaker": "黒田 隼人",
+          "character": "kuroda",
+          "expression": "normal",
+          "text": "分かりました、分かりましたよ。宅建士は明日から置きます。でも、届出なんて、あとで出せばいいでしょう。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "黒田さんは、面倒くさそうに手をふった。"
+        },
+        {
+          "speaker": "中井 修",
+          "character": "nakai",
+          "expression": "troubled",
+          "text": "あとで出せばいい、というもんなのか？"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "いいえ。時期が決まっています。一つずつ、確かめましょう。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "why-talk",
+      "phase": "解決",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "事務所に戻る道で、ぼくは考えていた。標識ひとつ、届出ひとつ。どうして、こんなに細かく決められているんだろう。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "先輩。標識や届出って、お客さんから見ると、そんなに大事なものなんでしょうか。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "大事よ。たとえば中井さんが、あの案内所でお金を払ったあとに、何かトラブルが起きたとするでしょう。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "標識がなければ、どこの、だれの免許の業者と取引したのかも分からない。届出がなければ、県も案内所の存在を知らない。だれにも相談できなくなるの。"
+        },
+        {
+          "speaker": "中井 修",
+          "character": "nakai",
+          "expression": "surprised",
+          "text": "たしかに……。申込書のはんこがなかったら、わしはだれと話したのかも証明できんかった。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "normal",
+          "text": "標識は、業者が「わしが責任を持つ」と町に示す看板でもある。うちの標識も、毎朝ほこりを払っとるんだぞ。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "smile",
+          "text": "社長、そうだったんですか。……知りませんでした。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "宅建士を置くのも同じ。お客さんが大事な判断をする場所には、資格を持った人が責任を持って立ち会う。それが決まりの考え方よ。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "resolve-person",
+      "phase": "解決",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "normal",
+          "text": "よし、わしにも分かるように整理してくれ。申込みを受ける案内所には、宅建士を何人置けばいいんだ。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "事務所とは、数え方が違うんでしたよね……。"
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "resolve-1",
+      "phase": "解決",
+      "background": "office",
+      "questionId": "takken-gyoho-jimusho-002",
+      "prompt": "一団の宅地の分譲の案内所で申込みを受ける場合、成年者である専任の宅建士を何人置く必要がある？",
+      "wrongFeedback": {
+        "1": [
+          {
+            "speaker": "黒田 隼人",
+            "text": "（さっきの声を思い出す）「案内所なんだから、宅建士はいなくてもいいでしょう」"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "申込みを受ける案内所には、決まった数の宅建士が要るの。ゼロではだめよ。"
+          }
+        ],
+        "2": [
+          {
+            "speaker": "大林 源造（社長）",
+            "text": "事務所と同じで、働く人の五人に一人だろう。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "社長、それは事務所の数え方です。案内所は、もっと簡単な決まりなんです。"
+          }
+        ],
+        "3": [
+          {
+            "speaker": "中井 修",
+            "text": "案内所なら、本店の宅建士が電話で答えれば足りるんじゃないのか？"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "「専任」の宅建士を、その場所に置くのが決まりよ。"
+          }
+        ]
+      },
+      "hints": {
+        "direction": {
+          "speaker": "三島 梓（先輩）",
+          "text": "事務所は「五人に一人以上」。案内所などは、もっと単純な数よ。"
+        },
+        "location": {
+          "speaker": "三島 梓（先輩）",
+          "text": "事件ファイルの「案内所」を見て。宅建士は何人いた？",
+          "evidenceId": "ev-booth"
+        }
+      }
+    },
+    {
+      "type": "dialogue",
+      "id": "notice-talk",
+      "phase": "解決",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "次は、届出です。黒田さんは「あとで出せばいい」と言っていました。"
+        },
+        {
+          "speaker": "中井 修",
+          "character": "nakai",
+          "expression": "normal",
+          "text": "だれに、いつ出すもんなんだ？"
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "resolve-2",
+      "phase": "解決",
+      "background": "office",
+      "questionId": "takken-gyoho-jimusho-003",
+      "prompt": "宅建士を置くべき案内所の届出は、いつまでに、だれに出す？",
+      "wrongFeedback": {
+        "1": [
+          {
+            "speaker": "黒田 隼人",
+            "text": "（さっきの声を思い出す）「あとで出せばいいでしょう」"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "あとからではなく、業務を始める前の決まった日までに出すの。"
+          }
+        ],
+        "2": [
+          {
+            "speaker": "大林 源造（社長）",
+            "text": "案内所のある県の知事にだけ出せばいいんだろう。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "それだけでは足りないわ。免許を受けたところにも届け出るのよ。"
+          }
+        ],
+        "3": [
+          {
+            "speaker": "中井 修",
+            "text": "市役所に出せばいいのかい？"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "届け出る先は、市役所ではないわ。免許に関係するところよ。"
+          }
+        ]
+      },
+      "hints": {
+        "direction": {
+          "speaker": "三島 梓（先輩）",
+          "text": "業務を始める「何日前」か。そして、届け出る先は二か所あったわ。"
+        },
+        "location": {
+          "speaker": "三島 梓（先輩）",
+          "text": "事件ファイルの「県の答え」を見て。担当者は何日前と言っていた？",
+          "evidenceId": "ev-notice"
+        }
+      }
+    },
+    {
+      "type": "dialogue",
+      "id": "branch-talk",
+      "phase": "解決",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "最後は「ひかり支店」の看板です。分譲が終わったあとも、ここで商売を続けるつもりらしいです。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "案内所ではなく、本店や支店のような「事務所」をこの県にも置くなら、話が変わるわ。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "normal",
+          "text": "黒田不動産は、となりの県の知事免許だったな。"
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "resolve-3",
+      "phase": "解決",
+      "background": "office",
+      "questionId": "takken-gyoho-menkyo-001",
+      "prompt": "となりの県だけに事務所がある業者が、この県にも支店（事務所）を置いて営業を続けるには、だれの免許が必要？",
+      "wrongFeedback": {
+        "1": [
+          {
+            "speaker": "黒田 隼人",
+            "text": "（さっきの声を思い出す）「となりの県の免許があるんだから、どこで商売してもいいでしょう」"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "営業する場所の話ではなく、事務所をどこに置くかで、免許を出すところが決まるの。"
+          }
+        ],
+        "2": [
+          {
+            "speaker": "大林 源造（社長）",
+            "text": "この県に支店を出すなら、この県の知事の免許だろう。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "この県だけになるならそうだけど、本店はとなりの県に残るわ。二つの県にまたがるのよ。"
+          }
+        ],
+        "3": [
+          {
+            "speaker": "中井 修",
+            "text": "市長の許可でいいんじゃないのか？"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "宅建業の免許を出すのは、市長ではないわ。"
+          }
+        ]
+      },
+      "hints": {
+        "direction": {
+          "speaker": "三島 梓（先輩）",
+          "text": "「二以上の都道府県の区域内に事務所」。この言葉がカギよ。"
+        },
+        "location": {
+          "speaker": "三島 梓（先輩）",
+          "text": "事件ファイルの「業者名簿」と「看板」を並べて見て。",
+          "evidenceId": "ev-sign"
+        }
+      }
+    },
+    {
+      "type": "dialogue",
+      "id": "branch-wrap",
+      "phase": "解決",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "二つの県に事務所を置くなら、国土交通大臣の免許。今の知事免許のままでは、支店は開けない……。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "そう。そのときは「免許換え」という手続きで、大臣の免許を受け直すの。新しい免許を受けると、前の知事免許は効力を失うわ。"
+        },
+        {
+          "speaker": "中井 修",
+          "character": "nakai",
+          "expression": "surprised",
+          "text": "そんな大事なことも知らずに、支店の看板を出しとったのか。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "normal",
+          "text": "黒田は、商売を急ぎすぎとる。だが、決まりを知らん客を相手にするのは、許されんことだ。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "わたしたちができるのは、中井さんを守ることと、県の担当課に事実を伝えること。処分を決めるのは県よ。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "同じ町の業者さんのことを県に伝えるのは、なんだか気が重いです。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "normal",
+          "text": "気持ちは分かる。だがな、決まりを守らん業者が一人でもいると、町じゅうの不動産屋が信用をなくす。お客さんを守ることは、わしらの商売を守ることでもあるんだ。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "……はい。記録をきちんとそろえて、伝えます。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "order-intro",
+      "phase": "解決",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "ここからの段取りを整理しましょう。中井さんの申込みのことと、県への連絡ね。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "中井さんは、まだ判を押していないんでしたよね。"
+        },
+        {
+          "speaker": "中井 修",
+          "character": "nakai",
+          "expression": "smile",
+          "text": "ああ。あんたの並べたとおりに動くよ。"
+        }
+      ]
+    },
+    {
+      "type": "order",
+      "id": "resolve-order",
+      "phase": "解決",
+      "background": "office",
+      "prompt": "中井さんを守り、案内所の問題を伝える段取りを、正しい順番に並べよう。カードをタップすると上の⬜︎に入る。",
+      "cards": [
+        {
+          "id": "card-stop",
+          "text": "中井さんは、申込書に判を押さず、申込金も払わない"
+        },
+        {
+          "id": "card-record",
+          "text": "案内所の様子と申込書の控えを、記録として残しておく"
+        },
+        {
+          "id": "card-report",
+          "text": "県の担当課に、標識・宅建士・届出がないことを伝える"
+        },
+        {
+          "id": "card-again",
+          "text": "決まりが守られたのを確かめてから、改めて購入を考える"
+        }
+      ],
+      "answer": [
+        "card-stop",
+        "card-record",
+        "card-report",
+        "card-again"
+      ],
+      "wrongFeedback": {
+        "card-stop": [
+          {
+            "speaker": "案内所の係員",
+            "text": "今日中に申込金を払えば、一番いい区画を押さえておけますよ！"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "まず、これ以上お金を払わないこと。それが最優先よ。"
+          }
+        ],
+        "card-record": [
+          {
+            "speaker": "県の担当者（電話）",
+            "text": "（電話）お話は分かりましたが、具体的な記録はありますか？"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "伝える前に、記録をそろえておかないとね。"
+          }
+        ],
+        "card-report": [
+          {
+            "speaker": "中井 修",
+            "text": "土地は気に入っとるんだが、このまま買っていいもんか……。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "決まりが守られているかを確かめてから、考え直しましょう。"
+          }
+        ]
+      },
+      "hints": {
+        "direction": {
+          "speaker": "三島 梓（先輩）",
+          "text": "「お金を払わない」→「記録を残す」→「伝える」→「改めて考える」の流れよ。"
+        },
+        "location": {
+          "speaker": "三島 梓（先輩）",
+          "text": "申込書の控えは、大事な記録だったわね。",
+          "evidenceId": "ev-form"
+        }
+      },
+      "explanation": "まず申込みと申込金の支払いを止め、案内所の様子と申込書の控えを記録に残し、県の担当課に事実を伝えたうえで、決まりが守られたのを確かめてから改めて購入を考える、という流れで整理する（監修前ドラフト）。"
+    },
+    {
+      "type": "dialogue",
+      "id": "resolve-wrap",
+      "phase": "解決",
+      "background": "town",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "県の担当課に、記録を添えて連絡した。数日後、案内所に県の人が来たらしい。"
+        },
+        {
+          "speaker": "県の担当者（電話）",
+          "text": "（電話）黒田不動産には、指導をしました。届出も出させ、宅建士も置かせました。支店については、免許換えの手続きをするまで営業しないよう伝えています。",
+          "offscreen": true
+        },
+        {
+          "speaker": "黒田 隼人",
+          "character": "kuroda",
+          "expression": "troubled",
+          "text": "（駅前で）……あおぞら不動産さん。今回は、まいりましたよ。決まりを甘く見ていました。"
+        },
+        {
+          "speaker": "黒田 隼人",
+          "character": "kuroda",
+          "expression": "normal",
+          "text": "でも、分譲地の土地そのものは、いい土地なんです。それだけは信じてください。"
+        },
+        {
+          "speaker": "中井 修",
+          "character": "nakai",
+          "expression": "normal",
+          "text": "標識も宅建士もそろったら、もう一度話を聞きに行ってもいい。そのときは、あおぞらさんにも同席してもらうよ。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "ending-1",
+      "phase": "結末・確認",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "ひと月後。案内所には、業者の名前や免許証番号が書かれた標識が掲げられていた。中では、宅建士証をさげた人が説明をしている。"
+        },
+        {
+          "speaker": "中井 修",
+          "character": "nakai",
+          "expression": "smile",
+          "text": "宅建士さんに重要事項の説明をしてもらって、ちゃんと納得してから決めたよ。寮の土地は、ここに決めた。"
+        },
+        {
+          "speaker": "黒田 隼人",
+          "character": "kuroda",
+          "expression": "smile",
+          "text": "（案内所の前で）中井さん、ありがとうございました。……あおぞら不動産さん、今回は勉強させてもらいましたよ。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "黒田さんの胸にも、従業者の証明書がさがっていた。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "ひとつ覚えておいて。従業者は、取引の関係者に求められたら、従業者であることを示す証明書を見せないといけないの。宅建士証とは別のものよ。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "あの係員さんが「事務所に置いてきた」と言ったのは、決まりに合っていなかったんですね。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "normal",
+          "text": "それに、免許の有効期間は五年だ。うちの免許も、そろそろ更新の時期じゃなかったか？"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "来年です、社長。有効期間が満了する日の九十日前から三十日前までに、更新の申請をしましょうね。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "troubled",
+          "text": "お、おう。忘れんように、カレンダーに書いておけ。新人、おまえの仕事だぞ。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "smile",
+          "text": "はい！ 九十日前と三十日前、両方に赤丸をつけておきます。うちの標識の免許証番号も、確かめておきますね。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "じゃあ最後に、通常の問題の形で確かめておきましょう。"
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "confirm-1",
+      "phase": "結末・確認",
+      "questionId": "takken-gyoho-jimusho-001",
+      "confirmation": true
+    },
+    {
+      "type": "question",
+      "id": "confirm-2",
+      "phase": "結末・確認",
+      "questionId": "takken-gyoho-menkyo-002",
+      "confirmation": true
+    },
+    {
+      "type": "question",
+      "id": "confirm-3",
+      "phase": "結末・確認",
+      "questionId": "takken-gyoho-jimusho-004",
+      "confirmation": true
+    },
+    {
+      "type": "dialogue",
+      "id": "confirm-wrap",
+      "phase": "結末・確認",
+      "lines": [
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "おつかれさま。免許、宅建士の設置、標識、届出、証明書。業者のルールは、お客さんの安心のためにあるのよ。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "smile",
+          "text": "ぼくも、いつか宅建士証をさげて説明できるようになりたいです。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "そのためには、まず試験ね。宅建士になるには、試験に合格して、登録をして、宅建士証の交付を受けるのよ。"
+        },
+        {
+          "speaker": "中井 修",
+          "character": "nakai",
+          "expression": "smile",
+          "text": "そのときは、うちの工場の土地のことも頼むよ。実はな、工場の土地には銀行の抵当がついとって、いろいろ相談したいことがあるんだ。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "normal",
+          "text": "おう、いつでも来い。中井くんのところの機械の音は、商店街の目覚まし時計みたいなもんだからな。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "ending-2",
+      "phase": "結末・確認",
+      "background": "office-evening",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "夕方。佐々木さんから、また電話があった。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "normal",
+          "text": "はい、あおぞら不動産。……なに、山田さんから買った家で、雨漏りがしだした？"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "surprised",
+          "text": "引渡しのときには、分からなかったのね……。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "surprised",
+          "text": "買ったあとに見つかった不具合は、だれが直すんでしょう。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "契約不適合責任のお話ね。――その⬜︎、次も一緒に埋めましょう。"
+        }
+      ]
+    }
+  ]
+}

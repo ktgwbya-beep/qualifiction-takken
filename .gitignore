@@ -1,8 +1,12 @@
 node_modules/
 dist/
+preview-dist/
 .DS_Store
 *.local
 .env
 .env.*
 !.env.example
 *.tsbuildinfo
+e2e-results/
+playwright-report/
+test-results/

@@ -1,0 +1,1232 @@
+{
+  "id": "ch13",
+  "number": 13,
+  "title": "広告のウソ",
+  "subject": "宅建業法",
+  "topic": "広告規制、景品表示、報酬額",
+  "sourceMemo": "論点は誇大広告等の禁止（宅建業法32条、罰則81条）、広告の開始時期の制限（33条）、契約締結等の時期の制限（36条）、取引態様の明示（34条）、報酬（46条：大臣の定める額、こえる受領の禁止、事務所ごとの掲示）、不当に高額の報酬の要求の禁止（47条2号）、指示処分（65条）。報酬額の具体的な計算（売買の媒介は速算で3％＋6万円に消費税、代金800万円以下の低廉な空家等は売主から30万円の1.1倍まで、貸借の媒介は借賃1か月分の1.1倍）は国土交通省告示（昭和45年建設省告示第1552号、令和6年改正）によるもので、e-Gov の法令APIでは告示の原文を取得できなかった。低廉な空家等の特例は公的資料の検索で確認し、その他の率は一般的な整理による。監修確認待ち。景品表示法・公正競争規約の細目は扱っていない。過去問本文は転載していない。",
+  "reviewed": false,
+  "draftNotice": "監修前ドラフト：宅建の一般的な基礎知識の範囲で書いた試作シナリオです。条文・数値・期限の最終確定は監修者確認を経てください。",
+  "terms": [
+    {
+      "id": "term-ch13-1",
+      "word": "誇大広告",
+      "meaning": "所在、規模、交通の便、代金などについて、著しく事実と違ったり、実際より著しく優良・有利だと誤認させたりする広告。"
+    },
+    {
+      "id": "term-ch13-2",
+      "word": "広告の開始時期",
+      "meaning": "工事完了前の宅地・建物は、開発許可や建築確認などがあった後でなければ広告できない、という決まり。"
+    },
+    {
+      "id": "term-ch13-3",
+      "word": "建築確認",
+      "meaning": "建物を建てる前に、計画が建築の決まりに合っているかを役所などが確かめること。"
+    },
+    {
+      "id": "term-ch13-4",
+      "word": "確認済証",
+      "meaning": "建築確認が済んだことを示す書類。"
+    },
+    {
+      "id": "term-ch13-5",
+      "word": "取引態様",
+      "meaning": "業者が、自ら売主になるのか、代理なのか、媒介（仲介）なのかの別。広告や注文のときに明らかにする。"
+    },
+    {
+      "id": "term-ch13-6",
+      "word": "媒介",
+      "meaning": "売主と買主の間に入って、契約が成り立つように手伝うこと。仲介ともいう。"
+    },
+    {
+      "id": "term-ch13-7",
+      "word": "報酬",
+      "meaning": "業者が、代理や媒介をしたときに依頼者から受け取るお金。上限は国土交通大臣が定める。"
+    },
+    {
+      "id": "term-ch13-8",
+      "word": "報酬額の掲示",
+      "meaning": "業者が、国土交通大臣の定めた報酬の額を、事務所ごとに見やすい場所に掲げる義務。"
+    },
+    {
+      "id": "term-ch13-9",
+      "word": "指示処分",
+      "meaning": "業者が決まりに違反したときなどに、免許権者が必要な指示をする監督処分。"
+    }
+  ],
+  "steps": [
+    {
+      "type": "dialogue",
+      "id": "intro-1",
+      "phase": "導入",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "翌朝。小野さんが、きのうのチラシを握りしめて事務所に来た。"
+        },
+        {
+          "speaker": "小野 さくら",
+          "character": "sakura",
+          "expression": "troubled",
+          "text": "見てください、このチラシ。「ひかり台の新築一戸建て　駅徒歩三分！　日本一安い三千万円！　今だけ特別価格！」。二号店の近くに住みたくて、黒田不動産さんに話を聞きに行ったんです。"
+        },
+        {
+          "speaker": "小野 さくら",
+          "character": "sakura",
+          "expression": "troubled",
+          "text": "そうしたら黒田さんが「今週中に申し込まないと、ほかの人に取られる」って。仲介の手数料は百五十万円だそうです。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "surprised",
+          "text": "百五十万円だと？ それに駅から三分というのも、おかしい。ひかり台は、歩いたら十五分はかかるぞ。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "小野さん、申し込む前に来てくれてよかったです。このチラシ、気になるところがいくつもあります。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "intro-2",
+      "phase": "導入",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "気になるところ……。駅からの時間と、「日本一」と、手数料の金額ですか。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "それもあるけれど、もうひとつ。このチラシの家は、まだ建っていないのよ。「完成予定」と書いてあるでしょう。"
+        },
+        {
+          "speaker": "小野 さくら",
+          "character": "sakura",
+          "expression": "normal",
+          "text": "はい。来年の春に完成するそうです。今なら好きな色の壁紙を選べるって。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "建物を建てる前に広告をするには、守らないといけない決まりがあるの。宅建業法の、広告のルールね。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "troubled",
+          "text": "黒田のやつ、案内所の標識の件で県から注意されたばかりだろうに。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "intro-3",
+      "phase": "導入",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "小野 さくら",
+          "character": "sakura",
+          "expression": "troubled",
+          "text": "わたし、パンのことなら分かるんですけど、家のチラシの決まりなんて、全然知らなくて……。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "大丈夫です。チラシに書いてあることを、一つずつ本当かどうか確かめれば、見えてきます。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "書いてあること、書いていないこと、手数料。今回もメモします。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "smile",
+          "text": "よし。小野さんの大事な買い物だ。チラシのウソを、ひとつ残らず洗い出そう。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "hearing-intro",
+      "phase": "聞き取り",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "聞き取りのポイントは三つ。チラシに何が書いてあったか。黒田さんの立場は何か。手数料の説明はどうだったか。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "チラシ、立場、手数料……。小野さん、教えてください。"
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "id": "hearing-1",
+      "phase": "聞き取り",
+      "character": "sakura",
+      "prompt": "小野さんへの聞き取り。最初に確かめることは？",
+      "options": [
+        {
+          "correct": true,
+          "text": "チラシの家は、どんな状態だと説明されたか",
+          "feedback": "小野 さくら：「今、工事を始めるところ。建築の確認ももうすぐ下りる」と言われました。現地は、まだ土地をならしているだけでした。――工事が終わる前の、建築確認が済んでいない家の広告だ。"
+        },
+        {
+          "correct": false,
+          "text": "チラシの紙は、どんな手ざわりだったか",
+          "feedback": "三島先輩：紙の手ざわりより、家の状態の説明を聞きましょう。"
+        },
+        {
+          "correct": false,
+          "text": "チラシは、何枚もらったか",
+          "feedback": "三島先輩：枚数より、中身と家の状態よ。"
+        }
+      ],
+      "evidence": {
+        "id": "ev-state-memo",
+        "label": "聞き取りメモ：家の状態",
+        "summary": "工事を始めるところで、建築確認は「もうすぐ下りる」と説明された。現地は整地中（小野さんの話）。"
+      }
+    },
+    {
+      "type": "choice",
+      "id": "hearing-2",
+      "phase": "聞き取り",
+      "character": "sakura",
+      "prompt": "次は、黒田さんの立場について聞こう。何を確かめる？",
+      "options": [
+        {
+          "correct": true,
+          "text": "黒田不動産は売主か、代理か、媒介（仲介）か",
+          "feedback": "小野 さくら：売主はひかり開発で、黒田さんは「仲介」だそうです。でも、チラシにはどこにも書いてありませんでした。――取引態様が、広告に書かれていない。"
+        },
+        {
+          "correct": false,
+          "text": "黒田さんは、何年この仕事をしているか",
+          "feedback": "三島先輩：経験の長さより、今回の取引での立場よ。"
+        },
+        {
+          "correct": false,
+          "text": "黒田さんの事務所は、何階にあるか",
+          "feedback": "三島先輩：場所より、売主か仲介かを聞きましょう。"
+        }
+      ],
+      "evidence": {
+        "id": "ev-taiyo-memo",
+        "label": "聞き取りメモ：取引態様",
+        "summary": "売主はひかり開発、黒田不動産は媒介（仲介）。チラシには取引態様の記載がない（小野さんの話）。"
+      }
+    },
+    {
+      "type": "choice",
+      "id": "hearing-3",
+      "phase": "聞き取り",
+      "character": "sakura",
+      "prompt": "最後に、手数料について聞こう。何を確かめる？",
+      "options": [
+        {
+          "correct": true,
+          "text": "手数料は、どんな計算でいくらと言われたか",
+          "feedback": "小野 さくら：「代金の五パーセントで百五十万円。消費税は別」と言われました。紙の見積もりももらっています。――代金の五パーセントは、決まりの上限より高いかもしれない。"
+        },
+        {
+          "correct": false,
+          "text": "手数料は、現金で払うか振込か",
+          "feedback": "三島先輩：払い方より、まず金額と計算の方法よ。"
+        },
+        {
+          "correct": false,
+          "text": "手数料を払う日は、何曜日か",
+          "feedback": "三島先輩：曜日は関係ないわね。計算の中身を聞きましょう。"
+        }
+      ],
+      "evidence": {
+        "id": "ev-fee-memo",
+        "label": "聞き取りメモ：手数料",
+        "summary": "黒田さんは「代金の5％で150万円、消費税は別」と説明。見積書がある（小野さんの話）。"
+      }
+    },
+    {
+      "type": "dialogue",
+      "id": "hearing-wrap",
+      "phase": "聞き取り",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "家はまだ工事前で、建築確認も済んでいない。黒田さんは仲介だけど、チラシには書いていない。手数料は代金の五パーセント……。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "いい聞き取りよ。じゃあ、チラシと、現地と、市役所と、見積書を確かめましょう。"
+        },
+        {
+          "speaker": "小野 さくら",
+          "character": "sakura",
+          "expression": "normal",
+          "text": "見積書は、お店のレジの横に置いてあります。取ってきますね。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "normal",
+          "text": "わしは、ひかり台まで歩いてみよう。駅から本当に何分かかるか、この足で確かめる。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "explore-intro",
+      "phase": "探索・調査",
+      "background": "town",
+      "lines": [
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "広告の決まりは、大きく三つ。ウソや大げさな表示をしない。工事前の家は、建築確認などがあってから広告する。売主か仲介かを書く。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "それと、手数料の上限ですね。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "そう。業者が受け取れる報酬の上限は、国土交通大臣が決めているの。"
+        },
+        {
+          "speaker": "小野 さくら",
+          "character": "sakura",
+          "expression": "normal",
+          "text": "チラシ一枚に、そんなにたくさん決まりがあるんですね。"
+        }
+      ]
+    },
+    {
+      "type": "explore",
+      "id": "explore-1",
+      "phase": "探索・調査",
+      "prompt": "チラシの中身を調べよう。必須の調査をすべて終えると解決パートへ進める。",
+      "spots": [
+        {
+          "id": "spot-flyer",
+          "label": "チラシをよく読む",
+          "required": true,
+          "background": "office",
+          "character": "sakura",
+          "text": "チラシには「駅徒歩三分」「日本一安い」「今だけ特別価格」「令和九年春完成予定」とある。黒田不動産の名前と電話番号はあるが、売主か、代理か、仲介かは、どこにも書いていない。",
+          "evidence": {
+            "id": "ev-flyer",
+            "label": "チラシ",
+            "summary": "「駅徒歩3分」「日本一安い」「今だけ特別価格」「完成予定」。黒田不動産の名前はあるが、取引態様（売主・代理・媒介の別）の記載がない。"
+          }
+        },
+        {
+          "id": "spot-walk",
+          "label": "駅から現地まで歩く",
+          "required": true,
+          "background": "town",
+          "character": "president",
+          "text": "社長と一緒に、駅の改札からひかり台の現地まで歩いた。坂を二つこえて、十五分かかった。地図で道のりを測ると、約千二百メートル。「三分」で着く距離ではない。",
+          "evidence": {
+            "id": "ev-walk",
+            "label": "現地までの道のり",
+            "summary": "駅の改札から現地まで、歩いて15分、道のりは約1200メートル。「徒歩3分」とは大きく違う。"
+          }
+        },
+        {
+          "id": "spot-cityhall",
+          "label": "市役所で建築確認を調べる",
+          "required": true,
+          "background": "cityhall",
+          "character": "azusa",
+          "text": "建築指導課で確かめた。ひかり台の建売住宅は、建築確認を「申請中」。確認済証は、まだ交付されていない。",
+          "evidence": {
+            "id": "ev-kakunin",
+            "label": "建築確認の状況",
+            "summary": "ひかり台の建売住宅は建築確認の申請中で、確認済証はまだ交付されていない（市役所の建築指導課）。"
+          }
+        },
+        {
+          "id": "spot-quote",
+          "label": "黒田不動産の見積書を読む",
+          "required": true,
+          "background": "office",
+          "character": "sakura",
+          "text": "見積書には「仲介手数料　三千万円×五パーセント＝百五十万円（消費税別）」とある。小野さんは買主で、依頼したのは小野さんだけだ。",
+          "evidence": {
+            "id": "ev-fee",
+            "label": "見積書",
+            "summary": "「仲介手数料　3000万円×5％＝150万円（消費税別）」。買主の小野さんから受け取る報酬。"
+          }
+        },
+        {
+          "id": "spot-site",
+          "label": "工事現場をのぞく",
+          "required": false,
+          "background": "town",
+          "character": "hero",
+          "text": "現地には「ひかり開発　造成工事中」の看板。重機が土をならしているが、家の基礎はまだない。"
+        },
+        {
+          "id": "spot-neighbor",
+          "label": "商店街の人に話を聞く",
+          "required": false,
+          "background": "town",
+          "character": "sakura",
+          "text": "八百屋さん：あのチラシ、うちの店にも貼ってくれって頼まれたよ。でも、「日本一安い」って、何と比べたんだろうねえ。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "explore-wrap",
+      "phase": "探索・調査",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "駅からは十五分。建築確認は申請中で、まだ下りていない。売主か仲介かも書いていない。手数料は代金の五パーセント……。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "チラシ一枚で、広告の決まりにいくつも引っかかりそうね。それに、手数料も上限をこえているわ。"
+        },
+        {
+          "speaker": "小野 さくら",
+          "character": "sakura",
+          "expression": "troubled",
+          "text": "わたし、あのまま申し込んでいたら……。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "normal",
+          "text": "黒田に、直接話を聞こう。逃げ回るような男ではないはずだ。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "そうですね。業者どうし、決まりを確かめ合うのも大事なことです。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "resolve-intro",
+      "phase": "解決",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "黒田不動産の事務所。今度は、入口に標識がきちんと掲げてあった。"
+        },
+        {
+          "speaker": "黒田 隼人",
+          "character": "kuroda",
+          "expression": "normal",
+          "text": "おや、あおぞら不動産さん。小野さんの付き添いですか。あの家なら、早い者勝ちですよ。"
+        },
+        {
+          "speaker": "黒田 隼人",
+          "character": "kuroda",
+          "expression": "normal",
+          "text": "建築確認？ 申請中ですよ。どうせ来月には下りるんです。先に広告を出して、何が悪いんです。"
+        }
+      ]
+    },
+    {
+      "type": "present",
+      "id": "resolve-present",
+      "phase": "解決",
+      "background": "office",
+      "character": "kuroda",
+      "expression": "troubled",
+      "claim": {
+        "speaker": "黒田 隼人",
+        "text": "建築確認は申請中だ。どうせ下りるんだから、先に広告を出して何が悪い。"
+      },
+      "prompt": "黒田さんの言い分に、事件ファイルの証拠で反論しよう。どの証拠を突きつける？",
+      "answerEvidenceId": "ev-kakunin",
+      "wrongFeedback": {
+        "default": [
+          {
+            "speaker": "黒田 隼人",
+            "text": "それが、建築確認と何の関係があるんです？"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "黒田さんは「申請中だから広告していい」と言っているわ。確認がどうなっているかを示す記録は？"
+          }
+        ],
+        "ev-walk": [
+          {
+            "speaker": "黒田 隼人",
+            "text": "駅からの時間の話は、あとで聞きますよ。今は建築確認の話でしょう。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "徒歩の表示も問題ね。でも今争っているのは、建築確認の前に広告していいかよ。"
+          }
+        ],
+        "ev-flyer": [
+          {
+            "speaker": "黒田 隼人",
+            "text": "チラシに「完成予定」と書いてある。正直なもんでしょう。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "完成予定と書いてあっても、確認が下りたかどうかは別よ。公式な記録は？"
+          }
+        ],
+        "ev-state-memo": [
+          {
+            "speaker": "黒田 隼人",
+            "text": "ほら、小野さんにも「もうすぐ下りる」と説明していますよ。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "それは黒田さんの説明そのものね。確認が本当に下りたかを示す記録が要るわ。"
+          }
+        ]
+      },
+      "hints": {
+        "direction": {
+          "speaker": "三島 梓（先輩）",
+          "text": "争っているのは「建築確認の前に広告していいか」よ。確認の状況を示す記録は？"
+        },
+        "location": {
+          "speaker": "三島 梓（先輩）",
+          "text": "市役所の建築指導課で確かめたことを思い出して。",
+          "evidenceId": "ev-kakunin"
+        }
+      },
+      "explanation": "市役所の記録では、建築確認は申請中で確認済証は交付されていない。宅建業者は、工事完了前の建物について、建築確認などの処分があった後でなければ、売買などの広告をしてはならない（宅建業法33条）。申請中であることは理由にならない、という整理（監修前ドラフト）。"
+    },
+    {
+      "type": "dialogue",
+      "id": "present-wrap",
+      "phase": "解決",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "黒田 隼人",
+          "character": "kuroda",
+          "expression": "troubled",
+          "text": "……確認が下りる前の広告は、だめなんですか。「申請中」と書けばいいと思っていました。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "申請中でも、だめなんです。確認が下りないかもしれないし、設計が変わるかもしれない。だから、確認があったあとでなければ広告できないんです。"
+        },
+        {
+          "speaker": "黒田 隼人",
+          "character": "kuroda",
+          "expression": "troubled",
+          "text": "ひかり開発さんに「早く客を集めてくれ」とせかされて……。言い訳ですね。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "normal",
+          "text": "黒田くん、チラシのほかのところも、一緒に確かめよう。県から言われる前に、自分で直したほうがいい。"
+        },
+        {
+          "speaker": "黒田 隼人",
+          "character": "kuroda",
+          "expression": "normal",
+          "text": "……分かりました。お願いします。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "kuroda-talk",
+      "phase": "解決",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "黒田 隼人",
+          "character": "kuroda",
+          "expression": "normal",
+          "text": "おれは、親父の代からの小さな不動産屋を継いだんです。駅前に大きな会社がどんどん来て、うちみたいな店は目立たないと生き残れない。"
+        },
+        {
+          "speaker": "黒田 隼人",
+          "character": "kuroda",
+          "expression": "troubled",
+          "text": "だから、チラシは派手に、とにかく人の目を引くようにって……。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "目立ちたい気持ちは、分かります。でも、ウソのチラシで来たお客さんは、本当のことを知ったら離れていきますよね。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "広告の決まりは、お客さんを守るためのもの。それに、正直な業者が損をしないためのものでもあるんです。"
+        },
+        {
+          "speaker": "小野 さくら",
+          "character": "sakura",
+          "expression": "normal",
+          "text": "わたしのパン屋も、最初は小さな店でした。おいしいパンを正直に売っていたら、お客さんが友だちを連れてきてくれたんです。"
+        },
+        {
+          "speaker": "黒田 隼人",
+          "character": "kuroda",
+          "expression": "normal",
+          "text": "……正直に、か。親父も、よくそう言っていました。"
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "resolve-1",
+      "phase": "解決",
+      "background": "office",
+      "questionId": "takken-gyoho-kokoku-001",
+      "prompt": "チラシの「駅徒歩3分」（実際は15分）という表示について、宅建業法の規定に照らして正しいものは？",
+      "wrongFeedback": {
+        "1": [
+          {
+            "speaker": "黒田 隼人",
+            "text": "小野さんは、まだ契約していない。だれも損をしていないなら、違反にはならないでしょう。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "誇大広告は、実際に誤認した人や損をした人がいなくても、表示をしただけで違反になるの。"
+          }
+        ],
+        "2": [
+          {
+            "speaker": "黒田 隼人",
+            "text": "「日本一」とか「三分」とか、チラシの決まり文句みたいなものですよ。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "交通の便などについて、著しく事実と違う表示は禁止よ。決まり文句ではすまないわ。"
+          }
+        ],
+        "3": [
+          {
+            "speaker": "小野 さくら",
+            "text": "あとで「本当は十五分です」と言ってもらえれば、それでいいんでしょうか。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "あとで説明しても、広告をした時点で違反よ。最初から正しく書かないといけないの。"
+          }
+        ]
+      },
+      "hints": {
+        "direction": {
+          "speaker": "三島 梓（先輩）",
+          "text": "交通の便について著しく事実と違う表示は、誇大広告として禁止。損害がなくても違反よ。"
+        },
+        "location": {
+          "speaker": "三島 梓（先輩）",
+          "text": "事件ファイルの「現地までの道のり」を見て。本当は何分かかったかしら。",
+          "evidenceId": "ev-walk"
+        }
+      }
+    },
+    {
+      "type": "dialogue",
+      "id": "taiyo-talk",
+      "phase": "解決",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "それから、チラシには、黒田不動産が売主なのか仲介なのか、書いていませんでした。"
+        },
+        {
+          "speaker": "黒田 隼人",
+          "character": "kuroda",
+          "expression": "normal",
+          "text": "それは……電話をくれた人には、口で伝えていますよ。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "広告をするときに明示しないといけないの。それに、注文を受けたときにも、遅滞なく明らかにしないといけないわ。"
+        },
+        {
+          "speaker": "小野 さくら",
+          "character": "sakura",
+          "expression": "normal",
+          "text": "売主か仲介かで、何が変わるんですか。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "仲介なら手数料がかかるけれど、売主から直接買うなら、仲介の手数料はかからないの。お客さんにとって大事な情報なのよ。"
+        },
+        {
+          "speaker": "小野 さくら",
+          "character": "sakura",
+          "expression": "surprised",
+          "text": "じゃあ、ひかり開発さんから直接買えば、手数料はいらなかったかもしれないんですね。"
+        },
+        {
+          "speaker": "黒田 隼人",
+          "character": "kuroda",
+          "expression": "troubled",
+          "text": "……そうなります。だから、書きたくなかったのかもしれません。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "正直に書いたうえで、仲介ならではの手伝いを示せばいいんです。物件の調べや、契約の段取りを任せてもらえるように。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "手数料は、その手伝いへの対価なんですね。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "fee-talk",
+      "phase": "解決",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "最後に、手数料です。見積書では、三千万円の五パーセントで百五十万円でした。"
+        },
+        {
+          "speaker": "黒田 隼人",
+          "character": "kuroda",
+          "expression": "normal",
+          "text": "手数料は、お客さんと話し合って決めるものでしょう。小野さんも、うなずいていましたよ。"
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "resolve-2",
+      "phase": "解決",
+      "background": "office",
+      "questionId": "takken-gyoho-houshu-001",
+      "prompt": "代金3000万円（消費税抜き）の建物の売買の媒介で、黒田不動産（消費税の課税事業者）が買主の小野さんから受け取れる報酬の上限として、正しいものは？",
+      "wrongFeedback": {
+        "1": [
+          {
+            "speaker": "黒田 隼人",
+            "text": "（さっきの言い分）「お客さんと話し合って決めるもの」。百五十万円で合意すればいいでしょう。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "報酬は国土交通大臣が定める額が上限。合意があっても、こえて受け取ることはできないの。"
+          }
+        ],
+        "2": [
+          {
+            "speaker": "大林 源造（社長）",
+            "text": "三パーセントなら九十万円だろう。それに消費税だな。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "四百万円をこえる部分が三パーセントで、それより下の部分は率が高いの。速算では「三パーセント＋六万円」よ。"
+          }
+        ],
+        "3": [
+          {
+            "speaker": "小野 さくら",
+            "text": "売主のひかり開発さんからももらうなら、わたしの分は半分になるんですか？"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "媒介では、依頼者それぞれから上限まで受け取れるの。小野さんの分の上限は変わらないわ。"
+          }
+        ]
+      },
+      "hints": {
+        "direction": {
+          "speaker": "三島 梓（先輩）",
+          "text": "売買の媒介の上限は、速算で「代金×3％＋6万円」。課税事業者なら、それに消費税を加えるわ。"
+        },
+        "location": {
+          "speaker": "三島 梓（先輩）",
+          "text": "事件ファイルの「見積書」を見て。代金はいくらだったかしら。",
+          "evidenceId": "ev-fee"
+        }
+      }
+    },
+    {
+      "type": "dialogue",
+      "id": "fee-wrap",
+      "phase": "解決",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "三千万円の三パーセントで九十万円。それに六万円を足して九十六万円。消費税を加えて百五万六千円が上限です。"
+        },
+        {
+          "speaker": "小野 さくら",
+          "character": "sakura",
+          "expression": "surprised",
+          "text": "百五十万円と言われていたのに……。四十万円以上も違うんですね。"
+        },
+        {
+          "speaker": "黒田 隼人",
+          "character": "kuroda",
+          "expression": "troubled",
+          "text": "……事務所に貼ってある報酬額の表、おれ自身がちゃんと読んでいませんでした。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "報酬額の掲示は、業者の義務です。事務所ごとに見やすい場所に掲げて、お客さんが自分で確かめられるようにしておくんです。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "黒田さんの事務所の壁にも、表がちゃんと貼ってありますね。読めば、五パーセントが上限をこえていると分かったんだ。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "ken-call",
+      "phase": "解決",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "話の途中で、黒田さんの事務所の電話が鳴った。県の宅建業の担当者からだった。"
+        },
+        {
+          "speaker": "県の宅建業の担当（電話）",
+          "text": "（電話）黒田不動産さん、商店街の方から、ひかり台のチラシについて問い合わせがありました。建築確認の前の広告ではないかと。",
+          "offscreen": true
+        },
+        {
+          "speaker": "黒田 隼人",
+          "character": "kuroda",
+          "expression": "troubled",
+          "text": "……はい。今、ちょうど、そのことを教えてもらっていたところです。"
+        },
+        {
+          "speaker": "県の宅建業の担当（電話）",
+          "text": "（電話）広告の決まりに違反すると、指示処分や業務停止の処分の対象になることがあります。誇大広告には罰則もあります。すぐに対応してください。",
+          "offscreen": true
+        },
+        {
+          "speaker": "黒田 隼人",
+          "character": "kuroda",
+          "expression": "normal",
+          "text": "チラシは今日中に、一枚残らず回収します。手数料の見積もりも、作り直します。"
+        },
+        {
+          "speaker": "県の宅建業の担当（電話）",
+          "text": "（電話）対応の結果を、書面で報告してください。前回の標識の件と合わせて、記録しておきます。",
+          "offscreen": true
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "normal",
+          "text": "黒田くん、県に言われる前に気づけてよかったと思え。ここからが本当の勝負だ。"
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "resolve-3",
+      "phase": "解決",
+      "background": "office",
+      "questionId": "takken-gyoho-kokoku-002",
+      "prompt": "工事完了前の建売住宅（建築確認の申請中）について、宅建業法の規定に照らして正しいものは？",
+      "wrongFeedback": {
+        "1": [
+          {
+            "speaker": "黒田 隼人",
+            "text": "（さっきの言い分）「申請中だ。どうせ下りるんだから、先に広告を出して何が悪い」"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "確認があった後でなければ、広告はできない。申請中でもだめよ。"
+          }
+        ],
+        "2": [
+          {
+            "speaker": "黒田 隼人",
+            "text": "広告がだめでも、売買契約だけなら先に結んでいいでしょう。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "工事完了前の建物は、確認などがあった後でなければ、売買契約も結べないの。"
+          }
+        ],
+        "3": [
+          {
+            "speaker": "小野 さくら",
+            "text": "「完成予定」と書いておけば、広告してもいいんですか？"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "完成予定と書いても同じ。確認があってから広告するのよ。"
+          }
+        ]
+      },
+      "hints": {
+        "direction": {
+          "speaker": "三島 梓（先輩）",
+          "text": "工事完了前の建物は、建築確認などがあった後でなければ、広告も売買契約もできないわ。"
+        },
+        "location": {
+          "speaker": "三島 梓（先輩）",
+          "text": "事件ファイルの「建築確認の状況」を見て。確認は下りていたかしら。",
+          "evidenceId": "ev-kakunin"
+        }
+      }
+    },
+    {
+      "type": "dialogue",
+      "id": "order-intro",
+      "phase": "解決",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "最後に、黒田さんがこれからすることを整理しましょう。"
+        },
+        {
+          "speaker": "黒田 隼人",
+          "character": "kuroda",
+          "expression": "normal",
+          "text": "……順番どおりに、やり直します。"
+        }
+      ]
+    },
+    {
+      "type": "order",
+      "id": "resolve-order",
+      "phase": "解決",
+      "background": "office",
+      "prompt": "チラシの問題を正す段取りを、正しい順番に並べよう。カードをタップすると上の⬜︎に入る。",
+      "cards": [
+        {
+          "id": "card-stop",
+          "text": "建築確認の前に出したチラシを、すぐに回収する"
+        },
+        {
+          "id": "card-fee",
+          "text": "小野さんに、上限内の正しい報酬額を書面で示し直す"
+        },
+        {
+          "id": "card-wait",
+          "text": "建築確認が下りたことを、確認済証で確かめる"
+        },
+        {
+          "id": "card-new",
+          "text": "正しい徒歩時間と取引態様を書いたチラシを作り直す"
+        }
+      ],
+      "answer": [
+        "card-stop",
+        "card-fee",
+        "card-wait",
+        "card-new"
+      ],
+      "wrongFeedback": {
+        "card-stop": [
+          {
+            "speaker": "県の宅建業の担当（電話）",
+            "text": "（電話）違反の広告を出したままにしておくと、指示処分などの対象になりえますよ。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "まず、違反しているチラシを止めるのよ。"
+          }
+        ],
+        "card-fee": [
+          {
+            "speaker": "小野 さくら",
+            "text": "申し込むかどうか決める前に、正しい金額を知りたいです。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "お客さんへの説明を正すのが先ね。"
+          }
+        ],
+        "card-wait": [
+          {
+            "speaker": "黒田 隼人",
+            "text": "新しいチラシを作るのは、確認が下りてからですね。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "そう。確認済証を見てから、新しい広告を作るの。"
+          }
+        ]
+      },
+      "hints": {
+        "direction": {
+          "speaker": "三島 梓（先輩）",
+          "text": "「チラシを回収」→「報酬を正しく示す」→「確認を確かめる」→「正しいチラシを作る」の流れよ。"
+        },
+        "location": {
+          "speaker": "三島 梓（先輩）",
+          "text": "市役所で確かめた建築確認の状況を思い出して。",
+          "evidenceId": "ev-kakunin"
+        }
+      },
+      "explanation": "違反の広告を止め、依頼者に告示の上限内の報酬額を示し直し、建築確認があったことを確かめてから、事実どおりの表示と取引態様を明示した広告を出し直す、という流れで整理する（監修前ドラフト）。"
+    },
+    {
+      "type": "dialogue",
+      "id": "resolve-wrap",
+      "phase": "解決",
+      "background": "town",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "その日のうちに、黒田さんは商店街に貼ったチラシを一枚残らずはがして回った。"
+        },
+        {
+          "speaker": "黒田 隼人",
+          "character": "kuroda",
+          "expression": "normal",
+          "text": "小野さん、報酬の見積書を作り直しました。上限は百五万六千円です。百五十万円と言ってしまって、申し訳ない。"
+        },
+        {
+          "speaker": "小野 さくら",
+          "character": "sakura",
+          "expression": "normal",
+          "text": "ありがとうございます。でも、買うかどうかは、確認が下りて、図面と家の中身をよく見て、駅から自分の足で歩いてみてから決めます。"
+        },
+        {
+          "speaker": "黒田 隼人",
+          "character": "kuroda",
+          "expression": "smile",
+          "text": "それで結構です。今度は、正直なチラシを持っていきますよ。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "smile",
+          "text": "黒田くん、見直したぞ。困ったら、うちにも相談に来い。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "ending-1",
+      "phase": "結末・確認",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "一か月後。ひかり台の建築確認が下りた。黒田不動産の新しいチラシには「駅から徒歩十五分（約千二百メートル）」「取引態様：媒介」と、小さいけれどはっきり書かれていた。"
+        },
+        {
+          "speaker": "小野 さくら",
+          "character": "sakura",
+          "expression": "smile",
+          "text": "坂の上の家なので、二号店まで毎朝自転車で通うことにしました。体にもいいし、正直に書いてくれたので、かえって信用できました。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "ひとつ覚えておいて。今回は売買の媒介だったけれど、貸借の媒介の報酬は、借賃の一か月分が基準になるのよ。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "それに、値段の安い空き家の売買には、特別な上限もあるんでしたね。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "そう。代金が八百万円以下の空き家などは、売主から、手間に応じて少し多めに受け取れる特例があるの。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "normal",
+          "text": "それと、依頼もないのに広告をして、その料金を請求するのもいかんのだったな。"
+        },
+        {
+          "speaker": "黒田 隼人",
+          "character": "kuroda",
+          "expression": "smile",
+          "text": "肝に銘じます。もう、派手なだけのチラシは作りません。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "じゃあ最後に、通常の問題の形で確かめておきましょう。"
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "confirm-1",
+      "phase": "結末・確認",
+      "questionId": "takken-gyoho-kokoku-003",
+      "confirmation": true
+    },
+    {
+      "type": "question",
+      "id": "confirm-2",
+      "phase": "結末・確認",
+      "questionId": "takken-gyoho-houshu-002",
+      "confirmation": true
+    },
+    {
+      "type": "question",
+      "id": "confirm-3",
+      "phase": "結末・確認",
+      "questionId": "takken-gyoho-houshu-003",
+      "confirmation": true
+    },
+    {
+      "type": "dialogue",
+      "id": "confirm-wrap",
+      "phase": "結末・確認",
+      "lines": [
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "おつかれさま。誇大広告の禁止、広告の開始時期、取引態様の明示、報酬の上限。広告と報酬は、セットで覚えてね。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "smile",
+          "text": "チラシに書いてあることを、そのまま信じない。現地を歩いて、役所で確かめる。お客さんの代わりに、ぼくたちが確かめるんですね。"
+        },
+        {
+          "speaker": "小野 さくら",
+          "character": "sakura",
+          "expression": "smile",
+          "text": "お礼に、新作の「ひかり台あんパン」を持ってきますね。坂の上で食べるとおいしいんです。"
+        },
+        {
+          "speaker": "黒田 隼人",
+          "character": "kuroda",
+          "expression": "normal",
+          "text": "……うちの事務所にも、一つ分けてもらえますか。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "smile",
+          "text": "おう、黒田くんも食え。正直な商売は、腹ごしらえからだ。次のチラシができたら、うちにも見せに来い。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "ending-2",
+      "phase": "結末・確認",
+      "background": "office-evening",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "夕方。山田 和子さんから電話がかかってきた。駅の近くのマンションに移った、あの山田さんだ。"
+        },
+        {
+          "speaker": "山田 和子",
+          "character": "yamada",
+          "expression": "troubled",
+          "text": "（電話）源造さん、相談があるの。マンションの管理組合から「建替えの決議をします」って紙が来たのよ。わたし、引っ越してきたばかりなのに。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "surprised",
+          "text": "建替え？ あのマンションを、建て替えるのか。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "surprised",
+          "text": "マンションの建替えって、住んでいる人みんなが賛成しないとできないんですか？"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "権利関係の、区分所有法のお話ね。――その⬜︎、次も一緒に埋めましょう。"
+        }
+      ]
+    }
+  ]
+}

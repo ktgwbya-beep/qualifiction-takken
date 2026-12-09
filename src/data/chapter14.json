@@ -1,0 +1,1200 @@
+{
+  "id": "ch14",
+  "number": 14,
+  "title": "区分マンションの決議",
+  "subject": "権利関係",
+  "topic": "区分所有法、共有",
+  "sourceMemo": "論点は区分所有法の2026年4月1日施行の改正後の条文による。集会の普通決議（39条1項：出席した区分所有者・議決権の各過半数）、共用部分の変更（17条1項：区分所有者・議決権の各過半数の出席、出席者の各4分の3、規約で過半数まで減）、規約の設定・変更（31条1項）、招集通知（35条1項：1週間前）、建替え決議（62条1項：各5分の4、2項：耐震不適合などは各4分の3、6項：2か月前の通知、7項：通知事項、8項：1か月前までの説明会）、共有者の議決権行使者（40条）、共用部分の持分（14条）。民法の共有（249条・251条・252条）。2026-12 に e-Gov の現行条文と照合済み・監修確認待ち。62条2項の基準の中身（法務大臣が定める基準）は扱っていない。過去問本文は転載していない。",
+  "reviewed": false,
+  "draftNotice": "監修前ドラフト：宅建の一般的な基礎知識の範囲で書いた試作シナリオです。条文・数値・期限の最終確定は監修者確認を経てください。",
+  "terms": [
+    {
+      "id": "term-ch14-1",
+      "word": "区分所有法",
+      "meaning": "マンションのように、一つの建物を部屋ごとに分けて所有するときの決まりを定めた法律。正式には「建物の区分所有等に関する法律」。"
+    },
+    {
+      "id": "term-ch14-2",
+      "word": "区分所有者",
+      "meaning": "マンションの部屋（専有部分）を所有している人。"
+    },
+    {
+      "id": "term-ch14-3",
+      "word": "共用部分",
+      "meaning": "廊下、階段、外壁など、区分所有者がみんなで使う部分。区分所有者全員の共有になる。"
+    },
+    {
+      "id": "term-ch14-4",
+      "word": "管理組合",
+      "meaning": "区分所有者全員でつくる、建物や敷地を管理するための団体。"
+    },
+    {
+      "id": "term-ch14-5",
+      "word": "集会",
+      "meaning": "区分所有者が集まって、建物の管理などを決める会議。マンションでは「総会」と呼ぶことが多い。"
+    },
+    {
+      "id": "term-ch14-6",
+      "word": "建替え決議",
+      "meaning": "建物を取り壊して、新しい建物を建てることを決める集会の決議。原則として区分所有者と議決権の各5分の4以上が必要。"
+    },
+    {
+      "id": "term-ch14-7",
+      "word": "議決権",
+      "meaning": "集会で決議に加わる権利。原則として、共用部分の持分（専有部分の床面積の割合）による。"
+    },
+    {
+      "id": "term-ch14-8",
+      "word": "管理規約",
+      "meaning": "マンションの使い方や管理のしかたについて、区分所有者が決めたルール。"
+    },
+    {
+      "id": "term-ch14-9",
+      "word": "説明会",
+      "meaning": "建替え決議の集会の前に、通知した内容を区分所有者に説明する会。会日の1か月前までに開く。"
+    },
+    {
+      "id": "term-ch14-10",
+      "word": "保存行為",
+      "meaning": "建物や物の現状を保つための行為。共有物では、各共有者がひとりでできる。"
+    }
+  ],
+  "steps": [
+    {
+      "type": "dialogue",
+      "id": "intro-1",
+      "phase": "導入",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "翌朝。山田さんは、一枚の紙を手に事務所へ来た。駅前の古いマンション「駅前コーポラス」の管理組合からの通知だ。"
+        },
+        {
+          "speaker": "山田 和子",
+          "character": "yamada",
+          "expression": "troubled",
+          "text": "これよ。「臨時総会のお知らせ　議題：建物の建替え決議の件」。総会は三週間後ですって。わたし、ここに越してきて、まだ一年もたっていないのに。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "surprised",
+          "text": "建替えか。駅前コーポラスは、わしが若いころに建ったマンションだ。もう五十年以上になるな。"
+        },
+        {
+          "speaker": "山田 和子",
+          "character": "yamada",
+          "expression": "troubled",
+          "text": "主人は退院して元気になったけれど、また引っ越しなんて……。それに、反対したら、どうなるのかしら。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "山田さん、まずは落ち着いて。マンションの建替えには、決まった手続があります。この通知が、その手続に沿っているかを確かめましょう。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "intro-2",
+      "phase": "導入",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "マンションの建替えって、住んでいる人みんなが賛成しないとできないものだと思っていました。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "全員でなくてもできるの。区分所有法という法律に、決議の割合が決まっているのよ。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "normal",
+          "text": "それに、区分所有法はついこの前、大きく変わったと聞いたぞ。古いマンションの建替えや修繕を、進めやすくするためだそうだ。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "そうです。2026年の4月から、集会の決議の決まりがいくつも変わりました。古い参考書の数字のままだと、まちがえるところです。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "troubled",
+          "text": "今回も、法律が新しくなったところなんですね。気をつけます。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "intro-3",
+      "phase": "導入",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "山田 和子",
+          "character": "yamada",
+          "expression": "normal",
+          "text": "わたしは、建替えにぜったい反対というわけじゃないの。ただ、何がどう決まるのか分からないまま、判を押すのがいやなのよ。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "その気持ちは大事です。決議の割合、通知の時期、山田さんの部屋の持ち主。順に確かめましょう。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "割合、時期、持ち主……。今回もメモします。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "smile",
+          "text": "よし。山田さんには、雨漏りの件でつらい思いをさせた。今度は安心して決められるようにしよう。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "hearing-intro",
+      "phase": "聞き取り",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "聞き取りのポイントは三つ。通知がいつ届いて、総会がいつか。部屋の名義はどうなっているか。理事長さんが何と説明しているか。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "日付、名義、説明……。山田さん、教えてください。"
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "id": "hearing-1",
+      "phase": "聞き取り",
+      "character": "yamada",
+      "prompt": "山田さんへの聞き取り。最初に確かめることは？",
+      "options": [
+        {
+          "correct": true,
+          "text": "通知はいつ届いて、総会はいつ開かれるか",
+          "feedback": "山田 和子：通知が届いたのはおととい。総会は三週間後の日曜日よ。説明会のお知らせは、入っていなかったわ。――建替えの総会にしては、通知から総会までが短い。"
+        },
+        {
+          "correct": false,
+          "text": "通知の紙は、何色だったか",
+          "feedback": "三島先輩：紙の色より、日付が大事よ。"
+        },
+        {
+          "correct": false,
+          "text": "総会は、何階の集会室で開かれるか",
+          "feedback": "三島先輩：場所より、いつ届いて、いつ開かれるかを聞きましょう。"
+        }
+      ],
+      "evidence": {
+        "id": "ev-date-memo",
+        "label": "聞き取りメモ：日付",
+        "summary": "通知が届いたのは総会の約3週間前。説明会の案内はない（山田さんの話）。"
+      }
+    },
+    {
+      "type": "choice",
+      "id": "hearing-2",
+      "phase": "聞き取り",
+      "character": "yamada",
+      "prompt": "次は、部屋の持ち主について聞こう。何を確かめる？",
+      "options": [
+        {
+          "correct": true,
+          "text": "部屋の名義は、山田さんひとりか、ご主人との共有か",
+          "feedback": "山田 和子：主人とふたりの名義よ。半分ずつ出し合って買ったの。――ひとつの部屋を、ふたりで共有している。議決権の使い方に関わる。"
+        },
+        {
+          "correct": false,
+          "text": "部屋の窓は、どちら向きか",
+          "feedback": "三島先輩：日当たりも大事だけれど、今は名義を確かめましょう。"
+        },
+        {
+          "correct": false,
+          "text": "部屋の家具は、何を持ってきたか",
+          "feedback": "三島先輩：家具より、部屋の持ち主が誰かよ。"
+        }
+      ],
+      "evidence": {
+        "id": "ev-owner-memo",
+        "label": "聞き取りメモ：名義",
+        "summary": "部屋は山田 和子さんと正一さんの共有で、持分は半分ずつ（山田さんの話）。"
+      }
+    },
+    {
+      "type": "choice",
+      "id": "hearing-3",
+      "phase": "聞き取り",
+      "character": "yamada",
+      "prompt": "最後に、理事長さんの説明について聞こう。何を確かめる？",
+      "options": [
+        {
+          "correct": true,
+          "text": "理事長さんは、建替えの理由や決め方を何と説明したか",
+          "feedback": "山田 和子：理事長の森川さんは「地震に弱いと診断された。法律では一週間前に知らせればいいから、三週間前なら十分だ」と言っていたわ。――建替えの集会の通知の時期について、理事長さんの理解が気になる。"
+        },
+        {
+          "correct": false,
+          "text": "理事長さんは、何年住んでいるか",
+          "feedback": "三島先輩：住んでいる年数より、建替えの理由と決め方の説明よ。"
+        },
+        {
+          "correct": false,
+          "text": "理事長さんの趣味は何か",
+          "feedback": "三島先輩：趣味は関係ないわね。説明の中身を聞きましょう。"
+        }
+      ],
+      "evidence": {
+        "id": "ev-rijicho-memo",
+        "label": "聞き取りメモ：理事長の説明",
+        "summary": "理事長は「地震に弱いと診断された」「法律では1週間前に知らせればいいから、3週間前なら十分」と説明した（山田さんの話）。"
+      }
+    },
+    {
+      "type": "dialogue",
+      "id": "hearing-wrap",
+      "phase": "聞き取り",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "通知は総会の三週間前。説明会の案内はない。部屋はご夫婦の共有。理事長さんは「一週間前でいい」と言っている……。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "いい聞き取りよ。じゃあ、通知そのものと、管理規約と、登記と、耐震診断の結果を確かめましょう。"
+        },
+        {
+          "speaker": "山田 和子",
+          "character": "yamada",
+          "expression": "normal",
+          "text": "管理規約と耐震診断の冊子は、引っ越しのときにもらったわ。家にあるはずよ。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "normal",
+          "text": "登記は、わしが法務局で取ってこよう。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "explore-intro",
+      "phase": "探索・調査",
+      "background": "room",
+      "lines": [
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "建替えの決議には、ふつうの集会より厳しい手続があるの。通知の時期も、通知に書くことも決まっているわ。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "ふつうの集会の通知は、一週間前でしたっけ。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "そう。でも建替えは別。それを確かめに行きましょう。"
+        },
+        {
+          "speaker": "山田 和子",
+          "character": "yamada",
+          "expression": "normal",
+          "text": "散らかっているけれど、どうぞ上がってちょうだい。"
+        }
+      ]
+    },
+    {
+      "type": "explore",
+      "id": "explore-1",
+      "phase": "探索・調査",
+      "prompt": "駅前コーポラスの書類を調べよう。必須の調査をすべて終えると解決パートへ進める。",
+      "spots": [
+        {
+          "id": "spot-notice",
+          "label": "総会の招集通知をよく読む",
+          "required": true,
+          "background": "room",
+          "character": "yamada",
+          "text": "通知の日付は、総会のちょうど三週間前。議題は「建物の建替え決議の件」。建替えが必要な理由や、修繕でもたせた場合の費用、修繕積立金の額は書いていない。説明会の案内もない。",
+          "evidence": {
+            "id": "ev-notice",
+            "label": "招集通知",
+            "summary": "議題は「建替え決議」。発送は総会の3週間前。建替えが必要な理由、修繕した場合の費用、積立金の額の記載がなく、説明会の案内もない。"
+          }
+        },
+        {
+          "id": "spot-kiyaku",
+          "label": "管理規約を読む",
+          "required": true,
+          "background": "room",
+          "character": "azusa",
+          "text": "管理規約には「集会の招集の通知は、会日より少なくとも一週間前に発する」とある。建替えの集会について、特別な定めはない。",
+          "evidence": {
+            "id": "ev-kiyaku",
+            "label": "管理規約",
+            "summary": "「招集の通知は会日の少なくとも1週間前」。建替えの集会について特別な定めはない。"
+          }
+        },
+        {
+          "id": "spot-touki",
+          "label": "部屋の登記を確かめる",
+          "required": true,
+          "background": "office",
+          "character": "president",
+          "text": "登記では、山田さんの部屋の所有者は「山田 和子　持分二分の一」「山田 正一　持分二分の一」。敷地の権利も、部屋と一緒に登記されている。",
+          "evidence": {
+            "id": "ev-touki",
+            "label": "部屋の登記",
+            "summary": "所有者は山田 和子（持分1/2）と山田 正一（持分1/2）の共有。敷地の権利も部屋と一体で登記されている。"
+          }
+        },
+        {
+          "id": "spot-taishin",
+          "label": "耐震診断の報告書を読む",
+          "required": true,
+          "background": "room",
+          "character": "azusa",
+          "text": "報告書の結論は「現行の耐震基準を満たさない。大規模な補強工事が必要」。昭和四十九年の建物で、昔の基準で建てられている。",
+          "evidence": {
+            "id": "ev-taishin",
+            "label": "耐震診断の報告書",
+            "summary": "「現行の耐震基準を満たさない。大規模な補強が必要」。昭和49年築。"
+          }
+        },
+        {
+          "id": "spot-neighbor",
+          "label": "となりの部屋の人に話を聞く",
+          "required": false,
+          "background": "room",
+          "character": "hero",
+          "text": "となりの部屋の人：うちは賛成なの。エレベーターがない五階建てでしょう。年を取ると、階段がつらくて。でも、急に決めるのは、ちょっとねえ。"
+        },
+        {
+          "id": "spot-wall",
+          "label": "外壁を見る",
+          "required": false,
+          "background": "town",
+          "character": "president",
+          "text": "外壁のあちこちに、ひびが走っている。ネットが張られた場所もある。社長「タイルが落ちてきたら、通る人が危ないな」。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "explore-wrap",
+      "phase": "探索・調査",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "議題は建替え決議。通知は三週間前で、建替えが必要な理由も、説明会の案内もない。規約は一週間前と書いてある。部屋はご夫婦の共有……。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "規約の一週間前は、ふつうの集会の話。建替えの集会には、法律で別の期間が決まっているの。"
+        },
+        {
+          "speaker": "山田 和子",
+          "character": "yamada",
+          "expression": "surprised",
+          "text": "そうなの？ 理事長さんは、法律でも一週間だって言っていたわ。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "それに、耐震診断では、今の基準を満たさないと書いてありました。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "そこも大事よ。地震に弱いなど、一定の場合は、建替えの決議の割合が少しゆるくなるの。2026年の改正で入った決まりよ。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "normal",
+          "text": "理事長の森川さんに、会いに行こう。悪い人ではない。早く建て替えたくて、あせっとるだけだろう。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "resolve-intro",
+      "phase": "解決",
+      "background": "room",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "マンションの集会室。理事長の森川さんが、資料の束を抱えて待っていた。"
+        },
+        {
+          "speaker": "森川（理事長）",
+          "text": "あおぞら不動産さん、山田さんから聞いています。建替えのことは、ずっと前から理事会で話し合ってきたんです。",
+          "offscreen": true
+        },
+        {
+          "speaker": "森川（理事長）",
+          "text": "総会の通知は、法律で一週間前と決まっている。三週間前に出したんだから、十分でしょう。",
+          "offscreen": true
+        }
+      ]
+    },
+    {
+      "type": "present",
+      "id": "resolve-present",
+      "phase": "解決",
+      "background": "room",
+      "character": "yamada",
+      "expression": "troubled",
+      "claim": {
+        "speaker": "森川（理事長）",
+        "text": "招集通知は、会日の一週間前に出せばいいと法律にある。三週間前に出したんだから、十分だ。"
+      },
+      "prompt": "理事長さんの言い分に、事件ファイルの証拠で反論しよう。どの証拠を突きつける？",
+      "answerEvidenceId": "ev-notice",
+      "wrongFeedback": {
+        "default": [
+          {
+            "speaker": "森川（理事長）",
+            "text": "それが、通知の時期と何の関係があるんです？"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "理事長さんは「一週間前でいい」と言っているわ。この総会が何を決める総会かを示す記録は？"
+          }
+        ],
+        "ev-kiyaku": [
+          {
+            "speaker": "森川（理事長）",
+            "text": "ほら、規約にも一週間前と書いてあるでしょう。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "規約の一週間は、ふつうの集会の話よ。今回の総会の議題を確かめましょう。"
+          }
+        ],
+        "ev-rijicho-memo": [
+          {
+            "speaker": "森川（理事長）",
+            "text": "ええ、わたしがそう説明しました。それが何か？"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "それは理事長さんの説明そのものね。総会の議題が分かる記録が要るわ。"
+          }
+        ],
+        "ev-date-memo": [
+          {
+            "speaker": "森川（理事長）",
+            "text": "三週間前に届いたなら、なおさら十分でしょう。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "期間が十分かどうかは、議題で決まるの。通知そのものを見ましょう。"
+          }
+        ]
+      },
+      "hints": {
+        "direction": {
+          "speaker": "三島 梓（先輩）",
+          "text": "争っているのは「この総会の通知は何日前に出すべきか」よ。議題が書いてある書類は？"
+        },
+        "location": {
+          "speaker": "三島 梓（先輩）",
+          "text": "山田さんのところに届いた紙を思い出して。",
+          "evidenceId": "ev-notice"
+        }
+      },
+      "explanation": "招集通知の議題は「建替え決議」。建替え決議を会議の目的とする集会の招集通知は、会日より少なくとも2か月前に発しなければならず（区分所有法62条6項）、建替えを必要とする理由などもあわせて通知し（同条7項）、会日の少なくとも1か月前までに説明会を開かなければならない（同条8項）。3週間前の通知では足りない、という整理（監修前ドラフト）。"
+    },
+    {
+      "type": "dialogue",
+      "id": "present-wrap",
+      "phase": "解決",
+      "background": "room",
+      "lines": [
+        {
+          "speaker": "森川（理事長）",
+          "text": "……二か月前、ですか。建替えの総会は、ふつうの総会と違うんですね。",
+          "offscreen": true
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "建て替えるかどうかは、住む場所とお金に関わる大きな決断です。だから、考える時間と、説明を聞く機会が決まっているんです。"
+        },
+        {
+          "speaker": "森川（理事長）",
+          "text": "このまま総会を開いていたら、決議がやり直しになるところでした。",
+          "offscreen": true
+        },
+        {
+          "speaker": "山田 和子",
+          "character": "yamada",
+          "expression": "normal",
+          "text": "森川さん、わたしは反対したいわけじゃないの。ちゃんと説明を聞いて、主人と相談して決めたいのよ。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "normal",
+          "text": "よし。決議の割合と手続を、順に整理しよう。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "rijicho-talk",
+      "phase": "解決",
+      "background": "room",
+      "lines": [
+        {
+          "speaker": "森川（理事長）",
+          "text": "わたしは、このマンションに四十年住んでいます。子どもを育てたのも、ここの三階です。",
+          "offscreen": true
+        },
+        {
+          "speaker": "森川（理事長）",
+          "text": "でも、去年の地震で、外壁のタイルが落ちたんです。下を通っていた小学生に当たりそうになった。それで、早く何とかしないとと、あせってしまいました。",
+          "offscreen": true
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "あせる気持ちは、外壁を見て分かりました。ネットが張ってありましたね。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "急ぐ理由があるからこそ、手続をきちんと踏むことが近道なんです。あとから決議を争われたら、もっと時間がかかってしまいます。"
+        },
+        {
+          "speaker": "山田 和子",
+          "character": "yamada",
+          "expression": "normal",
+          "text": "子どもに当たりそうになったなんて……。それは、わたしも怖いわ。"
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "resolve-1",
+      "phase": "解決",
+      "background": "office",
+      "questionId": "takken-kenri-kubun-001",
+      "prompt": "駅前コーポラスの建替え決議について、2026年4月1日施行の区分所有法の規定に照らして正しいものは？",
+      "wrongFeedback": {
+        "1": [
+          {
+            "speaker": "山田 和子",
+            "text": "（最初の思い込み）「全員が賛成しないとできないと思っていたわ」"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "全員でなくても、決まった割合の賛成で決議できるの。"
+          }
+        ],
+        "2": [
+          {
+            "speaker": "森川（理事長）",
+            "text": "ふつうの議題と同じく、出席者の過半数で決められるんじゃないですか。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "建替えは、区分所有者と議決権の各五分の四以上。ふつうの議題よりずっと厳しいわ。"
+          }
+        ],
+        "3": [
+          {
+            "speaker": "大林 源造（社長）",
+            "text": "地震に弱いなら、もっと少ない賛成でいいんだろう。半分くらいか。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "耐震基準に合わないなど一定の場合は、四分の三に下がる。でも半分ではないわ。"
+          }
+        ]
+      },
+      "hints": {
+        "direction": {
+          "speaker": "三島 梓（先輩）",
+          "text": "建替え決議は、区分所有者と議決権の各五分の四以上。耐震基準に合わないなど一定の場合は各四分の三以上よ。"
+        },
+        "location": {
+          "speaker": "三島 梓（先輩）",
+          "text": "事件ファイルの「耐震診断の報告書」を見て。今の基準を満たしていたかしら。",
+          "evidenceId": "ev-taishin"
+        }
+      }
+    },
+    {
+      "type": "dialogue",
+      "id": "kyoyu-talk",
+      "phase": "解決",
+      "background": "room",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "山田さんのお部屋は、ご夫婦の共有です。総会では、おふたりとも投票できるんですか。"
+        },
+        {
+          "speaker": "山田 正一（電話）",
+          "text": "（電話）わしと家内で、一票ずつかと思っとったが。",
+          "offscreen": true
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "ひとつの部屋を何人かで共有しているときは、議決権を行使する人を一人決めるの。持分の価格の過半数で決めるから、半分ずつなら、おふたりの意見をそろえる必要があるわ。"
+        },
+        {
+          "speaker": "山田 和子",
+          "character": "yamada",
+          "expression": "smile",
+          "text": "じゃあ、ちゃんと話し合わないといけないわね。あなた、退院祝いに、ゆっくり相談しましょう。"
+        },
+        {
+          "speaker": "山田 正一（電話）",
+          "text": "（電話）ああ。今度は、隠しごとはなしだ。",
+          "offscreen": true
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "resolve-2",
+      "phase": "解決",
+      "background": "office",
+      "questionId": "takken-kenri-kubun-002",
+      "prompt": "建替え決議を目的とする集会の手続について、区分所有法の規定に照らして正しいものは？",
+      "wrongFeedback": {
+        "1": [
+          {
+            "speaker": "森川（理事長）",
+            "text": "（さっきの言い分）「招集通知は、会日の一週間前に出せばいい」"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "建替えの集会は、会日より少なくとも二か月前に通知を出すのよ。"
+          }
+        ],
+        "2": [
+          {
+            "speaker": "森川（理事長）",
+            "text": "説明会は、総会の当日に開けばいいんでしょう。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "説明会は、会日の少なくとも一か月前までに開かないといけないの。"
+          }
+        ],
+        "3": [
+          {
+            "speaker": "大林 源造（社長）",
+            "text": "規約で決めれば、通知の期間を短くできるんじゃないか。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "二か月の期間は、規約で伸ばすことはできても、短くすることはできないわ。"
+          }
+        ]
+      },
+      "hints": {
+        "direction": {
+          "speaker": "三島 梓（先輩）",
+          "text": "通知は会日の二か月前まで、説明会は一か月前まで。建替えが必要な理由なども通知に書くのよ。"
+        },
+        "location": {
+          "speaker": "三島 梓（先輩）",
+          "text": "事件ファイルの「招集通知」を見て。何が書いていなかったかしら。",
+          "evidenceId": "ev-notice"
+        }
+      }
+    },
+    {
+      "type": "dialogue",
+      "id": "henko-talk",
+      "phase": "解決",
+      "background": "room",
+      "lines": [
+        {
+          "speaker": "森川（理事長）",
+          "text": "もし建替えが決まらなかったら、せめて外壁の大規模な補強工事だけでもしたいんです。それも、建替えと同じ割合が要るんですか。",
+          "offscreen": true
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "外壁や柱を大きく補強する工事は、共用部分の形や効用を大きく変える「変更」に当たることがあるわ。その場合の決議の割合も、2026年の改正で変わったの。"
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "resolve-3",
+      "phase": "解決",
+      "background": "office",
+      "questionId": "takken-kenri-kubun-004",
+      "prompt": "共用部分の変更（形状または効用の著しい変更を伴うもの）の決議について、2026年4月1日施行の区分所有法の規定に照らして正しいものは？（規約に別段の定めはないものとする）",
+      "wrongFeedback": {
+        "1": [
+          {
+            "speaker": "森川（理事長）",
+            "text": "建替えと同じで、全体の五分の四が要るんでしょう。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "共用部分の変更は、五分の四ではないわ。出席した人を基準にした四分の三よ。"
+          }
+        ],
+        "2": [
+          {
+            "speaker": "大林 源造（社長）",
+            "text": "区分所有者全体の四分の三が賛成しないとだめなんだろう。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "改正で、過半数が出席した集会で、出席者の各四分の三以上に変わったの。"
+          }
+        ],
+        "3": [
+          {
+            "speaker": "山田 和子",
+            "text": "ふつうの議題と同じく、出席者の半分を超えればいいのかしら。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "著しい変更は、出席者の各四分の三以上。ふつうの議題より厳しいわ。"
+          }
+        ]
+      },
+      "hints": {
+        "direction": {
+          "speaker": "三島 梓（先輩）",
+          "text": "区分所有者と議決権の各過半数が出席し、出席者の各四分の三以上。規約で過半数まで下げることもできるわ。"
+        },
+        "location": {
+          "speaker": "三島 梓（先輩）",
+          "text": "事件ファイルの「耐震診断の報告書」を見て。どんな工事が必要と書いてあったかしら。",
+          "evidenceId": "ev-taishin"
+        }
+      }
+    },
+    {
+      "type": "dialogue",
+      "id": "henko-wrap",
+      "phase": "解決",
+      "background": "room",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "建替えは全体の五分の四、または四分の三。外壁の大きな補強は、出席者の四分の三。決める中身によって、割合が違うんですね。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "そう。それに、管理会社を変えるような、ふつうの議題は、出席した区分所有者と議決権の各過半数よ。"
+        },
+        {
+          "speaker": "森川（理事長）",
+          "text": "前は、出席していない人も数に入れて決めていたと聞きました。だから、なかなか決まらなかった。",
+          "offscreen": true
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "そこが今回の改正の大きなところです。集会に来ない人が多くても、出席した人で話し合って決められるようになったんです。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "yamada-talk",
+      "phase": "解決",
+      "background": "room",
+      "lines": [
+        {
+          "speaker": "山田 和子",
+          "character": "yamada",
+          "expression": "troubled",
+          "text": "でも、建て替えるなら、お金がかかるでしょう。わたしたち年金暮らしだから、それが一番心配なの。"
+        },
+        {
+          "speaker": "森川（理事長）",
+          "text": "費用の分担は、決議のときに必ず決めないといけないことになっています。新しい部屋の割り当ても同じです。",
+          "offscreen": true
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "建替え決議では、新しい建物の設計の概要、費用の概算、費用の分担、新しい部屋の割り当てを定めることになっています。それも、区分所有者の間で不公平にならないように。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "何も分からないまま賛成させられる、ということはないんですね。"
+        },
+        {
+          "speaker": "山田 和子",
+          "character": "yamada",
+          "expression": "normal",
+          "text": "それなら、説明会で数字をしっかり聞いて、主人とふたりで決めるわね。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "ええ。もし賛成しなかった人がいても、そのあとの手続で、部屋を時価で売り渡すよう求められる仕組みもあります。だからこそ、説明会でよく聞くことが大事なんです。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "order-intro",
+      "phase": "解決",
+      "background": "room",
+      "lines": [
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "最後に、建替えの総会までの段取りを整理しましょう。"
+        },
+        {
+          "speaker": "森川（理事長）",
+          "text": "理事会でも、この順番で進めます。",
+          "offscreen": true
+        }
+      ]
+    },
+    {
+      "type": "order",
+      "id": "resolve-order",
+      "phase": "解決",
+      "background": "office",
+      "prompt": "建替え決議までの段取りを、正しい順番に並べよう。カードをタップすると上の⬜︎に入る。",
+      "cards": [
+        {
+          "id": "card-check",
+          "text": "耐震診断の結果で、決議の割合（五分の四か四分の三か）を確かめる"
+        },
+        {
+          "id": "card-notice",
+          "text": "会日の二か月前までに、理由や修繕費などを書いた招集通知を出す"
+        },
+        {
+          "id": "card-setsumei",
+          "text": "会日の一か月前までに、説明会を開く"
+        },
+        {
+          "id": "card-vote",
+          "text": "集会で建替え決議をし、議事録に各区分所有者の賛否を残す"
+        }
+      ],
+      "answer": [
+        "card-check",
+        "card-notice",
+        "card-setsumei",
+        "card-vote"
+      ],
+      "wrongFeedback": {
+        "card-check": [
+          {
+            "speaker": "森川（理事長）",
+            "text": "割合が分からないと、通知に何を書けばいいかも決まりませんね。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "まず、どの割合で決めるのかを確かめるのよ。"
+          }
+        ],
+        "card-notice": [
+          {
+            "speaker": "山田 和子",
+            "text": "説明会の前に、通知が届いていないと困るわ。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "通知が先。説明会は、その通知の中身を説明する場だから。"
+          }
+        ],
+        "card-setsumei": [
+          {
+            "speaker": "となりの部屋の人",
+            "text": "説明を聞く前に投票なんて、できないわよ。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "説明会は、集会の一か月前までに開くのよ。"
+          }
+        ]
+      },
+      "hints": {
+        "direction": {
+          "speaker": "三島 梓（先輩）",
+          "text": "「割合を確かめる」→「二か月前に通知」→「一か月前までに説明会」→「集会で決議」の流れよ。"
+        },
+        "location": {
+          "speaker": "三島 梓（先輩）",
+          "text": "招集通知には、建替えが必要な理由などが書いていなかったわね。",
+          "evidenceId": "ev-notice"
+        }
+      },
+      "explanation": "耐震基準への不適合などで決議の割合を確かめ、会日の2か月前までに建替えを必要とする理由などを示して招集通知を出し、1か月前までに説明会を開き、集会で建替え決議をして議事録に各区分所有者の賛否を残す、という流れで整理する（監修前ドラフト）。"
+    },
+    {
+      "type": "dialogue",
+      "id": "resolve-wrap",
+      "phase": "解決",
+      "background": "room",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "三週間後の総会は取りやめになった。理事会は、建替えの理由と、補強した場合の費用を書いた通知を、二か月前に出し直した。"
+        },
+        {
+          "speaker": "森川（理事長）",
+          "text": "（一か月後、説明会で）建替えの費用、仮住まいの家賃の補助、新しい建物の部屋の割り当て。ひとつずつ、ご説明します。",
+          "offscreen": true
+        },
+        {
+          "speaker": "山田 和子",
+          "character": "yamada",
+          "expression": "normal",
+          "text": "エレベーターもつくのね。主人の足のことを考えると、ありがたいわ。"
+        },
+        {
+          "speaker": "となりの部屋の人",
+          "text": "仮住まいの家賃の補助があるなら、うちも安心だわ。前の通知だけじゃ、何も分からなかったもの。",
+          "offscreen": true
+        },
+        {
+          "speaker": "森川（理事長）",
+          "text": "最初から、こうして説明すればよかった。急がば回れ、ですね。",
+          "offscreen": true
+        },
+        {
+          "speaker": "山田 正一（電話）",
+          "text": "（電話）家内とよく相談して決めた。わしらは、賛成する。",
+          "offscreen": true
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "smile",
+          "text": "やれやれ。森川さんも、山田さんも、よく話し合ったな。上出来だ。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "ending-1",
+      "phase": "結末・確認",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "二か月後の総会。建替え決議は、区分所有者と議決権のいずれも四分の三をこえる賛成で決まった。耐震基準に合わない建物だったので、四分の三の割合が使われた。"
+        },
+        {
+          "speaker": "山田 和子",
+          "character": "yamada",
+          "expression": "smile",
+          "text": "三年後には、新しいマンションに戻ってこられるのね。今度は、雨漏りの心配もないわ。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "ひとつ覚えておいて。マンションの規約を変えるときも、改正で、過半数が出席した集会で、出席者の各四分の三以上の決議になったの。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "一部の人に特別な影響があるときは、その人の承諾も要るんでしたね。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "normal",
+          "text": "それに、民法の共有の決まりもあったな。壊れたところを直す保存行為は、ひとりでできる。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "そうです。管理は持分の価格の過半数、大きな変更は全員の同意。区分所有法の決まりと、比べて覚えてください。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "じゃあ最後に、通常の問題の形で確かめておきましょう。"
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "confirm-1",
+      "phase": "結末・確認",
+      "questionId": "takken-kenri-kubun-003",
+      "confirmation": true
+    },
+    {
+      "type": "question",
+      "id": "confirm-2",
+      "phase": "結末・確認",
+      "questionId": "takken-kenri-kubun-005",
+      "confirmation": true
+    },
+    {
+      "type": "question",
+      "id": "confirm-3",
+      "phase": "結末・確認",
+      "questionId": "takken-kenri-kyoyu-001",
+      "confirmation": true
+    },
+    {
+      "type": "dialogue",
+      "id": "confirm-wrap",
+      "phase": "結末・確認",
+      "lines": [
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "おつかれさま。ふつうの決議、共用部分の変更、規約の変更、建替え。それぞれの割合と、2026年の改正。セットで覚えてね。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "smile",
+          "text": "マンションは、たくさんの人の家が集まった一つの建物。だから、決め方の決まりがこんなに細かいんですね。法律が変わったところは、条文で確かめるくせをつけます。"
+        },
+        {
+          "speaker": "山田 和子",
+          "character": "yamada",
+          "expression": "smile",
+          "text": "源造さん、新しいマンションができたら、お祝いに来てちょうだいね。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "smile",
+          "text": "おう。エレベーターで上がらせてもらうよ。正一さんと、屋根の話でもしながらな。"
+        },
+        {
+          "speaker": "山田 和子",
+          "character": "yamada",
+          "expression": "smile",
+          "text": "もう、源造さんったら。今度の屋根は、業者さんに任せるわよ。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "ending-2",
+      "phase": "結末・確認",
+      "background": "office-evening",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "夕方。事務所に、田村さん、中井さん、小野さんが、そろって入ってきた。三人とも、同じ封筒を持っている。"
+        },
+        {
+          "speaker": "田村 耕作",
+          "character": "tamura",
+          "expression": "troubled",
+          "text": "源造さん、これを見てくれ。「ひかり町再開発計画　説明会のお知らせ」。ひかり開発からだ。"
+        },
+        {
+          "speaker": "中井 修",
+          "character": "nakai",
+          "expression": "troubled",
+          "text": "商店街の一帯を、まとめて大きなビルにするそうだ。うちが売った工場の土地も、計画に入っとる。"
+        },
+        {
+          "speaker": "小野 さくら",
+          "character": "sakura",
+          "expression": "troubled",
+          "text": "パン屋の二号店も、計画の線の中なんです。どうなっちゃうんでしょう。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "surprised",
+          "text": "ひかり開発……。ここまでの事件の、あちこちに名前が出てきた会社だな。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "いよいよ最後の事件ね。これまでに覚えた全部の知識で、町の⬜︎を埋めましょう。"
+        }
+      ]
+    }
+  ]
+}

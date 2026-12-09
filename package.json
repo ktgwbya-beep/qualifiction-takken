@@ -1,1 +1,29 @@
-{"dependencies":{"react":"^19.0.0","react-dom":"^19.0.0"},"description":"クオリフィクション 宅建編 ― まちの⬜︎事件簿（ストーリー仕立て資格学習ゲーム）","devDependencies":{"@types/react":"^19.0.0","@types/react-dom":"^19.0.0","@vitejs/plugin-react":"^4.3.4","typescript":"^5.7.2","vite":"^6.0.7","vitest":"^2.1.8"},"name":"qualifiction-takken","private":true,"scripts":{"build":"tsc -b && vite build","dev":"vite","preview":"vite preview","test":"vitest run","typecheck":"tsc -b --noEmit"},"type":"module","version":"0.1.0"}
+{
+  "dependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "description": "クオリフィクション 宅建編 ― まちの⬜︎事件簿（ストーリー仕立て資格学習ゲーム）",
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.7",
+    "vitest": "^2.1.8"
+  },
+  "name": "qualifiction-takken",
+  "private": true,
+  "scripts": {
+    "build": "tsc -b && vite build",
+    "dev": "vite",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "typecheck": "tsc -b --noEmit",
+    "e2e": "playwright test",
+    "preview:build": "npm run build && node scripts/build-preview.mjs"
+  },
+  "type": "module",
+  "version": "0.1.0"
+}

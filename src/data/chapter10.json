@@ -1,0 +1,1241 @@
+{
+  "id": "ch10",
+  "number": 10,
+  "title": "農地を売りたい",
+  "subject": "法令上の制限",
+  "topic": "農地法、国土利用計画法",
+  "sourceMemo": "論点は農地の権利移動の許可（農地法3条、許可のない行為は効力を生じない＝同条6項）、転用の許可（4条、市街化区域内は事前届出＝同条1項7号）、転用目的の権利移動の許可（5条、市街化区域内は事前届出＝同条1項6号）、相続の届出（3条の3）、違反転用への処分（51条）、国土利用計画法の事後届出（23条、面積は同条2項1号、届出不要の場合は施行令17条・6条7号）と勧告・公表（24条・26条）。2026-12 に e-Gov の現行条文と照合済み・監修確認待ち。「勧告に従わなくても契約は無効にならない」は無効とする規定がないことからの整理で監修確認待ち。過去問本文は転載していない。",
+  "reviewed": false,
+  "draftNotice": "監修前ドラフト：宅建の一般的な基礎知識の範囲で書いた試作シナリオです。条文・数値・期限の最終確定は監修者確認を経てください。",
+  "terms": [
+    {
+      "id": "term-ch10-1",
+      "word": "農地",
+      "meaning": "耕作の目的に使われている土地。登記の地目ではなく、今どう使われているかで判断する。"
+    },
+    {
+      "id": "term-ch10-2",
+      "word": "農業委員会",
+      "meaning": "市町村に置かれ、農地の権利移動の許可などを担当する機関。"
+    },
+    {
+      "id": "term-ch10-3",
+      "word": "権利移動",
+      "meaning": "農地を農地のまま売ったり貸したりすること。原則として農業委員会の許可が要る（農地法3条）。"
+    },
+    {
+      "id": "term-ch10-4",
+      "word": "転用",
+      "meaning": "農地を農地以外のもの（駐車場、資材置き場など）にすること。自分の農地を転用するには原則として許可が要る（農地法4条）。"
+    },
+    {
+      "id": "term-ch10-5",
+      "word": "転用のための権利移動",
+      "meaning": "農地を農地以外にする目的で売ったり貸したりすること。原則として都道府県知事などの許可が要る（農地法5条）。"
+    },
+    {
+      "id": "term-ch10-6",
+      "word": "違反転用",
+      "meaning": "許可を受けずに農地を転用すること。工事の停止や原状回復を命じられることがある。"
+    },
+    {
+      "id": "term-ch10-7",
+      "word": "市街化区域",
+      "meaning": "すでに市街地になっている区域や、おおむね10年以内に市街化を進める区域。中の農地の転用は、事前に農業委員会へ届け出れば許可は要らない。"
+    },
+    {
+      "id": "term-ch10-8",
+      "word": "市街化調整区域",
+      "meaning": "市街化を抑える区域。農地の転用には、原則として許可が要る。"
+    },
+    {
+      "id": "term-ch10-9",
+      "word": "事後届出",
+      "meaning": "国土利用計画法で、一定の面積以上の土地の売買契約を結んだあと、権利を取得した人が2週間以内にする届出。"
+    },
+    {
+      "id": "term-ch10-10",
+      "word": "勧告",
+      "meaning": "知事が、届け出た利用目的を変えるよう求めること。従わないと公表されることがあるが、契約は無効にならない。"
+    }
+  ],
+  "steps": [
+    {
+      "type": "dialogue",
+      "id": "intro-1",
+      "phase": "導入",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "翌朝。田村さんは、大きな封筒を抱えて事務所に来た。中には、知らない会社の名前が入った書類が入っている。"
+        },
+        {
+          "speaker": "田村 耕作",
+          "character": "tamura",
+          "expression": "troubled",
+          "text": "源造さん、きのうの話の続きだ。わしも、もう七十八だ。畑を全部は耕しきれん。西の畑と東の畑を、手放そうと思ってな。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "surprised",
+          "text": "あの畑をか。第3章で、三十六年耕してきたと証明した、あの畑だろう。"
+        },
+        {
+          "speaker": "田村 耕作",
+          "character": "tamura",
+          "expression": "normal",
+          "text": "だからこそ、ちゃんと次に渡したいんだ。東の畑は、若い農家の森さんが「続けて耕したい」と言ってくれとる。"
+        },
+        {
+          "speaker": "田村 耕作",
+          "character": "tamura",
+          "expression": "troubled",
+          "text": "西の畑は「ひかり開発」という会社が、資材置き場にしたいから買いたいと言ってきた。値段もいい。ところが、農地はかんたんには売れんと言われてな。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "intro-2",
+      "phase": "導入",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "surprised",
+          "text": "ひかり開発……。前に、町の再開発の話で名前を聞いた会社ですね。"
+        },
+        {
+          "speaker": "田村 耕作",
+          "character": "tamura",
+          "expression": "normal",
+          "text": "担当の小松さんという人が、「この畑は市街化区域だから、農業委員会に届けるだけで大丈夫です」と言うんだ。来月には資材を置きたいそうだ。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "田村さん、その話、少し待ってください。農地を売るときは、誰が、何のために買うのかで、手続がまったく変わるんです。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "normal",
+          "text": "ふつうの土地なら、売り主と買い主が決めれば売れる。だが農地は、田んぼや畑を守るために、国が売り買いにしばりをかけとるんだ。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "法令上の制限の、農地法ですね。それに、広い土地の売り買いには、別の届出もあったような……。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "国土利用計画法ね。今回は二つの法律を、組み合わせて考えないといけないわ。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "intro-3",
+      "phase": "導入",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "田村 耕作",
+          "character": "tamura",
+          "expression": "troubled",
+          "text": "わしは、どっちの畑も、ちゃんとした形で手放したいんだ。あとで「売ったことにならん」と言われたら、森さんにも申し訳ない。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "大丈夫です。区域、面積、買う人の目的。順に確かめれば、どの手続が要るか見えてきます。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "区域、面積、目的……。今回もメモします。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "smile",
+          "text": "よし。田村のじいさんの畑だ。わしらで、きちんと次に渡そう。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "hearing-intro",
+      "phase": "聞き取り",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "聞き取りのポイントは三つ。買う人が、その土地を何に使うのか。畑がどの区域にあるのか。どれくらいの広さなのか。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "目的、区域、広さ……。田村さん、順番に教えてください。"
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "id": "hearing-1",
+      "phase": "聞き取り",
+      "character": "tamura",
+      "prompt": "田村さんへの聞き取り。最初に確かめることは？",
+      "options": [
+        {
+          "correct": true,
+          "text": "それぞれの畑を、買う人が何に使うつもりか",
+          "feedback": "田村 耕作：東の畑は、森さんがそのまま畑として耕す。西の畑は、ひかり開発が土を固めて、資材置き場にするそうだ。――同じ「畑を売る」でも、畑のまま使うか、畑でなくするかで分かれる。"
+        },
+        {
+          "correct": false,
+          "text": "畑で、何の野菜を育ててきたか",
+          "feedback": "三島先輩：大根もおいしそうだけれど、今は買う人の使い道を聞きましょう。"
+        },
+        {
+          "correct": false,
+          "text": "ひかり開発の会社は、どこにあるか",
+          "feedback": "三島先輩：会社の場所より、その土地を何に使うのかが大事よ。"
+        }
+      ],
+      "evidence": {
+        "id": "ev-purpose",
+        "label": "聞き取りメモ：買う人の目的",
+        "summary": "東の畑は森さんが畑のまま耕す。西の畑はひかり開発が資材置き場にする（田村さんの話）。"
+      }
+    },
+    {
+      "type": "choice",
+      "id": "hearing-2",
+      "phase": "聞き取り",
+      "character": "tamura",
+      "prompt": "次は、畑のある場所について聞こう。何を確かめる？",
+      "options": [
+        {
+          "correct": true,
+          "text": "畑がどの区域にあると説明されたか",
+          "feedback": "田村 耕作：小松さんは「市街化区域だから、届けるだけでいい」と言っとった。だが、うちのまわりは田んぼばかりで、家はほとんど建っとらん。――区域の説明が、まわりの様子と合っていない。"
+        },
+        {
+          "correct": false,
+          "text": "畑から駅まで、歩いて何分か",
+          "feedback": "三島先輩：駅からの距離は値段には関係するけれど、手続を決めるのは区域よ。"
+        },
+        {
+          "correct": false,
+          "text": "畑の土は、やわらかいか",
+          "feedback": "三島先輩：土の具合より、どの区域にあるかを聞きましょう。"
+        }
+      ],
+      "evidence": {
+        "id": "ev-zone-memo",
+        "label": "聞き取りメモ：区域の説明",
+        "summary": "ひかり開発の小松さんは「市街化区域だから農業委員会に届け出るだけでいい」と説明した。ただし、まわりは田んぼが多い（田村さんの話）。"
+      }
+    },
+    {
+      "type": "choice",
+      "id": "hearing-3",
+      "phase": "聞き取り",
+      "character": "tamura",
+      "prompt": "最後に、畑の広さについて聞こう。何を確かめる？",
+      "options": [
+        {
+          "correct": true,
+          "text": "それぞれの畑の面積は、どれくらいか",
+          "feedback": "田村 耕作：西の畑は、たしか六千平方メートルくらいだ。東の畑は千二百くらいかな。権利証を見れば、はっきりする。――面積は、届出が要るかどうかに関わる。"
+        },
+        {
+          "correct": false,
+          "text": "畑を、何年耕してきたか",
+          "feedback": "三島先輩：三十六年の重みは、第3章でよく分かったわ。今は広さを聞きましょう。"
+        },
+        {
+          "correct": false,
+          "text": "畑の売り値は、いくらか",
+          "feedback": "三島先輩：値段も大事だけれど、まず面積よ。手続が要るかどうかに関わるの。"
+        }
+      ],
+      "evidence": {
+        "id": "ev-area-memo",
+        "label": "聞き取りメモ：面積",
+        "summary": "西の畑は約6000平方メートル、東の畑は約1200平方メートル（田村さんの話）。"
+      }
+    },
+    {
+      "type": "dialogue",
+      "id": "hearing-wrap",
+      "phase": "聞き取り",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "西の畑は資材置き場に、東の畑は畑のまま。区域は「市街化区域」と言われた。広さは六千と千二百……。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "いい聞き取りよ。でも、どれも「聞いた話」。市役所の地図と、登記と、現地と、契約書の案で確かめましょう。"
+        },
+        {
+          "speaker": "田村 耕作",
+          "character": "tamura",
+          "expression": "normal",
+          "text": "契約書の案は、ひかり開発から預かってきた。この封筒に入っとる。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "normal",
+          "text": "市役所には、わしも行こう。農業委員会の窓口にも顔見知りがおる。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "explore-intro",
+      "phase": "探索・調査",
+      "background": "town",
+      "lines": [
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "まず確かめるのは区域よ。市街化区域か、そうでないかで、農地法の手続が変わるの。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "それから、面積と、今も畑として使っているかどうか。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "そう。農地かどうかは、登記の地目だけでなく、今どう使われているかで見るのよ。"
+        },
+        {
+          "speaker": "田村 耕作",
+          "character": "tamura",
+          "expression": "normal",
+          "text": "ほかの調べものは、任せる。わしは、畑で待っとるよ。"
+        }
+      ]
+    },
+    {
+      "type": "explore",
+      "id": "explore-1",
+      "phase": "探索・調査",
+      "prompt": "田村さんの畑を調べよう。必須の調査をすべて終えると解決パートへ進める。",
+      "spots": [
+        {
+          "id": "spot-cityhall",
+          "label": "市役所で都市計画図を見る",
+          "required": true,
+          "background": "cityhall",
+          "character": "azusa",
+          "text": "都市計画課で地図を見せてもらった。田村さんの西の畑も東の畑も、都市計画区域の中にあるが、色は「市街化調整区域」。市街化区域の線は、川の向こうの駅前までだ。",
+          "evidence": {
+            "id": "ev-zoning",
+            "label": "都市計画図",
+            "summary": "田村さんの西の畑・東の畑は、どちらも都市計画区域内の「市街化調整区域」にある。市街化区域ではない。"
+          }
+        },
+        {
+          "id": "spot-registry",
+          "label": "畑の登記を確かめる",
+          "required": true,
+          "background": "office",
+          "character": "azusa",
+          "text": "登記を確かめた。西の畑は地目「畑」で六千二百平方メートル、東の畑は地目「畑」で千二百平方メートル。どちらも所有者は田村 耕作さん。",
+          "evidence": {
+            "id": "ev-area",
+            "label": "登記の記録",
+            "summary": "西の畑は地目「畑」6200平方メートル、東の畑は地目「畑」1200平方メートル。所有者はどちらも田村さん。"
+          }
+        },
+        {
+          "id": "spot-field",
+          "label": "現地で畑を見る",
+          "required": true,
+          "background": "town",
+          "character": "tamura",
+          "text": "西の畑には、植えたばかりの玉ねぎの苗が並んでいる。東の畑も、土がよく耕されている。どちらも、今も耕作に使われている農地だ。",
+          "evidence": {
+            "id": "ev-farming",
+            "label": "現地の様子",
+            "summary": "西の畑・東の畑とも、今も野菜が植えられ、耕作に使われている。"
+          }
+        },
+        {
+          "id": "spot-draft",
+          "label": "ひかり開発の契約書の案を読む",
+          "required": true,
+          "background": "office",
+          "character": "azusa",
+          "text": "契約書の案には「契約の翌月から、買主は資材を搬入できる」「代金の半分は契約の日に支払う」とある。農地法の許可について書いた条文は、どこにもない。",
+          "evidence": {
+            "id": "ev-draft",
+            "label": "契約書の案",
+            "summary": "ひかり開発の案は「契約の翌月から資材を搬入できる」「代金の半分を契約日に支払う」。農地法の許可についての定めがない。"
+          }
+        },
+        {
+          "id": "spot-mori",
+          "label": "森さんに電話で話を聞く",
+          "required": false,
+          "background": "office",
+          "character": "hero",
+          "text": "森 美咲（電話）：東の畑は、うちの畑の隣なんです。ずっと耕し続けます。農業委員会の許可が要ることも、知っています。書類は、一緒に作りましょう。"
+        },
+        {
+          "id": "spot-window",
+          "label": "農業委員会の窓口で話を聞く",
+          "required": false,
+          "background": "cityhall",
+          "character": "president",
+          "text": "農業委員会の職員：市街化区域なら、転用する前の届出で足ります。でも、市街化調整区域なら、県知事の許可が要りますよ。うちを通して申請してください。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "explore-wrap",
+      "phase": "探索・調査",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "畑はどちらも市街化調整区域。今も耕している農地。西の畑は六千二百平方メートル。契約書の案には、許可のことが書いていない……。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "小松さんの説明と、市役所の地図が食い違っているわね。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "troubled",
+          "text": "「届けるだけでいい」と「許可が要る」では、大違いだ。来月に資材を置いたら、どうなる。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "許可がないまま畑を資材置き場にすると、違反転用になるわ。原状回復、つまり元の畑に戻すよう命じられることもあるの。"
+        },
+        {
+          "speaker": "田村 耕作",
+          "character": "tamura",
+          "expression": "surprised",
+          "text": "なんと。わしの畑が、そんなことになるところだったのか。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "troubled",
+          "text": "それに、契約書の案では、代金の半分を契約の日に払うことになっています。もし許可が出なかったら、どうなるんでしょう。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "そこが二つめの問題ね。許可が出るかどうか分からないうちに、代金や引渡しを決めてしまうのは危ないわ。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "normal",
+          "text": "許可が出たら売る、という形にせんといかんな。小松さんには、わしからも話をしよう。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "面積のことも気になります。西の畑は六千二百平方メートル。国土利用計画法の届出が要る広さかもしれません。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "いいところに気づいたわね。区域と面積、両方そろえて考えましょう。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "resolve-intro",
+      "phase": "解決",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "翌日。ひかり開発の小松さんが、契約書を持って事務所に来た。"
+        },
+        {
+          "speaker": "小松（ひかり開発）",
+          "text": "田村さん、お待たせしました。今日、契約を結んでしまいましょう。手続は、農業委員会に届けを出すだけですから。",
+          "offscreen": true
+        },
+        {
+          "speaker": "小松（ひかり開発）",
+          "text": "来月には資材を運び込みたいんです。工事の予定が詰まっていまして。",
+          "offscreen": true
+        }
+      ]
+    },
+    {
+      "type": "present",
+      "id": "resolve-present",
+      "phase": "解決",
+      "background": "office",
+      "character": "tamura",
+      "expression": "troubled",
+      "claim": {
+        "speaker": "小松（ひかり開発）",
+        "text": "あの畑は市街化区域です。農業委員会に届け出るだけで、すぐに資材を置けますよ。"
+      },
+      "prompt": "小松さんの言い分に、事件ファイルの証拠で反論しよう。どの証拠を突きつける？",
+      "answerEvidenceId": "ev-zoning",
+      "wrongFeedback": {
+        "default": [
+          {
+            "speaker": "小松（ひかり開発）",
+            "text": "それが、区域と何の関係があるんです？"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "小松さんは「市街化区域だ」と言っているわ。区域を公式に確かめた記録は？"
+          }
+        ],
+        "ev-zone-memo": [
+          {
+            "speaker": "小松（ひかり開発）",
+            "text": "ええ、わたしがそう説明しました。それが何か？"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "それは小松さんの説明そのものね。説明が正しいかを確かめた記録が要るわ。"
+          }
+        ],
+        "ev-area": [
+          {
+            "speaker": "小松（ひかり開発）",
+            "text": "面積は、わたしも知っていますよ。区域とは別の話でしょう。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "面積は国土利用計画法で大事になるわ。でも今争っているのは区域よ。"
+          }
+        ],
+        "ev-farming": [
+          {
+            "speaker": "小松（ひかり開発）",
+            "text": "今は畑でも、資材置き場にするんですから問題ないでしょう。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "今も農地だからこそ、農地法がかかるのよ。問題は、どの区域にあるかね。"
+          }
+        ]
+      },
+      "hints": {
+        "direction": {
+          "speaker": "三島 梓（先輩）",
+          "text": "争っているのは「市街化区域かどうか」よ。区域を公式に示す資料は？"
+        },
+        "location": {
+          "speaker": "三島 梓（先輩）",
+          "text": "市役所の都市計画課で見せてもらったものを思い出して。",
+          "evidenceId": "ev-zoning"
+        }
+      },
+      "explanation": "都市計画図では、田村さんの畑は市街化調整区域にある。市街化区域内の農地なら、あらかじめ農業委員会に届け出れば転用目的の権利移動ができるが（農地法5条1項6号）、市街化調整区域では都道府県知事等の許可が必要になる（同条1項）、という整理（監修前ドラフト）。"
+    },
+    {
+      "type": "dialogue",
+      "id": "present-wrap",
+      "phase": "解決",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "小松（ひかり開発）",
+          "text": "……調整区域、ですか。駅前の土地と取り違えていたかもしれません。申し訳ありません。",
+          "offscreen": true
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "区域を取り違えたまま資材を置いていたら、田村さんの畑が違反転用になるところでした。"
+        },
+        {
+          "speaker": "小松（ひかり開発）",
+          "text": "うちの会社の工事の予定ばかり見ていました。許可を取る前提で、契約の中身を考え直します。",
+          "offscreen": true
+        },
+        {
+          "speaker": "田村 耕作",
+          "character": "tamura",
+          "expression": "normal",
+          "text": "小松さん、責めとるわけじゃない。わしは、ちゃんとした形で渡したいだけだ。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "normal",
+          "text": "よし。それぞれの畑に、どんな手続が要るか、順に整理してくれ。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "tamura-talk",
+      "phase": "解決",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "田村 耕作",
+          "character": "tamura",
+          "expression": "normal",
+          "text": "わしの親父は、戦争のあと、この畑を一から開いたんだ。石を拾って、水を引いて、やっと野菜が育つ土になった。"
+        },
+        {
+          "speaker": "田村 耕作",
+          "character": "tamura",
+          "expression": "troubled",
+          "text": "だから、畑のまま森さんに渡せるのは、うれしい。だが西の畑は、資材置き場になる。親父に申し訳ない気もしてな。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "それでも、売ろうと決めたんですね。"
+        },
+        {
+          "speaker": "田村 耕作",
+          "character": "tamura",
+          "expression": "normal",
+          "text": "ああ。耕せんまま草だらけにするほうが、もっと申し訳ない。それに、町に仕事が増えるなら、それも悪くない。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "農地法は、農地を守るための法律です。でも、農地を使わせないための法律ではありません。決まった手続を通せば、田村さんの決めたとおりに渡せます。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "smile",
+          "text": "手続を通すのは、わしらの仕事だ。親父さんの畑を、胸を張って次に渡そう。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "east-talk",
+      "phase": "解決",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "まず東の畑からです。森さんは、畑のまま耕し続けます。畑を畑として売る場合ですね。"
+        },
+        {
+          "speaker": "田村 耕作",
+          "character": "tamura",
+          "expression": "normal",
+          "text": "畑のままなら、わしと森さんで決めればいいんじゃないのか。"
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "resolve-1",
+      "phase": "解決",
+      "background": "office",
+      "questionId": "takken-seigen-nochi-001",
+      "prompt": "東の畑を、森さんが畑のまま耕すために買う。この売買について、正しいものは？",
+      "wrongFeedback": {
+        "1": [
+          {
+            "speaker": "田村 耕作",
+            "text": "農家どうしの売り買いなら、届けるだけで済むと思っとった。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "畑を畑として売るときも、農業委員会の許可が要るの。届出ではないわ。"
+          }
+        ],
+        "2": [
+          {
+            "speaker": "大林 源造（社長）",
+            "text": "知事の許可を取ればいいんだろう。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "知事の許可は、畑でなくするときの話。畑のまま売るなら、農業委員会の許可よ。"
+          }
+        ],
+        "3": [
+          {
+            "speaker": "田村 耕作",
+            "text": "許可がなくても、お金を払えば売ったことになるだろう。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "許可を受けないでした売買は、効力を生じないの。お金を払っても、森さんのものにならないわ。"
+          }
+        ]
+      },
+      "hints": {
+        "direction": {
+          "speaker": "三島 梓（先輩）",
+          "text": "畑を畑のまま売る「権利移動」には、農業委員会の許可が要るわ。"
+        },
+        "location": {
+          "speaker": "三島 梓（先輩）",
+          "text": "事件ファイルの「買う人の目的」を見て。東の畑は何に使われるかしら。",
+          "evidenceId": "ev-purpose"
+        }
+      }
+    },
+    {
+      "type": "dialogue",
+      "id": "mori-call",
+      "phase": "解決",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "森 美咲（電話）",
+          "text": "（電話）田村さんの東の畑、うちの畑と地続きなんです。合わせれば、トラクターも動かしやすくなります。",
+          "offscreen": true
+        },
+        {
+          "speaker": "森 美咲（電話）",
+          "text": "（電話）許可の申請には、どれだけ耕せるか、人手や機械のことも書くそうです。うちは夫婦で、毎日畑に出ています。",
+          "offscreen": true
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "農地を畑のまま渡すときは、買う人がちゃんと耕せるかも見られるんですね。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "そう。農地が使われないまま放っておかれないように、許可のときに確かめるの。農業委員会の窓口で必要な書類を聞いて、森さんにそろえてもらいましょう。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "west-talk",
+      "phase": "解決",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "次は西の畑です。ひかり開発が、資材置き場にするために買います。畑でなくするための売買ですね。"
+        },
+        {
+          "speaker": "小松（ひかり開発）",
+          "text": "市街化調整区域だと、どこの許可が要るんでしょう。",
+          "offscreen": true
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "resolve-2",
+      "phase": "解決",
+      "background": "office",
+      "questionId": "takken-seigen-nochi-002",
+      "prompt": "市街化調整区域にある西の畑を、ひかり開発が資材置き場にするために買う。この売買について、正しいものは？",
+      "wrongFeedback": {
+        "1": [
+          {
+            "speaker": "小松（ひかり開発）",
+            "text": "（さっきの言い分）「農業委員会に届け出るだけで、すぐに資材を置けますよ」"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "届出で足りるのは、市街化区域の中の農地だけ。ここは調整区域よ。"
+          }
+        ],
+        "2": [
+          {
+            "speaker": "田村 耕作",
+            "text": "買うのはひかり開発だから、手続もひかり開発だけがすればいいのか。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "許可を受けるのは「当事者」。売る田村さんも、買うひかり開発も関わるのよ。"
+          }
+        ],
+        "3": [
+          {
+            "speaker": "大林 源造（社長）",
+            "text": "先に資材を置いて、あとで許可を取ればいいんじゃないか。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "許可の前に畑を資材置き場にすると、違反転用よ。元に戻すよう命じられることがあるわ。"
+          }
+        ]
+      },
+      "hints": {
+        "direction": {
+          "speaker": "三島 梓（先輩）",
+          "text": "畑でなくするための売買。市街化区域の外なら、都道府県知事などの許可よ。"
+        },
+        "location": {
+          "speaker": "三島 梓（先輩）",
+          "text": "事件ファイルの「都市計画図」を見て。西の畑はどの区域だったかしら。",
+          "evidenceId": "ev-zoning"
+        }
+      }
+    },
+    {
+      "type": "dialogue",
+      "id": "kokudo-talk",
+      "phase": "解決",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "それから、西の畑は六千二百平方メートル。都市計画区域の中で、市街化区域ではない場所です。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "そこで国土利用計画法よ。一定の広さ以上の土地の売買では、契約のあとに届出が要るの。"
+        },
+        {
+          "speaker": "小松（ひかり開発）",
+          "text": "その届出は、売主の田村さんにお願いすればいいんですよね。",
+          "offscreen": true
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "resolve-3",
+      "phase": "解決",
+      "background": "office",
+      "questionId": "takken-seigen-kokudo-001",
+      "prompt": "西の畑（市街化区域以外の都市計画区域内、6200平方メートル）の売買契約を結んだ。国土利用計画法の届出について、正しいものは？",
+      "wrongFeedback": {
+        "1": [
+          {
+            "speaker": "小松（ひかり開発）",
+            "text": "（さっきの言い分）「届出は、売主の田村さんにお願いすればいい」"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "届け出るのは、土地の権利を取得する人。買主のひかり開発よ。"
+          }
+        ],
+        "2": [
+          {
+            "speaker": "大林 源造（社長）",
+            "text": "届出なら、契約の前に出すものじゃないのか。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "この区域で求められるのは、契約を結んだあとの届出。契約の日から二週間以内よ。"
+          }
+        ],
+        "3": [
+          {
+            "speaker": "田村 耕作",
+            "text": "農地法の許可を取るなら、こっちの届出は要らんのだろう。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "要らなくなるのは、畑のまま売る農地法3条の許可のとき。畑でなくする5条の許可では、届出が要るのよ。"
+          }
+        ]
+      },
+      "hints": {
+        "direction": {
+          "speaker": "三島 梓（先輩）",
+          "text": "届け出る人、期限、届け先。三つをそろえて考えて。"
+        },
+        "location": {
+          "speaker": "三島 梓（先輩）",
+          "text": "事件ファイルの「登記の記録」で面積を、「都市計画図」で区域を確かめましょう。",
+          "evidenceId": "ev-area"
+        }
+      }
+    },
+    {
+      "type": "dialogue",
+      "id": "kokudo-wrap",
+      "phase": "解決",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "東の畑は千二百平方メートルで、畑のまま売る3条の許可。だから、国土利用計画法の届出は要りませんね。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "そう。広さも基準に届かないし、3条の許可を受ける売買は、事後届出の対象から外れているの。"
+        },
+        {
+          "speaker": "小松（ひかり開発）",
+          "text": "届出をしたら、そのあとは何かあるんですか。",
+          "offscreen": true
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "知事が土地の利用目的を審査して、必要なら三週間以内に、利用目的を変えるよう勧告することがあるわ。従わないと、その旨を公表されることもあるの。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "勧告に従わなくても、契約そのものが無効になるわけではないんですね。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "そこも試験でよく問われるところよ。届出をしなかったときは罰則があるけれど、契約の効力とは別の話なの。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "order-intro",
+      "phase": "解決",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "最後に、西の畑の段取りを整理しましょう。"
+        },
+        {
+          "speaker": "小松（ひかり開発）",
+          "text": "うちの会社にも、正しい順番で報告します。",
+          "offscreen": true
+        }
+      ]
+    },
+    {
+      "type": "order",
+      "id": "resolve-order",
+      "phase": "解決",
+      "background": "office",
+      "prompt": "西の畑を売る段取りを、正しい順番に並べよう。カードをタップすると上の⬜︎に入る。",
+      "cards": [
+        {
+          "id": "card-zone",
+          "text": "都市計画図で、畑のある区域を確かめる"
+        },
+        {
+          "id": "card-contract",
+          "text": "農地法5条の許可を受けることを条件に、売買契約を結ぶ"
+        },
+        {
+          "id": "card-report",
+          "text": "契約の日から2週間以内に、ひかり開発が国土利用計画法の届出をする"
+        },
+        {
+          "id": "card-hand",
+          "text": "知事などの許可が出てから、引渡しをして資材を運び込む"
+        }
+      ],
+      "answer": [
+        "card-zone",
+        "card-contract",
+        "card-report",
+        "card-hand"
+      ],
+      "wrongFeedback": {
+        "card-zone": [
+          {
+            "speaker": "農業委員会の職員",
+            "text": "区域が分からないと、届出なのか許可なのか、こちらも案内できませんよ。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "まず区域を確かめる。今回の出発点よ。"
+          }
+        ],
+        "card-contract": [
+          {
+            "speaker": "田村 耕作",
+            "text": "許可が出なかったら、わしは代金の半分をどうすればいいんだ。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "だから、許可を受けることを条件にして契約するの。"
+          }
+        ],
+        "card-report": [
+          {
+            "speaker": "小松（ひかり開発）",
+            "text": "許可が出るまで待っていたら、二週間を過ぎてしまいます。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "届出の期限は契約の日から数えるの。許可を待たずに出すのよ。"
+          }
+        ]
+      },
+      "hints": {
+        "direction": {
+          "speaker": "三島 梓（先輩）",
+          "text": "「区域を確かめる」→「許可を条件に契約」→「2週間以内に届出」→「許可のあとで引渡し」の流れよ。"
+        },
+        "location": {
+          "speaker": "三島 梓（先輩）",
+          "text": "契約書の案には、許可の定めがなかったわね。",
+          "evidenceId": "ev-draft"
+        }
+      },
+      "explanation": "区域を確かめ、農地法5条の許可を条件として売買契約を結び、契約の日から2週間以内に権利取得者が国土利用計画法23条の届出をし、許可が出てから引渡し・転用をする、という流れで整理する（監修前ドラフト）。"
+    },
+    {
+      "type": "dialogue",
+      "id": "resolve-wrap",
+      "phase": "解決",
+      "background": "town",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "契約書の案は書き直された。「農地法5条の許可を受けることを条件とする」「代金は許可のあとに支払う」。"
+        },
+        {
+          "speaker": "小松（ひかり開発）",
+          "text": "（一週間後）国土利用計画法の届出、市役所を通して県に出しました。契約の日から九日目です。",
+          "offscreen": true
+        },
+        {
+          "speaker": "森 美咲（電話）",
+          "text": "（電話）東の畑の許可の申請、農業委員会に出しました。田村さんの畑、大事に耕します。",
+          "offscreen": true
+        },
+        {
+          "speaker": "田村 耕作",
+          "character": "tamura",
+          "expression": "smile",
+          "text": "森さん、ありがとう。わしの土は、よく肥えとるぞ。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "smile",
+          "text": "やれやれ。小松さんも、最後は筋を通してくれたな。"
+        },
+        {
+          "speaker": "小松（ひかり開発）",
+          "text": "次からは、契約の前に必ず都市計画図を確かめます。会社の上の人にも、そう伝えました。",
+          "offscreen": true
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "それが一番の近道です。区域を取り違えると、あとで困るのは土地を売る人ですから。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "ending-1",
+      "phase": "結末・確認",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "二か月後。東の畑には農業委員会の許可が、西の畑には県知事の許可が出た。"
+        },
+        {
+          "speaker": "田村 耕作",
+          "character": "tamura",
+          "expression": "smile",
+          "text": "東の畑では、森さんが春の種まきを始めとる。わしも、ときどき手伝いに行くんだ。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "ひとつ覚えておいて。もし田村さんが、自分の畑の一部を自分の駐車場にするなら、売り買いはないけれど「転用」になるわ。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "自分の農地を、自分で農地でなくする……。それにも許可が要るんですね。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "そう。市街化区域の外なら知事などの許可、市街化区域の中なら事前に農業委員会への届出よ。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "normal",
+          "text": "それに、相続で畑を受け継いだときは、許可は要らんが、農業委員会への届出が要るんだったな。"
+        },
+        {
+          "speaker": "田村 耕作",
+          "character": "tamura",
+          "expression": "smile",
+          "text": "わしの畑も、そのうち孫が継ぐかもしれん。そのときは、源造さんに頼むよ。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "じゃあ最後に、通常の問題の形で確かめておきましょう。"
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "confirm-1",
+      "phase": "結末・確認",
+      "questionId": "takken-seigen-nochi-003",
+      "confirmation": true
+    },
+    {
+      "type": "question",
+      "id": "confirm-2",
+      "phase": "結末・確認",
+      "questionId": "takken-seigen-nochi-004",
+      "confirmation": true
+    },
+    {
+      "type": "question",
+      "id": "confirm-3",
+      "phase": "結末・確認",
+      "questionId": "takken-seigen-kokudo-002",
+      "confirmation": true
+    },
+    {
+      "type": "dialogue",
+      "id": "confirm-wrap",
+      "phase": "結末・確認",
+      "lines": [
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "おつかれさま。3条は権利移動、4条は自分で転用、5条は転用のための権利移動。それに国土利用計画法の事後届出。セットで覚えてね。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "smile",
+          "text": "畑を畑のまま渡すのか、畑でなくするのか。同じ「売る」でも、まったく違う手続なんですね。区域と面積を、最初に確かめることが大事だと分かりました。"
+        },
+        {
+          "speaker": "田村 耕作",
+          "character": "tamura",
+          "expression": "smile",
+          "text": "わしの畑が、ちゃんと次の人に渡ってよかった。礼に、大根を山ほど持ってくるぞ。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "smile",
+          "text": "それは助かる。事務所の冷蔵庫を空けておかんとな。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "ending-2",
+      "phase": "結末・確認",
+      "background": "office-evening",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "夕方。工場を営む中井さんが、銀行の封筒を手に事務所へ来た。"
+        },
+        {
+          "speaker": "中井 修",
+          "character": "nakai",
+          "expression": "troubled",
+          "text": "源造さん、相談なんだ。工場の土地を売って、町の外に移ろうと思う。だが、銀行の抵当権がまだ残っていてな。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "surprised",
+          "text": "抵当権が残ったままの土地を、売れるのか？"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "surprised",
+          "text": "借金のかたになっている土地って、買う人はどうなるんでしょう……。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "権利関係の、抵当権のお話ね。――その⬜︎、次も一緒に埋めましょう。"
+        }
+      ]
+    }
+  ]
+}

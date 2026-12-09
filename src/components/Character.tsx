@@ -1,3 +1,6 @@
+import { useState } from 'react';
+import assets from '../data/imageAssets.json';
+import { EXPRESSIONS } from '../game/staging';
 import type { CharacterId, Expression } from '../game/types';
 
 interface Look {
@@ -30,6 +33,36 @@ const LOOKS: Record<CharacterId, Look> = {
   fumi: {
     skin: '#f6cfa8', hair: '#8a8a8a', outfit: '#c65b4e', outfitDark: '#a84a3f',
     inner: '#fdf6e3', hairStyle: 'scarf', apron: true,
+  },
+  // 買主の佐々木 健（若い会社員。明るい茶髪・ジャケットなし・眼鏡）
+  sasaki: {
+    skin: '#f4cca6', hair: '#7a5233', outfit: '#4f7f9c', outfitDark: '#3e6680',
+    inner: '#ffffff', hairStyle: 'short', glasses: true,
+  },
+  // 第3章〜：畑を守ってきた田村 耕作（高齢・日焼け・作業着）
+  tamura: {
+    skin: '#d9a77c', hair: '#d8d4cc', outfit: '#5c6e3a', outfitDark: '#48582c',
+    inner: '#efe8d6', hairStyle: 'short',
+  },
+  // 第4章〜：パン屋の店子・小野 さくら（若い・エプロン）
+  sakura: {
+    skin: '#f8d5b5', hair: '#4a2f24', outfit: '#e0a25a', outfitDark: '#c48743',
+    inner: '#ffffff', hairStyle: 'bun', apron: true,
+  },
+  // 第6章〜：高校生の森 陽斗（制服）
+  haruto: {
+    skin: '#f6cfa8', hair: '#1f1c26', outfit: '#2b2f3a', outfitDark: '#1f222b',
+    inner: '#ffffff', hairStyle: 'short', tie: '#3a5a9c',
+  },
+  // 第8章〜：となり町の不動産屋・黒田（派手なスーツ）
+  kuroda: {
+    skin: '#eec39c', hair: '#3a2e28', outfit: '#5a2f5e', outfitDark: '#46234a',
+    inner: '#f0e8ff', hairStyle: 'short', glasses: true, tie: '#d4a017',
+  },
+  // 第11章〜：町工場の中井（作業着・ひげ）
+  nakai: {
+    skin: '#e8b98f', hair: '#55504a', outfit: '#3d5a73', outfitDark: '#2f475c',
+    inner: '#dfe6ec', hairStyle: 'short', mustache: true,
   },
   president: {
     skin: '#eec39c', hair: '#9a958c', outfit: '#6a5138', outfitDark: '#55402b',
@@ -103,15 +136,53 @@ function Face({ expression, skin }: { expression: Expression; skin: string }) {
   );
 }
 
-export default function Character({
-  id,
-  expression = 'normal',
-  dimmed = false,
-}: {
+interface Props {
   id: CharacterId;
   expression?: Expression;
   dimmed?: boolean;
-}) {
+}
+
+// 立ち絵の画像（Hugging Face で生成。生成手順とプロンプトは docs/image-prompts.md）
+export const characterImage = (id: CharacterId, expression: Expression) =>
+  `${import.meta.env.BASE_URL}images/characters/${id}-${expression}.webp`;
+
+// 表情が変わる瞬間にちらつかないよう、使う立ち絵と背景を先に読み込んでおく
+export function preloadStageImages(characters: CharacterId[], backgrounds: string[]) {
+  if (typeof Image === 'undefined') return;
+  const urls = backgrounds
+    .filter((b) => assets.backgrounds.includes(b))
+    .map((b) => `${import.meta.env.BASE_URL}images/backgrounds/${b}.webp`);
+  if (assets.characterImages) {
+    for (const c of characters.filter((x) => !assets.missingCharacters.includes(x))) for (const e of EXPRESSIONS) urls.push(characterImage(c, e));
+  }
+  for (const u of urls) {
+    const img = new Image();
+    img.src = u;
+  }
+}
+
+/**
+ * 立ち絵。public/images/characters/ の画像を出す。画像がそろっていない・読み込めないときは SVG の簡易描画。
+ */
+export default function Character({ id, expression = 'normal', dimmed = false }: Props) {
+  const src = characterImage(id, expression);
+  const [failed, setFailed] = useState<string | null>(null);
+  // 全員・全表情の画像がそろうまでは SVG で描く（絵柄を混ぜない）
+  if (!assets.characterImages || assets.missingCharacters.includes(id) || failed === src) return <CharacterSvg id={id} expression={expression} dimmed={dimmed} />;
+  return (
+    <img
+      className={`character character-image${dimmed ? ' dimmed' : ''}`}
+      src={src}
+      alt=""
+      data-character={id}
+      data-expression={expression}
+      onError={() => setFailed(src)}
+    />
+  );
+}
+
+/** SVG の簡易描画（画像がないときの代わり） */
+function CharacterSvg({ id, expression = 'normal', dimmed = false }: Props) {
   const look = LOOKS[id];
   return (
     <svg

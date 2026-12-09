@@ -1,0 +1,1225 @@
+{
+  "id": "ch02",
+  "number": 2,
+  "title": "消えた手付金",
+  "subject": "宅建業法",
+  "topic": "手付、クーリング・オフ",
+  "reviewed": false,
+  "draftNotice": "監修前ドラフト：宅建の一般的な基礎知識の範囲で書いた試作シナリオです。条文・数値・期限の最終確定は監修者確認を経てください。",
+  "sourceMemo": "論点はクーリング・オフ（宅建業法37条の2）と手付（同39条）。対象となる場所、書面で告げられた日から起算する期間、書面による解除と発信時の効力、引渡しと代金全部の支払いで不可となる点、解約手付と手付の上限は基礎的な整理として扱う（2026-12 に e-Gov の現行条文と照合済み・監修確認待ち）。手付金等の保全措置（同41条・施行令3条の5）も照合済み。日数の数え方（告げられた日を1日目とする）も監修確認待ち。過去問本文は転載していない。",
+  "terms": [
+    {
+      "id": "term-cooling-off",
+      "word": "クーリング・オフ",
+      "meaning": "業者の事務所以外の場所などで申込みや契約をした買主が、一定の期間内なら書面で無条件にやめられるしくみ。"
+    },
+    {
+      "id": "term-jimusho",
+      "word": "事務所等",
+      "meaning": "業者の事務所など、落ち着いて判断できるとされる場所。ここでの申込み・契約はクーリング・オフの対象外とされる。"
+    },
+    {
+      "id": "term-jibun-urinushi",
+      "word": "業者が自ら売主",
+      "meaning": "宅建業者が仲介ではなく、自分の物件を売る立場になること。業者でない買主を守る決まりがかかる。"
+    },
+    {
+      "id": "term-kokuchi",
+      "word": "書面による告知",
+      "meaning": "クーリング・オフができることや、その方法を、業者が書面で買主に知らせること。期間を数える起点になる。"
+    },
+    {
+      "id": "term-hasshin",
+      "word": "書面を発した時",
+      "meaning": "クーリング・オフは、解除の書面を出した時に効力が生じると整理される。相手に届くのを待たない。"
+    },
+    {
+      "id": "term-tetsuke",
+      "word": "手付",
+      "meaning": "契約を結ぶときに、買主から売主に渡すお金。"
+    },
+    {
+      "id": "term-kaiyaku-tetsuke",
+      "word": "解約手付",
+      "meaning": "相手が契約の実行に取りかかるまでなら、買主は手付を手放して、売主は倍の額を差し出して、契約をやめられる手付。"
+    },
+    {
+      "id": "term-rikou-chakushu",
+      "word": "履行の着手",
+      "meaning": "契約で約束したことの実行に、取りかかること。これ以降は、手付による解除ができなくなる。"
+    },
+    {
+      "id": "term-tetsuke-jogen",
+      "word": "手付の上限",
+      "meaning": "業者が売主のとき、代金の10分の2を超える手付は受け取れない、という決まり（監修確認待ち）。"
+    },
+    {
+      "id": "term-tokuyaku",
+      "word": "買主に不利な特約",
+      "meaning": "法律の決まりより買主に不利な約束。業者が売主のときは、効力がないと整理されるものがある。"
+    },
+    {
+      "id": "term-hozen",
+      "word": "手付金等の保全措置",
+      "meaning": "業者が売主のとき、決まった額を超える手付金などを受け取る前に、銀行の保証などで返金できるようにしておくこと。工事が終わる前の物件では、代金の100分の5か1,000万円を超えると必要になる。"
+    }
+  ],
+  "steps": [
+    {
+      "type": "dialogue",
+      "id": "intro-1",
+      "phase": "導入",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "山田さんの契約から、ひと月がたった。事務所の窓から、商店街の八百屋さんの声が聞こえてくる。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "smile",
+          "text": "おう新人、今日はゆっくりだな。たまには書類の整理でもしておけ。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "前の契約で使った書類、きれいにファイルしておくと次に役立つわよ。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "smile",
+          "text": "はい！ ……あれ、入口に誰か。久保さんだ。"
+        },
+        {
+          "speaker": "久保ふみ",
+          "character": "fumi",
+          "expression": "troubled",
+          "text": "ごめんなさいね、急に。あおぞらさんなら、話を聞いてくれると思って……。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "surprised",
+          "text": "久保さん、顔色がよくないわ。どうぞ座ってください。お茶をいれますね。"
+        },
+        {
+          "speaker": "久保ふみ",
+          "character": "fumi",
+          "expression": "troubled",
+          "text": "ありがとう。……わたしね、マンションを買う約束をしてしまったの。それで、手付金が……消えてしまいそうなのよ。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "intro-2",
+      "phase": "導入",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "surprised",
+          "text": "手付金が、消える？"
+        },
+        {
+          "speaker": "久保ふみ",
+          "character": "fumi",
+          "expression": "troubled",
+          "text": "駅の向こうに、新しいマンションが建つでしょう。エレベーターがあって、膝にもやさしいって。何度も家に来てくれた営業さんがいてね。"
+        },
+        {
+          "speaker": "久保ふみ",
+          "character": "fumi",
+          "expression": "troubled",
+          "text": "この前、駅前の喫茶店に呼ばれて、「今日決めないと、ほかの方に決まってしまいます」って。それで、その場で判を押したの。手付金も三百万円、振り込んだわ。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "それで、今はどうお考えなんですか？"
+        },
+        {
+          "speaker": "久保ふみ",
+          "character": "fumi",
+          "expression": "troubled",
+          "text": "帰って一晩考えたら、やっぱり商店街を離れたくないの。うちの店子さんたちのことも、気になって。"
+        },
+        {
+          "speaker": "久保ふみ",
+          "character": "fumi",
+          "expression": "troubled",
+          "text": "それで電話したら、「解約するなら手付金は一円も戻りません」って言われてしまって……。三百万円は、夫と貯めたお金なのよ。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "troubled",
+          "text": "うーむ。昔からな、手付は「払ったら戻らん」もんと相場が決まっとる。気の毒だが……。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "intro-3",
+      "phase": "導入",
+      "lines": [
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "社長、決めつけるのはまだ早いです。どこで、誰と、どんな契約をしたかで、使えるしくみが変わります。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "しくみ、ですか？"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "新人くん、今回はあなたが聞き取りをして。久保さんの手付金が本当に戻らないのか、記録で確かめるのよ。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "surprised",
+          "text": "ぼ、ぼくがですか！"
+        },
+        {
+          "speaker": "久保ふみ",
+          "character": "fumi",
+          "expression": "smile",
+          "text": "あら、心強いわ。この前の山田さんのときも、がんばっていたものね。商店街でも評判よ、あおぞらさんの新人さん。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "smile",
+          "text": "……はい。久保さん、まずはお話を聞かせてください。三百万円、ちゃんと確かめます。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "hearing-intro",
+      "phase": "聞き取り",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "聞き取りのコツは、気持ちより先に「事実」を集めること。あとで書類と照らし合わせられるようにね。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "事実……。いつ、どこで、何をしたか、ですね。"
+        },
+        {
+          "speaker": "久保ふみ",
+          "character": "fumi",
+          "expression": "smile",
+          "text": "なんでも聞いてちょうだい。覚えているかぎり話すわ。"
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "id": "hearing-1",
+      "phase": "聞き取り",
+      "character": "fumi",
+      "prompt": "久保さんへの聞き取り。最初に確認すべきことは？",
+      "options": [
+        {
+          "correct": true,
+          "text": "申込みと契約をした場所は、どこだったか",
+          "feedback": "久保ふみ：駅前の喫茶店よ。営業さんに「近くでお茶でも」と呼ばれて、そこで申込書と契約書に判を押したの。――業者の事務所ではない場所での契約。これは大事な事実だ。メモしておこう。"
+        },
+        {
+          "correct": false,
+          "text": "マンションの部屋からの眺めは、よかったか",
+          "feedback": "三島先輩：眺めは、久保さんが買うかどうか決めるときの話ね。今知りたいのは、手付金が戻るかどうかを左右する事実よ。"
+        },
+        {
+          "correct": false,
+          "text": "営業さんは、感じのいい人だったか",
+          "feedback": "三島先輩：人柄で、手付金が戻るかどうかは決まらないわ。契約の「いつ・どこで」から聞いてみて。"
+        }
+      ],
+      "evidence": {
+        "id": "ev-place-memo",
+        "label": "聞き取りメモ：契約した場所",
+        "summary": "駅前の喫茶店で申込みと契約。業者の事務所ではない（久保さんの話）。"
+      }
+    },
+    {
+      "type": "choice",
+      "id": "hearing-2",
+      "phase": "聞き取り",
+      "character": "fumi",
+      "prompt": "契約のとき、受け取った書類について聞こう。何を確かめる？",
+      "options": [
+        {
+          "correct": true,
+          "text": "解約やクーリング・オフについて、書面で説明を受けたか。その日付",
+          "feedback": "久保ふみ：そういえば、契約書と一緒に一枚紙をもらったわ。「クーリング・オフについて」って書いてあった。日付は……契約したのと同じ日だったと思う。――書面で告げられた日。期間を数える起点になりそうだ。"
+        },
+        {
+          "correct": false,
+          "text": "マンションのパンフレットを、何冊もらったか",
+          "feedback": "三島先輩：パンフレットは物件の宣伝ね。久保さんの権利について書かれた書類があったかを聞きましょう。"
+        },
+        {
+          "correct": false,
+          "text": "喫茶店で、何を注文したか",
+          "feedback": "久保ふみ：ええと、ミルクティーだったかしら。……三島先輩：場所は大事だけど、注文は関係ないわね。受け取った書類のほうを聞いて。"
+        }
+      ],
+      "evidence": {
+        "id": "ev-notice-memo",
+        "label": "聞き取りメモ：書面の説明",
+        "summary": "契約の日に「クーリング・オフについて」の書面を受け取った（久保さんの話）。"
+      }
+    },
+    {
+      "type": "choice",
+      "id": "hearing-3",
+      "phase": "聞き取り",
+      "character": "fumi",
+      "prompt": "最後にもうひとつ。お金と引渡しについて、何を確かめる？",
+      "options": [
+        {
+          "correct": true,
+          "text": "払ったのは手付金だけか。部屋の引渡しは済んだか",
+          "feedback": "久保ふみ：払ったのは手付金の三百万円だけよ。残りはローンで、部屋ができあがってから。引渡しは来年の春の予定なの。――代金の全部はまだ払っていないし、引渡しもまだ。メモしておこう。"
+        },
+        {
+          "correct": false,
+          "text": "三百万円を、どの銀行から振り込んだか",
+          "feedback": "三島先輩：振込の記録はあとで役に立つかもしれないけれど、今は「契約がどこまで進んでいるか」を聞きたいわ。"
+        },
+        {
+          "correct": false,
+          "text": "息子さんは、この契約に賛成しているか",
+          "feedback": "三島先輩：ご家族の気持ちも大事ね。でも、手付金が戻るかどうかは、契約の進み具合で決まるの。"
+        }
+      ],
+      "evidence": {
+        "id": "ev-payment-memo",
+        "label": "聞き取りメモ：支払いと引渡し",
+        "summary": "支払いは手付金300万円のみ。代金の残りと引渡しは来年春の予定。"
+      }
+    },
+    {
+      "type": "dialogue",
+      "id": "hearing-wrap",
+      "phase": "聞き取り",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "喫茶店での契約、クーリング・オフの書面、そして支払いは手付金だけ……。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "いい聞き取りね。でも、今のは全部「久保さんの記憶」よ。書類で確かめないと、相手には通じないわ。"
+        },
+        {
+          "speaker": "久保ふみ",
+          "character": "fumi",
+          "expression": "normal",
+          "text": "書類なら、全部この封筒に入れて持ってきたの。読むと頭が痛くなっちゃって。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "normal",
+          "text": "ふん。わしは手付は戻らんと思うがな。まあ、調べてみるがいい。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "smile",
+          "text": "はい。久保さん、お預かりします。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "explore-intro",
+      "phase": "探索・調査",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "確かめることは三つ。誰が売主か。どこで契約したか。そして、期間に間に合うか。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "surprised",
+          "text": "期間？ 手付金を取り戻すのに、期限があるんですか？"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "それも書類に書いてあるはずよ。思い込みで数えないで、日付は書面から拾うの。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "normal",
+          "text": "売主はみどり台ホームとかいう会社だろう。会社が売るんだから、何も変わらんと思うがな。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "その「会社」がどんな会社かも、大事なんですよ、社長。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "よし。封筒の中身と、必要なら役所の記録も調べます。"
+        }
+      ]
+    },
+    {
+      "type": "explore",
+      "id": "explore-1",
+      "phase": "探索・調査",
+      "prompt": "久保さんの書類と記録を調べよう。必須の調査をすべて終えると解決パートへ進める。",
+      "spots": [
+        {
+          "id": "spot-contract",
+          "label": "売買契約書を読む",
+          "required": true,
+          "background": "office",
+          "character": "azusa",
+          "text": "売買契約書をていねいに広げる。売主は「みどり台ホーム株式会社」。名前の横に、宅地建物取引業の免許番号が書いてある。契約を結んだ場所の欄には「駅前 喫茶こもれび」。代金は三千万円、手付金は三百万円とある。聞き取りのとおり、事務所ではない場所での契約だ。契約書のうしろには、銀行が手付金の返還を保証する、という書面もとじてあった。",
+          "evidence": {
+            "id": "ev-contract",
+            "label": "売買契約書：契約場所と手付金",
+            "summary": "売主はみどり台ホーム（免許番号あり）。契約場所は駅前の喫茶店。代金3,000万円、手付金300万円。"
+          }
+        },
+        {
+          "id": "spot-notice",
+          "label": "クーリング・オフの書面を読む",
+          "required": true,
+          "background": "office",
+          "character": "azusa",
+          "text": "一枚紙の見出しは「クーリング・オフについてのお知らせ」。この書面で告げられた日から一定の期間は、書面で申込みの撤回や契約の解除ができること、その場合は受け取ったお金を返すことが書いてある。日付の欄には、契約と同じ日が書かれ、久保さんの署名もある。",
+          "evidence": {
+            "id": "ev-notice",
+            "label": "告知書面：クーリング・オフのお知らせ",
+            "summary": "契約と同じ日の日付。期間内なら書面で解除でき、受け取ったお金は返す旨の記載。"
+          }
+        },
+        {
+          "id": "spot-calendar",
+          "label": "久保さんの手帳で日付を数える",
+          "required": true,
+          "background": "office",
+          "character": "fumi",
+          "text": "久保さんの手帳には、契約の日に赤い丸がついている。書面を受け取ったのも同じ日だ。その日を1日目として数えると、今日は6日目になる。数え方をまちがえると、取り返しがつかない。指で一日ずつ確かめた。",
+          "evidence": {
+            "id": "ev-calendar",
+            "label": "手帳：今日は6日目",
+            "summary": "書面を受け取った日を1日目として数えると、今日は6日目。"
+          }
+        },
+        {
+          "id": "spot-license",
+          "label": "役所で業者の名簿を確かめる",
+          "required": true,
+          "background": "cityhall",
+          "character": "azusa",
+          "text": "役所の窓口で、宅地建物取引業者の名簿を見せてもらう。「みどり台ホーム株式会社」は、契約書と同じ免許番号で載っていた。売主は宅建業者で、久保さんは業者ではない一般の買主だ。",
+          "evidence": {
+            "id": "ev-license",
+            "label": "業者名簿：売主は宅建業者",
+            "summary": "売主みどり台ホームは宅建業者として名簿に記載。買主の久保さんは業者ではない。"
+          }
+        },
+        {
+          "id": "spot-receipt",
+          "label": "手付金の振込記録を見る",
+          "required": false,
+          "background": "office",
+          "character": "fumi",
+          "text": "銀行の振込記録には、三百万円を「みどり台ホーム」へ送った記録がある。代金三千万円の一割だ。残りの代金は、まだ一円も払っていない。聞き取りのとおりだ。",
+          "evidence": {
+            "id": "ev-receipt",
+            "label": "振込記録：手付金300万円",
+            "summary": "手付金300万円（代金の1割）の振込記録。残代金は未払い。"
+          }
+        },
+        {
+          "id": "spot-street",
+          "label": "商店街で久保さんの評判を聞く",
+          "required": false,
+          "background": "town",
+          "character": "fumi",
+          "text": "八百屋のご主人「久保さんにはみんな世話になってるよ。店を始めるときも、家賃を待ってもらってね。いなくなったら寂しいなあ」。――久保さんが商店街を大事にしてきたことはよく分かる。でも、手付金が戻るかどうかの証拠にはならない。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "explore-wrap",
+      "phase": "探索・調査",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "売主は宅建業者。契約したのは喫茶店。書面を受け取ってから今日で6日目。……先輩、これって。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "そう。業者が自分で売る契約を、事務所以外の場所で結んだ買主には、頭を冷やして考え直せるしくみがあるの。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "surprised",
+          "text": "クーリング・オフ……！ 書面にも書いてありました。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "ただし、期間がある。そして、やり方もね。間違えると、せっかくのしくみが使えなくなるわ。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "期間は、契約した日から数えるんですか？"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "大事なのは、クーリング・オフができることを業者が書面で知らせた日。「書面による告知」の日が起点よ。だから、あの一枚紙の日付が決め手になるの。"
+        },
+        {
+          "speaker": "久保ふみ",
+          "character": "fumi",
+          "expression": "surprised",
+          "text": "あの紙、捨てなくてよかったわ……。読まずに封筒にしまっていたのよ。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "surprised",
+          "text": "なんと。手付が戻ることもあるのか……。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "resolve-intro",
+      "phase": "解決",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "久保さんの許しをもらって、みどり台ホームに電話をかけた。"
+        },
+        {
+          "speaker": "みどり台ホームの担当（電話）",
+          "text": "はい、みどり台ホームです。……ああ、久保様の件ですね。お気持ちは分かりますが、ご本人が納得されて、判を押されたんですよ。",
+          "offscreen": true
+        },
+        {
+          "speaker": "みどり台ホームの担当（電話）",
+          "text": "それに、うちの事務所でなくても、契約は契約です。どこでサインしても同じことですよ。",
+          "offscreen": true
+        }
+      ]
+    },
+    {
+      "type": "present",
+      "id": "resolve-present",
+      "phase": "解決",
+      "background": "office",
+      "character": "fumi",
+      "expression": "troubled",
+      "claim": {
+        "speaker": "みどり台ホームの担当（電話）",
+        "text": "どこで契約しても同じです。喫茶店だろうと、事務所だろうと、契約は契約。手付金はお返しできません。"
+      },
+      "prompt": "担当者の言い分に、事件ファイルの証拠で反論しよう。どの証拠を突きつける？",
+      "answerEvidenceId": "ev-contract",
+      "wrongFeedback": {
+        "default": [
+          {
+            "speaker": "みどり台ホームの担当（電話）",
+            "text": "それが、契約の場所と何の関係があるんです？"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "相手は「どこで契約しても同じ」と言っているわ。場所が記録に残っているものは？"
+          }
+        ],
+        "ev-place-memo": [
+          {
+            "speaker": "みどり台ホームの担当（電話）",
+            "text": "喫茶店？ 久保様の記憶違いではありませんか。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "本人の話だけだと、言い逃れされるわね。相手の会社も判を押した書類に、場所が書いてなかった？"
+          }
+        ]
+      },
+      "hints": {
+        "direction": {
+          "speaker": "三島 梓（先輩）",
+          "text": "争っているのは「契約した場所」よ。言葉じゃなく、記録で示せるものは？"
+        },
+        "location": {
+          "speaker": "三島 梓（先輩）",
+          "text": "封筒の中の、いちばん大事な書類。久保さんと会社の両方が判を押したものね。"
+        }
+      },
+      "explanation": "売買契約書の契約場所の欄に「駅前 喫茶こもれび」とある。業者が自ら売主となる契約を、事務所等以外の場所で結んだことが記録で示せる。これがクーリング・オフを使える前提になる、という整理（監修前ドラフト）。"
+    },
+    {
+      "type": "dialogue",
+      "id": "present-wrap",
+      "phase": "解決",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "みどり台ホームの担当（電話）",
+          "text": "……契約書に、喫茶店と書いてありますね。ええと、上の者と相談して、折り返します。",
+          "offscreen": true
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "smile",
+          "text": "電話を切った。手が少しふるえている。"
+        },
+        {
+          "speaker": "久保ふみ",
+          "character": "fumi",
+          "expression": "surprised",
+          "text": "すごいわ。あの営業さん、急に声が小さくなったもの。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "まだよ。クーリング・オフは、期間とやり方を守ってはじめて使えるの。ここからが本番。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "はい。相手が「上の者と相談」しているあいだに期限が過ぎたら、元も子もないですもんね。"
+        },
+        {
+          "speaker": "久保ふみ",
+          "character": "fumi",
+          "expression": "normal",
+          "text": "相手の返事を待たなくていいの？ わたし、てっきり「いいですよ」と言ってもらわないとだめだと思っていたわ。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "そこも大事なところよ。順番に確かめていきましょう。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "resolve-day",
+      "phase": "解決",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "normal",
+          "text": "よし、わしにも分かるように整理してくれ。まず、いつまでに何をすればいいんだ。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "告知書面を受け取ってから、今日で6日目です。期限を書面と手帳で確かめます。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "数え方の起点に気をつけて。「契約した日」なのか「書面で告げられた日」なのか。"
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "resolve-1",
+      "phase": "解決",
+      "background": "office",
+      "questionId": "takken-gyoho-cooling-off-002",
+      "prompt": "久保さんがクーリング・オフで解除できるのは、いつまで？",
+      "wrongFeedback": {
+        "1": [
+          {
+            "speaker": "久保ふみ",
+            "text": "一か月もあるなら、ゆっくり考えようかしら……。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "待って。起点も長さも、告知書面に書いてあったはずよ。のんびりしていたら間に合わなくなるわ。"
+          }
+        ],
+        "2": [
+          {
+            "speaker": "大林 源造（社長）",
+            "text": "二週間か。それなら来週でも間に合うな。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "社長、その日数はどこに書いてありました？ 書面の数字を見直しましょう。"
+          }
+        ],
+        "3": [
+          {
+            "speaker": "久保ふみ",
+            "text": "引渡しは来年の春だから、まだずっと先ね。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "引渡しまでいつでも、なら期限で悩む人はいないわね。期間の決まりがあったはずよ。"
+          }
+        ]
+      },
+      "hints": {
+        "direction": {
+          "speaker": "三島 梓（先輩）",
+          "text": "数え始めは「契約の日」じゃなくて、クーリング・オフについて「書面で告げられた日」よ。"
+        },
+        "location": {
+          "speaker": "三島 梓（先輩）",
+          "text": "事件ファイルの「告知書面」と「手帳」を並べて見て。今日は何日目だった？",
+          "evidenceId": "ev-notice"
+        }
+      }
+    },
+    {
+      "type": "question",
+      "id": "resolve-2",
+      "phase": "解決",
+      "background": "office",
+      "questionId": "takken-gyoho-cooling-off-003",
+      "prompt": "期間には間に合う。では、解除はどうやって伝える？ 手付金はどうなる？",
+      "wrongFeedback": {
+        "1": [
+          {
+            "speaker": "久保ふみ",
+            "text": "電話なら、さっきもうしたわ。それに手付金は戻らないって……。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "電話だと、言った言わないになるわ。告知書面には、どんな方法で、と書いてあったかしら。"
+          }
+        ],
+        "2": [
+          {
+            "speaker": "みどり台ホームの担当（電話）",
+            "text": "（さっきの電話を思い出す）「上の者と相談して……」"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "相手の返事を待つ必要があるなら、相手が引き延ばせば終わりよね。効力が生じるのはいつか、考えて。"
+          }
+        ],
+        "3": [
+          {
+            "speaker": "大林 源造（社長）",
+            "text": "解約するなら、違約金くらいは払わんと筋が通らんだろう。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "社長、それは普通の解約の話です。クーリング・オフは、買主が頭を冷やすためのしくみ。お金を取られたら意味がないわ。"
+          }
+        ]
+      },
+      "hints": {
+        "direction": {
+          "speaker": "三島 梓（先輩）",
+          "text": "あとで「受け取っていない」と言われないことが大事。方法と、効力が生じるタイミングに注目して。"
+        },
+        "location": {
+          "speaker": "三島 梓（先輩）",
+          "text": "告知書面に、解除の方法と、受け取ったお金をどうするかが書いてあったわ。",
+          "evidenceId": "ev-notice"
+        }
+      }
+    },
+    {
+      "type": "dialogue",
+      "id": "tetsuke-talk",
+      "phase": "解決",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "troubled",
+          "text": "待て待て。もし久保さんが、あと三日遅く来とったらどうなる。クーリング・オフの期間は過ぎとるだろう。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "troubled",
+          "text": "そのときこそ、手付は没収で終わりか？"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "いい質問です、社長。業者が売主の契約では、手付の扱いにも決まりがあるんです。新人くん、答えてみて。"
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "resolve-3",
+      "phase": "解決",
+      "background": "office",
+      "questionId": "takken-gyoho-tetsuke-001",
+      "prompt": "クーリング・オフの期間を過ぎていたら、久保さんの手付はどう扱われる？",
+      "wrongFeedback": {
+        "1": [
+          {
+            "speaker": "大林 源造（社長）",
+            "text": "契約書に「違約手付」とでも書いておけば、解除はできんということだな。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "業者が売主のとき、買主に不利な書き方は通らない、という整理があります。手付の性質は書き方で消えないわ。"
+          }
+        ],
+        "2": [
+          {
+            "speaker": "久保ふみ",
+            "text": "じゃあ、売主さんのほうはやめたくてもやめられないのね。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "売主にも、手付の倍の額を差し出して解除する方法がある、と整理されているわ。お互いさまのしくみよ。"
+          }
+        ],
+        "3": [
+          {
+            "speaker": "久保ふみ",
+            "text": "あら、それなら期間を過ぎても全部戻ってくるのね。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "自分の都合でやめるなら、手付は手放すことになるわ。全額が戻るのは、クーリング・オフのような別のしくみのときよ。"
+          }
+        ]
+      },
+      "hints": {
+        "direction": {
+          "speaker": "三島 梓（先輩）",
+          "text": "この手付は「やめるための手付」として扱われる、と考えてみて。いつまでなら、どうやってやめられる？"
+        },
+        "location": {
+          "speaker": "三島 梓（先輩）",
+          "text": "契約書の手付金の欄を見て。代金三千万円に対して三百万円。この手付の役割を考えて。",
+          "evidenceId": "ev-contract"
+        }
+      }
+    },
+    {
+      "type": "dialogue",
+      "id": "tetsuke-wrap",
+      "phase": "解決",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "normal",
+          "text": "ふむ。では、手付を放棄すればいつでもやめられるのか？"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "いつでも、ではありません。相手が契約の実行に取りかかる「履行の着手」より前まで、と整理されています。たとえば売主が引渡しの準備に本格的に取りかかったら、もう手付ではやめられない、という考え方です。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "じゃあ、手付の額も自由に決められるんですか？ 何百万円でも？"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "それにも決まりがあるの。業者が売主のときは「手付の上限」があって、代金の10分の2を超える手付は受け取れない、と整理されているわ（数字は監修確認待ち）。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "久保さんの手付金は、三千万円の一割で三百万円。上限の中に収まっていますね。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "もうひとつ。工事が終わる前の物件で、代金の100分の5か1,000万円を超える手付金を受け取るときは、業者は先に「手付金等の保全措置」をとらないといけないの。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "surprised",
+          "text": "あ、契約書のうしろにあった銀行の保証の書面！ 三百万円は代金の1割だから、保全措置が要る額なんですね。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "そう。万一のときも手付金が守られるしくみよ。久保さんの書類は、そこもちゃんとしていたわね。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "smile",
+          "text": "なるほどな。わしの若いころとは、ずいぶん決まりが細かくなったもんだ。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "order-intro",
+      "phase": "解決",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "最後に、今日からやることを順番に整理しましょう。久保さんが迷わないように。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "期限まであと2日。順番を間違えたら、間に合わないかもしれない……。"
+        },
+        {
+          "speaker": "久保ふみ",
+          "character": "fumi",
+          "expression": "smile",
+          "text": "ゆっくりでいいのよ。あなたが並べてくれたとおりにするわ。"
+        }
+      ]
+    },
+    {
+      "type": "order",
+      "id": "resolve-order",
+      "phase": "解決",
+      "background": "office",
+      "prompt": "久保さんの手付金を取り戻す段取りを、正しい順番に並べよう。カードをタップすると上の⬜︎に入る。",
+      "cards": [
+        {
+          "id": "card-check",
+          "text": "売主が宅建業者で、喫茶店での契約だと記録で確かめる"
+        },
+        {
+          "id": "card-days",
+          "text": "告知書面の日付から数えて、期間内かを確かめる"
+        },
+        {
+          "id": "card-letter",
+          "text": "クーリング・オフする旨を、記録が残る書面で出す"
+        },
+        {
+          "id": "card-refund",
+          "text": "業者から、手付金三百万円を返してもらう"
+        }
+      ],
+      "answer": [
+        "card-check",
+        "card-days",
+        "card-letter",
+        "card-refund"
+      ],
+      "wrongFeedback": {
+        "card-check": [
+          {
+            "speaker": "久保ふみ",
+            "text": "そもそも、わたしの契約でクーリング・オフは使えるのかしら……。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "使えるかどうかの前提を、最初に確かめておかないとね。誰が売主で、どこで契約したか。"
+          }
+        ],
+        "card-days": [
+          {
+            "speaker": "大林 源造（社長）",
+            "text": "書面を出したはいいが、もう期間を過ぎとったらどうするんだ。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "出す前に、間に合うかどうかを数えておくべきね。"
+          }
+        ],
+        "card-letter": [
+          {
+            "speaker": "みどり台ホームの担当（電話）",
+            "text": "（電話）解除のお申し出は、まだいただいておりませんが……？"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "お金が戻るのは、解除を伝えたあとよ。何をきっかけに解除の効力が生じるんだったかしら。"
+          }
+        ]
+      },
+      "hints": {
+        "direction": {
+          "speaker": "三島 梓（先輩）",
+          "text": "「使えるか」→「間に合うか」→「伝える」→「戻ってくる」。この流れで考えて。"
+        },
+        "location": {
+          "speaker": "三島 梓（先輩）",
+          "text": "告知書面には、書面で伝えたあと、受け取ったお金を返すと書いてあったわ。",
+          "evidenceId": "ev-notice"
+        }
+      },
+      "explanation": "前提（業者が売主・事務所等以外での契約）を記録で確かめ、期間内かを数え、書面で解除を伝える。業者は受け取った手付金を返す、という流れで整理する（監修前ドラフト）。"
+    },
+    {
+      "type": "dialogue",
+      "id": "resolve-wrap",
+      "phase": "解決",
+      "background": "town",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "その日のうちに、久保さんと一緒に郵便局へ行った。解除を伝える書面を、記録が残る方法で送る。"
+        },
+        {
+          "speaker": "久保ふみ",
+          "character": "fumi",
+          "expression": "normal",
+          "text": "窓口で封筒を渡したら、なんだか肩が軽くなったわ。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "書面を出した時点で、解除の効力が生じる、と整理されているの。あとは返金を待つだけね。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "smile",
+          "text": "……わしの「手付は戻らん」は、昔の思い込みだったか。勉強になったわい。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "smile",
+          "text": "社長が質問してくれたおかげで、手付のしくみも整理できました。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "ending-1",
+      "phase": "結末・確認",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "一週間後。みどり台ホームから、手付金三百万円が久保さんの口座に戻ってきた。"
+        },
+        {
+          "speaker": "久保ふみ",
+          "character": "fumi",
+          "expression": "smile",
+          "text": "ちゃんと戻ってきたわ。夫に顔向けできる。本当にありがとう。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "smile",
+          "text": "よかった……。久保さんが、すぐに相談に来てくれたからです。"
+        },
+        {
+          "speaker": "久保ふみ",
+          "character": "fumi",
+          "expression": "smile",
+          "text": "それにね、営業さんから手紙が来たの。「急がせてしまって申し訳ありませんでした」って。悪い人じゃなかったのね。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "急いで決めた契約を、落ち着いて考え直すためのしくみ。今回は、それがちゃんと働いたわね。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "normal",
+          "text": "しかし、あと三日遅かったら危なかった。期間のある話は、とにかく早く相談してもらうことだな。"
+        },
+        {
+          "speaker": "久保ふみ",
+          "character": "fumi",
+          "expression": "normal",
+          "text": "本当ね。恥ずかしくて、誰にも言えずに三日も悩んでいたの。最初の日に来ればよかったわ。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "恥ずかしいことなんてないです。急かされたら、誰だって判を押してしまうかもしれません。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "そうですね。それに、今回は「事務所以外」の喫茶店でした。場所や支払いの進み具合によっては、使えないこともあります。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "誰が売主か、どこで契約したか、いつ書面で告げられたか、どこまで払ったか……。全部、記録で確かめるんですね。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "そういうこと。じゃあ最後に、通常の問題の形で確かめておきましょう。"
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "confirm-1",
+      "phase": "結末・確認",
+      "questionId": "takken-gyoho-cooling-off-001",
+      "confirmation": true
+    },
+    {
+      "type": "question",
+      "id": "confirm-2",
+      "phase": "結末・確認",
+      "questionId": "takken-gyoho-cooling-off-004",
+      "confirmation": true
+    },
+    {
+      "type": "question",
+      "id": "confirm-3",
+      "phase": "結末・確認",
+      "questionId": "takken-gyoho-tetsuke-002",
+      "confirmation": true
+    },
+    {
+      "type": "dialogue",
+      "id": "confirm-wrap",
+      "phase": "結末・確認",
+      "lines": [
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "おつかれさま。まちがえたところは、後日談でまた出会えるわ。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "smile",
+          "text": "クーリング・オフと手付。ごちゃごちゃだったのが、少し整理できました。"
+        },
+        {
+          "speaker": "久保ふみ",
+          "character": "fumi",
+          "expression": "smile",
+          "text": "わたしも勉強になったわ。商店街のみんなにも教えてあげなくちゃ。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "ending-2",
+      "phase": "結末・確認",
+      "background": "office-evening",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "夕方。事務所の電話が鳴った。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "normal",
+          "text": "はい、あおぞら不動産。……ほう、裏の空き地の持ち主が分からん？ 隣の人が、何十年も畑にしとると。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "surprised",
+          "text": "何十年も……。次は、権利関係のお話になりそうね。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "surprised",
+          "text": "土地は、登記簿に名前がある人のものじゃないんですか？"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "それを確かめるのが、わたしたちの仕事よ。――その⬜︎、次も一緒に埋めましょう。"
+        }
+      ]
+    }
+  ]
+}

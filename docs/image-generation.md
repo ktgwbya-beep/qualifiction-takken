@@ -34,6 +34,15 @@ claude mcp add hf-mcp-server -t http "https://huggingface.co/mcp?login"
 セッション用ディレクトリ）に保存されるため、続けて
 「そのファイルを `public/images/` にコピーして」と依頼すること。
 
+### クラウド版 Claude Code（claude.ai/code）で使うとき
+
+- `claude mcp add` は自分のパソコン用。クラウドでは claude.ai の「コネクタ」で Hugging Face をつなぐ。
+- ネットワークは環境「qualifiction-takken」で huggingface.co と
+  `black-forest-labs-flux-1-schnell.hf.space` を許可している。
+- 2026-12-08 時点、コネクタ経由の Space 実行は `gradio=none` の設定で止まっていた。
+  そのため `scripts/image-gen/`（FLUX.1-schnell の公開 Space を直接呼ぶ）で生成した。
+  手順・指示文・ライセンスは `docs/image-prompts.md`。
+
 ## 手順2: Cloudflare Workers AI（代替）
 
 Cloudflare アカウントを用意し、Workers AI の画像モデル
@@ -53,10 +62,10 @@ PNG/WebP に変換する。文字が正確に出て、費用もかからない�
 - 立ち絵は背景透過 PNG、表情差分（通常／笑顔／困り顔／驚き）を
   同じキャラ・同じ画風で揃える。生成プロンプトは
   `docs/image-prompts.md` に記録して再現できるようにする。
-- 生成したら `src/components/Character.tsx` /
-  `src/components/Background.tsx` の SVG 描画から画像表示へ
-  差し替える。データ側の `character` / `background` フィールドは
-  そのまま使う。
+- 生成したら `python3 scripts/process-images.py <生成フォルダ>` で整える。
+  `src/components/Character.tsx` / `Background.tsx` は `src/data/imageAssets.json`
+  を見て画像を出す（立ち絵は全員・全表情そろったときだけ。なければ SVG 描画）。
+  データ側の `character` / `background` フィールドはそのまま使う。
 - 著作権のあるキャラクター・画風の模倣はしない。オリジナルで生成する。
 - 商用利用する場合は、使ったモデルのライセンスを事前に確認する。
 
