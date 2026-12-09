@@ -8,11 +8,7 @@
   ],
   "characterImages": false,
   "missingCharacters": [
-    "yamada-surprised",
     "fumi-normal",
-    "fumi-smile",
-    "fumi-troubled",
-    "fumi-surprised",
-    "sasaki-troubled"
+    "fumi-smile"
   ]
 }
