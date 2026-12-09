@@ -1,0 +1,181 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 480" width="360" height="480">
+  <defs>
+    <linearGradient id="skinGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4ceaf"/>
+      <stop offset="0.72" stop-color="#f4ceaf"/>
+      <stop offset="1" stop-color="#e6b38b"/>
+    </linearGradient>
+    <linearGradient id="hairGrad" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#9e9991"/>
+      <stop offset="1" stop-color="#6c6760"/>
+    </linearGradient>
+    <linearGradient id="irisGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2e211a"/>
+      <stop offset="0.55" stop-color="#2e211a"/>
+      <stop offset="1" stop-color="#7d5e49"/>
+    </linearGradient>
+    <radialGradient id="blushGrad" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#e48678" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#e48678" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="suitNavy" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#35568a"/>
+      <stop offset="1" stop-color="#20375e"/>
+    </linearGradient>
+    <linearGradient id="tieAmber" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#dea03e"/>
+      <stop offset="1" stop-color="#b5741d"/>
+    </linearGradient>
+    <linearGradient id="blazerTeal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#278c7d"/>
+      <stop offset="1" stop-color="#176156"/>
+    </linearGradient>
+    <linearGradient id="cardiganPlum" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9170a3"/>
+      <stop offset="1" stop-color="#694d7a"/>
+    </linearGradient>
+    <linearGradient id="sweaterRed" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d66c5e"/>
+      <stop offset="1" stop-color="#ad4b3e"/>
+    </linearGradient>
+    <linearGradient id="apronTeal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#388575"/>
+      <stop offset="1" stop-color="#235c50"/>
+    </linearGradient>
+    <linearGradient id="suitBrown" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7d5c42"/>
+      <stop offset="1" stop-color="#573d28"/>
+    </linearGradient>
+    <linearGradient id="tieBurgundy" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#96313d"/>
+      <stop offset="1" stop-color="#691c26"/>
+    </linearGradient>
+  </defs>
+
+  
+
+  
+    <g id="outfit">
+      <!-- Broad walnut-brown tweed suit (natural shoulders y=248) -->
+      <path d="M 142 248 C 108 256, 70 268, 54 298 C 40 332, 36 400, 34 482 L 326 482 C 324 400, 320 332, 306 298 C 290 268, 252 256, 218 248 Z"
+            fill="url(#suitBrown)" stroke="#30241e" stroke-width="2.4" stroke-linejoin="round"/>
+      <path d="M 84 326 C 76 378, 72 432, 70 482" fill="none" stroke="#473220" stroke-width="2.2" opacity="0.7"/>
+      <path d="M 276 326 C 284 378, 288 432, 290 482" fill="none" stroke="#473220" stroke-width="2.2" opacity="0.7"/>
+      <path d="M 54 298 C 62 344, 72 392, 76 482 L 34 482 C 36 400, 40 332, 54 298 Z" fill="#4a3422" opacity="0.34"/>
+      <path d="M 306 298 C 298 344, 288 392, 284 482 L 326 482 C 324 400, 320 332, 306 298 Z" fill="#4a3422" opacity="0.34"/>
+      <!-- White shirt & collar -->
+      <path d="M 146 250 L 180 396 L 214 250 Z" fill="#fffdf9" stroke="#30241e" stroke-width="1.8"/>
+      <path d="M 151 240 L 180 274 L 157 290 L 139 258 Z" fill="#ffffff" stroke="#30241e" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M 209 240 L 180 274 L 203 290 L 221 258 Z" fill="#ffffff" stroke="#30241e" stroke-width="1.8" stroke-linejoin="round"/>
+      <!-- Burgundy tie -->
+      <path d="M 170 272 L 190 272 L 187 290 L 173 290 Z" fill="#7d2530" stroke="#30241e" stroke-width="1.8"/>
+      <path d="M 173 290 L 187 290 L 198 404 L 180 434 L 162 404 Z" fill="url(#tieBurgundy)" stroke="#30241e" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M 171 318 L 189 308 M 169 348 L 191 336 M 167 378 L 193 364"
+            stroke="#c9898f" stroke-width="2" opacity="0.55" stroke-linecap="round"/>
+      <!-- Broad lapels -->
+      <path d="M 142 248 L 114 266 L 132 312 L 120 324 L 176 408 L 158 308 Z"
+            fill="#573d28" stroke="#30241e" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M 218 248 L 246 266 L 228 312 L 240 324 L 184 408 L 202 308 Z"
+            fill="#573d28" stroke="#30241e" stroke-width="2" stroke-linejoin="round"/>
+      <!-- Pocket & cream pocket square -->
+      <path d="M 222 346 L 238 332 L 252 344 Z" fill="#fff6e0" stroke="#30241e" stroke-width="1.3"/>
+      <path d="M 216 346 L 258 350 L 258 358 L 216 354 Z" fill="#4c3522" stroke="#30241e" stroke-width="1.5"/>
+    </g>
+
+  <!-- Natural-proportion Neck & Collarbone -->
+  <g id="neck">
+    <path d="M 156.0 214 L 153.0 254 C 170 264, 190 264, 207.0 254 L 204.0 214 Z"
+          fill="url(#skinGrad)" stroke="#30241e" stroke-width="2"/>
+    <path d="M 156.0 216 C 168 238, 192 238, 204.0 216 L 204.0 234 C 192 246, 168 246, 156.0 234 Z"
+          fill="#c98f67" opacity="0.65"/>
+  </g>
+
+  <!-- Ears -->
+  <g id="ears">
+    <path d="M 127.0 152 C 114.0 150, 115.0 174, 127.0 178" fill="#e6b38b" stroke="#30241e" stroke-width="2"/>
+    <path d="M 124.0 158 C 120.0 160, 121.0 168, 125.0 171" fill="none" stroke="#c98f67" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M 233.0 152 C 246.0 150, 245.0 174, 233.0 178" fill="#e6b38b" stroke="#30241e" stroke-width="2"/>
+    <path d="M 236.0 158 C 240.0 160, 239.0 168, 235.0 171" fill="none" stroke="#c98f67" stroke-width="1.5" stroke-linecap="round"/>
+    
+  </g>
+
+  <!-- Anime Face Contour -->
+  <g id="face">
+    <path d="M 125.0 120 C 123.0 156, 129.0 188, 143.0 206 C 155.0 220, 172 234, 180 234
+             C 188 234, 205.0 220, 217.0 206 C 231.0 188, 237.0 156, 235.0 120
+             C 233.0 82, 212 66, 180 66 C 148 66, 127.0 82, 125.0 120 Z"
+          fill="url(#skinGrad)" stroke="#30241e" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M 131.0 162 Q 133.0 186 143.0 198" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity="0.38"/>
+  </g>
+
+  <g id='brows'>
+        <path d="M 137 128 Q 153 118 168 127" fill="none" stroke="#6c6760" stroke-width="4.3" stroke-linecap="round"/>
+        <path d="M 223 128 Q 207 118 192 127" fill="none" stroke="#6c6760" stroke-width="4.3" stroke-linecap="round"/></g><g id='eyes'>
+            <g>
+              <clipPath id="eyeClip_L">
+                <path d="M 140.0 157 Q 154.0 143.2 166.5 157 Q 154.0 165.216 140.0 157 Z"/>
+              </clipPath>
+              <path d="M 140.0 157 Q 154.0 143.2 166.5 157 Q 154.0 165.216 140.0 157 Z" fill="#fefeff"/>
+              <rect x="136.0" y="141.2" width="36" height="8" fill="#c7d0e6" opacity="0.58" clip-path="url(#eyeClip_L)"/>
+              <g clip-path="url(#eyeClip_L)">
+                <ellipse cx="154.0" cy="156.2" rx="6.8" ry="7.344" fill="url(#irisGrad)"/>
+                <ellipse cx="154.0" cy="159.464" rx="4.6240000000000006" ry="2.584" fill="#7d5e49" opacity="0.72"/>
+                <circle cx="154.0" cy="156.2" r="3.0" fill="#2e211a"/>
+                <ellipse cx="150.8" cy="152.6" rx="3.1" ry="2.5" fill="#ffffff" opacity="0.96"/>
+                <circle cx="157.4" cy="159.29999999999998" r="1.4" fill="#ffffff" opacity="0.9"/>
+              </g>
+              <path d="M 136.8 155.5 Q 140.0 153.5 154.0 144.39999999999998 Q 165.0 152.5 166.5 157"
+                    fill="none" stroke="#30241e" stroke-width="3.4" stroke-linecap="round"/>
+              <path d="M 142.2 162 Q 154.0 165.816 164.3 162"
+                    fill="none" stroke="#30241e" stroke-width="1.35" stroke-linecap="round" opacity="0.65"/>
+              <path d="M 141.0 147.7 Q 154.0 140.0 164.5 148.0"
+                    fill="none" stroke="#c98f67" stroke-width="1.35" stroke-linecap="round" opacity="0.85"/>
+            </g>
+            <g>
+              <clipPath id="eyeClip_R">
+                <path d="M 220.0 157 Q 206.0 143.2 193.5 157 Q 206.0 165.216 220.0 157 Z"/>
+              </clipPath>
+              <path d="M 220.0 157 Q 206.0 143.2 193.5 157 Q 206.0 165.216 220.0 157 Z" fill="#fefeff"/>
+              <rect x="188.0" y="141.2" width="36" height="8" fill="#c7d0e6" opacity="0.58" clip-path="url(#eyeClip_R)"/>
+              <g clip-path="url(#eyeClip_R)">
+                <ellipse cx="206.0" cy="156.2" rx="6.8" ry="7.344" fill="url(#irisGrad)"/>
+                <ellipse cx="206.0" cy="159.464" rx="4.6240000000000006" ry="2.584" fill="#7d5e49" opacity="0.72"/>
+                <circle cx="206.0" cy="156.2" r="3.0" fill="#2e211a"/>
+                <ellipse cx="202.8" cy="152.6" rx="3.1" ry="2.5" fill="#ffffff" opacity="0.96"/>
+                <circle cx="209.4" cy="159.29999999999998" r="1.4" fill="#ffffff" opacity="0.9"/>
+              </g>
+              <path d="M 223.2 155.5 Q 220.0 153.5 206.0 144.39999999999998 Q 195.0 152.5 193.5 157"
+                    fill="none" stroke="#30241e" stroke-width="3.4" stroke-linecap="round"/>
+              <path d="M 217.8 162 Q 206.0 165.816 195.7 162"
+                    fill="none" stroke="#30241e" stroke-width="1.35" stroke-linecap="round" opacity="0.65"/>
+              <path d="M 219.0 147.7 Q 206.0 140.0 195.5 148.0"
+                    fill="none" stroke="#c98f67" stroke-width="1.35" stroke-linecap="round" opacity="0.85"/>
+            </g></g>
+
+  
+      <ellipse cx="142" cy="177" rx="14" ry="7.5" fill="url(#blushGrad)" opacity="0.3"/>
+      <ellipse cx="218" cy="177" rx="14" ry="7.5" fill="url(#blushGrad)" opacity="0.3"/>
+
+          <path d="M 133 162 Q 136 165 134 168 M 227 162 Q 224 165 226 168"
+                fill="none" stroke="#c98f67" stroke-width="1.2" stroke-linecap="round" opacity="0.55"/>
+
+          <path d="M 180 166 L 178 182 Q 180 185 184 182" fill="none" stroke="#c98f67" stroke-width="2" stroke-linecap="round"/>
+
+          <ellipse cx="180" cy="207" rx="7.2" ry="9.2" fill="#8a423f" stroke="#30241e" stroke-width="2"/>
+          <ellipse cx="180" cy="211" rx="4.3" ry="3.3" fill="#e08080" opacity="0.7"/>
+          <path d="M 244 106 L 255 97 M 248 119 L 261 115" stroke="#c98a2d" stroke-width="2.6" stroke-linecap="round" opacity="0.88"/>
+
+          <path d="M 157 196 C 163 187, 174 186, 180 190 C 186 186, 197 187, 203 196
+                   C 195 200, 186 198, 180 195 C 174 198, 165 200, 157 196 Z"
+                fill="url(#hairGrad)" stroke="#30241e" stroke-width="1.8" stroke-linejoin="round"/>
+
+  
+    <g id="front-hair">
+      <path d="M 118 160 C 112 132, 114 94, 134 78 C 142 92, 138 116, 132 138 C 130 148, 128 158, 126 166 Z"
+            fill="url(#hairGrad)" stroke="#30241e" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M 242 160 C 248 132, 246 94, 226 78 C 218 92, 222 116, 228 138 C 230 148, 232 158, 234 166 Z"
+            fill="url(#hairGrad)" stroke="#30241e" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M 142 76 Q 162 64 184 66 Q 204 68 220 78" fill="none" stroke="#6c6760" stroke-width="1.6" opacity="0.45"/>
+      <ellipse cx="168" cy="94" rx="16" ry="7" fill="#fff5ea" opacity="0.34" transform="rotate(-8 168 94)"/>
+    </g>
+</svg>

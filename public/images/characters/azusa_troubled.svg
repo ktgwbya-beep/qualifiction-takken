@@ -1,0 +1,214 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 480" width="360" height="480">
+  <defs>
+    <linearGradient id="skinGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffebd9"/>
+      <stop offset="0.72" stop-color="#ffebd9"/>
+      <stop offset="1" stop-color="#f8d2b6"/>
+    </linearGradient>
+    <linearGradient id="hairGrad" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#704736"/>
+      <stop offset="1" stop-color="#47291e"/>
+    </linearGradient>
+    <linearGradient id="irisGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#184743"/>
+      <stop offset="0.55" stop-color="#184743"/>
+      <stop offset="1" stop-color="#63b5a2"/>
+    </linearGradient>
+    <radialGradient id="blushGrad" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#f68f98" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#f68f98" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="suitNavy" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#35568a"/>
+      <stop offset="1" stop-color="#20375e"/>
+    </linearGradient>
+    <linearGradient id="tieAmber" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#dea03e"/>
+      <stop offset="1" stop-color="#b5741d"/>
+    </linearGradient>
+    <linearGradient id="blazerTeal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#278c7d"/>
+      <stop offset="1" stop-color="#176156"/>
+    </linearGradient>
+    <linearGradient id="cardiganPlum" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9170a3"/>
+      <stop offset="1" stop-color="#694d7a"/>
+    </linearGradient>
+    <linearGradient id="sweaterRed" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d66c5e"/>
+      <stop offset="1" stop-color="#ad4b3e"/>
+    </linearGradient>
+    <linearGradient id="apronTeal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#388575"/>
+      <stop offset="1" stop-color="#235c50"/>
+    </linearGradient>
+    <linearGradient id="suitBrown" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7d5c42"/>
+      <stop offset="1" stop-color="#573d28"/>
+    </linearGradient>
+    <linearGradient id="tieBurgundy" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#96313d"/>
+      <stop offset="1" stop-color="#691c26"/>
+    </linearGradient>
+  </defs>
+
+  
+        <g id="back-hair">
+          <!-- Flowing silky long hair with soft inward/outward movement -->
+          <path d="M 110 118 C 90 166, 84 238, 90 310 C 94 344, 102 368, 114 382
+                   C 134 386, 156 388, 180 388 C 204 388, 226 386, 246 382
+                   C 258 368, 266 344, 270 310 C 276 238, 270 166, 250 118
+                   C 238 66, 214 48, 180 48 C 146 48, 122 66, 110 118 Z"
+                fill="url(#hairGrad)" stroke="#382628" stroke-width="2.2" stroke-linejoin="round"/>
+          <!-- Inner depth shadow behind neck/shoulders -->
+          <path d="M 122 196 C 118 262, 120 326, 130 374 L 230 374 C 240 326, 242 262, 238 196 Z"
+                fill="#47291e" opacity="0.58"/>
+          <!-- Delicate flowing hair tips -->
+          <path d="M 96 296 Q 90 338 104 374 M 264 296 Q 270 338 256 374"
+                fill="none" stroke="#47291e" stroke-width="2" stroke-linecap="round" opacity="0.45"/>
+        </g>
+
+  
+        <g id="outfit">
+          <!-- Tailored deep-teal blazer (natural shoulders y=244) -->
+          <path d="M 152 244 C 126 252, 94 264, 80 290 C 68 322, 62 392, 58 482 L 302 482 C 298 392, 292 322, 280 290 C 266 264, 234 252, 208 244 Z"
+                fill="url(#blazerTeal)" stroke="#382628" stroke-width="2.3" stroke-linejoin="round"/>
+          <!-- Arm contour & fabric shadows -->
+          <path d="M 102 324 C 96 378, 92 430, 90 482" fill="none" stroke="#124e46" stroke-width="2" opacity="0.65"/>
+          <path d="M 258 324 C 264 378, 268 430, 270 482" fill="none" stroke="#124e46" stroke-width="2" opacity="0.65"/>
+          <path d="M 80 290 C 88 336, 94 388, 98 482 L 58 482 C 62 392, 68 322, 80 290 Z" fill="#135249" opacity="0.32"/>
+          <path d="M 280 290 C 272 336, 266 388, 262 482 L 302 482 C 298 392, 292 322, 280 290 Z" fill="#135249" opacity="0.32"/>
+          <!-- Soft cream draped blouse -->
+          <path d="M 152 248 C 166 270, 194 270, 208 248 L 208 416 L 152 416 Z"
+                fill="#fff9ef" stroke="#382628" stroke-width="1.6"/>
+          <path d="M 154 260 C 168 278, 192 278, 206 260" fill="none" stroke="#dcc9ad" stroke-width="2"/>
+          <path d="M 166 272 Q 168 326 172 386 M 180 275 L 180 396 M 194 272 Q 192 326 188 386"
+                fill="none" stroke="#e5d5bc" stroke-width="1.6" stroke-linecap="round"/>
+          <!-- Delicate gold pendant necklace -->
+          <path d="M 163 248 Q 180 268 197 248" fill="none" stroke="#d49b38" stroke-width="1.4"/>
+          <circle cx="180" cy="260" r="3.2" fill="#f5c967" stroke="#a8741e" stroke-width="1"/>
+          <!-- Blazer lapels -->
+          <path d="M 152 244 L 128 264 L 144 306 L 134 316 L 172 410 L 154 304 Z"
+                fill="#176156" stroke="#382628" stroke-width="1.9" stroke-linejoin="round"/>
+          <path d="M 208 244 L 232 264 L 216 306 L 226 316 L 188 410 L 206 304 Z"
+                fill="#176156" stroke="#382628" stroke-width="1.9" stroke-linejoin="round"/>
+          <!-- Fastening & gold button -->
+          <path d="M 172 410 L 180 426 L 188 410 L 188 482 L 172 482 Z" fill="#176156" stroke="#382628" stroke-width="1.6"/>
+          <circle cx="180" cy="428" r="4.5" fill="#d9a648" stroke="#382628" stroke-width="1.2"/>
+          <!-- Gold Takken-shi lapel pin badge -->
+          <g transform="translate(216, 304)">
+            <circle cx="0" cy="0" r="7.5" fill="#f2c45a" stroke="#7d5312" stroke-width="1.5"/>
+            <rect x="-3.4" y="-3.4" width="6.8" height="6.8" rx="1.2" fill="#1c2b4a"/>
+            <rect x="-1.6" y="-1.6" width="3.2" height="3.2" rx="0.5" fill="#fffdf8"/>
+          </g>
+          <path d="M 96 274 C 114 262, 132 254, 148 250" fill="none" stroke="#5bb3a3" stroke-width="2.6" stroke-linecap="round" opacity="0.45"/>
+        </g>
+
+  <!-- Natural-proportion Neck & Collarbone -->
+  <g id="neck">
+    <path d="M 165.0 214 L 162.0 254 C 170 264, 190 264, 198.0 254 L 195.0 214 Z"
+          fill="url(#skinGrad)" stroke="#382628" stroke-width="2"/>
+    <path d="M 165.0 216 C 168 238, 192 238, 195.0 216 L 195.0 234 C 192 246, 168 246, 165.0 234 Z"
+          fill="#e2ae8d" opacity="0.65"/>
+  </g>
+
+  <!-- Ears -->
+  <g id="ears">
+    <path d="M 134.0 152 C 121.0 150, 122.0 174, 134.0 178" fill="#f8d2b6" stroke="#382628" stroke-width="2"/>
+    <path d="M 131.0 158 C 127.0 160, 128.0 168, 132.0 171" fill="none" stroke="#e2ae8d" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M 226.0 152 C 239.0 150, 238.0 174, 226.0 178" fill="#f8d2b6" stroke="#382628" stroke-width="2"/>
+    <path d="M 229.0 158 C 233.0 160, 232.0 168, 228.0 171" fill="none" stroke="#e2ae8d" stroke-width="1.5" stroke-linecap="round"/>
+    
+  </g>
+
+  <!-- Anime Face Contour -->
+  <g id="face">
+    <path d="M 132.0 120 C 130.0 156, 136.0 188, 150.0 206 C 162.0 220, 172 227, 180 227
+             C 188 227, 198.0 220, 210.0 206 C 224.0 188, 230.0 156, 228.0 120
+             C 226.0 82, 212 66, 180 66 C 148 66, 134.0 82, 132.0 120 Z"
+          fill="url(#skinGrad)" stroke="#382628" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M 138.0 162 Q 140.0 186 150.0 198" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity="0.38"/>
+  </g>
+
+  <g id='brows'>
+        <path d="M 136 141 Q 153 136 169 128" fill="none" stroke="#47291e" stroke-width="2.8" stroke-linecap="round"/>
+        <path d="M 224 141 Q 207 136 191 128" fill="none" stroke="#47291e" stroke-width="2.8" stroke-linecap="round"/></g><g id='eyes'>
+            <g>
+              <clipPath id="eyeClip_L">
+                <path d="M 140.0 157 Q 154.0 141.8 166.5 157 Q 154.0 166.224 140.0 157 Z"/>
+              </clipPath>
+              <path d="M 140.0 157 Q 154.0 141.8 166.5 157 Q 154.0 166.224 140.0 157 Z" fill="#fefeff"/>
+              <rect x="136.0" y="139.8" width="36" height="8" fill="#c7d0e6" opacity="0.58" clip-path="url(#eyeClip_L)"/>
+              <g clip-path="url(#eyeClip_L)">
+                <ellipse cx="154.0" cy="158.0" rx="9.6" ry="10.368" fill="url(#irisGrad)"/>
+                <ellipse cx="154.0" cy="162.608" rx="6.5280000000000005" ry="3.6479999999999997" fill="#63b5a2" opacity="0.72"/>
+                <circle cx="154.0" cy="158.0" r="4.0" fill="#184743"/>
+                <ellipse cx="150.8" cy="154.4" rx="3.1" ry="2.5" fill="#ffffff" opacity="0.96"/>
+                <circle cx="157.4" cy="161.1" r="1.4" fill="#ffffff" opacity="0.9"/>
+              </g>
+              <path d="M 136.8 153.5 Q 140.0 153.5 154.0 143.0 Q 165.0 152.5 166.5 157"
+                    fill="none" stroke="#382628" stroke-width="4.2" stroke-linecap="round"/>
+              <path d="M 142.2 162 Q 154.0 166.82399999999998 164.3 162"
+                    fill="none" stroke="#382628" stroke-width="1.35" stroke-linecap="round" opacity="0.65"/>
+              <path d="M 141.0 146.3 Q 154.0 138.60000000000002 164.5 146.60000000000002"
+                    fill="none" stroke="#e2ae8d" stroke-width="1.35" stroke-linecap="round" opacity="0.85"/>
+            </g>
+            <g>
+              <clipPath id="eyeClip_R">
+                <path d="M 220.0 157 Q 206.0 141.8 193.5 157 Q 206.0 166.224 220.0 157 Z"/>
+              </clipPath>
+              <path d="M 220.0 157 Q 206.0 141.8 193.5 157 Q 206.0 166.224 220.0 157 Z" fill="#fefeff"/>
+              <rect x="188.0" y="139.8" width="36" height="8" fill="#c7d0e6" opacity="0.58" clip-path="url(#eyeClip_R)"/>
+              <g clip-path="url(#eyeClip_R)">
+                <ellipse cx="206.0" cy="158.0" rx="9.6" ry="10.368" fill="url(#irisGrad)"/>
+                <ellipse cx="206.0" cy="162.608" rx="6.5280000000000005" ry="3.6479999999999997" fill="#63b5a2" opacity="0.72"/>
+                <circle cx="206.0" cy="158.0" r="4.0" fill="#184743"/>
+                <ellipse cx="202.8" cy="154.4" rx="3.1" ry="2.5" fill="#ffffff" opacity="0.96"/>
+                <circle cx="209.4" cy="161.1" r="1.4" fill="#ffffff" opacity="0.9"/>
+              </g>
+              <path d="M 223.2 153.5 Q 220.0 153.5 206.0 143.0 Q 195.0 152.5 193.5 157"
+                    fill="none" stroke="#382628" stroke-width="4.2" stroke-linecap="round"/>
+              <path d="M 217.8 162 Q 206.0 166.82399999999998 195.7 162"
+                    fill="none" stroke="#382628" stroke-width="1.35" stroke-linecap="round" opacity="0.65"/>
+              <path d="M 219.0 146.3 Q 206.0 138.60000000000002 195.5 146.60000000000002"
+                    fill="none" stroke="#e2ae8d" stroke-width="1.35" stroke-linecap="round" opacity="0.85"/>
+            </g></g>
+
+  
+      <ellipse cx="142" cy="177" rx="14" ry="7.5" fill="url(#blushGrad)" opacity="0.18"/>
+      <ellipse cx="218" cy="177" rx="14" ry="7.5" fill="url(#blushGrad)" opacity="0.18"/>
+
+          <path d="M 179 175 L 177.5 182 Q 179.5 184 181.5 182.5" fill="none" stroke="#e2ae8d" stroke-width="1.7" stroke-linecap="round"/>
+
+          <path d="M 171 204 Q 175.5 200 180 202.5 Q 184.5 200 189 204"
+                fill="none" stroke="#382628" stroke-width="2.1" stroke-linecap="round"/>
+          <path d="M 226 124 C 222 133, 221 140, 226 142 C 231 140, 230 133, 226 124 Z"
+                fill="#b8e4fa" stroke="#5b9cc4" stroke-width="1.4" opacity="0.92"/>
+          <circle cx="224.8" cy="135" r="1.4" fill="#ffffff"/>
+
+  
+        <g id="front-hair">
+          <!-- Forehead shadow -->
+          <path d="M 132 126 Q 160 142 188 130 Q 210 142 228 126 L 228 110 L 132 110 Z"
+                fill="#e2ae8d" opacity="0.38"/>
+          <!-- Silky side-swept crown & feathered bangs -->
+          <path d="M 116 146 C 114 96, 132 56, 180 50 C 228 56, 246 96, 244 146
+                   C 238 124, 228 106, 215 94
+                   C 215 118, 209 132, 200 138
+                   C 200 118, 194 102, 186 92
+                   C 182 118, 173 134, 160 140
+                   C 161 120, 157 106, 151 96
+                   C 144 118, 134 132, 116 146 Z"
+                fill="url(#hairGrad)" stroke="#382628" stroke-width="2.1" stroke-linejoin="round"/>
+          <!-- Soft curved face-framing side locks -->
+          <path d="M 118 122 C 106 172, 108 238, 126 292 C 134 256, 134 202, 132 144 Z"
+                fill="url(#hairGrad)" stroke="#382628" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M 242 122 C 254 172, 252 238, 234 292 C 226 256, 226 202, 228 144 Z"
+                fill="url(#hairGrad)" stroke="#382628" stroke-width="2" stroke-linejoin="round"/>
+          <!-- Luminous angel-ring highlight -->
+          <path d="M 136 88 Q 162 74 184 80 M 196 80 Q 216 82 226 96"
+                fill="none" stroke="#c28c6b" stroke-width="4.8" stroke-linecap="round" opacity="0.65"/>
+          <path d="M 118 184 Q 116 218 124 246 M 242 184 Q 244 218 236 246"
+                fill="none" stroke="#c28c6b" stroke-width="2.4" stroke-linecap="round" opacity="0.45"/>
+        </g>
+</svg>

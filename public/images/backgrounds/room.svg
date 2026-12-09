@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 960" width="540" height="960">
+  <defs>
+    <filter id="softBlur"><feGaussianBlur stdDeviation="2.5"/></filter>
+    <filter id="dropShadow" x="-10%" y="-10%" width="125%" height="125%">
+      <feDropShadow dx="2" dy="4" stdDeviation="3" flood-color="#3d2c1e" flood-opacity="0.22"/>
+    </filter>
+    <linearGradient id="plaster" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f2e6cf"/>
+      <stop offset="1" stop-color="#d6c29e"/>
+    </linearGradient>
+    <linearGradient id="gardenSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#87ccf0"/>
+      <stop offset="0.62" stop-color="#d9f0e4"/>
+      <stop offset="1" stop-color="#f5f3dc"/>
+    </linearGradient>
+    <linearGradient id="tatamiGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#cbd69a"/>
+      <stop offset="1" stop-color="#a2b06f"/>
+    </linearGradient>
+    <linearGradient id="curtainL" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#628eb3"/>
+      <stop offset="0.5" stop-color="#8ab3d4"/>
+      <stop offset="1" stop-color="#add0eb"/>
+    </linearGradient>
+    <clipPath id="verandaClip">
+      <rect x="114" y="106" width="312" height="476"/>
+    </clipPath>
+  </defs>
+
+  <rect width="540" height="960" fill="url(#plaster)"/>
+  <rect x="0" y="0" width="540" height="58" fill="#8f6a46" stroke="#573f28" stroke-width="1.6"/>
+  <rect x="0" y="88" width="540" height="16" fill="#9c754e" stroke="#573f28" stroke-width="1.5"/>
+  <rect x="94" y="58" width="18" height="560" fill="#8f6a46" stroke="#573f28" stroke-width="1.6"/>
+  <rect x="428" y="58" width="18" height="560" fill="#8f6a46" stroke="#573f28" stroke-width="1.6"/>
+
+  <!-- Left Wall: Framed Japanese Watercolor Painting -->
+  <g id="wall-art" filter="url(#dropShadow)">
+    <rect x="16" y="176" width="64" height="106" rx="2" fill="#fcf7eb" stroke="#6e5034" stroke-width="4"/>
+    <rect x="22" y="182" width="52" height="94" fill="#eef4eb"/>
+    <path d="M 22 256 L 40 226 L 54 242 L 66 222 L 74 256 Z" fill="#6f9674"/>
+    <circle cx="56" cy="204" r="8" fill="#f0c365"/>
+    <line x1="22" y1="256" x2="74" y2="256" stroke="#99b5a0" stroke-width="3"/>
+  </g>
+
+  <!-- Right Wall: Shoji Lattice -->
+  <g id="shoji-right" opacity="0.9">
+    <rect x="454" y="120" width="86" height="470" fill="#faf4e6" stroke="#856241" stroke-width="2"/>
+    <line x1="496" y1="120" x2="496" y2="590" stroke="#9e7a56" stroke-width="1.6"/>
+    <line x1="454" y1="210" x2="540" y2="210" stroke="#9e7a56" stroke-width="1.6"/>
+    <line x1="454" y1="300" x2="540" y2="300" stroke="#9e7a56" stroke-width="1.6"/>
+    <line x1="454" y1="390" x2="540" y2="390" stroke="#9e7a56" stroke-width="1.6"/>
+    <line x1="454" y1="480" x2="540" y2="480" stroke="#9e7a56" stroke-width="1.6"/>
+  </g>
+
+  <!-- Large Veranda Sliding Glass Window & Sunlit Japanese Garden -->
+  <g id="veranda">
+    <g clip-path="url(#verandaClip)">
+      <rect x="114" y="106" width="312" height="476" fill="url(#gardenSky)"/>
+      <circle cx="176" cy="176" r="28" fill="#fff6c7" opacity="0.9"/>
+      <g filter="url(#softBlur)">
+        <ellipse cx="322" cy="168" rx="54" ry="16" fill="#ffffff" opacity="0.86"/>
+        <circle cx="312" cy="158" r="20" fill="#ffffff" opacity="0.86"/>
+      </g>
+      <!-- Layered garden trees, bamboo fence & sunlit foliage -->
+      <rect x="114" y="458" width="312" height="72" fill="#c7ab82"/>
+      <line x1="114" y1="478" x2="426" y2="478" stroke="#9e825a" stroke-width="2"/>
+      <line x1="114" y1="504" x2="426" y2="504" stroke="#9e825a" stroke-width="2"/>
+      <circle cx="148" cy="462" r="66" fill="#64a159"/>
+      <circle cx="236" cy="482" r="72" fill="#528c49"/>
+      <circle cx="348" cy="466" r="76" fill="#629e57"/>
+      <circle cx="408" cy="430" r="56" fill="#77b569"/>
+      <circle cx="192" cy="432" r="44" fill="#8cc77b" opacity="0.82"/>
+      <circle cx="304" cy="436" r="36" fill="#96cf84" opacity="0.72"/>
+      <!-- Wooden engawa edge -->
+      <rect x="114" y="530" width="312" height="52" fill="#b8926a" stroke="#75573a" stroke-width="1.5"/>
+      <line x1="114" y1="556" x2="426" y2="556" stroke="#96734e" stroke-width="1.4"/>
+    </g>
+    <rect x="266" y="106" width="8" height="476" fill="#7d5d3f" stroke="#4d3724" stroke-width="1.4"/>
+    <rect x="114" y="106" width="312" height="476" fill="none" stroke="#6e5034" stroke-width="4"/>
+
+    <!-- Soft Pleated Sky-Blue Curtains -->
+    <path d="M 114 106 L 178 106 C 170 250, 166 410, 174 584 C 154 590, 134 588, 114 582 Z"
+          fill="url(#curtainL)" stroke="#4f7494" stroke-width="1.6" opacity="0.94"/>
+    <path d="M 134 106 C 128 260, 128 420, 134 584 M 156 106 C 150 260, 148 420, 154 584"
+          fill="none" stroke="#597fa1" stroke-width="1.6" opacity="0.6"/>
+    <path d="M 426 106 L 362 106 C 370 250, 374 410, 366 584 C 386 590, 406 588, 426 582 Z"
+          fill="url(#curtainL)" stroke="#4f7494" stroke-width="1.6" opacity="0.94"/>
+    <path d="M 406 106 C 412 260, 412 420, 406 584 M 384 106 C 390 260, 392 420, 386 584"
+          fill="none" stroke="#597fa1" stroke-width="1.6" opacity="0.6"/>
+  </g>
+
+  <!-- Perspective Tatami Floor -->
+  <g id="tatami">
+    <rect x="0" y="596" width="540" height="364" fill="url(#tatamiGrad)"/>
+    <line x1="0" y1="596" x2="540" y2="596" stroke="#63482e" stroke-width="3"/>
+    <line x1="0" y1="690" x2="540" y2="690" stroke="#5b6e44" stroke-width="7"/>
+    <line x1="0" y1="816" x2="540" y2="816" stroke="#5b6e44" stroke-width="8"/>
+    <line x1="184" y1="596" x2="104" y2="960" stroke="#5b6e44" stroke-width="7"/>
+    <line x1="364" y1="596" x2="444" y2="960" stroke="#5b6e44" stroke-width="7"/>
+    <polygon points="172,596 368,596 426,770 116,770" fill="#fff7d6" opacity="0.32" filter="url(#softBlur)"/>
+  </g>
+
+  <!-- Low Wooden Japanese Table (Zataku) -->
+  <g id="zataku" filter="url(#dropShadow)">
+    <ellipse cx="270" cy="774" rx="194" ry="26" fill="#5e6b3f" opacity="0.4"/>
+    <rect x="112" y="718" width="22" height="58" rx="3" fill="#634227" stroke="#3d2715" stroke-width="1.6"/>
+    <rect x="406" y="718" width="22" height="58" rx="3" fill="#634227" stroke="#3d2715" stroke-width="1.6"/>
+    <polygon points="104,678 436,678 462,718 78,718" fill="#8f613b" stroke="#472d18" stroke-width="2"/>
+    <rect x="78" y="718" width="384" height="16" rx="2" fill="#6e482a" stroke="#472d18" stroke-width="1.8"/>
+    <polygon points="146,684 242,680 250,708 152,712" fill="#fffdf7" stroke="#998b74" stroke-width="1.4"/>
+    <line x1="164" y1="693" x2="226" y2="690" stroke="#c2b8a3" stroke-width="2.5"/>
+    <line x1="166" y1="701" x2="216" y2="699" stroke="#c2b8a3" stroke-width="2.5"/>
+    <polygon points="222,688 294,686 300,710 228,712" fill="#e6f0f7" stroke="#7d95ab" stroke-width="1.3"/>
+    <ellipse cx="366" cy="700" rx="44" ry="12" fill="#4f2e24" stroke="#2e1812" stroke-width="1.5"/>
+    <ellipse cx="352" cy="692" rx="14" ry="11" fill="#4f6e5c" stroke="#2d4236" stroke-width="1.4"/>
+    <ellipse cx="352" cy="684" rx="7" ry="3" fill="#668a75" stroke="#2d4236" stroke-width="1.2"/>
+    <path d="M 378 688 L 394 688 L 392 702 C 388 705, 384 705, 380 702 Z" fill="#efe7d6" stroke="#7d725e" stroke-width="1.3"/>
+  </g>
+</svg>

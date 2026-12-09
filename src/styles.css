@@ -35,6 +35,9 @@ p { line-height: 1.8; margin: 0 0 10px; }
   inset: 0;
   width: 100%;
   height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
 }
 
 .characters {
@@ -44,14 +47,14 @@ p { line-height: 1.8; margin: 0 0 10px; }
 }
 .character-slot {
   position: absolute;
-  bottom: 128px; /* テキストボックスの上に立つ */
-  width: min(58%, 300px);
+  bottom: 108px; /* テキストボックスの上から自然に繋げる */
+  width: min(64%, 320px);
   transition: opacity 0.35s ease, transform 0.35s ease;
 }
-.character-slot.left { left: -4%; }
+.character-slot.left { left: -6%; }
 .character-slot.center { left: 50%; transform: translateX(-50%); }
-.character-slot.right { right: -4%; }
-.character { width: 100%; height: auto; display: block; filter: drop-shadow(0 6px 10px rgba(0,0,0,0.25)); }
+.character-slot.right { right: -6%; }
+.character { width: 100%; height: auto; display: block; filter: drop-shadow(0 6px 12px rgba(0,0,0,0.28)); }
 .character.dimmed { filter: brightness(0.55) saturate(0.7); }
 
 /* ===== 上部バー ===== */

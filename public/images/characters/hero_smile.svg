@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 480" width="360" height="480">
+  <defs>
+    <linearGradient id="skinGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fde2c9"/>
+      <stop offset="0.72" stop-color="#fde2c9"/>
+      <stop offset="1" stop-color="#f6c9a4"/>
+    </linearGradient>
+    <linearGradient id="hairGrad" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#2d354f"/>
+      <stop offset="1" stop-color="#1b2033"/>
+    </linearGradient>
+    <linearGradient id="irisGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#38241b"/>
+      <stop offset="0.55" stop-color="#38241b"/>
+      <stop offset="1" stop-color="#bd814c"/>
+    </linearGradient>
+    <radialGradient id="blushGrad" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#f38c8c" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#f38c8c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="suitNavy" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#35568a"/>
+      <stop offset="1" stop-color="#20375e"/>
+    </linearGradient>
+    <linearGradient id="tieAmber" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#dea03e"/>
+      <stop offset="1" stop-color="#b5741d"/>
+    </linearGradient>
+    <linearGradient id="blazerTeal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#278c7d"/>
+      <stop offset="1" stop-color="#176156"/>
+    </linearGradient>
+    <linearGradient id="cardiganPlum" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9170a3"/>
+      <stop offset="1" stop-color="#694d7a"/>
+    </linearGradient>
+    <linearGradient id="sweaterRed" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d66c5e"/>
+      <stop offset="1" stop-color="#ad4b3e"/>
+    </linearGradient>
+    <linearGradient id="apronTeal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#388575"/>
+      <stop offset="1" stop-color="#235c50"/>
+    </linearGradient>
+    <linearGradient id="suitBrown" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7d5c42"/>
+      <stop offset="1" stop-color="#573d28"/>
+    </linearGradient>
+    <linearGradient id="tieBurgundy" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#96313d"/>
+      <stop offset="1" stop-color="#691c26"/>
+    </linearGradient>
+  </defs>
+
+  
+        <g id="back-hair">
+          <!-- Crisp short masculine back-hair: stops cleanly behind ears & upper nape -->
+          <path d="M 116 122 C 112 142, 116 158, 124 170 L 136 168 L 138 192 C 148 208, 212 208, 222 192 L 224 168 L 236 170 C 244 158, 248 142, 244 122 C 240 70, 214 50, 180 50 C 146 50, 120 70, 116 122 Z"
+                fill="#1b2033" stroke="#262230" stroke-width="2.1" stroke-linejoin="round"/>
+        </g>
+
+  
+        <g id="outfit">
+          <!-- Crisp navy rookie suit jacket (raised shoulders y=244 for natural proportions) -->
+          <path d="M 148 242 C 118 250, 80 264, 62 292 C 48 326, 44 396, 40 482 L 320 482 C 316 396, 312 326, 298 292 C 280 264, 242 250, 212 242 Z"
+                fill="url(#suitNavy)" stroke="#262230" stroke-width="2.4" stroke-linejoin="round"/>
+          <!-- Arm seams & directional fabric shading -->
+          <path d="M 88 322 C 80 378, 76 430, 74 482" fill="none" stroke="#182b4a" stroke-width="2.2" opacity="0.7"/>
+          <path d="M 272 322 C 280 378, 284 430, 286 482" fill="none" stroke="#182b4a" stroke-width="2.2" opacity="0.7"/>
+          <path d="M 62 292 C 70 338, 80 386, 86 482 L 40 482 C 44 396, 48 326, 62 292 Z" fill="#1a2f52" opacity="0.36"/>
+          <path d="M 298 292 C 290 338, 280 386, 274 482 L 320 482 C 316 396, 312 326, 298 292 Z" fill="#1a2f52" opacity="0.36"/>
+          <!-- Crisp white dress shirt -->
+          <path d="M 148 244 L 180 390 L 212 244 Z" fill="#fcfdff" stroke="#262230" stroke-width="1.8"/>
+          <path d="M 152 252 L 180 378 L 172 378 L 146 260 Z" fill="#dae4f2" opacity="0.6"/>
+          <!-- Shirt collar -->
+          <path d="M 157 236 L 180 268 L 159 284 L 143 254 Z" fill="#ffffff" stroke="#262230" stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="M 203 236 L 180 268 L 201 284 L 217 254 Z" fill="#ffffff" stroke="#262230" stroke-width="1.8" stroke-linejoin="round"/>
+          <!-- Amber-gold striped tie -->
+          <path d="M 171 266 L 189 266 L 186 284 L 174 284 Z" fill="#c98a2d" stroke="#262230" stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="M 174 284 L 186 284 L 196 398 L 180 426 L 164 398 Z" fill="url(#tieAmber)" stroke="#262230" stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="M 172 308 L 188 298 M 170 334 L 190 322 M 168 360 L 192 346 M 166 386 L 194 370"
+                stroke="#f5d89a" stroke-width="2.2" opacity="0.72" stroke-linecap="round"/>
+          <!-- Structured lapels -->
+          <path d="M 148 242 L 122 260 L 138 306 L 126 318 L 176 402 L 162 302 Z"
+                fill="#223b66" stroke="#262230" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M 212 242 L 238 260 L 222 306 L 234 318 L 184 402 L 198 302 Z"
+                fill="#223b66" stroke="#262230" stroke-width="2" stroke-linejoin="round"/>
+          <!-- Suit button & breast pocket -->
+          <circle cx="180" cy="428" r="5" fill="#182947" stroke="#262230" stroke-width="1.4"/>
+          <path d="M 216 348 L 256 352 L 256 359 L 216 355 Z" fill="#1b3052" stroke="#262230" stroke-width="1.4"/>
+          <path d="M 84 276 C 102 264, 124 256, 142 251" fill="none" stroke="#6084bf" stroke-width="3" stroke-linecap="round" opacity="0.45"/>
+        </g>
+
+  <!-- Natural-proportion Neck & Collarbone -->
+  <g id="neck">
+    <path d="M 161.0 214 L 158.0 254 C 170 264, 190 264, 202.0 254 L 199.0 214 Z"
+          fill="url(#skinGrad)" stroke="#262230" stroke-width="2"/>
+    <path d="M 161.0 216 C 168 238, 192 238, 199.0 216 L 199.0 234 C 192 246, 168 246, 161.0 234 Z"
+          fill="#dfa681" opacity="0.65"/>
+  </g>
+
+  <!-- Ears -->
+  <g id="ears">
+    <path d="M 132.0 152 C 119.0 150, 120.0 174, 132.0 178" fill="#f6c9a4" stroke="#262230" stroke-width="2"/>
+    <path d="M 129.0 158 C 125.0 160, 126.0 168, 130.0 171" fill="none" stroke="#dfa681" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M 228.0 152 C 241.0 150, 240.0 174, 228.0 178" fill="#f6c9a4" stroke="#262230" stroke-width="2"/>
+    <path d="M 231.0 158 C 235.0 160, 234.0 168, 230.0 171" fill="none" stroke="#dfa681" stroke-width="1.5" stroke-linecap="round"/>
+    
+  </g>
+
+  <!-- Anime Face Contour -->
+  <g id="face">
+    <path d="M 130.0 120 C 128.0 156, 134.0 188, 148.0 206 C 160.0 220, 172 232, 180 232
+             C 188 232, 200.0 220, 212.0 206 C 226.0 188, 232.0 156, 230.0 120
+             C 228.0 82, 212 66, 180 66 C 148 66, 132.0 82, 130.0 120 Z"
+          fill="url(#skinGrad)" stroke="#262230" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M 136.0 162 Q 138.0 186 148.0 198" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity="0.38"/>
+  </g>
+
+  <g id='brows'>
+        <path d="M 137 133 Q 153 125 168 132" fill="none" stroke="#1b2033" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M 223 133 Q 207 125 192 132" fill="none" stroke="#1b2033" stroke-width="3.5" stroke-linecap="round"/></g><g id='eyes'>
+        <path d="M 139 158 Q 154 142 168 157" fill="none" stroke="#262230" stroke-width="3.8" stroke-linecap="round"/>
+        <path d="M 192 157 Q 206 142 221 158" fill="none" stroke="#262230" stroke-width="3.8" stroke-linecap="round"/></g>
+
+  
+      <ellipse cx="142" cy="177" rx="14" ry="7.5" fill="url(#blushGrad)" opacity="0.48"/>
+      <ellipse cx="218" cy="177" rx="14" ry="7.5" fill="url(#blushGrad)" opacity="0.48"/>
+
+          <path d="M 179 175 L 177.5 182 Q 179.5 184 181.5 182.5" fill="none" stroke="#dfa681" stroke-width="1.7" stroke-linecap="round"/>
+
+              <path d="M 165 198 Q 180 201 195 198 C 193 213, 187 216, 180 216 C 173 216, 167 213, 165 198 Z"
+                    fill="#9e4948" stroke="#262230" stroke-width="1.9" stroke-linejoin="round"/>
+              <path d="M 168 199 Q 180 202 192 199 L 190 203.2 Q 180 205 170 203.2 Z" fill="#ffffff"/>
+              <path d="M 172 212 Q 180 208 188 212 Q 180 216 172 212 Z" fill="#e08080" opacity="0.72"/>
+
+  
+        <g id="front-hair">
+          <!-- Soft bang cast shadow on forehead -->
+          <path d="M 130 126 Q 156 142 182 132 Q 204 144 228 126 L 228 110 L 130 110 Z"
+                fill="#dfa681" opacity="0.42"/>
+          <!-- Youthful crisp anime short male hair (tapered above ears, dynamic bangs) -->
+          <path d="M 118 148 C 112 116, 118 78, 138 60 C 158 44, 206 44, 226 62 C 244 80, 248 116, 242 148
+                   C 236 128, 228 112, 220 102
+                   L 222 130 C 211 118, 203 104, 197 94
+                   L 194 134 C 184 120, 177 106, 173 94
+                   L 164 136 C 156 122, 152 108, 150 96
+                   L 139 130 C 133 122, 126 132, 118 148 Z"
+                fill="url(#hairGrad)" stroke="#262230" stroke-width="2.2" stroke-linejoin="round"/>
+          <!-- Tapered short male sideburns -->
+          <path d="M 122 130 C 120 148, 124 162, 130 172 C 131 156, 131 142, 133 130 Z"
+                fill="#2d354f" stroke="#262230" stroke-width="1.5"/>
+          <path d="M 238 130 C 240 148, 236 162, 230 172 C 229 156, 229 142, 227 130 Z"
+                fill="#2d354f" stroke="#262230" stroke-width="1.5"/>
+          <!-- Energetic ahoge / hair tuft & sheen -->
+          <path d="M 174 48 C 182 36, 198 37, 204 44 C 192 44, 185 47, 182 52 Z"
+                fill="#2d354f" stroke="#262230" stroke-width="1.6"/>
+          <path d="M 138 88 Q 160 76 178 82 M 192 80 Q 212 80 224 94"
+                fill="none" stroke="#6878a8" stroke-width="4.2" stroke-linecap="round" opacity="0.68"/>
+        </g>
+</svg>
