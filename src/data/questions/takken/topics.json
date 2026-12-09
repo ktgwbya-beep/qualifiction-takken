@@ -8,5 +8,15 @@
     "code": "keiyaku-shomen",
     "subject": "gyoho",
     "name": "契約書面（37条書面）"
+  },
+  {
+    "code": "cooling-off",
+    "subject": "gyoho",
+    "name": "クーリング・オフ"
+  },
+  {
+    "code": "tetsuke",
+    "subject": "gyoho",
+    "name": "手付（解約手付・手付の上限）"
   }
 ]

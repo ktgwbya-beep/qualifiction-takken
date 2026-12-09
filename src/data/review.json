@@ -45,6 +45,50 @@
           "text": "新人くん、ご説明できる？ 契約のあとの書面のこと、ここで確かめておきましょう。"
         }
       ]
+    },
+    "cooling-off": {
+      "background": "town",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "text": "商店街を歩いていると、久保さんに呼び止められた。"
+        },
+        {
+          "speaker": "久保ふみ",
+          "character": "fumi",
+          "expression": "smile",
+          "text": "あら、あおぞらさんの新人さん。この前の話、八百屋さんにも教えたのよ。でも、細かいところを忘れちゃって。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "ちょうどいいわ、新人くん。クーリング・オフのこと、久保さんにもう一度説明してあげて。"
+        }
+      ]
+    },
+    "tetsuke": {
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "normal",
+          "text": "おう新人。この前の手付の話、わしはもう一度確かめておきたいんだがな。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "text": "はい、社長。手付のしくみ、一緒に整理しましょう。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "社長の「手付は戻らん」が、どこまで本当か。問題で確かめてみて。"
+        }
+      ]
     }
   },
   "default": {
