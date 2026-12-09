@@ -18,5 +18,15 @@
     "code": "tetsuke",
     "subject": "gyoho",
     "name": "手付（解約手付・手付の上限）"
+  },
+  {
+    "code": "jiko",
+    "subject": "kenri",
+    "name": "取得時効"
+  },
+  {
+    "code": "taiko",
+    "subject": "kenri",
+    "name": "対抗要件（登記）"
   }
 ]

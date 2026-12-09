@@ -2,13 +2,24 @@
 import { expect, type Page } from '@playwright/test';
 import chapter01 from '../src/data/chapter01.json' with { type: 'json' };
 import chapter02 from '../src/data/chapter02.json' with { type: 'json' };
-import gyoho from '../src/data/questions/takken/gyoho.json' with { type: 'json' };
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { createBank, resolveQuestion } from '../src/game/questionBank';
 import type { Chapter, OrderStep, Question, QuestionStep, Step } from '../src/game/types';
 
 export const chapter = chapter01 as unknown as Chapter;
 export const chapter2 = chapter02 as unknown as Chapter;
-const bank = createBank(gyoho as Question[]);
+const qdir = new URL('../src/data/questions/takken/', import.meta.url);
+const allQuestions = ['kenri', 'gyoho', 'seigen', 'zei']
+  .map((s) => new URL(`${s}.json`, qdir))
+  .filter((u) => existsSync(u))
+  .flatMap((u) => JSON.parse(readFileSync(u, 'utf8')) as Question[]);
+const bank = createBank(allQuestions);
+// 遊べる章をすべて（章JSONの番号順）
+const dataDir = new URL('../src/data/', import.meta.url);
+export const allChapters: Chapter[] = readdirSync(dataDir)
+  .filter((f) => /^chapter\d+\.json$/.test(f))
+  .sort()
+  .map((f) => JSON.parse(readFileSync(new URL(f, dataDir), 'utf8')) as Chapter);
 
 // 場面の問題を、問題データから表示用に組み立てる（選択肢・正解・解説）
 export function questionOf(step: QuestionStep) {

@@ -4,7 +4,9 @@ export type Phase = '導入' | '聞き取り' | '探索・調査' | '解決' | '
 /** 背景シーンID（src/components/Background.tsx が描画） */
 export type BackgroundId = 'office' | 'office-evening' | 'room' | 'town' | 'cityhall';
 /** 立ち絵キャラクターID（src/components/Character.tsx が描画） */
-export type CharacterId = 'hero' | 'azusa' | 'yamada' | 'fumi' | 'president' | 'sasaki';
+export type CharacterId =
+  | 'hero' | 'azusa' | 'yamada' | 'fumi' | 'president' | 'sasaki'
+  | 'tamura' | 'sakura' | 'haruto' | 'kuroda' | 'nakai';
 /** 表情差分 */
 export type Expression = 'normal' | 'smile' | 'troubled' | 'surprised';
 /** BGMムード（src/audio/sound.ts がWebAudioで生成） */

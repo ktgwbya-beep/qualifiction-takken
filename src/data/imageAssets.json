@@ -7,5 +7,11 @@
     "town"
   ],
   "characterImages": true,
-  "missingCharacters": []
+  "missingCharacters": [
+    "tamura",
+    "sakura",
+    "haruto",
+    "kuroda",
+    "nakai"
+  ]
 }

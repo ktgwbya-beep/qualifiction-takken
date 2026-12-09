@@ -3,7 +3,10 @@
 import type { BackgroundId, BgmMood, CharacterId, Expression, Phase, Step } from './types';
 
 export const BACKGROUND_IDS: readonly BackgroundId[] = ['office', 'office-evening', 'room', 'town', 'cityhall'];
-export const CHARACTER_IDS: readonly CharacterId[] = ['hero', 'azusa', 'yamada', 'fumi', 'president', 'sasaki'];
+export const CHARACTER_IDS: readonly CharacterId[] = [
+  'hero', 'azusa', 'yamada', 'fumi', 'president', 'sasaki',
+  'tamura', 'sakura', 'haruto', 'kuroda', 'nakai',
+];
 export const EXPRESSIONS: readonly Expression[] = ['normal', 'smile', 'troubled', 'surprised'];
 export const BGM_MOODS: readonly BgmMood[] = ['bright', 'quiet', 'tense', 'warm'];
 
@@ -86,6 +89,11 @@ const SPEAKER_KEYWORDS: [string, CharacterId][] = [
   ['山田', 'yamada'],
   ['佐々木', 'sasaki'],
   ['久保', 'fumi'],
+  ['田村', 'tamura'],
+  ['小野', 'sakura'],
+  ['陽斗', 'haruto'],
+  ['黒田', 'kuroda'],
+  ['中井', 'nakai'],
   ['主人公', 'hero'],
 ];
 export function characterOfSpeaker(speaker?: string): CharacterId | undefined {
