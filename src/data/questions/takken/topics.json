@@ -88,5 +88,15 @@
     "code": "kokudo",
     "subject": "seigen",
     "name": "国土利用計画法"
+  },
+  {
+    "code": "teito",
+    "subject": "kenri",
+    "name": "抵当権"
+  },
+  {
+    "code": "neteito",
+    "subject": "kenri",
+    "name": "根抵当権"
   }
 ]

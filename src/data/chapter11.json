@@ -1,0 +1,1239 @@
+{
+  "id": "ch11",
+  "number": 11,
+  "title": "抵当の残る家",
+  "subject": "権利関係",
+  "topic": "抵当権、根抵当権",
+  "sourceMemo": "論点は抵当権の内容（民法369条）、順位（373条）、被担保債権の範囲（375条）、代価弁済（378条）、抵当権消滅請求（379条・380条・383条・384条）、抵当建物使用者の引渡しの猶予（395条）、根抵当権（398条の2・398条の3）、元本確定前の債権譲渡（398条の7）、元本の確定請求（398条の19）。2026-12 に e-Gov の現行条文と照合済み・監修確認待ち。決済の日に返済と抹消・移転登記を同時に行う流れは実務の整理で監修確認待ち。過去問本文は転載していない。",
+  "reviewed": false,
+  "draftNotice": "監修前ドラフト：宅建の一般的な基礎知識の範囲で書いた試作シナリオです。条文・数値・期限の最終確定は監修者確認を経てください。",
+  "terms": [
+    {
+      "id": "term-ch11-1",
+      "word": "抵当権",
+      "meaning": "借りたお金の担保として、不動産を持ち主の手元に置いたまま設定する権利。返せなくなると、競売で優先して返してもらえる。"
+    },
+    {
+      "id": "term-ch11-2",
+      "word": "根抵当権",
+      "meaning": "くり返し生じる一定の範囲の借入れを、極度額まで、まとめて担保する抵当権。"
+    },
+    {
+      "id": "term-ch11-3",
+      "word": "極度額",
+      "meaning": "根抵当権で担保される金額の上限。"
+    },
+    {
+      "id": "term-ch11-4",
+      "word": "元本の確定",
+      "meaning": "根抵当権で担保される借入れの元本を、その時点のものに決めること。確定後の借入れは担保されない。"
+    },
+    {
+      "id": "term-ch11-5",
+      "word": "乙区",
+      "meaning": "登記簿のうち、抵当権や賃借権など、所有権以外の権利が書かれる部分。"
+    },
+    {
+      "id": "term-ch11-6",
+      "word": "第三取得者",
+      "meaning": "抵当権がついた不動産を、あとから買い受けた人。"
+    },
+    {
+      "id": "term-ch11-7",
+      "word": "抵当権消滅請求",
+      "meaning": "第三取得者が、代価などを示した書面を債権者に送って、抵当権を消すよう求める手続。借りた本人（主たる債務者）はできない。"
+    },
+    {
+      "id": "term-ch11-8",
+      "word": "代価弁済",
+      "meaning": "抵当権者の請求に応じて、第三取得者が代価を抵当権者に払うことで、抵当権を消すこと。"
+    },
+    {
+      "id": "term-ch11-9",
+      "word": "競売",
+      "meaning": "裁判所の手続で不動産を売り、そのお金を債権者に配ること。"
+    },
+    {
+      "id": "term-ch11-10",
+      "word": "抹消",
+      "meaning": "登記されている権利を消すこと。返済が終わったら、抵当権の抹消の登記をする。"
+    }
+  ],
+  "steps": [
+    {
+      "type": "dialogue",
+      "id": "intro-1",
+      "phase": "導入",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "朝。商店街のはずれから、いつもの機械の音が聞こえない。中井製作所のシャッターは、半分だけ開いていた。"
+        },
+        {
+          "speaker": "中井 修",
+          "character": "nakai",
+          "expression": "troubled",
+          "text": "源造さん、きのうの話だ。工場をたたんで、町の外の工業団地に移ろうと思う。一階が工場で、二階が家。親父の代からの建物だ。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "surprised",
+          "text": "あの家を売るのか。中井くんのところの機械の音がなくなると、商店街が静かになるな。"
+        },
+        {
+          "speaker": "中井 修",
+          "character": "nakai",
+          "expression": "normal",
+          "text": "新しい団地のほうが、大きな機械を入れられる。若い職人も来てくれる。前に進むためだ。"
+        },
+        {
+          "speaker": "中井 修",
+          "character": "nakai",
+          "expression": "troubled",
+          "text": "買いたいという人はいる。大川運送の大川さんだ。倉庫にしたいそうだ。だが、うちの土地と建物には、銀行と信用金庫の抵当がついとる。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "intro-2",
+      "phase": "導入",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "中井 修",
+          "character": "nakai",
+          "expression": "troubled",
+          "text": "わしは、抵当がついとる家は売れんものだと思っとった。借金を全部返してからでないと、だめなんだろう？"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "ぼくも、そう思っていました。借金のかたになっている家を、勝手に売っていいんでしょうか。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "そこが、今回の一つめのポイントね。抵当権がついていても、持ち主は家を売ることができるの。"
+        },
+        {
+          "speaker": "中井 修",
+          "character": "nakai",
+          "expression": "surprised",
+          "text": "売れるのか。だが大川さんは「代金を払って登記を移せば、抵当権なんて関係ない」と言っとった。それも本当か？"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "それが二つめのポイントよ。売れることと、買った人が安心できることは別の話なの。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "normal",
+          "text": "抵当権というのは、家を手元に置いたまま、借金の担保にする権利だったな。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "intro-3",
+      "phase": "導入",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "第1章の重要事項説明でも、登記簿の抵当権を説明しましたね。今度は、その抵当権をどう消すか、なんですね。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "そう。借入れがいくつあるか、どんな種類の抵当権か、建物を誰が使っているか。順に確かめましょう。"
+        },
+        {
+          "speaker": "中井 修",
+          "character": "nakai",
+          "expression": "normal",
+          "text": "頼む。大川さんにも、信用金庫にも、迷惑はかけたくないんだ。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "smile",
+          "text": "よし。中井くんの新しい門出だ。きれいな形で送り出そう。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "hearing-intro",
+      "phase": "聞き取り",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "聞き取りのポイントは三つ。借入れの中身。買う人の考え。建物を使っている人。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "借入れ、買う人、使っている人……。中井さん、教えてください。"
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "id": "hearing-1",
+      "phase": "聞き取り",
+      "character": "nakai",
+      "prompt": "中井さんへの聞き取り。最初に確かめることは？",
+      "options": [
+        {
+          "correct": true,
+          "text": "借入れはどこから、どんな形で受けているか",
+          "feedback": "中井 修：二つある。家を建て直したときの住宅ローンが、まちの銀行に残っとる。それと、信用金庫からは、材料代のために借りては返し、借りては返しをくり返しとる。――一度きりの借入れと、くり返す借入れがある。"
+        },
+        {
+          "correct": false,
+          "text": "工場の機械は、何台あるか",
+          "feedback": "三島先輩：機械は引っ越しの話ね。今は借入れの中身を聞きましょう。"
+        },
+        {
+          "correct": false,
+          "text": "工業団地の土地は、いくらだったか",
+          "feedback": "三島先輩：新しい土地の話は、あとで。今の家についている借入れが先よ。"
+        }
+      ],
+      "evidence": {
+        "id": "ev-loan-memo",
+        "label": "聞き取りメモ：借入れ",
+        "summary": "まちの銀行の住宅ローンと、信用金庫からくり返し借りている事業の資金がある（中井さんの話）。"
+      }
+    },
+    {
+      "type": "choice",
+      "id": "hearing-2",
+      "phase": "聞き取り",
+      "character": "nakai",
+      "prompt": "次は、買う人の考えについて聞こう。何を確かめる？",
+      "options": [
+        {
+          "correct": true,
+          "text": "大川さんは、代金と抵当権について何と言っているか",
+          "feedback": "中井 修：代金は二千八百万円。大川さんは「代金を払って登記を移せば、抵当権は中井さんの問題だ」と言っとる。決済は来月の末だ。――買う人は、抵当権が残ったときの危うさを分かっていないようだ。"
+        },
+        {
+          "correct": false,
+          "text": "大川さんは、どんなトラックに乗っているか",
+          "feedback": "三島先輩：トラックより、代金と抵当権についての考えを聞きましょう。"
+        },
+        {
+          "correct": false,
+          "text": "大川さんとは、どこで知り合ったか",
+          "feedback": "三島先輩：知り合ったきっかけより、売買の条件が大事よ。"
+        }
+      ],
+      "evidence": {
+        "id": "ev-buyer-memo",
+        "label": "聞き取りメモ：買う人の考え",
+        "summary": "代金2800万円、決済は来月末。大川さんは「代金を払って登記を移せば、抵当権は中井さんの問題」と考えている（中井さんの話）。"
+      }
+    },
+    {
+      "type": "choice",
+      "id": "hearing-3",
+      "phase": "聞き取り",
+      "character": "nakai",
+      "prompt": "最後に、建物を使っている人について聞こう。何を確かめる？",
+      "options": [
+        {
+          "correct": true,
+          "text": "一階の工場の一部を、誰かに貸していないか",
+          "feedback": "中井 修：一階の奥を、三年前から印刷所に貸しとる。抵当をつけたあとのことだ。――建物を使っている人がいる。買う人に伝えないといけない。"
+        },
+        {
+          "correct": false,
+          "text": "二階の家に、何人で住んでいるか",
+          "feedback": "三島先輩：家族のことも大事だけれど、まず他人に貸している部分がないかよ。"
+        },
+        {
+          "correct": false,
+          "text": "工場の電気代は、いくらか",
+          "feedback": "三島先輩：電気代は、売買の手続には関係ないわね。"
+        }
+      ],
+      "evidence": {
+        "id": "ev-tenant-memo",
+        "label": "聞き取りメモ：使っている人",
+        "summary": "一階の奥を、3年前から印刷所に貸している。抵当権の設定よりあと（中井さんの話）。"
+      }
+    },
+    {
+      "type": "dialogue",
+      "id": "hearing-wrap",
+      "phase": "聞き取り",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "借入れは銀行と信用金庫の二つ。代金は二千八百万円。一階の奥には印刷所……。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "いい聞き取りよ。じゃあ、登記簿と、借入れの書類と、貸している契約書を確かめましょう。"
+        },
+        {
+          "speaker": "中井 修",
+          "character": "nakai",
+          "expression": "normal",
+          "text": "書類は、二階の金庫にしまってある。散らかっとるが、見てくれ。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "normal",
+          "text": "信用金庫の担当にも、わしから連絡しておこう。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "explore-intro",
+      "phase": "探索・調査",
+      "background": "room",
+      "lines": [
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "まず登記簿よ。抵当権は、登記簿の「乙区」というところに書かれるの。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "所有者は「甲区」、抵当権などは「乙区」。第1章で習いました。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "よく覚えていたわね。それから、借入れが今いくら残っているか。抵当権を消すには、返さないといけないから。"
+        },
+        {
+          "speaker": "中井 修",
+          "character": "nakai",
+          "expression": "normal",
+          "text": "工場の中は、油のにおいがするが、がまんしてくれ。"
+        }
+      ]
+    },
+    {
+      "type": "explore",
+      "id": "explore-1",
+      "phase": "探索・調査",
+      "prompt": "中井さんの家と書類を調べよう。必須の調査をすべて終えると解決パートへ進める。",
+      "spots": [
+        {
+          "id": "spot-registry",
+          "label": "登記簿の乙区を見る",
+          "required": true,
+          "background": "office",
+          "character": "azusa",
+          "text": "乙区の一番には、まちの銀行の抵当権（債権額二千五百万円、平成二十年）。二番には、信用金庫の根抵当権（極度額二千万円、令和元年）。どちらも、土地と建物の両方についている。",
+          "evidence": {
+            "id": "ev-registry",
+            "label": "登記簿（乙区）",
+            "summary": "乙区1番：まちの銀行の抵当権（債権額2500万円）。乙区2番：信用金庫の根抵当権（極度額2000万円、令和元年設定）。土地・建物の両方に登記がある。"
+          }
+        },
+        {
+          "id": "spot-bank",
+          "label": "銀行の返済予定表を見る",
+          "required": true,
+          "background": "room",
+          "character": "nakai",
+          "text": "住宅ローンの返済予定表。残りは約八百万円。毎月きちんと返していて、滞りはない。",
+          "evidence": {
+            "id": "ev-bank",
+            "label": "返済予定表",
+            "summary": "まちの銀行の住宅ローンの残りは約800万円。返済の滞りはない。"
+          }
+        },
+        {
+          "id": "spot-shinkin",
+          "label": "信用金庫との取引の書類を見る",
+          "required": true,
+          "background": "room",
+          "character": "nakai",
+          "text": "信用金庫との約定書。「極度額二千万円の範囲で、くり返し借入れができる」。元本を確定する期日の定めはない。今の借入れは約千二百万円。",
+          "evidence": {
+            "id": "ev-shinkin",
+            "label": "信用金庫の約定書",
+            "summary": "極度額2000万円の範囲でくり返し借入れできる根抵当権。元本確定期日の定めなし。今の借入れは約1200万円。令和元年の設定。"
+          }
+        },
+        {
+          "id": "spot-lease",
+          "label": "印刷所との賃貸借契約書を見る",
+          "required": true,
+          "background": "room",
+          "character": "nakai",
+          "text": "一階の奥を、印刷所に貸す契約書。三年前の日付で、抵当権の登記よりあと。賃借権の登記はしていない。",
+          "evidence": {
+            "id": "ev-lease",
+            "label": "賃貸借契約書",
+            "summary": "一階の奥を3年前から印刷所に賃貸。抵当権の登記よりあとの契約で、賃借権の登記はない。"
+          }
+        },
+        {
+          "id": "spot-workshop",
+          "label": "工場の中を見る",
+          "required": false,
+          "background": "room",
+          "character": "nakai",
+          "text": "古い旋盤が三台、油で黒光りしている。中井さん「この機械は、新しい工場に持っていく。建物についた設備ではないからな」。"
+        },
+        {
+          "id": "spot-printer",
+          "label": "印刷所の主人に話を聞く",
+          "required": false,
+          "background": "room",
+          "character": "hero",
+          "text": "印刷所の主人：中井さんが引っ越すとは聞いています。新しい持ち主さんが、続けて貸してくれるといいんですが。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "explore-wrap",
+      "phase": "探索・調査",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "抵当権が二つ。住宅ローンの残りが約八百万円、信用金庫が約千二百万円。合わせて約二千万円です。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "代金は二千八百万円。代金で二つとも返せる計算ね。"
+        },
+        {
+          "speaker": "中井 修",
+          "character": "nakai",
+          "expression": "smile",
+          "text": "そうか。返せるなら、話は早い。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "ただ、信用金庫のほうは「根抵当権」よ。くり返し借りる取引のための抵当権だから、消す前に、いくら返せば終わりなのかを決めないといけないの。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "troubled",
+          "text": "借りては返しをくり返しているから、金額が決まらないんですね。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "normal",
+          "text": "それに、大川さんの「抵当権は中井さんの問題」という考えも、正しておかんといかん。"
+        },
+        {
+          "speaker": "中井 修",
+          "character": "nakai",
+          "expression": "troubled",
+          "text": "信用金庫には、まだ材料代の支払いが残っとる。引っ越しまでに、もう一度借りるかもしれん。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "だからこそ、どこかで「ここまでの借入れ」と区切る必要があるんです。区切らないと、返したそばから、また借入れが増えてしまいます。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "根抵当権は、借入れの金額が動く抵当権。普通の抵当権とは、消し方の段取りが違うんですね。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "そういうこと。決まりに沿って、ひとつずつ片づけましょう。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "resolve-intro",
+      "phase": "解決",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "翌日。大川さんと電話がつながった。"
+        },
+        {
+          "speaker": "大川（電話）",
+          "text": "（電話）あおぞら不動産さん、話は聞いています。でも、うちは代金を払って、登記を移してもらえばいいんでしょう。",
+          "offscreen": true
+        },
+        {
+          "speaker": "大川（電話）",
+          "text": "（電話）銀行の借金は、中井さんが借りたもの。うちには関係ありませんよ。",
+          "offscreen": true
+        }
+      ]
+    },
+    {
+      "type": "present",
+      "id": "resolve-present",
+      "phase": "解決",
+      "background": "office",
+      "character": "nakai",
+      "expression": "troubled",
+      "claim": {
+        "speaker": "大川（電話）",
+        "text": "代金を払って登記を移せば、抵当権なんて関係ない。銀行の借金は、中井さんの問題でしょう。"
+      },
+      "prompt": "大川さんの言い分に、事件ファイルの証拠で反論しよう。どの証拠を突きつける？",
+      "answerEvidenceId": "ev-registry",
+      "wrongFeedback": {
+        "default": [
+          {
+            "speaker": "大川（電話）",
+            "text": "（電話）それが、うちに何の関係があるんです？"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "大川さんは「関係ない」と言っているわ。抵当権が、どこについているかを示す記録は？"
+          }
+        ],
+        "ev-buyer-memo": [
+          {
+            "speaker": "大川（電話）",
+            "text": "（電話）ええ、わたしがそう言いました。それが何か？"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "それは大川さんの考えそのものね。抵当権が何についているかを示す記録が要るわ。"
+          }
+        ],
+        "ev-bank": [
+          {
+            "speaker": "大川（電話）",
+            "text": "（電話）中井さんがきちんと返しているなら、なおさら関係ないでしょう。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "返していることと、抵当権がまだ登記されていることは別よ。"
+          }
+        ]
+      },
+      "hints": {
+        "direction": {
+          "speaker": "三島 梓（先輩）",
+          "text": "争っているのは「抵当権が買った人に関係あるか」よ。抵当権が何についているかを示す記録は？"
+        },
+        "location": {
+          "speaker": "三島 梓（先輩）",
+          "text": "法務局で取った書類の、乙区を思い出して。",
+          "evidenceId": "ev-registry"
+        }
+      },
+      "explanation": "登記簿の乙区には、土地と建物に抵当権と根抵当権が登記されている。抵当権は、持ち主が変わっても不動産について残るので、中井さんの借入れが返されなければ、大川さんが買ったあとでも競売にかけられうる。だから、決済の日に借入れを返して抹消することが必要、という整理（監修前ドラフト）。"
+    },
+    {
+      "type": "dialogue",
+      "id": "present-wrap",
+      "phase": "解決",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "大川（電話）",
+          "text": "（電話）……抵当権は、家についているのか。中井さんにではなく。",
+          "offscreen": true
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "そうなんです。もし中井さんが返せなくなったら、銀行は、大川さんが買ったあとでも、この家を競売にかけられるんです。"
+        },
+        {
+          "speaker": "大川（電話）",
+          "text": "（電話）それは困る。二千八百万円払って、倉庫を取り上げられるなんて。",
+          "offscreen": true
+        },
+        {
+          "speaker": "中井 修",
+          "character": "nakai",
+          "expression": "normal",
+          "text": "大川さん、心配させてすまん。わしは、代金で全部返して、抵当権をきれいに消すつもりだ。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "normal",
+          "text": "その段取りを、決まりに沿って整理しよう。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "nakai-talk",
+      "phase": "解決",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "中井 修",
+          "character": "nakai",
+          "expression": "normal",
+          "text": "親父がこの家を建てたとき、銀行に頭を下げて金を借りたそうだ。そのとき親父は「借りた金は、この家が覚えている」と言っとった。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "家が覚えている……。抵当権は、家についている、ということですね。"
+        },
+        {
+          "speaker": "中井 修",
+          "character": "nakai",
+          "expression": "smile",
+          "text": "そうだ。だから最後は、家に「ありがとう」と言って、借りをきれいにしてから渡したい。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "すてきな考え方です。抵当権を消してから渡せば、大川さんも、安心して倉庫にできます。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "normal",
+          "text": "中井くんは昔から、帳面だけはきっちりつけとったからな。借入れの書類も、よくそろっとった。"
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "resolve-1",
+      "phase": "解決",
+      "background": "office",
+      "questionId": "takken-kenri-teito-001",
+      "prompt": "抵当権が設定されている土地・建物の売買について、民法の規定に照らして正しいものは？",
+      "wrongFeedback": {
+        "1": [
+          {
+            "speaker": "中井 修",
+            "text": "（最初の思い込み）「抵当がついとる家は売れんものだと思っとった」"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "抵当権は、持ち主が占有したまま担保にする権利。持ち主は、売ることができるのよ。"
+          }
+        ],
+        "2": [
+          {
+            "speaker": "大川（電話）",
+            "text": "（さっきの言い分）「代金を払って登記を移せば、抵当権なんて関係ない」"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "持ち主が変わっても、抵当権は家について残るの。消えるわけではないわ。"
+          }
+        ],
+        "3": [
+          {
+            "speaker": "大林 源造（社長）",
+            "text": "抵当権がついとるなら、銀行に家を預けておかんといかんのか。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "抵当権は、占有を移さないで担保にする権利。中井さんは住み続けて、工場も使えるのよ。"
+          }
+        ]
+      },
+      "hints": {
+        "direction": {
+          "speaker": "三島 梓（先輩）",
+          "text": "抵当権は、占有を移さない担保。持ち主が変わっても、不動産について残るわ。"
+        },
+        "location": {
+          "speaker": "三島 梓（先輩）",
+          "text": "事件ファイルの「登記簿（乙区）」を見て。抵当権は何についていたかしら。",
+          "evidenceId": "ev-registry"
+        }
+      }
+    },
+    {
+      "type": "dialogue",
+      "id": "shometsu-talk",
+      "phase": "解決",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "大川（電話）",
+          "text": "（電話）もし中井さんが返さなかったら、買ったうちのほうで、抵当権を消す方法はないんですか。",
+          "offscreen": true
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "あります。買った人、つまり「第三取得者」のための決まりがあるんです。"
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "resolve-2",
+      "phase": "解決",
+      "background": "office",
+      "questionId": "takken-kenri-teito-002",
+      "prompt": "抵当権のついた不動産を買った人（第三取得者）が抵当権を消す方法について、民法の規定に照らして正しいものは？",
+      "wrongFeedback": {
+        "1": [
+          {
+            "speaker": "中井 修",
+            "text": "わしが借りた本人なんだから、わしが抵当権消滅請求をすればいいんじゃないか。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "借りた本人、つまり主たる債務者は、抵当権消滅請求をすることができないの。"
+          }
+        ],
+        "2": [
+          {
+            "speaker": "大川（電話）",
+            "text": "（電話）代金を中井さんに払えば、それで抵当権は消えるんでしょう。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "代価弁済は、抵当権者の請求に応じて、抵当権者に代価を払う方法よ。中井さんに払うだけでは消えないわ。"
+          }
+        ],
+        "3": [
+          {
+            "speaker": "大林 源造（社長）",
+            "text": "書面を送れば、すぐに抵当権が消えるんだろう。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "書面を送ったあと、債権者が二か月以内に競売を申し立てなければ、承諾したものとみなされるの。すぐに消えるわけではないわ。"
+          }
+        ]
+      },
+      "hints": {
+        "direction": {
+          "speaker": "三島 梓（先輩）",
+          "text": "「抵当権消滅請求」は、買った人ができる。借りた本人はできない。ここがポイントよ。"
+        },
+        "location": {
+          "speaker": "三島 梓（先輩）",
+          "text": "事件ファイルの「聞き取りメモ：買う人の考え」を見て。大川さんは、どの立場になるかしら。",
+          "evidenceId": "ev-buyer-memo"
+        }
+      }
+    },
+    {
+      "type": "dialogue",
+      "id": "neteito-talk",
+      "phase": "解決",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "今回は、中井さんが代金で返すので、決済の日に抹消できます。でも、信用金庫の根抵当権は、金額が決まっていません。"
+        },
+        {
+          "speaker": "信用金庫の担当者",
+          "text": "（電話）中井さんとは、まだ材料代の取引が続いていますからね。いつまでの借入れを返せば終わりなのか、決めないと抹消できません。",
+          "offscreen": true
+        },
+        {
+          "speaker": "中井 修",
+          "character": "nakai",
+          "expression": "troubled",
+          "text": "どうすれば、金額が決まるんだ。"
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "resolve-3",
+      "phase": "解決",
+      "background": "office",
+      "questionId": "takken-kenri-neteito-001",
+      "prompt": "令和元年に設定した根抵当権（元本の確定期日の定めなし）について、根抵当権設定者である中井さんが元本を確定させる方法として、民法の規定に照らして正しいものは？",
+      "wrongFeedback": {
+        "1": [
+          {
+            "speaker": "中井 修",
+            "text": "わしが「確定してくれ」と言えば、その場で確定するんだろう。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "その場で確定するのは、根抵当権者が請求したとき。設定者が請求したときは、二週間たって確定するの。"
+          }
+        ],
+        "2": [
+          {
+            "speaker": "信用金庫の担当者",
+            "text": "（電話）根抵当権は、こちらが同意しなければ確定しませんよ。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "設定から三年たっていれば、設定者は一方的に確定を請求できるの。同意は要らないわ。"
+          }
+        ],
+        "3": [
+          {
+            "speaker": "大林 源造（社長）",
+            "text": "根抵当権は、極度額まで借りきらんと確定せんのじゃないか。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "極度額まで借りたかどうかは関係ないわ。設定からの年数がポイントよ。"
+          }
+        ]
+      },
+      "hints": {
+        "direction": {
+          "speaker": "三島 梓（先輩）",
+          "text": "設定から三年がたっていれば、設定者は確定を請求できる。確定するのは、請求から二週間後よ。"
+        },
+        "location": {
+          "speaker": "三島 梓（先輩）",
+          "text": "事件ファイルの「信用金庫の約定書」を見て。いつ設定された根抵当権かしら。",
+          "evidenceId": "ev-shinkin"
+        }
+      }
+    },
+    {
+      "type": "dialogue",
+      "id": "neteito-wrap",
+      "phase": "解決",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "令和元年の設定だから、もう三年以上たっています。中井さんは、確定を請求できますね。"
+        },
+        {
+          "speaker": "信用金庫の担当者",
+          "text": "（電話）承知しました。ご請求から二週間で元本が確定します。確定した金額を返していただければ、抹消の書類をお渡しします。",
+          "offscreen": true
+        },
+        {
+          "speaker": "中井 修",
+          "character": "nakai",
+          "expression": "normal",
+          "text": "新しい工場の材料代は、確定のあとで、別の形で相談させてくれ。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "確定したら、その後の借入れは、この根抵当権では担保されなくなります。計画どおりですね。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "印刷所さんのことも、大川さんに伝えておきます。抵当権が消えれば、競売の心配もなくなりますね。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "printer-talk",
+      "phase": "解決",
+      "background": "room",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "決済の前に、一階の奥の印刷所をたずねた。インクのにおいと、紙をめくる音がする。"
+        },
+        {
+          "speaker": "印刷所の主人",
+          "text": "中井さんが引っ越すと聞いて、心配していたんです。うちは、ここを追い出されるんでしょうか。",
+          "offscreen": true
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "家の持ち主が売買で変わっても、建物の引渡しを受けて借りている人は、新しい持ち主に賃借権を主張できます。第7章でも出てきた決まりです。"
+        },
+        {
+          "speaker": "印刷所の主人",
+          "text": "そうなんですか。じゃあ、大川さんが大家さんになるんですね。",
+          "offscreen": true
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "はい。大川さんにも、印刷所さんのことはお伝えしてあります。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "ただ、もし抵当権が消えないまま競売になっていたら、話は別でした。抵当権のあとから借りた人は、競売で買った人には対抗できないんです。"
+        },
+        {
+          "speaker": "印刷所の主人",
+          "text": "それは怖い話ですね。中井さんが、きちんと返してくれる人でよかった。",
+          "offscreen": true
+        },
+        {
+          "speaker": "中井 修",
+          "character": "nakai",
+          "expression": "smile",
+          "text": "長いあいだ、家賃をきちんと払ってくれたのは、そっちのほうだ。こちらこそ、ありがとう。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "order-intro",
+      "phase": "解決",
+      "background": "office",
+      "lines": [
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "最後に、決済までの段取りを整理しましょう。"
+        },
+        {
+          "speaker": "大川（電話）",
+          "text": "（電話）うちも、その順番で準備します。決済の日には、司法書士さんにも来てもらいます。",
+          "offscreen": true
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "それがいいと思います。返済と抹消の書類の受け取り、そして登記の申請を、その場で一度に進められますから。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "お金を払ったのに抵当権が残る、ということがないように、同じ日にそろえるんですね。"
+        }
+      ]
+    },
+    {
+      "type": "order",
+      "id": "resolve-order",
+      "phase": "解決",
+      "background": "office",
+      "prompt": "抵当権を消して家を売る段取りを、正しい順番に並べよう。カードをタップすると上の⬜︎に入る。",
+      "cards": [
+        {
+          "id": "card-registry",
+          "text": "登記簿で、抵当権と根抵当権の中身を確かめる"
+        },
+        {
+          "id": "card-fix",
+          "text": "信用金庫に、根抵当権の元本の確定を請求する"
+        },
+        {
+          "id": "card-payoff",
+          "text": "決済の日に、代金から借入れを返し、抹消の書類を受け取る"
+        },
+        {
+          "id": "card-transfer",
+          "text": "抵当権の抹消と所有権の移転の登記を、同じ日に申請する"
+        }
+      ],
+      "answer": [
+        "card-registry",
+        "card-fix",
+        "card-payoff",
+        "card-transfer"
+      ],
+      "wrongFeedback": {
+        "card-registry": [
+          {
+            "speaker": "信用金庫の担当者",
+            "text": "（電話）どの抵当権を消すのか分からないと、こちらも準備ができませんよ。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "まず登記簿で、消すべき権利を確かめるの。"
+          }
+        ],
+        "card-fix": [
+          {
+            "speaker": "中井 修",
+            "text": "確定する前に返しても、また借りたら終わらんな。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "だから、先に元本を確定させて、返す金額を決めるのよ。"
+          }
+        ],
+        "card-payoff": [
+          {
+            "speaker": "大川（電話）",
+            "text": "（電話）返してもらってからでないと、抹消の書類はもらえないんですよね。"
+          },
+          {
+            "speaker": "三島 梓（先輩）",
+            "text": "そう。返済と書類の受け取りは、決済の日に一緒にするの。"
+          }
+        ]
+      },
+      "hints": {
+        "direction": {
+          "speaker": "三島 梓（先輩）",
+          "text": "「登記簿で確かめる」→「元本を確定」→「決済で返済」→「抹消と移転の登記」の流れよ。"
+        },
+        "location": {
+          "speaker": "三島 梓（先輩）",
+          "text": "信用金庫の約定書に、確定の期日の定めはなかったわね。",
+          "evidenceId": "ev-shinkin"
+        }
+      },
+      "explanation": "登記簿で消すべき権利を確かめ、根抵当権は設定者の確定請求（設定から3年経過後、請求から2週間で確定）で元本を確定し、決済の日に代金から返済して抹消書類を受け取り、抹消と所有権移転の登記を同じ日に申請する、という流れで整理する（監修前ドラフト）。"
+    },
+    {
+      "type": "dialogue",
+      "id": "resolve-wrap",
+      "phase": "解決",
+      "background": "town",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "二週間後、信用金庫の根抵当権の元本が確定した。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "決済の日。銀行の応接室で、大川さんが代金を払い、中井さんがその場で銀行と信用金庫に返済した。"
+        },
+        {
+          "speaker": "信用金庫の担当者",
+          "text": "抹消の書類です。中井さん、長いあいだ、本当にありがとうございました。",
+          "offscreen": true
+        },
+        {
+          "speaker": "大川 誠",
+          "text": "抵当権の抹消と、うちへの移転を、同じ日に申請してもらえるんですね。これで安心です。",
+          "offscreen": true
+        },
+        {
+          "speaker": "中井 修",
+          "character": "nakai",
+          "expression": "smile",
+          "text": "大川さん、印刷所さんのことも、よろしく頼む。"
+        },
+        {
+          "speaker": "大川 誠",
+          "text": "もちろんです。うちの倉庫は手前の半分だけで足ります。奥は、これまでどおり印刷所さんに使ってもらいましょう。",
+          "offscreen": true
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "smile",
+          "text": "中井くん、よかったな。親父さんの家が、いい人に渡ったぞ。"
+        },
+        {
+          "speaker": "中井 修",
+          "character": "nakai",
+          "expression": "smile",
+          "text": "ああ。借りもきれいにした。これで胸を張って、新しい工場へ行ける。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "ending-1",
+      "phase": "結末・確認",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "一か月後。登記簿の乙区には、抹消を表す線が引かれた。大川さんは、印刷所との契約もそのまま引き継いだ。"
+        },
+        {
+          "speaker": "印刷所の主人",
+          "text": "新しい大家さんも、続けて貸してくれることになりました。本当によかったです。",
+          "offscreen": true
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "ひとつ覚えておいて。もし抵当権が消えないまま競売になっていたら、印刷所さんのように抵当権のあとから借りた人は、競売で買った人に対抗できないの。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "すぐに出ていかないといけないんですか？"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "normal",
+          "text": "建物なら、買受けの時から六か月は、引渡しを待ってもらえる決まりがあるわ。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "normal",
+          "text": "それに、抵当権が二つ以上あるときは、登記の早いほうが先に返してもらえるんだったな。"
+        },
+        {
+          "speaker": "中井 修",
+          "character": "nakai",
+          "expression": "smile",
+          "text": "新しい工場でも、帳面はきっちりつけるよ。借りたものは、最後にきれいに返す。"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "じゃあ最後に、通常の問題の形で確かめておきましょう。"
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "confirm-1",
+      "phase": "結末・確認",
+      "questionId": "takken-kenri-teito-003",
+      "confirmation": true
+    },
+    {
+      "type": "question",
+      "id": "confirm-2",
+      "phase": "結末・確認",
+      "questionId": "takken-kenri-neteito-002",
+      "confirmation": true
+    },
+    {
+      "type": "question",
+      "id": "confirm-3",
+      "phase": "結末・確認",
+      "questionId": "takken-kenri-teito-004",
+      "confirmation": true
+    },
+    {
+      "type": "dialogue",
+      "id": "confirm-wrap",
+      "phase": "結末・確認",
+      "lines": [
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "おつかれさま。抵当権の性質、順位、消す方法。それに根抵当権の極度額と確定。セットで覚えてね。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "smile",
+          "text": "抵当権は、人ではなく家についている。だから、売る前に登記簿で確かめて、決済の日にきれいにする。仲介の仕事の、大事なところだと分かりました。"
+        },
+        {
+          "speaker": "中井 修",
+          "character": "nakai",
+          "expression": "smile",
+          "text": "工業団地の工場が動きだしたら、みんなで見に来てくれ。新しい機械の音を聞かせるよ。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "smile",
+          "text": "おう。商店街の目覚まし時計が、町の外で鳴るわけだな。"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "id": "ending-2",
+      "phase": "結末・確認",
+      "background": "office-evening",
+      "lines": [
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "normal",
+          "text": "夕方。佐々木さんが、役所からの封筒を手に事務所へ来た。"
+        },
+        {
+          "speaker": "佐々木 健",
+          "character": "sasaki",
+          "expression": "troubled",
+          "text": "すみません、また相談です。家を買ってしばらくしたら「不動産取得税」の通知が来たんです。登記のときにも税金を払ったのに……。"
+        },
+        {
+          "speaker": "大林 源造（社長）",
+          "character": "president",
+          "expression": "surprised",
+          "text": "家を買うと、税金がいくつもかかるからな。"
+        },
+        {
+          "speaker": "主人公",
+          "character": "hero",
+          "expression": "surprised",
+          "text": "登記のときの税金と、あとから来る税金は、別のものなんですか？"
+        },
+        {
+          "speaker": "三島 梓（先輩）",
+          "character": "azusa",
+          "expression": "smile",
+          "text": "税・その他の、不動産の税金のお話ね。――その⬜︎、次も一緒に埋めましょう。"
+        }
+      ]
+    }
+  ]
+}
