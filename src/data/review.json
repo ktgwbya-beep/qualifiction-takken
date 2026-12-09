@@ -1,0 +1,35 @@
+{
+  "title": "後日談",
+  "reviewed": false,
+  "draftNotice": "監修前ドラフト：後日談の台詞は試作です。問題の正解・解説は問題データ（監修確認待ち）に従います。",
+  "topics": {
+    "juyo-jiko": {
+      "background": "office",
+      "lines": [
+        { "speaker": "主人公", "character": "hero", "text": "事務所の電話が鳴った。受話器の向こうは、あの佐々木さんだ。" },
+        { "speaker": "佐々木 健（買主）", "character": "sasaki", "expression": "smile", "text": "あおぞら不動産さん、その節はどうも。友だちが家を買うらしくて、「契約の前の説明」のことを聞かれたんです。うまく答えられなくて……。" },
+        { "speaker": "三島 梓（先輩）", "character": "azusa", "expression": "smile", "text": "いい機会ね、新人くん。佐々木さんのお友だちにも伝わるように、もう一度確かめておきましょう。" }
+      ]
+    },
+    "keiyaku-shomen": {
+      "background": "room",
+      "lines": [
+        { "speaker": "主人公", "character": "hero", "text": "引っ越しの手伝いで、山田さんご夫妻の新しい家に寄った。" },
+        { "speaker": "山田夫妻", "character": "yamada", "expression": "troubled", "text": "契約のあとにもらった書面、引き出しにしまってあるんですけど……あれは何のための書類だったかしら。" },
+        { "speaker": "三島 梓（先輩）", "character": "azusa", "text": "新人くん、ご説明できる？ 契約のあとの書面のこと、ここで確かめておきましょう。" }
+      ]
+    }
+  },
+  "default": {
+    "background": "office",
+    "lines": [
+      { "speaker": "三島 梓（先輩）", "character": "azusa", "text": "少し時間がたったわね。前の事件で出会った論点を、もう一度確かめておきましょう。" }
+    ]
+  },
+  "empty": [
+    { "speaker": "三島 梓（先輩）", "character": "azusa", "expression": "smile", "text": "今日の後日談は、もうないわ。時間をあけて、また確かめに来ましょう。" }
+  ],
+  "end": [
+    { "speaker": "三島 梓（先輩）", "character": "azusa", "expression": "smile", "text": "おつかれさま。間違えたところは、また近いうちに後日談で出会えるわ。" }
+  ]
+}

@@ -278,3 +278,9 @@ button.evidence-choice small { opacity: 0.8; }
 .terms dt { font-weight: 700; margin-top: 10px; }
 .terms dd { margin: 2px 0 0; line-height: 1.6; }
 .evidence li.hinted { outline: 2px dashed var(--navy); outline-offset: 4px; border-radius: 4px; }
+
+/* ===== 後日談（復習） ===== */
+.review-entry { border: 2px solid #c98a2b; }
+.review-panel { text-align: center; }
+.review-panel h2 { margin-top: 0; }
+.review-progress { margin: 0 0 8px; font-weight: 700; }

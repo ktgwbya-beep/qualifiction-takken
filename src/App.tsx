@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { APP_SHORT_TITLE, APP_TITLE, CATCH_COPY, SAVE_KEY } from './config';
 import chapter01Json from './data/chapter01.json';
 import chaptersJson from './data/chapters.json';
@@ -23,12 +23,13 @@ import {
 import { OrderView } from './components/OrderView';
 import { PresentView } from './components/PresentView';
 import { QuestionView } from './components/QuestionView';
-import Background from './components/Background';
-import Character, { preloadStageImages } from './components/Character';
+import { Stage } from './components/Stage';
+import { preloadStageImages } from './components/Character';
 import TextBox from './components/TextBox';
 import { sound, type SeName, type SoundSettings } from './audio/sound';
 import { resolveQuestion } from './game/questionBank';
-import { recordResult, type ReviewResult, type ReviewState } from './learning/review';
+import { dueItems, recordResult, type ReviewResult, type ReviewState } from './learning/review';
+import { ReviewSession } from './components/ReviewSession';
 import { loadReviewState, saveReviewState } from './learning/storage';
 import { bank } from './game/questionData';
 import {
@@ -77,36 +78,6 @@ function moodOf(status: AttemptStatus, lastCorrect: boolean): Expression | undef
   return undefined;
 }
 
-// 立ち絵の並び（1人＝中央、2人＝左右、3人＝左・中央・右）
-const slotClass = (i: number, total: number) =>
-  total === 1 ? 'center' : total === 2 ? (i === 0 ? 'left' : 'right') : ['left', 'center', 'right'][i];
-
-// 舞台：背景の上に立ち絵を並べ、その上に画面ごとの中身を重ねる
-function Stage({
-  scene,
-  headerHeight,
-  children,
-}: {
-  scene: Pick<Scene, 'background' | 'characters'>;
-  headerHeight?: number;
-  children: ReactNode;
-}) {
-  // 重ねて出す枠（.overlay）は、見出しの高さ（--header-h）の下から始める
-  const style = headerHeight ? ({ '--header-h': `${Math.ceil(headerHeight) + 8}px` } as CSSProperties) : undefined;
-  return (
-    <main className="stage" style={style}>
-      <Background id={scene.background} />
-      <div className="characters">
-        {scene.characters.map((c, i) => (
-          <div key={c.id} className={`character-slot ${slotClass(i, scene.characters.length)}`}>
-            <Character id={c.id} expression={c.expression} dimmed={!c.active} />
-          </div>
-        ))}
-      </div>
-      {children}
-    </main>
-  );
-}
 
 const PAIR: StagedCharacter[] = [
   { id: 'hero', expression: 'smile', active: true },
@@ -114,7 +85,7 @@ const PAIR: StagedCharacter[] = [
 ];
 
 export default function App() {
-  const [screen, setScreen] = useState<'title' | 'chapters' | 'game'>('title');
+  const [screen, setScreen] = useState<'title' | 'chapters' | 'game' | 'review'>('title');
   const [save, setSave] = useState<SaveData>(loadSave);
   const [feedback, setFeedback] = useState<string | null>(null);
   const [picked, setPicked] = useState<number | null>(null);
@@ -210,7 +181,7 @@ export default function App() {
   }
 
   // BGM を場面に合わせる（鳴らし始めはユーザーの操作のあと）
-  const bgmMood: BgmMood = screen !== 'game' ? 'bright' : (scene?.bgm ?? 'warm');
+  const bgmMood: BgmMood = screen === 'review' ? 'warm' : screen !== 'game' ? 'bright' : (scene?.bgm ?? 'warm');
   useEffect(() => {
     sound.setBgm(bgmMood);
   }, [bgmMood]);
@@ -340,6 +311,33 @@ export default function App() {
     );
   }
 
+  // 今日の後日談（期限が来た復習）の件数
+  const dueCount = dueItems(review, Date.now()).length;
+  const reviewButton = (
+    <button className="review-entry" onClick={() => goScreen('review')}>
+      後日談（復習）：今日 {dueCount}件
+    </button>
+  );
+
+  if (screen === 'review') {
+    return (
+      <ReviewSession
+        review={review}
+        topBar={
+          <div className="top-bar">
+            <button className="small-button" onClick={() => goScreen('chapters')}>
+              やめる
+            </button>
+            {soundControl}
+          </div>
+        }
+        onRecord={recordReview}
+        onExit={() => goScreen('chapters')}
+        se={se}
+      />
+    );
+  }
+
   if (screen === 'chapters') {
     return (
       <Stage scene={{ background: 'office', characters: [] }}>
@@ -363,6 +361,7 @@ export default function App() {
               </li>
             ))}
           </ul>
+          {reviewButton}
           <button onClick={() => goScreen('title')}>タイトルへ戻る</button>
         </section>
       </Stage>
@@ -405,6 +404,7 @@ export default function App() {
           <button className="primary" onClick={() => goScreen('chapters')}>
             章選択へ
           </button>
+          {reviewButton}
           <button onClick={restart}>第1章を最初から</button>
         </section>
       </Stage>
