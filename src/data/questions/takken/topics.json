@@ -123,5 +123,15 @@
     "code": "houshu",
     "subject": "gyoho",
     "name": "報酬額の制限"
+  },
+  {
+    "code": "kubun",
+    "subject": "kenri",
+    "name": "区分所有法"
+  },
+  {
+    "code": "kyoyu",
+    "subject": "kenri",
+    "name": "共有"
   }
 ]
