@@ -98,5 +98,20 @@
     "code": "neteito",
     "subject": "kenri",
     "name": "根抵当権"
+  },
+  {
+    "code": "shutoku",
+    "subject": "zei",
+    "name": "不動産取得税"
+  },
+  {
+    "code": "toumen",
+    "subject": "zei",
+    "name": "登録免許税"
+  },
+  {
+    "code": "kouji",
+    "subject": "zei",
+    "name": "地価公示"
   }
 ]
