@@ -1,5 +1,6 @@
 // 章JSONの検証（.claude/skills/chapter-validator の観点を機械化したもの）。
 // errors：直さないと遊べない／ルール違反。warnings：分量基準外れなど、人が判断するもの。
+import forbiddenPhrases from '../data/forbidden-phrases.json';
 import type { QuestionBank } from './questionBank';
 import { bank as defaultBank } from './questionData';
 import { BACKGROUND_IDS, BGM_MOODS, CHARACTER_IDS, EXPRESSIONS } from './staging';
@@ -16,8 +17,8 @@ export const VOLUME_RULES = {
   terms: { min: 8, max: 12 },
 } as const;
 
-// 効果を保証する表現（CLAUDE.md 禁止事項）
-export const FORBIDDEN_PHRASES = ['合格保証', '必ず受かる', '必ず合格', '絶対合格', '絶対に受かる', '100%合格'];
+// 効果を保証する表現（CLAUDE.md 禁止事項）。一覧は JSON に置き、書き込み前のフック（.claude/hooks）とも共有する
+export const FORBIDDEN_PHRASES: string[] = forbiddenPhrases;
 
 export interface ValidationResult {
   errors: string[];

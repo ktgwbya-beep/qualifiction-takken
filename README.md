@@ -44,6 +44,7 @@ qualifiction-takken/
     title.md           # 決定タイトル表記一覧（正）
     spec-summary.md    # 企画書・仕様書の要約
     prompts.md         # Claude Code 用プロンプト集 P-00〜P-12
+    playtest/          # プレイテストの記録（TEMPLATE.md をコピーして使う）
     roadmap.md         # Phase 0〜4・チェックリスト・未決定事項・ハードストップ
     image-generation.md # 画像生成の手順（無料経路優先）
   src/
@@ -60,13 +61,16 @@ qualifiction-takken/
     learning/storage.ts # 復習記録の保存（章の保存とは別のキー）
     data/
       chapters.json    # 全14章＋最終章マップ
+      forbidden-phrases.json # 効果を保証する表現の一覧（検証とフックで共有）
       chapter01.json   # 第1章シナリオ（台詞・聞き取り・証拠・どの問題をどの場面で出すか）
       review.json      # 後日談（復習）の短い会話（論点ごと）
       questions/takken/
         subjects.json  # 科目の一覧（科目コード・名前）
         topics.json    # 論点の一覧（論点コード・科目・名前）
         gyoho.json     # 宅建業法の問題（問題文・4択・正解・解説・出典・監修フラグ・対象年度）
-  .claude/skills/      # question-converter / scenario-writer / chapter-validator / image-generation
+  .claude/settings.json # フックの設定（書き込み前後の自動チェック）
+  .claude/hooks/       # guard-write.mjs（外部・秘密・禁止表現を止める）／check-data.mjs（データ検証）
+  .claude/skills/      # question-converter / scenario-writer / chapter-validator / image-generation / playtest-reviewer
 ```
 
 設計の3原則：①シナリオはコードに書かず JSON に置く ②タイトル・資格名は定数に集約
