@@ -120,7 +120,11 @@ export default function App() {
   }, [screen, save.stepIndex >= chapter.steps.length]);
 
   useEffect(() => {
-    localStorage.setItem(SAVE_KEY, JSON.stringify(save));
+    try {
+      localStorage.setItem(SAVE_KEY, JSON.stringify(save));
+    } catch {
+      // 保存できない環境でも遊びは止めない
+    }
   }, [save]);
 
   // 章に出てくる立ち絵と背景を先に読み込む（最初の1回だけ）
@@ -232,12 +236,15 @@ export default function App() {
     }
   };
 
-  // 保存データを消す操作なので、必ず確認を取る（CLAUDE.md ハードストップ：プレイヤーデータの削除）
+  // 保存データを消す操作なので、必ず確認を取る（CLAUDE.md ハードストップ：プレイヤーデータの削除）。
+  // ブラウザの confirm はプレビュー環境で使えないため、画面内の確認ダイアログを出す
+  const [askingRestart, setAskingRestart] = useState(false);
   const restart = () => {
-    const ok = window.confirm(
-      `第${chapter.number}章の進行と結果を消して、最初からやり直します。よろしいですか？`,
-    );
-    if (!ok) return;
+    se('select');
+    setAskingRestart(true);
+  };
+  const doRestart = () => {
+    setAskingRestart(false);
     startSound();
     se('select');
     setSave(emptySave);
@@ -245,6 +252,19 @@ export default function App() {
     resetView();
     setScreen('game');
   };
+  const restartDialog = askingRestart && (
+    <div className="dialog-backdrop">
+      <section className="dialog" role="alertdialog" aria-modal="true" aria-labelledby="restart-title">
+        <h2 id="restart-title">最初からやり直しますか？</h2>
+        <p>第{chapter.number}章の進行と結果を消して、最初からやり直します。消した記録は戻せません。</p>
+        <p className="note">後日談（復習）の記録は消えません。</p>
+        <button className="primary danger" onClick={doRestart}>
+          消してやり直す
+        </button>
+        <button onClick={() => setAskingRestart(false)}>やめる</button>
+      </section>
+    </div>
+  );
 
   const goScreen = (nextScreen: typeof screen) => {
     startSound();
@@ -407,6 +427,7 @@ export default function App() {
           {reviewButton}
           <button onClick={restart}>第1章を最初から</button>
         </section>
+        {restartDialog}
       </Stage>
     );
   }
@@ -651,6 +672,7 @@ export default function App() {
           </button>
         </section>
       )}
+      {restartDialog}
     </Stage>
   );
 }

@@ -284,3 +284,19 @@ button.evidence-choice small { opacity: 0.8; }
 .review-panel { text-align: center; }
 .review-panel h2 { margin-top: 0; }
 .review-progress { margin: 0 0 8px; font-weight: 700; }
+
+/* ===== 画面内の確認ダイアログ ===== */
+.dialog-backdrop {
+  position: absolute; inset: 0; z-index: 20;
+  display: flex; align-items: center; justify-content: center;
+  padding: 16px; background: rgba(10, 14, 24, 0.6);
+}
+.dialog {
+  width: 100%; max-width: 360px;
+  display: flex; flex-direction: column; gap: 10px;
+  padding: 20px 18px; border-radius: 16px;
+  background: #fffdf8; box-shadow: 0 10px 34px rgba(0,0,0,0.45);
+}
+.dialog h2 { margin: 0; }
+.dialog p { margin: 0; line-height: 1.6; }
+.primary.danger { background: #b4362a; border-color: #b4362a; }

@@ -24,6 +24,17 @@ npm run preview  # ビルド結果の確認
 
 初めて画面テストを動かすPCでは、先に `npx playwright install chromium` でブラウザを入れてください。
 
+## 試遊用プレビュー（非公開）
+
+スマホなどからいつでも遊べるように、最新版を claude.ai の非公開ページ（アーティファクト）に置いている。
+見られるのは持ち主だけ。共有設定は変えない（公開・配信はハードストップ）。
+
+- ページ: https://claude.ai/artifact/GCzCQqBPqARnrQx4bHmtm5（slug: 7b258296-c04e-445f-a035-3ac0b4ae2088）
+- 作り方: `npm run preview:build` → `preview-dist/` を同じ slug に publish し直す
+  （JS と CSS は index.html に埋め込み、画像は images/ に添える）
+- プレビューの枠ではブラウザの confirm が使えないため、確認は画面内のダイアログで出す
+- セーブ（localStorage）はプレビューを開いたブラウザにだけ残る
+
 ## 構成
 
 ```

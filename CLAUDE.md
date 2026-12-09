@@ -33,3 +33,4 @@ docs/roadmap.md（進め方・ハードストップ）, docs/image-generation.md
 - 開発: npm run dev / テスト: npm test / 型確認: npm run typecheck / ビルド: npm run build
 - 画面テスト: npm run e2e（Playwright・390px幅。スクリーンショットは e2e-results/screens/）
 - 画面確認: 390px幅を第一優先にする
+- 試遊プレビュー: npm run preview:build のあと、README の slug に publish し直す（非公開のまま。共有設定は変えない）

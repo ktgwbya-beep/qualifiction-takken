@@ -124,12 +124,14 @@ test('「最初からやり直す」は確認を取り、キャンセルなら�
   await playStep(page, chapter.steps[0]);
   const before = await page.evaluate((k) => localStorage.getItem(k), SAVE_KEY);
 
-  page.once('dialog', (d) => d.dismiss());
   await button(page, '最初からやり直す').click();
+  await expect(page.getByRole('alertdialog')).toBeVisible();
+  await button(page, 'やめる').click();
+  await expect(page.getByRole('alertdialog')).toBeHidden();
   expect(await page.evaluate((k) => localStorage.getItem(k), SAVE_KEY)).toBe(before);
 
-  page.once('dialog', (d) => d.accept());
   await button(page, '最初からやり直す').click();
+  await button(page, '消してやり直す').click();
   const after = await page.evaluate((k) => JSON.parse(localStorage.getItem(k) ?? '{}'), SAVE_KEY);
   expect(after.stepIndex).toBe(0);
 });
