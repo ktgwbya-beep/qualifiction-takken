@@ -7,10 +7,6 @@
     "town"
   ],
   "characterImages": true,
-  "missingCharacters": [
-    "tamura"
-  ],
-  "missingExpressions": {
-    "kuroda": ["troubled"]
-  }
+  "missingCharacters": [],
+  "missingExpressions": {}
 }

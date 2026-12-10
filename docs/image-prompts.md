@@ -12,9 +12,7 @@
 | 背景 | `town` | `backgrounds/town.webp` | main の `town.jpg`（AI生成・アニメ水彩）を 576×1024 の webp に変換 |
 | 背景 | `office` / `office-evening` / `room` / `cityhall` | `backgrounds/*.webp` | 以前からの画像のまま（main の SVG 版より描き込みが多いため据え置き） |
 | 立ち絵 | `hero` / `azusa` / `yamada` / `fumi` / `president` × 4表情 | `characters/{id}-{表情}.webp` | main の透過PNG（768×1018）を、640×800 の透明な枠に下ぞろえで収めて webp に変換 |
-| 立ち絵 | `sasaki` / `sakura` / `haruto` / `nakai` × 4表情、`kuroda` × 3表情 | `characters/{id}-{表情}.webp` | 2026-12-10 にチャットで受け取った透過画像（1376×1824）を、640×800 の透明な枠に下ぞろえで収めて webp に変換 |
-| 立ち絵 | `kuroda` の troubled | （まだない） | 画像が届くまで、troubled のときは normal の画像を出す（`imageAssets.json` の `missingExpressions`） |
-| 立ち絵 | `tamura` | `characters/tamura-troubled.webp` だけある | 4表情そろうまで、コード内の仮SVG で描く（`imageAssets.json` の `missingCharacters`） |
+| 立ち絵 | `sasaki` / `sakura` / `haruto` / `nakai` / `kuroda` / `tamura` × 4表情 | `characters/{id}-{表情}.webp` | 2026-12-10 にチャットで受け取った透過画像（1376×1824）を、640×800 の透明な枠に下ぞろえで収めて webp に変換。田村の normal / smile / surprised は水彩寄りの絵柄。表情がない人が出たら `imageAssets.json` の `missingExpressions` で normal に代えられる |
 
 > main の `scripts/generate-illustrations.py` は `--apply` で `Background.tsx` / `Character.tsx` を書き換えるため、
 > このブランチには取り込んでいない（画面の部品の作りが違う）。使うときは画像の保存だけにし、上の変換をかけること。

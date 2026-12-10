@@ -12,7 +12,7 @@ describe('立ち絵の画像ファイル', () => {
   it('画像を使う人は、使う表情の画像がそろっている', () => {
     expect(files.length).toBeGreaterThan(0);
     const lacking: string[] = [];
-    for (const id of ALL.filter((c) => !assets.missingCharacters.includes(c))) {
+    for (const id of ALL.filter((c) => !(assets.missingCharacters as string[]).includes(c))) {
       for (const e of EXPRESSIONS) {
         if (missingExpressions[id]?.includes(e)) continue;
         const f = `public/images/characters/${id}-${e}.webp`;

@@ -145,6 +145,8 @@ interface Props {
 // 立ち絵の画像（Hugging Face で生成。生成手順とプロンプトは docs/image-prompts.md）
 // 一部の表情だけ画像がない人は、その表情のときだけ「ふつう」の画像で代わりにする
 const missingExpressions: Partial<Record<string, string[]>> = assets.missingExpressions ?? {};
+// 画像がまだない人（全員そろったら空の一覧）
+const missingCharacters: string[] = assets.missingCharacters;
 export const imageExpression = (id: CharacterId, expression: Expression): Expression =>
   missingExpressions[id]?.includes(expression) ? 'normal' : expression;
 export const characterImage = (id: CharacterId, expression: Expression) =>
@@ -157,7 +159,7 @@ export function preloadStageImages(characters: CharacterId[], backgrounds: strin
     .filter((b) => assets.backgrounds.includes(b))
     .map((b) => `${import.meta.env.BASE_URL}images/backgrounds/${b}.webp`);
   if (assets.characterImages) {
-    for (const c of characters.filter((x) => !assets.missingCharacters.includes(x))) for (const e of new Set(EXPRESSIONS.map((x) => imageExpression(c, x)))) urls.push(characterImage(c, e));
+    for (const c of characters.filter((x) => !missingCharacters.includes(x))) for (const e of new Set(EXPRESSIONS.map((x) => imageExpression(c, x)))) urls.push(characterImage(c, e));
   }
   for (const u of urls) {
     const img = new Image();
@@ -172,7 +174,7 @@ export default function Character({ id, expression = 'normal', dimmed = false }:
   const src = characterImage(id, expression);
   const [failed, setFailed] = useState<string | null>(null);
   // 全員・全表情の画像がそろうまでは SVG で描く（絵柄を混ぜない）
-  if (!assets.characterImages || assets.missingCharacters.includes(id) || failed === src) return <CharacterSvg id={id} expression={expression} dimmed={dimmed} />;
+  if (!assets.characterImages || missingCharacters.includes(id) || failed === src) return <CharacterSvg id={id} expression={expression} dimmed={dimmed} />;
   return (
     <img
       className={`character character-image${dimmed ? ' dimmed' : ''}`}
