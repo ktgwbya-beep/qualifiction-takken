@@ -143,8 +143,12 @@ interface Props {
 }
 
 // 立ち絵の画像（Hugging Face で生成。生成手順とプロンプトは docs/image-prompts.md）
+// 一部の表情だけ画像がない人は、その表情のときだけ「ふつう」の画像で代わりにする
+const missingExpressions: Partial<Record<string, string[]>> = assets.missingExpressions ?? {};
+export const imageExpression = (id: CharacterId, expression: Expression): Expression =>
+  missingExpressions[id]?.includes(expression) ? 'normal' : expression;
 export const characterImage = (id: CharacterId, expression: Expression) =>
-  `${import.meta.env.BASE_URL}images/characters/${id}-${expression}.webp`;
+  `${import.meta.env.BASE_URL}images/characters/${id}-${imageExpression(id, expression)}.webp`;
 
 // 表情が変わる瞬間にちらつかないよう、使う立ち絵と背景を先に読み込んでおく
 export function preloadStageImages(characters: CharacterId[], backgrounds: string[]) {
@@ -153,7 +157,7 @@ export function preloadStageImages(characters: CharacterId[], backgrounds: strin
     .filter((b) => assets.backgrounds.includes(b))
     .map((b) => `${import.meta.env.BASE_URL}images/backgrounds/${b}.webp`);
   if (assets.characterImages) {
-    for (const c of characters.filter((x) => !assets.missingCharacters.includes(x))) for (const e of EXPRESSIONS) urls.push(characterImage(c, e));
+    for (const c of characters.filter((x) => !assets.missingCharacters.includes(x))) for (const e of new Set(EXPRESSIONS.map((x) => imageExpression(c, x)))) urls.push(characterImage(c, e));
   }
   for (const u of urls) {
     const img = new Image();
