@@ -100,3 +100,41 @@ Warm-hearted, lively 60s Japanese neighborhood landlady. Short salt-and-pepper h
 ```text
 Warm, trustworthy late-50s Japanese veteran real estate company president. Broad reassuring shoulders, neat silver-grey side hair with high forehead, expressive silver eyebrows, well-groomed curved silver mustache, gentle eyes, wearing a warm walnut-brown tweed suit jacket, white dress shirt, deep burgundy striped necktie, and cream pocket square.
 ```
+
+---
+
+## 追加キャラクター（未制作・2026-12-10 追加）
+
+上の「共通ベース」と「表情サフィックス」をそのまま付けて使う。各キャラ4表情（normal / smile / troubled / surprised）。
+人物の設定は章データ（src/data/chapterNN.json）の本文から取った。服の色は今の仮の絵（`src/components/Character.tsx`）に合わせている。
+保存名：`{id}_{表情}.png`（生成後、640×800 の webp に変換して `public/images/characters/{id}-{表情}.webp` に置く）。
+
+### `sasaki`（佐々木 健・買主の若い会社員／第1・5・9・11・12章）
+```text
+Friendly, slightly nervous late-20s Japanese young office worker and first-time home buyer. Short neat light-brown hair, kind brown eyes behind thin rectangular dark-framed glasses, wearing a light steel-blue button-up shirt with sleeves neatly rolled to the forearm and no jacket, a simple wristwatch, approachable everyday look.
+```
+
+### `tamura`（田村 耕作・畑を守ってきた高齢の男性／第3・5・9・10・14・15章）
+```text
+Sturdy, good-natured 70s Japanese elderly farmer. Short cropped white-gray hair, deeply sun-tanned weathered skin with friendly smile lines, kind narrow eyes, wearing a faded olive-green work jacket over a cream henley shirt, a small towel hanging around his neck, honest hardworking countryside look.
+```
+
+### `sakura`（小野 さくら・商店街のパン屋さん／第4・6・7・13・14・15章）
+```text
+Cheerful, hardworking early-30s Japanese woman who runs a small neighborhood bakery. Dark-brown hair tied into a neat low bun with a few loose strands, warm bright eyes, light dusting of flour on one cheek, wearing a white long-sleeve blouse under a warm honey-orange baker's apron, a small bakery pin on the apron strap.
+```
+
+### `haruto`（森 陽斗・17歳の高校生／第6章）
+```text
+Quiet, sincere 17-year-old Japanese high school boy. Short slightly messy black hair, thoughtful dark eyes, wearing a dark charcoal-navy school blazer uniform with a white shirt and a muted blue necktie, slightly reserved posture. Clearly a teenager, wholesome and age-appropriate school uniform.
+```
+
+### `kuroda`（黒田 隼人・となり町の不動産屋／第7・8・12・13・15章）
+```text
+Confident, smooth-talking 40s Japanese businessman who runs a rival real estate agency. Slicked-back dark-brown hair, sharp eyes behind stylish thin gold-rimmed glasses, wearing a flashy plum-purple three-piece suit, lavender shirt, and a shiny mustard-gold necktie, a slightly too-confident salesman smile. Not villainous or scary, more like a showy, ambitious rival.
+```
+
+### `nakai`（中井 修・町工場の社長／第8・10・11・14・15章）
+```text
+Down-to-earth, reliable 50s Japanese small factory owner. Short graying dark hair, a neatly trimmed short mustache, kind but tired eyes, wearing a steel-blue factory work jacket with a name-tag patch over a light gray shirt, practical craftsman look with slightly rolled sleeves.
+```
