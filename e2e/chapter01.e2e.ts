@@ -14,6 +14,7 @@ import {
   presentEvidence,
   questionOf,
   visitSpot,
+  closeRecap,
 } from './helpers';
 import { splitSpeaker } from '../src/game/staging';
 
@@ -270,6 +271,7 @@ test('ヒントは再読み込みしても残り、成績は減らさずに使�
       await button(page, 'ヒントを見る（1 / 3）').click();
       await page.reload();
       await button(page, '続きから（第1章）').click();
+      await closeRecap(page);
       if (step.type !== 'question') throw new Error('question がない');
       await expect(page.getByText(step.hints!.direction.text)).toBeVisible();
       await expect(button(page, 'ヒントを見る（2 / 3）')).toBeVisible();
@@ -328,6 +330,7 @@ test('手順組み立て：誤答すると最初に間違えた位置の反応�
 
   await page.reload();
   await button(page, '続きから（第1章）').click();
+  await closeRecap(page);
   await expect(page.getByText(lines[0].text)).toBeVisible();
   await button(page, 'もう一度考える').click();
   await expect(page.locator('.slot-empty')).toHaveCount(step.answer.length);

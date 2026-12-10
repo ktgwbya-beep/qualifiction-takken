@@ -141,7 +141,7 @@ button.small-button {
 }
 .textbox-text {
   margin: 0;
-  font-size: 1.02rem;
+  font-size: 1.02em;
   line-height: 1.85;
   white-space: pre-wrap;
   min-height: 3.7em;
@@ -217,7 +217,7 @@ button.small-button {
 /* PC幅では立ち絵を少し大きく */
 @media (min-width: 560px) {
   .character-slot { width: 320px; bottom: 140px; }
-  .textbox-text { font-size: 1.08rem; }
+  .textbox-text { font-size: 1.08em; }
 }
 
 /* ===== 学習の画面（問題・手順組み立て・証拠提示）を重ねて出す ===== */
@@ -358,3 +358,25 @@ button.drill { width: 100%; margin-top: 6px; }
 
 /* 監修前の解説の共通の注意書き */
 .draft-note { margin: 4px 0 10px; font-size: 0.72rem; color: #6b6150; line-height: 1.5; }
+
+/* ===== 文字サイズ（小・中・大）。会話・選択肢・パネルの文字に効く ===== */
+.textbox, .overlay, .panel, .title-panel, .dialog { font-size: calc(1rem * var(--text-scale, 1)); }
+.text-size-control { display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 10px; font-size: 0.85rem; }
+.text-size-control .small-choice { min-height: 36px; min-width: 44px; padding: 4px 10px; text-align: center; font-size: 0.85rem; }
+.text-size-control .small-choice.selected { background: var(--navy); color: #fff; font-weight: 700; }
+
+/* ===== 章選択の進み具合 ===== */
+.chapter .chapter-text { flex: 1; min-width: 0; text-align: left; }
+.chapter-status { flex: none; padding: 2px 8px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; border: 1px solid currentColor; }
+.chapter-status.status-new { opacity: 0.55; }
+.chapter-status.status-playing { color: #9a6a12; }
+.chapter-status.status-cleared { color: var(--teal); }
+.chapter-status.status-mastered { color: #fff; background: var(--teal); border-color: var(--teal); }
+
+/* ===== 会話ログ・これまでのあらすじ ===== */
+.log-list { list-style: none; padding: 0; margin: 0 0 12px; }
+.log-list li { padding: 8px 0; border-bottom: 1px solid rgba(28,43,74,0.12); line-height: 1.6; }
+.recap-panel { max-height: calc(100dvh - 32px); overflow-y: auto; }
+.recap-panel h3 { margin: 6px 0 0; font-size: 0.95rem; }
+.recap-panel ul { list-style: none; padding: 0; margin: 0; }
+.recap-panel ul li { margin-bottom: 8px; line-height: 1.6; }

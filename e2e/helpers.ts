@@ -130,3 +130,8 @@ export function evidenceLabel(id: string, ch: Chapter = chapter): string {
   }
   throw new Error(`証拠 ${id} がない`);
 }
+
+// 途中から開いたときに出る「これまでのあらすじ」を閉じる
+export async function closeRecap(page: Page) {
+  await page.getByRole('dialog', { name: 'これまでのあらすじ' }).getByRole('button', { name: '続きを遊ぶ' }).click();
+}

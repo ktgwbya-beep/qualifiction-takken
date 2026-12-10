@@ -28,6 +28,19 @@ import {
   takeHint,
   visitSpot,
 } from './game/engine';
+import {
+  CHAPTER_STATUS_LABEL,
+  TEXT_SCALE,
+  TEXT_SIZES,
+  TEXT_SIZE_KEY,
+  TEXT_SIZE_LABEL,
+  buildGlossary,
+  chapterStatus,
+  parseTextSize,
+  readLog,
+  recapOf,
+  type TextSize,
+} from './game/assist';
 import { DocumentCard } from './components/DocumentCard';
 import { OrderView } from './components/OrderView';
 import { PresentView } from './components/PresentView';
@@ -74,6 +87,15 @@ function loadSave(chapterId: string): SaveData {
   }
 }
 
+// 文字サイズ（読めなければ「中」）
+function loadTextSize(): TextSize {
+  try {
+    return parseTextSize(localStorage.getItem(TEXT_SIZE_KEY));
+  } catch {
+    return 'medium';
+  }
+}
+
 // 最後に遊んだ章（なければ第1章）
 function loadLastChapter(): string {
   try {
@@ -100,7 +122,7 @@ const PAIR: StagedCharacter[] = [
 ];
 
 export default function App() {
-  const [screen, setScreen] = useState<'title' | 'chapters' | 'game' | 'review' | 'report'>('title')
+  const [screen, setScreen] = useState<'title' | 'chapters' | 'game' | 'review' | 'report' | 'glossary'>('title')
   // 弱点レポートから始めた特訓（ないときは通常の後日談）
   const [drill, setDrill] = useState<{ title: string; questionIds: string[] } | null>(null);
   // 遊んでいる章。章ごとに保存データを分ける
@@ -116,6 +138,19 @@ export default function App() {
   // 会話の何行目か。ステップが変わったら 0 行目から（会話の途中は保存しない）
   const [line, setLine] = useState({ step: save.stepIndex, index: 0 });
   const [showEvidence, setShowEvidence] = useState(false);
+  // 会話ログ・これまでのあらすじを開いているか
+  const [showLog, setShowLog] = useState(false);
+  const [showRecap, setShowRecap] = useState(false);
+  // 文字サイズ（会話・選択肢・パネルの文字に効く。CSS の --text-scale）
+  const [textSize, setTextSize] = useState<TextSize>(loadTextSize);
+  useEffect(() => {
+    document.documentElement.style.setProperty('--text-scale', String(TEXT_SCALE[textSize]));
+    try {
+      localStorage.setItem(TEXT_SIZE_KEY, textSize);
+    } catch {
+      // 覚えておけなくても遊べる
+    }
+  }, [textSize]);
   const [soundSettings, setSoundSettings] = useState<SoundSettings>(sound.settings);
   const clearSePlayed = useRef(false);
   // 復習の記録（章の進行とは別に保存する）
@@ -240,6 +275,7 @@ export default function App() {
     setPicked(null);
     setSpot(null);
     setShowEvidence(false);
+    setShowLog(false);
   };
 
   const next = () => {
@@ -301,6 +337,7 @@ export default function App() {
     setChapterId(id);
     setSave(nextSave);
     setLine({ step: nextSave.stepIndex, index: 0 });
+    setShowRecap(recapOf(chapterById[id], nextSave, collectEvidence(chapterById[id])) !== null);
     try {
       localStorage.setItem(LAST_CHAPTER_KEY, id);
     } catch {
@@ -347,6 +384,25 @@ export default function App() {
     </div>
   );
 
+  const textSizeControl = (
+    <div className="text-size-control" role="group" aria-label="文字サイズ">
+      <span>文字サイズ</span>
+      {TEXT_SIZES.map((t) => (
+        <button
+          key={t}
+          className={`small-choice${t === textSize ? ' selected' : ''}`}
+          aria-pressed={t === textSize}
+          onClick={() => {
+            se('select');
+            setTextSize(t);
+          }}
+        >
+          {TEXT_SIZE_LABEL[t]}
+        </button>
+      ))}
+    </div>
+  );
+
   if (screen === 'title') {
     return (
       <Stage scene={{ background: 'town', characters: PAIR }}>
@@ -360,8 +416,16 @@ export default function App() {
             事件ファイルを開く
           </button>
           {save.stepIndex > 0 && !save.cleared && (
-            <button onClick={() => goScreen('game')}>続きから（第{chapter.number}章）</button>
+            <button
+              onClick={() => {
+                setShowRecap(true);
+                goScreen('game');
+              }}
+            >
+              続きから（第{chapter.number}章）
+            </button>
           )}
+          {textSizeControl}
         </section>
       </Stage>
     );
@@ -435,6 +499,42 @@ export default function App() {
     );
   }
 
+  if (screen === 'glossary') {
+    const glossary = buildGlossary(Object.values(chapterById), loadSave);
+    const count = glossary.reduce((n, g) => n + g.terms.length, 0);
+    return (
+      <Stage scene={{ background: 'office', characters: [] }}>
+        {quitBar('chapters')}
+        <section className="panel chapter-panel glossary-panel" aria-label="用語手帳">
+          <h1>用語手帳（{count}語）</h1>
+          <p className="note">章をクリアすると、その章で出会った用語が載ります。</p>
+          {glossary.map((g) => (
+            <section key={g.number} className="card terms">
+              <h2>
+                第{g.number}章「{g.title}」
+              </h2>
+              {g.unlocked ? (
+                <dl>
+                  {g.terms.map((t) => (
+                    <div key={t.id}>
+                      <dt>{t.word}</dt>
+                      <dd>{t.meaning}</dd>
+                    </div>
+                  ))}
+                </dl>
+              ) : (
+                <p className="note">第{g.number}章をクリアすると載ります。</p>
+              )}
+            </section>
+          ))}
+          <button className="primary" onClick={() => goScreen('chapters')}>
+            章選択へ
+          </button>
+        </section>
+      </Stage>
+    );
+  }
+
   if (screen === 'chapters') {
     return (
       <Stage scene={{ background: 'office', characters: [] }}>
@@ -443,23 +543,34 @@ export default function App() {
           <h1>{APP_SHORT_TITLE}</h1>
           <p className="catch">章の⬜︎を埋めていこう。</p>
           <ul className="chapter-list">
-            {chapterMap.map((c) => (
-              <li key={c.id}>
-                <button className="chapter" disabled={!c.playable} onClick={() => openChapter(c.id)}>
-                  <span className="blank-state">{c.playable && loadSave(c.id).cleared ? '✓' : '⬜︎'}</span>
-                  <span>
-                    第{c.number}章「{c.title}」
-                    <small>
-                      {c.subject}／{c.topic}
-                      {c.playable ? '' : '（準備中）'}
-                    </small>
-                  </span>
-                </button>
-              </li>
-            ))}
+            {chapterMap.map((c) => {
+              const status = c.playable ? chapterStatus(loadSave(c.id)) : null;
+              return (
+                <li key={c.id}>
+                  <button className="chapter" disabled={!c.playable} onClick={() => openChapter(c.id)}>
+                    <span className="blank-state">{status === 'cleared' || status === 'mastered' ? '✓' : '⬜︎'}</span>
+                    <span className="chapter-text">
+                      第{c.number}章「{c.title}」
+                      <small>
+                        {c.subject}／{c.topic}
+                        {c.playable ? '' : '（準備中）'}
+                      </small>
+                    </span>
+                    {status && (
+                      <span className={`chapter-status status-${status}`}>{CHAPTER_STATUS_LABEL[status]}</span>
+                    )}
+                  </button>
+                </li>
+              );
+            })}
           </ul>
+          <p className="note">習得＝クリアして、確認問題に基準以上正解した章</p>
           {reviewButton}
           {reportButton}
+          <button className="review-entry" onClick={() => goScreen('glossary')}>
+            用語手帳
+          </button>
+          {textSizeControl}
           <button onClick={() => goScreen('title')}>タイトルへ戻る</button>
         </section>
       </Stage>
@@ -522,6 +633,8 @@ export default function App() {
   const currentLine = step.type === 'dialogue' ? step.lines[lineIndex] : undefined;
   const choiceFeedback = feedback ? splitSpeaker(feedback) : null;
   const hintedInFile = !!hintedEvidenceId && save.evidenceIds.includes(hintedEvidenceId);
+  const gameLog = showLog ? readLog(chapter, save.stepIndex, step.type === 'dialogue' ? lineIndex : -1) : [];
+  const recap = showRecap ? recapOf(chapter, save, chapterEvidence) : null;
 
   return (
     <Stage scene={scene} headerHeight={headerHeight}>
@@ -549,11 +662,20 @@ export default function App() {
           >
             事件ファイル（証拠 {evidence.length}件）{hintedInFile ? ' ★' : ''}
           </button>
+          <button
+            className="small-button"
+            onClick={() => {
+              se('select');
+              setShowLog(true);
+            }}
+          >
+            ログ
+          </button>
           <button className="small-button" onClick={() => goScreen('chapters')}>
             章選択へ
           </button>
-          <button className="small-button" onClick={restart}>
-            最初からやり直す
+          <button className="small-button" aria-label="最初からやり直す" onClick={restart}>
+            やり直す
           </button>
         </div>
       </header>
@@ -766,6 +888,80 @@ export default function App() {
             閉じる
           </button>
         </section>
+      )}
+      {showLog && (
+        <section className="overlay evidence-panel log-panel" aria-label="会話ログ">
+          <h2>会話ログ</h2>
+          {gameLog.length === 0 ? (
+            <p className="note">まだ会話はない。</p>
+          ) : (
+            <ol className="log-list">
+              {gameLog.map((l, i) => (
+                <li key={i}>
+                  <strong>{l.speaker}</strong>
+                  <br />
+                  {l.text}
+                </li>
+              ))}
+            </ol>
+          )}
+          <button
+            className="primary"
+            onClick={() => {
+              se('select');
+              setShowLog(false);
+            }}
+          >
+            閉じる
+          </button>
+        </section>
+      )}
+      {recap && (
+        <div className="dialog-backdrop">
+          <section className="dialog recap-panel" role="dialog" aria-modal="true" aria-label="これまでのあらすじ">
+            <h2>これまでのあらすじ</h2>
+            <p>
+              第{chapter.number}章「{chapter.title}」 いまは<strong>「{recap.phase}」</strong>の途中。
+            </p>
+            <h3>集めた証拠（{recap.evidence.length}件）</h3>
+            {recap.evidence.length === 0 ? (
+              <p className="note">まだ証拠はない。</p>
+            ) : (
+              <ul>
+                {recap.evidence.map((e) => (
+                  <li key={e.id}>
+                    <strong>▣ {e.label}</strong>
+                    <br />
+                    {e.summary}
+                  </li>
+                ))}
+              </ul>
+            )}
+            {recap.lastLines.length > 0 && (
+              <>
+                <h3>直前の会話</h3>
+                <ol className="log-list">
+                  {recap.lastLines.map((l, i) => (
+                    <li key={i}>
+                      <strong>{l.speaker}</strong>
+                      <br />
+                      {l.text}
+                    </li>
+                  ))}
+                </ol>
+              </>
+            )}
+            <button
+              className="primary"
+              onClick={() => {
+                se('select');
+                setShowRecap(false);
+              }}
+            >
+              続きを遊ぶ
+            </button>
+          </section>
+        </div>
       )}
       {restartDialog}
     </Stage>
