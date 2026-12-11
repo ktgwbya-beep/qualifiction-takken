@@ -472,3 +472,54 @@ button.about-entry { background: transparent; border: none; text-decoration: und
 .about-body { overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
 .about-body h3 { margin: 0 0 2px; font-size: 0.95rem; }
 .about-body p { font-size: 0.88rem; }
+
+/* ===== シリーズのタイトル（最初の画面） ===== */
+/* 背景の絵の上下を暗くして、白い文字を読みやすくする。白い板で絵を覆わない */
+.series-title {
+  position: absolute; inset: 0; z-index: 8;
+  display: flex; flex-direction: column; justify-content: space-between;
+  padding: 84px 22px 28px; text-align: center; color: #fff;
+  background: linear-gradient(to bottom,
+    rgba(12, 18, 34, 0.82) 0%, rgba(12, 18, 34, 0.55) 30%, rgba(12, 18, 34, 0) 50%,
+    rgba(12, 18, 34, 0) 58%, rgba(12, 18, 34, 0.7) 76%, rgba(12, 18, 34, 0.92) 100%);
+}
+.series-logo { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.logo-square {
+  width: 58px; height: 58px; border: 6px solid var(--amber); border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.45); margin-bottom: 8px;
+}
+.series-name {
+  font-size: 2.1rem; font-weight: 800; letter-spacing: 0.08em; line-height: 1.3;
+  text-shadow: 0 2px 12px rgba(0,0,0,0.7);
+}
+.series-en { margin: 0; font-size: 0.85rem; letter-spacing: 0.32em; opacity: 0.9; text-shadow: 0 1px 6px rgba(0,0,0,0.7); }
+.series-catch { margin: 14px 0 0; font-size: 1.15rem; font-weight: 700; text-shadow: 0 2px 8px rgba(0,0,0,0.8); }
+.series-actions { display: flex; flex-direction: column; gap: 10px; }
+.series-actions .primary { font-size: 1.1rem; min-height: 54px; }
+.series-notice { margin: 0; font-size: 0.8rem; line-height: 1.6; opacity: 0.92; text-shadow: 0 1px 4px rgba(0,0,0,0.8); }
+.series-actions button.about-entry { color: #fff; }
+
+/* ===== 資格を選ぶ ===== */
+.select-panel { top: 64px; text-align: left; }
+.edition-card {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 4px;
+  width: 100%; padding: 14px 16px; border-radius: 14px; text-align: left;
+  border: 2px solid var(--navy); background: #fff;
+}
+.select-panel button.edition-card { text-align: left; }
+.edition-name { font-size: 1.15rem; font-weight: 800; }
+.edition-desc { font-size: 0.88rem; line-height: 1.5; }
+.edition-card.disabled { border-style: dashed; border-color: #a9a294; color: #7a7366; background: rgba(255,255,255,0.6); }
+.badge { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 999px; background: #e5e1d8; font-size: 0.72rem; font-weight: 700; vertical-align: middle; }
+
+/* ===== 宅建編のトップ ===== */
+/* 立ち絵の顔が隠れないよう、板を小さくして下に寄せる */
+.edition-panel { gap: 8px; padding: 16px 16px 12px; }
+.edition-title { display: flex; flex-direction: column; font-size: 1.6rem; line-height: 1.3; }
+.edition-subtitle { font-size: 1rem; font-weight: 700; color: var(--amber); }
+.edition-panel .text-size-control { margin-top: 2px; }
+/* タイトルの暗い重ねの上に音の操作を出す（押せるように） */
+.top-bar.over-series { z-index: 9; background: none; }
+.series-actions button.about-entry { align-self: center; }
+.edition-panel { background: #fffdf8; }
+.series-actions .primary { background: var(--amber); border-color: var(--amber); color: #1c2b4a; font-weight: 800; }

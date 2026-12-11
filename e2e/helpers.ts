@@ -31,10 +31,21 @@ export function button(page: Page, name: string) {
   return page.getByRole('button', { name, exact: true });
 }
 
+// シリーズのタイトル → 資格を選ぶ（宅建編）→ 宅建編のトップ
+export async function openEdition(page: Page) {
+  await button(page, 'はじめる').click();
+  await page.getByRole('button', { name: /^宅建編/ }).click();
+}
+// タイトルから章選択まで進む
+export async function openCaseFiles(page: Page) {
+  await openEdition(page);
+  await button(page, '事件ファイルを開く').click();
+}
+
 // タイトル → 章選択 → 指定の章を開く（省略時は第1章）
 export async function openChapter(page: Page, ch: Chapter = chapter) {
   await page.goto('/');
-  await button(page, '事件ファイルを開く').click();
+  await openCaseFiles(page);
   await page.locator('button.chapter', { hasText: ch.title }).click();
 }
 export const openChapter1 = (page: Page) => openChapter(page, chapter);

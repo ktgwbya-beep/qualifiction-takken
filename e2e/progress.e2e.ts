@@ -1,10 +1,10 @@
 // 学習とやる気のしくみ：章の評価・宅建士レベル・次にやること・問題モード
 import { expect, test, type Page } from '@playwright/test';
-import { button, chapter, expectNoHorizontalOverflow, SAVE_KEY } from './helpers';
+import { button, chapter, expectNoHorizontalOverflow, SAVE_KEY, openCaseFiles } from './helpers';
 
 async function openChapters(page: Page) {
   await page.goto('/');
-  await button(page, '事件ファイルを開く').click();
+  await openCaseFiles(page);
 }
 
 test('章選択に宅建士レベルと「次にやること」が出て、押すと第1章が始まる', async ({ page }) => {

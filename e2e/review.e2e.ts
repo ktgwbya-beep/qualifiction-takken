@@ -4,7 +4,7 @@ import reviewJson from '../src/data/review.json' with { type: 'json' };
 import gyoho from '../src/data/questions/takken/gyoho.json' with { type: 'json' };
 import { createBank } from '../src/game/questionBank';
 import { REVIEW_KEY } from '../src/config';
-import { button, chapter, expectNoHorizontalOverflow, readLine } from './helpers';
+import { button, chapter, expectNoHorizontalOverflow, readLine, openCaseFiles } from './helpers';
 import type { Question, QuestionStep } from '../src/game/types';
 
 const bank = createBank(gyoho as Question[]);
@@ -45,7 +45,7 @@ function linesFor(questionId: string) {
 
 async function openReview(page: Page, count: number) {
   await page.goto('/');
-  await button(page, '事件ファイルを開く').click();
+  await openCaseFiles(page);
   const entry = button(page, `後日談（復習）：今日 ${count}件`);
   await expect(entry).toBeVisible();
   await entry.click();
@@ -82,7 +82,7 @@ test('期限が来た問題が後日談で出て、正解すると今日の件�
 
 test('今日の後日談がないときは、0件と表示して章選択に戻れる', async ({ page }) => {
   await page.goto('/');
-  await button(page, '事件ファイルを開く').click();
+  await openCaseFiles(page);
   await button(page, '後日談（復習）：今日 0件').click();
   await expect(page.getByText('今日の後日談：0件')).toBeVisible();
   await expect(page.getByRole('button', { name: review.empty[0].text })).toBeVisible();

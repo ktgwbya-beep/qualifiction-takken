@@ -1,6 +1,6 @@
 // 第2章以降の画面確認（390px幅）。章を足すと、通しプレイのテストが自動で増える。
 import { expect, test } from '@playwright/test';
-import { allChapters, button, chapter, chapter2, expectNoHorizontalOverflow, openChapter, playStep } from './helpers';
+import { allChapters, button, chapter, chapter2, expectNoHorizontalOverflow, openChapter, playStep, openCaseFiles } from './helpers';
 
 for (const ch of allChapters.filter((c) => c.number >= 2)) {
   const confirmCount = ch.steps.filter((s) => s.type === 'question' && s.confirmation).length;
@@ -27,7 +27,7 @@ test('第1章のクリア画面から第2章へ進め、第1章の保存は残�
   if (first.type !== 'dialogue') throw new Error('第2章の最初は台詞のはず');
   await expect(page.getByRole('button', { name: first.lines[0].text, exact: true })).toBeVisible();
   await page.goto('/');
-  await button(page, '事件ファイルを開く').click();
+  await openCaseFiles(page);
   await expect(page.locator('button.chapter', { hasText: chapter.title })).toContainText('✓');
   await expect(page.locator('button.chapter', { hasText: chapter2.title })).not.toContainText('✓');
 });

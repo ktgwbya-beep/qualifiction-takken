@@ -1,0 +1,14 @@
+{
+  "startLabel": "はじめる",
+  "selectHeading": "学ぶ資格を選ぶ",
+  "selectIntro": "物語の事件を解きながら、資格の知識を身につけよう。",
+  "editions": [
+    { "id": "takken", "description": "宅地建物取引士について学べます", "available": true },
+    { "id": "coming-soon", "name": "ほかの資格", "description": "追加予定です", "available": false }
+  ],
+  "comingSoonBadge": "準備中",
+  "backToTitleLabel": "タイトルへ戻る",
+  "backToSelectLabel": "資格を選び直す",
+  "editionOpenLabel": "事件ファイルを開く",
+  "editionTopLabel": "宅建編のトップへ戻る"
+}

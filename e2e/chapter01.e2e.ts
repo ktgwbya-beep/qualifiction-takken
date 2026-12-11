@@ -1,5 +1,5 @@
 // 第1章プロトタイプの画面確認（390px幅）
-import { DRAFT_EXPLANATION_NOTE } from '../src/config';
+import { CATCH_COPY, DRAFT_EXPLANATION_NOTE, EDITION_NAME, SERIES_TITLE } from '../src/config';
 import { expect, test } from '@playwright/test';
 import {
   SAVE_KEY,
@@ -15,6 +15,7 @@ import {
   questionOf,
   visitSpot,
   closeRecap,
+  openEdition,
 } from './helpers';
 import { splitSpeaker } from '../src/game/staging';
 import about from '../src/data/about.json' with { type: 'json' };
@@ -96,6 +97,7 @@ test('調査の途中で再読み込みしても、調べたスポットは残�
   await page.locator('button.option', { hasText: first.label }).click();
 
   await page.reload();
+  await openEdition(page);
   await button(page, '続きから（第1章）').click();
   await expect(page.locator('button.option', { hasText: first.label })).toContainText('✓');
 });
@@ -111,6 +113,7 @@ test('回答直後に再読み込みしても、二重に答えられない', as
   const before = await readSave();
 
   await page.reload();
+  await openEdition(page);
   await button(page, '続きから（第1章）').click();
   for (const opt of q.choices) {
     await expect(page.locator('button.option', { hasText: opt })).toBeDisabled();
@@ -191,6 +194,7 @@ test('誤答の反応が出ている途中で再読み込みしても、反応�
   await button(page, q.choices[wrong]).click();
 
   await page.reload();
+  await openEdition(page);
   await button(page, '続きから（第1章）').click();
   await expect(page.getByText(step.wrongFeedback![String(wrong)][0].text)).toBeVisible();
   await expect(button(page, 'もう一度考える')).toBeVisible();
@@ -271,6 +275,7 @@ test('ヒントは再読み込みしても残り、成績は減らさずに使�
     if (i === firstQuestionIndex) {
       await button(page, 'ヒントを見る（1 / 3）').click();
       await page.reload();
+      await openEdition(page);
       await button(page, '続きから（第1章）').click();
       await closeRecap(page);
       if (step.type !== 'question') throw new Error('question がない');
@@ -330,6 +335,7 @@ test('手順組み立て：誤答すると最初に間違えた位置の反応�
   await expect(page.getByText('不正解')).toHaveCount(0);
 
   await page.reload();
+  await openEdition(page);
   await button(page, '続きから（第1章）').click();
   await closeRecap(page);
   await expect(page.getByText(lines[0].text)).toBeVisible();
@@ -451,4 +457,28 @@ test('タイトル画面から「このアプリについて・免責事項」�
   await page.screenshot({ path: 'e2e-results/screens/00-about.png', fullPage: true });
   await dialog.getByRole('button', { name: about.closeLabel }).click();
   await expect(dialog).toHaveCount(0);
+});
+
+test('最初の画面はシリーズ名とキャッチコピー。はじめる→資格を選ぶ→宅建編のトップ→章選択と進み、戻れる', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(SERIES_TITLE);
+  await expect(page.getByText(CATCH_COPY)).toBeVisible();
+  await expect(page.getByText(EDITION_NAME)).toHaveCount(0);
+  await expectNoHorizontalOverflow(page);
+
+  await button(page, 'はじめる').click();
+  await expect(page.getByRole('button', { name: /^宅建編/ })).toContainText('宅地建物取引士について学べます');
+  // 追加予定の資格は押せない（ボタンではない）
+  await expect(page.getByText('ほかの資格')).toBeVisible();
+  await expect(page.getByRole('button', { name: /ほかの資格/ })).toHaveCount(0);
+  await expectNoHorizontalOverflow(page);
+
+  await page.getByRole('button', { name: /^宅建編/ }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toContainText(EDITION_NAME);
+  await button(page, '事件ファイルを開く').click();
+  await expect(page.locator('button.chapter').first()).toBeVisible();
+  await button(page, '宅建編のトップへ戻る').click();
+  await button(page, '資格を選び直す').click();
+  await button(page, 'タイトルへ戻る').click();
+  await expect(page.getByText(CATCH_COPY)).toBeVisible();
 });

@@ -1,6 +1,6 @@
 // 遊びやすさの機能：会話ログ・文字サイズ・これまでのあらすじ・用語手帳・章選択の進み具合
 import { expect, test, type Page } from '@playwright/test';
-import { button, chapter, expectNoHorizontalOverflow, openChapter1, playStep, readLine, SAVE_KEY } from './helpers';
+import { button, chapter, expectNoHorizontalOverflow, openChapter1, playStep, readLine, SAVE_KEY, openCaseFiles } from './helpers';
 import type { DialogueStep } from '../src/game/types';
 
 const firstDialogue = chapter.steps[0] as DialogueStep;
@@ -34,7 +34,7 @@ test('会話ログに、読んだ行だけが出る', async ({ page }) => {
 
 test('文字サイズを「大」にすると会話の文字が大きくなり、次に開いても覚えている', async ({ page }) => {
   await page.goto('/');
-  await button(page, '事件ファイルを開く').click();
+  await openCaseFiles(page);
   await page.locator('button.chapter', { hasText: chapter.title }).click();
   const text = page.locator('.textbox-text');
   const before = await text.evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
@@ -42,7 +42,7 @@ test('文字サイズを「大」にすると会話の文字が大きくなり�
   await button(page, '大').click();
   await expect(button(page, '大')).toHaveAttribute('aria-pressed', 'true');
   await page.reload();
-  await button(page, '事件ファイルを開く').click();
+  await openCaseFiles(page);
   await expect(button(page, '大')).toHaveAttribute('aria-pressed', 'true');
   await page.locator('button.chapter', { hasText: chapter.title }).click();
   const after = await text.evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
@@ -56,7 +56,7 @@ test('途中から開くと、これまでのあらすじが出る', async ({ pa
   await playStep(page, chapter.steps[0]);
   await playStep(page, chapter.steps[1]);
   await page.reload();
-  await button(page, '事件ファイルを開く').click();
+  await openCaseFiles(page);
   await page.locator('button.chapter', { hasText: chapter.title }).click();
   const recap = page.getByRole('dialog', { name: 'これまでのあらすじ' });
   await expect(recap).toBeVisible();
@@ -81,7 +81,7 @@ test('最初から始めるときは、あらすじを出さない', async ({ pa
 test('章選択に進み具合が出て、用語手帳にはクリアした章の用語だけが載る', async ({ page }) => {
   await seed(page, { stepIndex: chapter.steps.length, cleared: true, confirmationCorrect: 3, confirmationTotal: 3 });
   await page.goto('/');
-  await button(page, '事件ファイルを開く').click();
+  await openCaseFiles(page);
   await expect(page.locator('button.chapter', { hasText: chapter.title }).locator('.chapter-status')).toHaveText('習得');
   await expect(page.locator('button.chapter').nth(1).locator('.chapter-status')).toHaveText('未着手');
   await page.screenshot({ path: 'e2e-results/screens/assist-chapters.png' });

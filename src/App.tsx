@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { APP_SHORT_TITLE, APP_TITLE, CATCH_COPY } from './config';
+import { APP_SHORT_TITLE, APP_TITLE_EN, CATCH_COPY, EDITION_NAME, EDITION_SUBTITLE, SERIES_TITLE } from './config';
+import series from './data/series.json';
 import {
   FIRST_CHAPTER_ID,
   LAST_CHAPTER_KEY,
@@ -167,7 +168,7 @@ const PAIR: StagedCharacter[] = [
 
 export default function App() {
   const [showAbout, setShowAbout] = useState(false);
-  const [screen, setScreen] = useState<'title' | 'chapters' | 'game' | 'review' | 'report' | 'glossary' | 'practice' | 'mock'>('title')
+  const [screen, setScreen] = useState<'title' | 'select' | 'edition' | 'chapters' | 'game' | 'review' | 'report' | 'glossary' | 'practice' | 'mock'>('title')
   // 弱点レポートから始めた特訓（ないときは通常の後日談）
   // from：終わったら戻る画面。plain：会話を出さず問題だけ（問題モード）
   const [drill, setDrill] = useState<{
@@ -590,34 +591,8 @@ export default function App() {
     </section>
   );
 
-  if (screen === 'title') {
-    return (
-      <Stage scene={{ background: 'town', characters: PAIR }}>
-        {topBar}
-        <section className="title-panel">
-          <div className="blank-mark" aria-hidden="true">⬜︎</div>
-          <h1>{APP_TITLE}</h1>
-          <p className="catch">{CATCH_COPY}</p>
-          <p className="note">{about.shortNotice}</p>
-          <button className="primary" onClick={() => goScreen('chapters')}>
-            事件ファイルを開く
-          </button>
-          {save.stepIndex > 0 && !save.cleared && (
-            <button
-              onClick={() => {
-                setShowRecap(true);
-                goScreen('game');
-              }}
-            >
-              続きから（第{chapter.number}章）
-            </button>
-          )}
-          {textSizeControl}
-          <button className="about-entry" onClick={() => setShowAbout(true)}>
-            {about.buttonLabel}
-          </button>
-        </section>
-        {showAbout && (
+  const aboutDialog = showAbout && (
+
           <div className="dialog-backdrop">
             <section className="dialog about-dialog" role="dialog" aria-modal="true" aria-labelledby="about-title">
               <h2 id="about-title">{about.title}</h2>
@@ -634,7 +609,95 @@ export default function App() {
               </button>
             </section>
           </div>
-        )}
+  );
+
+  // シリーズのタイトル（最初の画面）：シリーズ名とキャッチコピーだけを出す
+  if (screen === 'title') {
+    return (
+      <Stage scene={{ background: 'town', characters: [] }}>
+        <div className="top-bar over-series">
+          <span />
+          {soundControl}
+        </div>
+        <section className="series-title" aria-label={SERIES_TITLE}>
+          <div className="series-logo">
+            <span className="logo-square" aria-hidden="true" />
+            <h1 className="series-name">{SERIES_TITLE}</h1>
+            <p className="series-en">{APP_TITLE_EN}</p>
+            <p className="series-catch">{CATCH_COPY}</p>
+          </div>
+          <div className="series-actions">
+            <button className="primary" onClick={() => goScreen('select')}>
+              {series.startLabel}
+            </button>
+            <p className="series-notice">{about.shortNotice}</p>
+            <button className="about-entry" onClick={() => setShowAbout(true)}>
+              {about.buttonLabel}
+            </button>
+          </div>
+        </section>
+        {aboutDialog}
+      </Stage>
+    );
+  }
+
+  // 資格を選ぶ
+  if (screen === 'select') {
+    return (
+      <Stage scene={{ background: 'town', characters: [] }}>
+        {topBar}
+        <section className="panel select-panel" aria-label={series.selectHeading}>
+          <h1>{series.selectHeading}</h1>
+          <p className="note">{series.selectIntro}</p>
+          {series.editions.map((e) =>
+            e.available ? (
+              <button key={e.id} className="edition-card" onClick={() => goScreen('edition')}>
+                <span className="edition-name">{EDITION_NAME}</span>
+                <span className="edition-desc">{e.description}</span>
+              </button>
+            ) : (
+              <div key={e.id} className="edition-card disabled" aria-disabled="true">
+                <span className="edition-name">
+                  {e.name} <span className="badge">{series.comingSoonBadge}</span>
+                </span>
+                <span className="edition-desc">{e.description}</span>
+              </div>
+            ),
+          )}
+          <button onClick={() => goScreen('title')}>{series.backToTitleLabel}</button>
+        </section>
+      </Stage>
+    );
+  }
+
+  // 宅建編のトップ（ここから章選択・続きから）
+  if (screen === 'edition') {
+    return (
+      <Stage scene={{ background: 'town', characters: PAIR }}>
+        {topBar}
+        <section className="title-panel edition-panel">
+          <h1 className="edition-title">
+            {EDITION_NAME}
+            <span className="edition-subtitle">{EDITION_SUBTITLE}</span>
+          </h1>
+          <button className="primary" onClick={() => goScreen('chapters')}>
+            {series.editionOpenLabel}
+          </button>
+          {save.stepIndex > 0 && !save.cleared && (
+            <button
+              onClick={() => {
+                setShowRecap(true);
+                goScreen('game');
+              }}
+            >
+              続きから（第{chapter.number}章）
+            </button>
+          )}
+          {textSizeControl}
+          <button className="about-entry" onClick={() => goScreen('select')}>
+            {series.backToSelectLabel}
+          </button>
+        </section>
       </Stage>
     );
   }
@@ -985,7 +1048,7 @@ export default function App() {
             用語手帳
           </button>
           {settingsCard}
-          <button onClick={() => goScreen('title')}>タイトルへ戻る</button>
+          <button onClick={() => goScreen('edition')}>{series.editionTopLabel}</button>
         </section>
       </Stage>
     );

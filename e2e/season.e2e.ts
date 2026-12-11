@@ -8,7 +8,7 @@ import { MOCK_KEY } from '../src/learning/mock';
 import { REVIEW_KEY, SAVE_KEY } from '../src/config';
 import { createBank } from '../src/game/questionBank';
 import type { Question } from '../src/game/types';
-import { allChapters, button, expectNoHorizontalOverflow, readLine } from './helpers';
+import { allChapters, button, expectNoHorizontalOverflow, readLine, openCaseFiles } from './helpers';
 
 const bank = createBank(gyoho as Question[]);
 
@@ -22,7 +22,7 @@ async function seedOnce(page: Page, entries: [string, string][]) {
 
 async function openChapters(page: Page) {
   await page.goto('/');
-  await button(page, '事件ファイルを開く').click();
+  await openCaseFiles(page);
 }
 
 test('模試：解いて見直しフラグを付け、途中でやめても続きから解けて、終えると科目別の結果が出る', async ({ page }) => {
@@ -39,7 +39,7 @@ test('模試：解いて見直しフラグを付け、途中でやめても続�
   await page.screenshot({ path: 'e2e-results/screens/season-mock.png' });
   // 読み込み直しても続きから
   await page.reload();
-  await button(page, '事件ファイルを開く').click();
+  await openCaseFiles(page);
   await button(page, mockExam.title).click();
   await expect(page.getByText('解答 1')).toBeVisible();
   await expect(button(page, '★ 見直す')).toBeVisible();
@@ -112,7 +112,7 @@ test('最終章の確認問題では、目安の残り時間が出て、すぎ�
   await page.clock.install();
   await seedOnce(page, [[`${SAVE_KEY}:${final.id}`, JSON.stringify({ chapterId: final.id, stepIndex: confirmIndex })]]);
   await page.goto('/');
-  await button(page, '事件ファイルを開く').click();
+  await openCaseFiles(page);
   await page.locator('button.chapter', { hasText: final.title }).click();
   await page.getByRole('dialog', { name: 'これまでのあらすじ' }).getByRole('button', { name: '続きを遊ぶ' }).click();
   const timer = page.getByRole('timer', { name: '確認問題の目安の時間' });

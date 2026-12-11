@@ -1,6 +1,6 @@
 // 目視確認用のスクリーンショット（390px幅・高精細）。e2e-results/screens/ に保存する。
 import { test } from '@playwright/test';
-import { button, chapter, openChapter1, openEvidence, placeCards, playStep, questionOf, readLine } from './helpers';
+import { button, chapter, openChapter1, openEvidence, placeCards, playStep, questionOf, readLine, openCaseFiles } from './helpers';
 
 test.use({ deviceScaleFactor: 2 });
 
@@ -10,7 +10,12 @@ test('第1章の各フェーズを撮影する', async ({ page }) => {
   test.setTimeout(180_000);
   await page.goto('/');
   await page.screenshot({ path: `${DIR}/00-title.png`, fullPage: true });
-  await button(page, '事件ファイルを開く').click();
+  await button(page, 'はじめる').click();
+  await page.screenshot({ path: `${DIR}/00-select.png`, fullPage: true });
+  await page.getByRole('button', { name: /^宅建編/ }).click();
+  await page.screenshot({ path: `${DIR}/00-edition.png`, fullPage: true });
+  await page.goto('/');
+  await openCaseFiles(page);
   await page.screenshot({ path: `${DIR}/01-chapters.png`, fullPage: true });
   await page.goto('/');
   await openChapter1(page);

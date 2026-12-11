@@ -5,7 +5,7 @@ import gyoho from '../src/data/questions/takken/gyoho.json' with { type: 'json' 
 import topicsJson from '../src/data/questions/takken/topics.json' with { type: 'json' };
 import { createBank } from '../src/game/questionBank';
 import { REVIEW_KEY } from '../src/config';
-import { button, expectNoHorizontalOverflow, readLine } from './helpers';
+import { button, expectNoHorizontalOverflow, readLine, openCaseFiles } from './helpers';
 import type { Question } from '../src/game/types';
 
 const bank = createBank(gyoho as Question[]);
@@ -38,7 +38,7 @@ async function seedHistory(page: Page) {
 
 async function openReport(page: Page) {
   await page.goto('/');
-  await button(page, '事件ファイルを開く').click();
+  await openCaseFiles(page);
   await button(page, '弱点レポート').click();
   await expect(page.getByRole('heading', { name: review.report.title })).toBeVisible();
 }

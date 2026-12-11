@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 import { SOUND_KEY } from '../src/config';
 import { IDLE_GLOW_MS } from '../src/game/assist';
 import type { DialogueStep } from '../src/game/types';
-import { button, chapter, expectNoHorizontalOverflow, openChapter1, playStep } from './helpers';
+import { button, chapter, expectNoHorizontalOverflow, openChapter1, playStep, openCaseFiles } from './helpers';
 
 const first = chapter.steps[0] as DialogueStep;
 const exploreIndex = chapter.steps.findIndex((s) => s.type === 'explore');
@@ -50,7 +50,7 @@ test('調査の画面で操作しないでいると、調べていない場所�
 
 test('設定でBGM・効果音の音量と光るヒントを変えられて、覚えている', async ({ page }) => {
   await page.goto('/');
-  await button(page, '事件ファイルを開く').click();
+  await openCaseFiles(page);
   const settings = page.getByRole('region', { name: '設定' });
   await settings.scrollIntoViewIfNeeded();
   await expectNoHorizontalOverflow(page);
@@ -61,7 +61,7 @@ test('設定でBGM・効果音の音量と光るヒントを変えられて、�
   const saved = await page.evaluate((k) => JSON.parse(localStorage.getItem(k)!), SOUND_KEY);
   expect(saved).toMatchObject({ se: 0, bgm: 0.4 });
   await page.reload();
-  await button(page, '事件ファイルを開く').click();
+  await openCaseFiles(page);
   await expect(page.getByRole('button', { name: '調べていない場所を光らせる' })).toHaveAttribute('aria-pressed', 'false');
   await expect(page.getByRole('slider', { name: '効果音の音量' })).toHaveValue('0');
 });
