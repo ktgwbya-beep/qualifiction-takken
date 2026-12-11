@@ -1,5 +1,5 @@
 // 本番形式の模試の計算（出題・残り時間・採点・保存データの読みなおし）。画面からは独立させる。
-// 問題数・時間は src/data/mockExam.json の仮の値。合否の判定はしない（試験の形式が確定していないため）。
+// 問題数・時間・科目ごとの問題数は src/data/mockExam.json（監修確認待ち）。合否の判定はしない。
 import type { Question, SubjectCode } from '../game/types';
 
 export const MOCK_KEY = 'qualifiction-takken-mock-v1';
@@ -34,29 +34,50 @@ function seededShuffle<T>(list: T[], seed: number): T[] {
 }
 
 /**
- * 出題する問題を選ぶ。科目ごとの問題数に比例して割り振り（端数は大きい順）、科目の順に並べる。
- * 科目ごとの本番の配分は確定していないので、手持ちの問題の比率で仮に決める。
+ * 出題する問題を選ぶ。種（開始時刻）が変われば、毎回ちがう問題がランダムに選ばれる。
+ * - quotas（科目ごとの問題数）があれば、その数ずつ選ぶ。手持ちが足りない科目の不足分は、
+ *   余っている科目から科目の順に埋める。
+ * - quotas がなければ、科目ごとの手持ちの問題数に比例して割り振る（端数は大きい順）。
+ * 並びは科目の順。
  */
 export function pickMockQuestions(
   questions: Question[],
   subjectOrder: SubjectCode[],
   count: number,
   seed: number,
+  quotas?: Partial<Record<SubjectCode, number>>,
 ): string[] {
   const total = Math.min(count, questions.length);
   const groups = subjectOrder.map((code) => questions.filter((q) => q.subject === code));
   const pool = groups.reduce((n, g) => n + g.length, 0);
   if (pool === 0) return [];
-  const exact = groups.map((g) => (g.length / pool) * total);
-  const quota = exact.map(Math.floor);
-  let rest = total - quota.reduce((a, b) => a + b, 0);
-  const order = exact.map((e, i) => ({ i, frac: e - Math.floor(e) })).sort((a, b) => b.frac - a.frac || a.i - b.i);
-  for (const { i } of order) {
-    if (rest <= 0) break;
-    if (quota[i] < groups[i].length) {
-      quota[i] += 1;
-      rest -= 1;
+  let quota: number[];
+  if (quotas) {
+    quota = subjectOrder.map((code, i) => Math.min(quotas[code] ?? 0, groups[i].length));
+  } else {
+    const exact = groups.map((g) => (g.length / pool) * total);
+    quota = exact.map(Math.floor);
+    const order = exact.map((e, i) => ({ i, frac: e - Math.floor(e) })).sort((a, b) => b.frac - a.frac || a.i - b.i);
+    let rest = total - quota.reduce((a, b) => a + b, 0);
+    for (const { i } of order) {
+      if (rest <= 0) break;
+      if (quota[i] < groups[i].length) {
+        quota[i] += 1;
+        rest -= 1;
+      }
     }
+  }
+  // 合計が total に足りなければ、余りのある科目から順に足す（多すぎれば後ろの科目から減らす）
+  let diff = total - quota.reduce((a, b) => a + b, 0);
+  for (let i = 0; diff > 0 && i < groups.length; i++) {
+    const add = Math.min(diff, groups[i].length - quota[i]);
+    quota[i] += add;
+    diff -= add;
+  }
+  for (let i = groups.length - 1; diff < 0 && i >= 0; i--) {
+    const cut = Math.min(-diff, quota[i]);
+    quota[i] -= cut;
+    diff += cut;
   }
   return groups.flatMap((g, i) => seededShuffle(g, seed + i * 7919).slice(0, quota[i]).map((q) => q.id));
 }

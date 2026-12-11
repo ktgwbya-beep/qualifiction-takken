@@ -4,6 +4,7 @@ import { useEffect, useState, type ReactNode } from 'react';
 import mockExam from '../data/mockExam.json';
 import { bank, questions, subjects } from '../game/questionData';
 import type { SeName } from '../audio/sound';
+import type { SubjectCode } from '../game/types';
 import type { ReviewResult } from '../learning/review';
 import {
   MOCK_KEY,
@@ -81,7 +82,13 @@ export function MockExam({ topBar, onRecord, onExit, se }: Props) {
   const begin = () => {
     se('select');
     const t = Date.now();
-    const ids = pickMockQuestions(questions, subjects.map((s) => s.code), mockExam.questionCount, t);
+    const ids = pickMockQuestions(
+      questions,
+      subjects.map((s) => s.code),
+      mockExam.questionCount,
+      t,
+      mockExam.subjectCounts as Partial<Record<SubjectCode, number>>,
+    );
     setSession(startMock(ids, mockExam.minutes, t));
     setIndex(0);
     setNow(t);
@@ -97,7 +104,7 @@ export function MockExam({ topBar, onRecord, onExit, se }: Props) {
         <section className="panel mock-panel" aria-label={mockExam.title}>
           <h1>{mockExam.title}</h1>
           <p>
-            {Math.min(mockExam.questionCount, questions.length)}問・{mockExam.minutes}分（仮）
+            {Math.min(mockExam.questionCount, questions.length)}問・{mockExam.minutes}分
           </p>
           <p className="note">{mockExam.note}</p>
           <p className="note">物語の演出は出しません。途中でやめても、次に開くと続きから解けます。</p>

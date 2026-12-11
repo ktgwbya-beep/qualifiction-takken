@@ -28,10 +28,10 @@ async function openChapters(page: Page) {
 test('模試：解いて見直しフラグを付け、途中でやめても続きから解けて、終えると科目別の結果が出る', async ({ page }) => {
   await openChapters(page);
   await button(page, mockExam.title).click();
-  await expect(page.getByRole('region', { name: mockExam.title })).toContainText(`${mockExam.minutes}分（仮）`);
+  await expect(page.getByRole('region', { name: mockExam.title })).toContainText(`${mockExam.minutes}分`);
   await button(page, '模試を始める').click();
   await expect(page.getByRole('timer', { name: '残り時間' })).toContainText('残り');
-  await expect(page.getByText(/^問 1 \/ \d+$/)).toBeVisible();
+  await expect(page.getByText(`問 1 / ${mockExam.questionCount}`, { exact: true })).toBeVisible();
   // 1問目に答えて見直しフラグ
   await page.locator('.mock-choices button.option').first().click();
   await button(page, '☆ 見直す').click();

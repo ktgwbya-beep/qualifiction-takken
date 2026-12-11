@@ -27,9 +27,31 @@ describe('模試の出題', () => {
     expect(pickMockQuestions(questions, order, 20, 7)).toEqual(pickMockQuestions(questions, order, 20, 7));
   });
 
+  it('本試験と同じ科目の配分で、開始するたびにちがう50問を選ぶ', () => {
+    const quotas = mockExam.subjectCounts as Partial<Record<Question['subject'], number>>;
+    const a = pickMockQuestions(questions, order, mockExam.questionCount, 1000, quotas);
+    const b = pickMockQuestions(questions, order, mockExam.questionCount, 2000, quotas);
+    expect(a).toHaveLength(50);
+    expect(new Set(a).size).toBe(50);
+    for (const [code, n] of Object.entries(quotas)) {
+      expect(a.filter((id) => bank.get(id)!.subject === code)).toHaveLength(n!);
+    }
+    expect(a).not.toEqual(b);
+  });
+
+  it('配分より手持ちが少ない科目があれば、ほかの科目で埋めて数をそろえる', () => {
+    const q = (id: string, subject: Question['subject']) => ({ id, subject }) as Question;
+    const pool = [...Array(5)].map((_, i) => q(`k${i}`, 'kenri')).concat([...Array(1)].map((_, i) => q(`g${i}`, 'gyoho')));
+    const ids = pickMockQuestions(pool, ['kenri', 'gyoho'], 4, 1, { kenri: 2, gyoho: 2 });
+    expect(ids).toHaveLength(4);
+    expect(ids.filter((id) => id.startsWith('g'))).toHaveLength(1);
+  });
+
   it('模試の設定は監修確認待ち（仮の値）になっている', () => {
     expect(mockExam.reviewed).toBe(false);
     expect(mockExam.sourceMemo).toContain('確認');
+    const counts = Object.values(mockExam.subjectCounts);
+    expect(counts.reduce((a, b) => a + b, 0)).toBe(mockExam.questionCount);
   });
 });
 
