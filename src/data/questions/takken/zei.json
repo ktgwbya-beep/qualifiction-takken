@@ -32,9 +32,9 @@
       "numeric": false
     },
     "review": {
-      "reviewed": false,
-      "reviewedAt": null,
-      "note": "2026-12 に e-Gov の現行条文と照合済み（docs/factcheck/）。最終確定は監修者。"
+      "reviewed": true,
+      "reviewedAt": "2026-12-11",
+      "note": "2026-12 に e-Gov の現行条文と照合済み（docs/factcheck/）。 2026-12-11 に制作者（開発者本人）が監修した。"
     }
   },
   {
@@ -70,9 +70,9 @@
       "numeric": true
     },
     "review": {
-      "reviewed": false,
-      "reviewedAt": null,
-      "note": "2026-12 に e-Gov の現行条文と照合済み（docs/factcheck/）。最終確定は監修者。"
+      "reviewed": true,
+      "reviewedAt": "2026-12-11",
+      "note": "2026-12 に e-Gov の現行条文と照合済み（docs/factcheck/）。 2026-12-11 に制作者（開発者本人）が監修した。"
     }
   },
   {
@@ -108,9 +108,9 @@
       "numeric": true
     },
     "review": {
-      "reviewed": false,
-      "reviewedAt": null,
-      "note": "2026-12 に e-Gov の現行条文と照合済み（docs/factcheck/）。最終確定は監修者。"
+      "reviewed": true,
+      "reviewedAt": "2026-12-11",
+      "note": "2026-12 に e-Gov の現行条文と照合済み（docs/factcheck/）。 2026-12-11 に制作者（開発者本人）が監修した。"
     }
   },
   {
@@ -146,9 +146,9 @@
       "numeric": true
     },
     "review": {
-      "reviewed": false,
-      "reviewedAt": null,
-      "note": "2026-12 に e-Gov の現行条文と照合済み（docs/factcheck/）。最終確定は監修者。"
+      "reviewed": true,
+      "reviewedAt": "2026-12-11",
+      "note": "2026-12 に e-Gov の現行条文と照合済み（docs/factcheck/）。 2026-12-11 に制作者（開発者本人）が監修した。"
     }
   },
   {
@@ -184,9 +184,9 @@
       "numeric": true
     },
     "review": {
-      "reviewed": false,
-      "reviewedAt": null,
-      "note": "2026-12 に e-Gov の現行条文と照合済み（docs/factcheck/）。最終確定は監修者。"
+      "reviewed": true,
+      "reviewedAt": "2026-12-11",
+      "note": "2026-12 に e-Gov の現行条文と照合済み（docs/factcheck/）。 2026-12-11 に制作者（開発者本人）が監修した。"
     }
   },
   {
@@ -222,9 +222,9 @@
       "numeric": true
     },
     "review": {
-      "reviewed": false,
-      "reviewedAt": null,
-      "note": "2026-12 に e-Gov の現行条文と照合済み（docs/factcheck/）。最終確定は監修者。"
+      "reviewed": true,
+      "reviewedAt": "2026-12-11",
+      "note": "2026-12 に e-Gov の現行条文と照合済み（docs/factcheck/）。 2026-12-11 に制作者（開発者本人）が監修した。"
     }
   },
   {
@@ -260,9 +260,9 @@
       "numeric": true
     },
     "review": {
-      "reviewed": false,
-      "reviewedAt": null,
-      "note": "2026-12 に e-Gov の現行条文と照合済み（docs/factcheck/）。最終確定は監修者。"
+      "reviewed": true,
+      "reviewedAt": "2026-12-11",
+      "note": "2026-12 に e-Gov の現行条文と照合済み（docs/factcheck/）。 2026-12-11 に制作者（開発者本人）が監修した。"
     }
   },
   {
@@ -298,9 +298,9 @@
       "numeric": true
     },
     "review": {
-      "reviewed": false,
-      "reviewedAt": null,
-      "note": "2026-12 に e-Gov の現行条文と照合（問題追加1回目）。最終確定は監修者。"
+      "reviewed": true,
+      "reviewedAt": "2026-12-11",
+      "note": "2026-12 に e-Gov の現行条文と照合（問題追加1回目）。 2026-12-11 に制作者（開発者本人）が監修した。"
     }
   },
   {
@@ -336,9 +336,9 @@
       "numeric": true
     },
     "review": {
-      "reviewed": false,
-      "reviewedAt": null,
-      "note": "2026-12 に e-Gov の現行条文と照合（問題追加1回目）。最終確定は監修者。"
+      "reviewed": true,
+      "reviewedAt": "2026-12-11",
+      "note": "2026-12 に e-Gov の現行条文と照合（問題追加1回目）。 2026-12-11 に制作者（開発者本人）が監修した。"
     }
   },
   {
@@ -374,9 +374,9 @@
       "numeric": true
     },
     "review": {
-      "reviewed": false,
-      "reviewedAt": null,
-      "note": "2026-12 に e-Gov の現行条文と照合（問題追加1回目）。最終確定は監修者。"
+      "reviewed": true,
+      "reviewedAt": "2026-12-11",
+      "note": "2026-12 に e-Gov の現行条文と照合（問題追加1回目）。 2026-12-11 に制作者（開発者本人）が監修した。"
     }
   },
   {
@@ -412,9 +412,9 @@
       "numeric": false
     },
     "review": {
-      "reviewed": false,
-      "reviewedAt": null,
-      "note": "2026-12 に e-Gov の現行条文と照合（問題追加1回目）。最終確定は監修者。"
+      "reviewed": true,
+      "reviewedAt": "2026-12-11",
+      "note": "2026-12 に e-Gov の現行条文と照合（問題追加1回目）。 2026-12-11 に制作者（開発者本人）が監修した。"
     }
   },
   {
@@ -450,9 +450,9 @@
       "numeric": true
     },
     "review": {
-      "reviewed": false,
-      "reviewedAt": null,
-      "note": "2026-12 に e-Gov の現行条文と照合（問題追加1回目）。最終確定は監修者。"
+      "reviewed": true,
+      "reviewedAt": "2026-12-11",
+      "note": "2026-12 に e-Gov の現行条文と照合（問題追加1回目）。 2026-12-11 に制作者（開発者本人）が監修した。"
     }
   },
   {
@@ -488,9 +488,9 @@
       "numeric": true
     },
     "review": {
-      "reviewed": false,
-      "reviewedAt": null,
-      "note": "2026-12 に e-Gov の現行条文と照合（問題追加1回目）。最終確定は監修者。"
+      "reviewed": true,
+      "reviewedAt": "2026-12-11",
+      "note": "2026-12 に e-Gov の現行条文と照合（問題追加1回目）。 2026-12-11 に制作者（開発者本人）が監修した。"
     }
   },
   {
@@ -526,9 +526,9 @@
       "numeric": true
     },
     "review": {
-      "reviewed": false,
-      "reviewedAt": null,
-      "note": "2026-12 に e-Gov の現行条文と照合（問題追加1回目）。最終確定は監修者。"
+      "reviewed": true,
+      "reviewedAt": "2026-12-11",
+      "note": "2026-12 に e-Gov の現行条文と照合（問題追加1回目）。 2026-12-11 に制作者（開発者本人）が監修した。"
     }
   },
   {
@@ -564,9 +564,9 @@
       "numeric": false
     },
     "review": {
-      "reviewed": false,
-      "reviewedAt": null,
-      "note": "2026-12 に e-Gov の現行条文と照合（問題追加1回目）。最終確定は監修者。"
+      "reviewed": true,
+      "reviewedAt": "2026-12-11",
+      "note": "2026-12 に e-Gov の現行条文と照合（問題追加1回目）。 2026-12-11 に制作者（開発者本人）が監修した。"
     }
   },
   {
@@ -602,9 +602,9 @@
       "numeric": false
     },
     "review": {
-      "reviewed": false,
-      "reviewedAt": null,
-      "note": "2026-12 に e-Gov の現行条文と照合（問題追加1回目）。最終確定は監修者。"
+      "reviewed": true,
+      "reviewedAt": "2026-12-11",
+      "note": "2026-12 に e-Gov の現行条文と照合（問題追加1回目）。 2026-12-11 に制作者（開発者本人）が監修した。"
     }
   },
   {
@@ -640,9 +640,9 @@
       "numeric": true
     },
     "review": {
-      "reviewed": false,
-      "reviewedAt": null,
-      "note": "2026-12 に e-Gov の現行条文と照合（問題追加3回目）。最終確定は監修者。"
+      "reviewed": true,
+      "reviewedAt": "2026-12-11",
+      "note": "2026-12 に e-Gov の現行条文と照合（問題追加3回目）。 2026-12-11 に制作者（開発者本人）が監修した。"
     }
   },
   {
@@ -679,9 +679,9 @@
       "numeric": true
     },
     "review": {
-      "reviewed": false,
-      "reviewedAt": null,
-      "note": "2026-12 に e-Gov の現行条文と照合（問題追加3回目）。最終確定は監修者。"
+      "reviewed": true,
+      "reviewedAt": "2026-12-11",
+      "note": "2026-12 に e-Gov の現行条文と照合（問題追加3回目）。 2026-12-11 に制作者（開発者本人）が監修した。"
     }
   },
   {
@@ -717,9 +717,9 @@
       "numeric": false
     },
     "review": {
-      "reviewed": false,
-      "reviewedAt": null,
-      "note": "2026-12 に e-Gov の現行条文と照合（問題追加3回目）。最終確定は監修者。"
+      "reviewed": true,
+      "reviewedAt": "2026-12-11",
+      "note": "2026-12 に e-Gov の現行条文と照合（問題追加3回目）。 2026-12-11 に制作者（開発者本人）が監修した。"
     }
   },
   {
@@ -755,9 +755,9 @@
       "numeric": false
     },
     "review": {
-      "reviewed": false,
-      "reviewedAt": null,
-      "note": "2026-12 に e-Gov の現行条文と照合（問題追加3回目）。最終確定は監修者。"
+      "reviewed": true,
+      "reviewedAt": "2026-12-11",
+      "note": "2026-12 に e-Gov の現行条文と照合（問題追加3回目）。 2026-12-11 に制作者（開発者本人）が監修した。"
     }
   },
   {
@@ -793,9 +793,9 @@
       "numeric": false
     },
     "review": {
-      "reviewed": false,
-      "reviewedAt": null,
-      "note": "2026-12 に e-Gov の現行条文と照合（問題追加3回目）。最終確定は監修者。"
+      "reviewed": true,
+      "reviewedAt": "2026-12-11",
+      "note": "2026-12 に e-Gov の現行条文と照合（問題追加3回目）。 2026-12-11 に制作者（開発者本人）が監修した。"
     }
   },
   {
@@ -831,9 +831,9 @@
       "numeric": true
     },
     "review": {
-      "reviewed": false,
-      "reviewedAt": null,
-      "note": "法令の条文ではないため e-Gov では照合していない（問題追加3回目）。公的な資料での確認と、最終確定は監修者。"
+      "reviewed": true,
+      "reviewedAt": "2026-12-11",
+      "note": "法令の条文ではないため e-Gov では照合していない（問題追加3回目）。公的な資料での確認と、 2026-12-11 に制作者（開発者本人）が監修した。"
     }
   },
   {
@@ -867,9 +867,9 @@
       "numeric": false
     },
     "review": {
-      "reviewed": false,
-      "reviewedAt": null,
-      "note": "法令の条文ではないため e-Gov では照合していない（問題追加3回目）。公的な資料での確認と、最終確定は監修者。"
+      "reviewed": true,
+      "reviewedAt": "2026-12-11",
+      "note": "法令の条文ではないため e-Gov では照合していない（問題追加3回目）。公的な資料での確認と、 2026-12-11 に制作者（開発者本人）が監修した。"
     }
   },
   {
@@ -903,9 +903,9 @@
       "numeric": false
     },
     "review": {
-      "reviewed": false,
-      "reviewedAt": null,
-      "note": "法令の条文ではないため e-Gov では照合していない（問題追加3回目）。公的な資料での確認と、最終確定は監修者。"
+      "reviewed": true,
+      "reviewedAt": "2026-12-11",
+      "note": "法令の条文ではないため e-Gov では照合していない（問題追加3回目）。公的な資料での確認と、 2026-12-11 に制作者（開発者本人）が監修した。"
     }
   },
   {
@@ -939,9 +939,9 @@
       "numeric": false
     },
     "review": {
-      "reviewed": false,
-      "reviewedAt": null,
-      "note": "法令の条文ではないため e-Gov では照合していない（問題追加3回目）。公的な資料での確認と、最終確定は監修者。"
+      "reviewed": true,
+      "reviewedAt": "2026-12-11",
+      "note": "法令の条文ではないため e-Gov では照合していない（問題追加3回目）。公的な資料での確認と、 2026-12-11 に制作者（開発者本人）が監修した。"
     }
   },
   {
@@ -975,9 +975,9 @@
       "numeric": false
     },
     "review": {
-      "reviewed": false,
-      "reviewedAt": null,
-      "note": "法令の条文ではないため e-Gov では照合していない（問題追加3回目）。公的な資料での確認と、最終確定は監修者。"
+      "reviewed": true,
+      "reviewedAt": "2026-12-11",
+      "note": "法令の条文ではないため e-Gov では照合していない（問題追加3回目）。公的な資料での確認と、 2026-12-11 に制作者（開発者本人）が監修した。"
     }
   },
   {
@@ -1014,9 +1014,9 @@
       "numeric": false
     },
     "review": {
-      "reviewed": false,
-      "reviewedAt": null,
-      "note": "2026-12 に e-Gov の現行条文と照合（問題追加4回目）。最終確定は監修者。"
+      "reviewed": true,
+      "reviewedAt": "2026-12-11",
+      "note": "2026-12 に e-Gov の現行条文と照合（問題追加4回目）。 2026-12-11 に制作者（開発者本人）が監修した。"
     }
   },
   {
@@ -1052,9 +1052,9 @@
       "numeric": true
     },
     "review": {
-      "reviewed": false,
-      "reviewedAt": null,
-      "note": "2026-12 に e-Gov の現行条文と照合（問題追加4回目）。最終確定は監修者。"
+      "reviewed": true,
+      "reviewedAt": "2026-12-11",
+      "note": "2026-12 に e-Gov の現行条文と照合（問題追加4回目）。 2026-12-11 に制作者（開発者本人）が監修した。"
     }
   },
   {
@@ -1090,9 +1090,9 @@
       "numeric": false
     },
     "review": {
-      "reviewed": false,
-      "reviewedAt": null,
-      "note": "2026-12 に e-Gov の現行条文と照合（問題追加4回目）。最終確定は監修者。"
+      "reviewed": true,
+      "reviewedAt": "2026-12-11",
+      "note": "2026-12 に e-Gov の現行条文と照合（問題追加4回目）。 2026-12-11 に制作者（開発者本人）が監修した。"
     }
   }
 ]

@@ -55,9 +55,9 @@ for (const [path, chapter] of all) describe(`${path} data`, () => {
     }
   });
 
-  it('is marked as unreviewed draft', () => {
-    expect(chapter.reviewed).toBe(false);
-    expect(chapter.draftNotice).toContain('監修前ドラフト');
+  it('is marked as reviewed by the author (no draft wording)', () => {
+    expect(chapter.reviewed).toBe(true);
+    expect(chapter.draftNotice).not.toContain('監修前ドラフト');
   });
 });
 

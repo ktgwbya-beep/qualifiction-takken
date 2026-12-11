@@ -1,7 +1,7 @@
 {
   "title": "後日談",
-  "reviewed": false,
-  "draftNotice": "監修前ドラフト：後日談の台詞は試作です。問題の正解・解説は問題データ（監修確認待ち）に従います。",
+  "reviewed": true,
+  "draftNotice": "問題の正解・解説は、制作者が監修した問題データに従います。",
   "topics": {
     "juyo-jiko": {
       "background": "office",

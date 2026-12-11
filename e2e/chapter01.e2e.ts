@@ -17,6 +17,7 @@ import {
   closeRecap,
 } from './helpers';
 import { splitSpeaker } from '../src/game/staging';
+import about from '../src/data/about.json' with { type: 'json' };
 
 const exploreIndex = chapter.steps.findIndex((s) => s.type === 'explore');
 const firstQuestionIndex = chapter.steps.findIndex((s) => s.type === 'question');
@@ -417,13 +418,37 @@ test('確認問題を間違えても、物語の中の一発正解には入ら�
   await expect(page.getByText(/確認問題：2 \/ 3/)).toBeVisible();
 });
 
-test('監修前の解説の下に共通の注意書きが出て、本文には「監修前ドラフト」が出ない', async ({ page }) => {
+test('監修済みの解説には下書きの注意書きが出ず、「詳しく調べる」で条文・検索・公式の案内へ行ける', async ({ page }) => {
   await openChapter1(page);
   for (const step of chapter.steps.slice(0, firstQuestionIndex)) await playStep(page, step);
   const step = chapter.steps[firstQuestionIndex];
   if (step.type !== 'question') throw new Error('question がない');
   const q = questionOf(step);
   await button(page, q.choices[q.answerIndex]).click();
-  await expect(page.locator('.draft-note')).toHaveText(DRAFT_EXPLANATION_NOTE);
+  await expect(page.locator('.draft-note')).toHaveCount(0);
+  await expect(page.locator('.feedback')).not.toContainText(DRAFT_EXPLANATION_NOTE);
   await expect(page.locator('.feedback')).not.toContainText('監修前ドラフト');
+
+  const lookupBox = page.locator('details.lookup');
+  await lookupBox.locator('summary').click();
+  const law = lookupBox.getByRole('link', { name: /宅地建物取引業法 35条/ });
+  await expect(law).toHaveAttribute('href', /^https:\/\/laws\.e-gov\.go\.jp\/law\/.+#.*At_35$/);
+  await expect(law).toHaveAttribute('target', '_blank');
+  await expect(lookupBox.getByRole('link', { name: /で検索/ }).first()).toHaveAttribute('href', /^https:\/\/www\.google\.com\/search\?q=/);
+  await expect(lookupBox.getByRole('link', { name: /e-Gov法令検索/ })).toBeVisible();
+  await expectNoHorizontalOverflow(page);
+});
+
+test('タイトル画面から「このアプリについて・免責事項」を開け、AI画像生成と合格を約束しないことが書いてある', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByText(about.shortNotice)).toBeVisible();
+  await button(page, about.buttonLabel).click();
+  const dialog = page.getByRole('dialog', { name: about.title });
+  await expect(dialog).toBeVisible();
+  await expect(dialog).toContainText('AI画像生成');
+  await expect(dialog).toContainText('合格を約束するものではありません');
+  await expectNoHorizontalOverflow(page);
+  await page.screenshot({ path: 'e2e-results/screens/00-about.png', fullPage: true });
+  await dialog.getByRole('button', { name: about.closeLabel }).click();
+  await expect(dialog).toHaveCount(0);
 });

@@ -10,9 +10,9 @@ const scenes = [...Object.values(review.topics), review.default];
 const allLines: Line[] = [...scenes.flatMap((s) => s.lines), ...review.empty, ...review.end];
 
 describe('review.json（後日談の台詞）', () => {
-  it('未監修のドラフト表記がある', () => {
-    expect(review.reviewed).toBe(false);
-    expect(review.draftNotice).toContain('監修前ドラフト');
+  it('監修済みで、ドラフト表記は残っていない', () => {
+    expect(review.reviewed).toBe(true);
+    expect(review.draftNotice).not.toContain('監修前ドラフト');
   });
 
   it('論点コードは topics.json にあるもの', () => {
