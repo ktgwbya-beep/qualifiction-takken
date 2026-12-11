@@ -44,14 +44,20 @@ p { line-height: 1.8; margin: 0 0 10px; }
 }
 .character-slot {
   position: absolute;
-  bottom: 128px; /* テキストボックスの上に立つ */
-  width: min(58%, 300px);
+  /* 立ち絵の下の切れ目は、テキストボックスや選択肢の枠の後ろに隠す（画面の下寄りに立たせる） */
+  bottom: 56px;
+  width: min(54%, 300px);
   transition: opacity 0.35s ease, transform 0.35s ease;
 }
-.character-slot.left { left: -4%; }
+.character-slot.left { left: 0; }
 .character-slot.center { left: 50%; transform: translateX(-50%); }
-.character-slot.right { right: -4%; }
-.character { width: 100%; height: auto; display: block; filter: drop-shadow(0 6px 10px rgba(0,0,0,0.25)); }
+.character-slot.right { right: 0; }
+.character {
+  width: 100%; height: auto; display: block; filter: drop-shadow(0 6px 10px rgba(0,0,0,0.25));
+  /* 腰の位置でぷつっと切れて見えないよう、下の方をだんだん透明にする */
+  -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 98%);
+  mask-image: linear-gradient(to bottom, #000 72%, transparent 98%);
+}
 .character.dimmed { filter: brightness(0.55) saturate(0.7); }
 /* 生成画像の背景・立ち絵 */
 .bg-image { object-fit: cover; object-position: center; }
@@ -167,10 +173,10 @@ button.small-button {
 .overlay {
   position: absolute;
   left: 14px; right: 14px;
-  /* 上の見出し（章名・フェーズ・ボタン）の下に出す。見出しのボタンを隠さない */
-  top: var(--header-h, 168px);
+  /* 選択肢などは画面の下に出す。高くなっても上の見出し（章名・フェーズ・ボタン）は隠さない */
+  bottom: 12px;
   z-index: 8;
-  max-height: calc(100dvh - var(--header-h, 168px) - 12px);
+  max-height: calc(100dvh - var(--header-h, 168px) - 24px);
   overflow-y: auto;
   padding: 18px 16px;
   border-radius: 16px;
@@ -216,7 +222,7 @@ button.small-button {
 
 /* PC幅では立ち絵を少し大きく */
 @media (min-width: 560px) {
-  .character-slot { width: 320px; bottom: 140px; }
+  .character-slot { width: 320px; bottom: 64px; }
   .textbox-text { font-size: 1.08em; }
 }
 
@@ -523,3 +529,10 @@ button.about-entry { background: transparent; border: none; text-decoration: und
 .series-actions button.about-entry { align-self: center; }
 .edition-panel { background: #fffdf8; }
 .series-actions .primary { background: var(--amber); border-color: var(--amber); color: #1c2b4a; font-weight: 800; }
+
+/* 先輩のひとこと（テキストボックス）と一緒に出す枠は、テキストボックスを隠さないよう上に出す */
+.overlay.review-panel, .overlay.report-panel { top: var(--header-h, 168px); bottom: auto; }
+/* 宅建編のトップは、顔が下の枠に隠れないよう立ち絵を高めに立たせる */
+.stage:has(.edition-panel) .character-slot { bottom: 150px; }
+/* 低い選択肢の枠が下にあるときは、立ち絵の顔が枠の上に出るよう持ち上げる（腰から下は枠の後ろ） */
+.stage.with-low-overlay .character-slot { bottom: max(56px, calc(var(--overlay-h) - 70px)); }
