@@ -54,9 +54,10 @@ p { line-height: 1.8; margin: 0 0 10px; }
 .character-slot.right { right: 0; }
 .character {
   width: 100%; height: auto; display: block; filter: drop-shadow(0 6px 10px rgba(0,0,0,0.25));
-  /* 腰の位置でぷつっと切れて見えないよう、下の方をだんだん透明にする */
-  -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 98%);
-  mask-image: linear-gradient(to bottom, #000 72%, transparent 98%);
+  /* 腰の位置でぷつっと切れて見えないよう、下の境目だけを少しずつ透明にする（体は透けさせない） */
+  -webkit-mask-image: linear-gradient(to bottom, #000 93%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 93%, transparent 100%);
+  transform-origin: top center;
 }
 .character.dimmed { filter: brightness(0.55) saturate(0.7); }
 /* 生成画像の背景・立ち絵 */
@@ -275,7 +276,18 @@ button.evidence-choice small { opacity: 0.8; }
 
 /* 選択肢ごとの解説（回答後に開ける） */
 .choice-explanations { margin: 10px 0 14px; }
-.choice-explanations summary { cursor: pointer; font-weight: 700; padding: 8px 0; }
+.choice-explanations { margin: 4px 0 0; }
+/* 「選択肢ごとの解説」を押せるボタンだとわかる見た目にする（開くと ▲ に変わる） */
+.choice-explanations summary, .lookup summary {
+  cursor: pointer; font-weight: 700; list-style: none;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  min-height: 44px; padding: 8px 14px; border-radius: 10px;
+}
+.choice-explanations summary::-webkit-details-marker, .lookup summary::-webkit-details-marker { display: none; }
+.choice-explanations summary::after, .lookup summary::after { content: '開く ▼'; font-size: 0.78rem; font-weight: 700; white-space: nowrap; }
+.choice-explanations[open] summary::after, .lookup[open] summary::after { content: '閉じる ▲'; }
+.choice-explanations summary { border: 2px solid var(--navy); background: #fff; color: var(--navy); box-shadow: 0 2px 0 rgba(28,43,74,0.25); }
+.choice-explanations[open] summary { margin-bottom: 8px; }
 .choice-explanations ul { padding-left: 1.2em; margin: 6px 0 0; }
 .choice-explanations li { margin-bottom: 10px; line-height: 1.6; }
 
@@ -465,8 +477,10 @@ button.option.glow { border-color: var(--amber); animation: spot-glow 1.6s ease-
 .hero-name input { flex: 1; min-width: 0; min-height: 36px; padding: 4px 8px; border: 2px solid var(--navy); border-radius: 10px; font: inherit; font-size: 0.9rem; }
 
 /* ===== 詳しく調べる ===== */
-.lookup { margin: 10px 0 0; padding: 8px 12px; border: 1px solid #d8d0bf; border-radius: 10px; background: #fbf7ee; }
-.lookup summary { cursor: pointer; font-weight: 700; color: #2b5a8a; min-height: 32px; display: flex; align-items: center; }
+.lookup { margin: 10px 0 18px; padding: 0; border: 1px solid #d8d0bf; border-radius: 10px; background: #fbf7ee; }
+.lookup[open] { padding-bottom: 10px; }
+.lookup > :not(summary) { margin-left: 12px; margin-right: 12px; }
+.lookup summary { color: #2b5a8a; }
 .lookup h4 { margin: 10px 0 4px; font-size: 0.85rem; }
 .lookup ul { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 6px; }
 .lookup a, .term-search { color: #2b5a8a; overflow-wrap: anywhere; }

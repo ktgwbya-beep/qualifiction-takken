@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import assets from '../data/imageAssets.json';
+import layout from '../data/characterLayout.json';
 import { EXPRESSIONS } from '../game/staging';
 import type { CharacterId, Expression } from '../game/types';
 
@@ -175,9 +176,13 @@ export default function Character({ id, expression = 'normal', dimmed = false }:
   const [failed, setFailed] = useState<string | null>(null);
   // 全員・全表情の画像がそろうまでは SVG で描く（絵柄を混ぜない）
   if (!assets.characterImages || missingCharacters.includes(id) || failed === src) return <CharacterSvg id={id} expression={expression} dimmed={dimmed} />;
+  // 主人公を基準に、頭の大きさと頭のてっぺんの高さをそろえる（src/data/characterLayout.json）
+  const fit = (layout.characters as Record<string, { scale: number; shiftY: number }>)[id];
+  const style = fit && (fit.scale !== 1 || fit.shiftY !== 0) ? { transform: `translateY(${fit.shiftY}%) scale(${fit.scale})` } : undefined;
   return (
     <img
       className={`character character-image${dimmed ? ' dimmed' : ''}`}
+      style={style}
       src={src}
       alt=""
       data-character={id}
