@@ -156,6 +156,8 @@ export interface Chapter {
   sourceMemo: string;
   // 新出用語（基準 8〜12語）
   terms?: Term[];
+  // 確認問題に目安の時間を出す（最終章の本番形式の練習）。時間をすぎても止めない
+  timedConfirmation?: { minutes: number; note: string };
   steps: Step[];
 }
 

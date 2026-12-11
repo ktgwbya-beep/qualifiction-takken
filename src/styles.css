@@ -414,3 +414,46 @@ button.option.glow { border-color: var(--amber); animation: spot-glow 1.6s ease-
 .setting-row input[type="range"] { width: 150px; accent-color: var(--amber); }
 .setting-row .small-choice { min-height: 36px; min-width: 64px; padding: 4px 10px; text-align: center; font-size: 0.85rem; }
 .setting-row .small-choice.selected { background: var(--navy); color: #fff; font-weight: 700; }
+
+/* ===== 連続学習・町の評判・今日はここまで ===== */
+.streak-line { margin: -4px 0 10px; font-size: 0.85rem; }
+.town-card { margin-top: 12px; text-align: left; }
+.town-card h2 { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.town-meter { color: var(--amber); letter-spacing: 2px; font-size: 0.8rem; }
+.town-label { margin: 0 0 4px; font-weight: 700; color: var(--teal); }
+.town-card p { line-height: 1.7; }
+.done-today { font-weight: 700; color: var(--teal); }
+
+/* ===== 本番形式の模試（物語の演出なしの静かな画面） ===== */
+.mock-stage { background: #eef1f5; }
+.mock-stage .mock-panel { top: 64px; bottom: 16px; overflow-y: auto; text-align: left; }
+.mock-stage .mock-question { top: 56px; }
+.mock-header { position: absolute; top: 0; left: 0; right: 0; height: 48px; z-index: 9; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 12px; background: var(--navy); color: #fff; font-size: 0.85rem; }
+.mock-clock { font-variant-numeric: tabular-nums; font-weight: 700; }
+.mock-stem { margin: 0; line-height: 1.75; }
+.mock-choices { list-style: none; padding: 0; margin: 0; }
+.mock-choices button.option { text-align: left; margin-bottom: 8px; }
+.mock-choices button.option.picked { background: var(--navy); color: #fff; }
+.mock-question .flag { align-self: flex-start; min-height: 36px; padding: 4px 12px; font-size: 0.85rem; }
+.mock-question .flag.selected { background: var(--amber); border-color: var(--amber); color: #fff; }
+.mock-nav { display: flex; gap: 8px; }
+.mock-nav button { flex: 1; }
+.mock-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+.mock-grid button { width: 100%; min-height: 40px; padding: 2px; font-size: 0.8rem; }
+.mock-grid button.done { background: #dfe7f2; }
+.mock-grid button.current { border-color: var(--amber); }
+.mock-score { font-size: 1.05rem; }
+.mock-score strong { font-size: 1.6rem; margin-right: 4px; }
+.mock-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+.mock-table th, .mock-table td { padding: 6px 4px; border-bottom: 1px solid rgba(28,43,74,0.15); text-align: left; }
+.mock-review { margin-top: 8px; padding: 8px 0; border-bottom: 1px solid rgba(28,43,74,0.12); }
+.mock-review summary { cursor: pointer; line-height: 1.6; }
+.mock-review p { margin: 6px 0 0; line-height: 1.7; font-size: 0.9rem; }
+
+/* ===== 最終章の確認問題の目安時間 ===== */
+.confirm-timer { margin: 6px 0 0; padding: 3px 10px; border-radius: 999px; background: rgba(20,28,46,0.6); color: #fff; font-size: 0.74rem; font-variant-numeric: tabular-nums; display: inline-block; }
+.confirm-timer.over { background: rgba(154,106,18,0.85); }
+
+/* ===== 主人公の名前 ===== */
+.hero-name label { flex: none; }
+.hero-name input { flex: 1; min-width: 0; min-height: 36px; padding: 4px 8px; border: 2px solid var(--navy); border-radius: 10px; font: inherit; font-size: 0.9rem; }

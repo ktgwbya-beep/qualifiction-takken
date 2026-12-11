@@ -26,6 +26,7 @@ const data = reviewJson as unknown as {
   default: Scene;
   empty: DialogueLine[];
   end: DialogueLine[];
+  doneForToday: string;
 };
 
 // 後日談の会話を、章の会話と同じ形（DialogueStep）にして演出の決め方を使い回す
@@ -121,6 +122,7 @@ export function ReviewSession({ review, topBar, onRecord, onExit, se, drill, pla
           <p>
             正解：{correct} / {queue.length}
           </p>
+          {!drill && dueItems(review, Date.now()).length === 0 && <p className="done-today">{data.doneForToday}</p>}
           <p className="note">{data.draftNotice}</p>
           <button className="primary" onClick={onExit}>
             {exitLabel}

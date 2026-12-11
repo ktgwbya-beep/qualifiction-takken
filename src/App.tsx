@@ -61,6 +61,10 @@ import { resolveQuestion } from './game/questionBank';
 import { dueItems, recordResult, type ReviewResult, type ReviewState } from './learning/review';
 import { ReviewSession } from './components/ReviewSession';
 import { WeaknessReport } from './components/WeaknessReport';
+import { MockExam } from './components/MockExam';
+import { HERO_NAME_MAX, HERO_SPEAKER, displaySpeaker, loadHeroName, normalizeHeroName, saveHeroName } from './game/heroName';
+import { formatClock } from './learning/mock';
+import mockExam from './data/mockExam.json';
 import { loadReviewState, saveReviewState } from './learning/storage';
 import { bank, questions, subjects, topics } from './game/questionData';
 import { buildWeaknessReport } from './learning/weakness';
@@ -70,9 +74,12 @@ import {
   chapterQuestionIds,
   nextAction,
   rateChapter,
+  studyStreak,
   subjectTestQuestions,
   takkenLevel,
+  townState,
 } from './learning/progress';
+import townJson from './data/town.json';
 import {
   BACKGROUND_IDS,
   CHARACTER_IDS,
@@ -156,7 +163,7 @@ const PAIR: StagedCharacter[] = [
 ];
 
 export default function App() {
-  const [screen, setScreen] = useState<'title' | 'chapters' | 'game' | 'review' | 'report' | 'glossary' | 'practice'>('title')
+  const [screen, setScreen] = useState<'title' | 'chapters' | 'game' | 'review' | 'report' | 'glossary' | 'practice' | 'mock'>('title')
   // 弱点レポートから始めた特訓（ないときは通常の後日談）
   // from：終わったら戻る画面。plain：会話を出さず問題だけ（問題モード）
   const [drill, setDrill] = useState<{
@@ -206,6 +213,9 @@ export default function App() {
     }
   }, [read]);
   const [idleGlow, setIdleGlow] = useState(false);
+  // 主人公の名前（表示だけ。章データの話者名は変えない）
+  const [heroName, setHeroName] = useState(loadHeroName);
+  const [heroDraft, setHeroDraft] = useState(() => (loadHeroName() === HERO_SPEAKER ? '' : loadHeroName()));
   // 文字サイズ（会話・選択肢・パネルの文字に効く。CSS の --text-scale）
   const [textSize, setTextSize] = useState<TextSize>(loadTextSize);
   useEffect(() => {
@@ -307,7 +317,7 @@ export default function App() {
   }
 
   // BGM を場面に合わせる（鳴らし始めはユーザーの操作のあと）
-  const bgmMood: BgmMood = screen === 'review' || screen === 'report' ? 'warm' : screen !== 'game' ? 'bright' : (scene?.bgm ?? 'warm');
+  const bgmMood: BgmMood = screen === 'mock' ? 'quiet' : screen === 'review' || screen === 'report' ? 'warm' : screen !== 'game' ? 'bright' : (scene?.bgm ?? 'warm');
   useEffect(() => {
     sound.setBgm(bgmMood);
   }, [bgmMood]);
@@ -375,6 +385,22 @@ export default function App() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [skipping, screen, save.stepIndex, skippable, overlayOpen]);
 
+  // 最終章の確認問題：目安の時間を出す（止めはしない）。確認問題に入った時刻から数える
+  const timed = chapter.timedConfirmation;
+  const inTimedConfirm = screen === 'game' && !!timed && step?.type === 'question' && step.confirmation === true;
+  const [confirmStart, setConfirmStart] = useState<{ chapterId: string; at: number } | null>(null);
+  const [clockNow, setClockNow] = useState(() => Date.now());
+  useEffect(() => {
+    if (!inTimedConfirm) return;
+    if (confirmStart?.chapterId !== chapter.id) setConfirmStart({ chapterId: chapter.id, at: Date.now() });
+    const t = window.setInterval(() => setClockNow(Date.now()), 1000);
+    return () => window.clearInterval(t);
+  }, [inTimedConfirm, chapter.id, confirmStart?.chapterId]);
+  const confirmLeftMs =
+    inTimedConfirm && timed && confirmStart?.chapterId === chapter.id
+      ? Math.max(0, confirmStart.at + timed.minutes * 60_000 - clockNow)
+      : null;
+
   // 調査の画面でしばらく操作がないと、調べていない場所をほのかに光らせる（設定でオフにできる）
   const exploring = screen === 'game' && step?.type === 'explore' && !spot;
   useEffect(() => {
@@ -395,6 +421,7 @@ export default function App() {
     startSound();
     se('select');
     setSave(emptySave);
+    setConfirmStart(null);
     setLine({ step: 0, index: 0 });
     resetView();
     setScreen('game');
@@ -532,6 +559,30 @@ export default function App() {
       {volumeSlider('効果音の音量', 'se')}
       {flagToggle('オート送り', autoPlay, setAutoPlay)}
       {flagToggle('調べていない場所を光らせる', glowOn, setGlowOn)}
+      <form
+        className="setting-row hero-name"
+        onSubmit={(e) => {
+          e.preventDefault();
+          se('select');
+          const name = normalizeHeroName(heroDraft);
+          saveHeroName(name);
+          setHeroName(name);
+          setHeroDraft(name === HERO_SPEAKER ? '' : name);
+        }}
+      >
+        <label htmlFor="hero-name">主人公の名前</label>
+        <input
+          id="hero-name"
+          value={heroDraft}
+          maxLength={HERO_NAME_MAX}
+          placeholder={HERO_SPEAKER}
+          onChange={(e) => setHeroDraft(e.target.value)}
+        />
+        <button type="submit" className="small-choice">
+          決める
+        </button>
+      </form>
+      <p className="note">いまの名前：{heroName}（会話の名前の欄に出ます。空にすると「{HERO_SPEAKER}」）</p>
     </section>
   );
 
@@ -606,6 +657,36 @@ export default function App() {
     </p>
   );
 
+  // 連続学習日数（途切れても失うものはない）
+  const streak = studyStreak(review, Date.now());
+  const streakLine = (
+    <p className="streak-line">
+      連続学習：<strong>{streak.days}日</strong>
+      {streak.days > 0 && !streak.studiedToday ? '（今日はまだ）' : ''}
+    </p>
+  );
+
+  // 町の評判（クリアした章の数で商店街が元気になる）
+  const clearedCount = chapterMap.filter((c) => c.playable && loadSave(c.id).cleared).length;
+  const town = townState(clearedCount, townJson.stages);
+  const townCard = (
+    <section className="card town-card" aria-label={townJson.title}>
+      <h2>
+        {townJson.title}
+        <span className="town-meter" aria-label={`${town.level} / ${town.maxLevel}`}>
+          {'●'.repeat(town.level)}
+          {'○'.repeat(town.maxLevel - town.level)}
+        </span>
+      </h2>
+      <p className="town-label">{town.stage.label}</p>
+      <p>{town.stage.text}</p>
+      <p className="note">
+        {town.toNext !== null ? `次の変化まで あと${town.toNext}章。` : ''}
+        {townJson.note}
+      </p>
+    </section>
+  );
+
   // 次にやること（1つだけ）
   const action = nextAction(chapterMap, loadSave, dueCount, chapterId);
   const actionButton = (
@@ -676,6 +757,10 @@ export default function App() {
         onExit={() => goScreen('chapters')}
       />
     );
+  }
+
+  if (screen === 'mock') {
+    return <MockExam topBar={quitBar('chapters')} onRecord={recordReview} onExit={() => goScreen('chapters')} se={se} />;
   }
 
   if (screen === 'practice') {
@@ -829,6 +914,7 @@ export default function App() {
           <h1>{APP_SHORT_TITLE}</h1>
           <p className="catch">章の⬜︎を埋めていこう。</p>
           {levelLine}
+          {streakLine}
           {actionButton}
           <ul className="chapter-list">
             {chapterMap.map((c) => {
@@ -853,9 +939,13 @@ export default function App() {
             })}
           </ul>
           <p className="note">習得＝クリアして、確認問題に基準以上正解した章</p>
+          {townCard}
           {reviewButton}
           {reportButton}
           {practiceButton}
+          <button className="review-entry" onClick={() => goScreen('mock')}>
+            {mockExam.title}
+          </button>
           <button className="review-entry" onClick={() => goScreen('glossary')}>
             用語手帳
           </button>
@@ -953,6 +1043,13 @@ export default function App() {
             </li>
           ))}
         </ol>
+        {confirmLeftMs !== null && timed && (
+          <p className={`confirm-timer${confirmLeftMs === 0 ? ' over' : ''}`} role="timer" aria-label="確認問題の目安の時間">
+            {confirmLeftMs > 0
+              ? `確認問題 目安の残り時間 ${formatClock(confirmLeftMs)}（${timed.minutes}分）`
+              : '目安の時間をすぎました。このまま解けます。'}
+          </p>
+        )}
         <div className="header-actions">
           <button
             className={`small-button${hintedInFile ? ' hinted' : ''}`}
@@ -1226,7 +1323,7 @@ export default function App() {
             <ol className="log-list">
               {gameLog.map((l, i) => (
                 <li key={i}>
-                  <strong>{l.speaker}</strong>
+                  <strong>{displaySpeaker(l.speaker, heroName)}</strong>
                   <br />
                   {l.text}
                 </li>
@@ -1271,7 +1368,7 @@ export default function App() {
                 <ol className="log-list">
                   {recap.lastLines.map((l, i) => (
                     <li key={i}>
-                      <strong>{l.speaker}</strong>
+                      <strong>{displaySpeaker(l.speaker, heroName)}</strong>
                       <br />
                       {l.text}
                     </li>

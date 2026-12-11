@@ -9,7 +9,9 @@ import {
   rateChapter,
   resolutionMistakes,
   subjectTestQuestions,
+  studyStreak,
   takkenLevel,
+  townState,
   trustOf,
 } from './progress';
 import { MASTERED_LEVEL, createReviewState, type ReviewState } from './review';
@@ -101,5 +103,52 @@ describe('問題モード', () => {
     const picked = subjectTestQuestions(['x', 'y', 'z'], st, 2, 1);
     expect(picked).toHaveLength(2);
     expect(picked).not.toContain('x');
+  });
+});
+
+describe('連続学習日数', () => {
+  const DAY = 86_400_000;
+  const noon = new Date(2026, 11, 11, 12).getTime();
+  const answeredOn = (times: number[]): ReviewState => {
+    const st = createReviewState();
+    st.items.q = {
+      questionId: 'q',
+      level: 1,
+      dueAt: 0,
+      lastAnsweredAt: times[times.length - 1],
+      history: times.map((at) => ({ correct: true, hinted: false, ms: 0, source: 'review' as const, at })),
+    };
+    return st;
+  };
+
+  it('今日まで3日続けていれば3日', () => {
+    expect(studyStreak(answeredOn([noon - 2 * DAY, noon - DAY, noon]), noon)).toEqual({ days: 3, studiedToday: true });
+  });
+
+  it('今日まだでも、昨日まで続いていれば数える。2日あくと0から', () => {
+    expect(studyStreak(answeredOn([noon - 2 * DAY, noon - DAY]), noon)).toEqual({ days: 2, studiedToday: false });
+    expect(studyStreak(answeredOn([noon - 3 * DAY]), noon)).toEqual({ days: 0, studiedToday: false });
+    expect(studyStreak(createReviewState(), noon)).toEqual({ days: 0, studiedToday: false });
+  });
+});
+
+describe('町の評判', () => {
+  const stages = [
+    { minCleared: 0, label: 'a', text: '' },
+    { minCleared: 2, label: 'b', text: '' },
+    { minCleared: 5, label: 'c', text: '' },
+  ];
+  it('クリアした章の数で段階が上がる', () => {
+    expect(townState(0, stages)).toMatchObject({ level: 1, toNext: 2, maxLevel: 3 });
+    expect(townState(3, stages)).toMatchObject({ level: 2, toNext: 2 });
+    expect(townState(9, stages)).toMatchObject({ level: 3, toNext: null });
+  });
+
+  it('町の評判のデータは、0章から始まり、最後は全15章クリア', async () => {
+    const town = (await import('../data/town.json')).default;
+    const mins = town.stages.map((s) => s.minCleared);
+    expect(mins[0]).toBe(0);
+    expect(mins[mins.length - 1]).toBe(15);
+    expect([...mins].sort((a, b) => a - b)).toEqual(mins);
   });
 });

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { autoDelayMs } from '../game/assist';
+import { displaySpeaker } from '../game/heroName';
 
 /**
  * サウンドノベルのテキストボックス。
@@ -80,7 +81,7 @@ export default function TextBox({
         }
       }}
     >
-      {speaker && <span className="name-plate">{speaker}</span>}
+      {speaker && <span className="name-plate">{displaySpeaker(speaker)}</span>}
       <p className="textbox-text">
         {text.slice(0, count)}
         {done && onAdvance && <span className="next-hint">{hint}</span>}

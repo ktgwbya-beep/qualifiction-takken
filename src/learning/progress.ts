@@ -2,7 +2,7 @@
 // 画面からは独立した純粋関数だけを置く。数値の区切りはすべて提案値（プロトタイプで見直す）。
 import { storyScore } from '../game/engine';
 import type { Chapter, ChapterSummary, SaveData } from '../game/types';
-import { MASTERED_LEVEL, type ReviewState } from './review';
+import { MASTERED_LEVEL, startOfDay, type ReviewState } from './review';
 import type { WeaknessReport } from './weakness';
 
 // ---- 依頼人の信頼（解決パートの判断で上下する演出パラメータ） ----
@@ -131,4 +131,60 @@ export function subjectTestQuestions(ids: string[], state: ReviewState, max: num
     return h;
   };
   return [...ids].sort((a, b) => levelOf(a) - levelOf(b) || mix(a) - mix(b)).slice(0, max);
+}
+
+// ---- 連続学習日数（途切れても失うものはない。表示だけ） ----
+export interface Streak {
+  days: number; // 今日（今日まだなら昨日）までの連続日数
+  studiedToday: boolean;
+}
+
+/** 問題に答えた日（端末の日付）を数える。今日まだ答えていなくても、昨日まで続いていれば数を出す */
+export function studyStreak(state: ReviewState, now: number): Streak {
+  const days = new Set<number>();
+  for (const item of Object.values(state.items)) {
+    for (const h of item.history) days.add(startOfDay(h.at));
+    if (item.history.length > 0) days.add(startOfDay(item.lastAnsweredAt));
+  }
+  const today = startOfDay(now);
+  const prevDay = (t: number) => {
+    const d = new Date(t);
+    d.setDate(d.getDate() - 1);
+    return startOfDay(d.getTime());
+  };
+  const studiedToday = days.has(today);
+  let cursor = studiedToday ? today : prevDay(today);
+  let n = 0;
+  while (days.has(cursor)) {
+    n += 1;
+    cursor = prevDay(cursor);
+  }
+  return { days: n, studiedToday };
+}
+
+// ---- 町の評判（章をクリアするたびに商店街が元気になる） ----
+export interface TownStage {
+  minCleared: number;
+  label: string;
+  text: string;
+}
+
+export interface TownState {
+  stage: TownStage;
+  level: number; // 1 から
+  maxLevel: number;
+  // 次の段階まで、あと何章クリアか（いちばん上なら null）
+  toNext: number | null;
+}
+
+export function townState(clearedCount: number, stages: TownStage[]): TownState {
+  const sorted = [...stages].sort((a, b) => a.minCleared - b.minCleared);
+  let i = 0;
+  while (i + 1 < sorted.length && clearedCount >= sorted[i + 1].minCleared) i += 1;
+  return {
+    stage: sorted[i],
+    level: i + 1,
+    maxLevel: sorted.length,
+    toNext: i + 1 < sorted.length ? sorted[i + 1].minCleared - clearedCount : null,
+  };
 }
