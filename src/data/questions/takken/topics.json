@@ -133,5 +133,50 @@
     "code": "kyoyu",
     "subject": "kenri",
     "name": "共有"
+  },
+  {
+    "code": "zousei",
+    "subject": "seigen",
+    "name": "宅地造成及び特定盛土等規制法"
+  },
+  {
+    "code": "kukaku",
+    "subject": "seigen",
+    "name": "土地区画整理法"
+  },
+  {
+    "code": "kotei",
+    "subject": "zei",
+    "name": "固定資産税"
+  },
+  {
+    "code": "inshi",
+    "subject": "zei",
+    "name": "印紙税"
+  },
+  {
+    "code": "joto",
+    "subject": "zei",
+    "name": "譲渡所得（居住用財産の特例など）"
+  },
+  {
+    "code": "hoshokin",
+    "subject": "gyoho",
+    "name": "営業保証金"
+  },
+  {
+    "code": "kyokai",
+    "subject": "gyoho",
+    "name": "保証協会（弁済業務保証金）"
+  },
+  {
+    "code": "baikai",
+    "subject": "gyoho",
+    "name": "媒介契約の規制"
+  },
+  {
+    "code": "torihikishi",
+    "subject": "gyoho",
+    "name": "宅地建物取引士（登録・宅建士証）"
   }
 ]
