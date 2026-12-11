@@ -161,6 +161,11 @@ function moodOf(status: AttemptStatus, lastCorrect: boolean): Expression | undef
 }
 
 
+// 宅建編のトップは落ち着いた表情（ノーマル）で立たせる
+const PAIR_NORMAL: StagedCharacter[] = [
+  { id: 'hero', expression: 'normal', active: true },
+  { id: 'azusa', expression: 'normal', active: true },
+];
 const PAIR: StagedCharacter[] = [
   { id: 'hero', expression: 'smile', active: true },
   { id: 'azusa', expression: 'smile', active: true },
@@ -673,7 +678,7 @@ export default function App() {
   // 宅建編のトップ（ここから章選択・続きから）
   if (screen === 'edition') {
     return (
-      <Stage scene={{ background: 'town', characters: PAIR }}>
+      <Stage scene={{ background: 'town', characters: PAIR_NORMAL }}>
         {topBar}
         <section className="title-panel edition-panel">
           <h1 className="edition-title">
