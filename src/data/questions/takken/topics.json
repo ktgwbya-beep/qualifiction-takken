@@ -258,5 +258,45 @@
     "code": "kashi",
     "subject": "gyoho",
     "name": "住宅瑕疵担保履行法"
+  },
+  {
+    "code": "chieki",
+    "subject": "kenri",
+    "name": "地役権"
+  },
+  {
+    "code": "sorin",
+    "subject": "kenri",
+    "name": "相隣関係"
+  },
+  {
+    "code": "ukeoi",
+    "subject": "kenri",
+    "name": "請負"
+  },
+  {
+    "code": "inin",
+    "subject": "kenri",
+    "name": "委任"
+  },
+  {
+    "code": "saikenjoto",
+    "subject": "kenri",
+    "name": "債権譲渡"
+  },
+  {
+    "code": "bensai",
+    "subject": "kenri",
+    "name": "弁済"
+  },
+  {
+    "code": "sosai",
+    "subject": "kenri",
+    "name": "相殺"
+  },
+  {
+    "code": "touki",
+    "subject": "kenri",
+    "name": "不動産登記法"
   }
 ]
