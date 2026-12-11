@@ -11,3 +11,7 @@ export const questions = Object.keys(subjectFiles)
 export const topics = topicsJson as Topic[];
 export const bank: QuestionBank = createBank(questions);
 export const subjects = subjectsJson as { code: SubjectCode; name: string }[];
+
+const topicNames = new Map(topics.map((t) => [t.code, t.name]));
+/** 論点コード → 論点の名前（見つからなければコードのまま） */
+export const topicNameOf = (code: string): string => topicNames.get(code) ?? code;

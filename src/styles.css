@@ -457,3 +457,18 @@ button.option.glow { border-color: var(--amber); animation: spot-glow 1.6s ease-
 /* ===== 主人公の名前 ===== */
 .hero-name label { flex: none; }
 .hero-name input { flex: 1; min-width: 0; min-height: 36px; padding: 4px 8px; border: 2px solid var(--navy); border-radius: 10px; font: inherit; font-size: 0.9rem; }
+
+/* ===== 詳しく調べる ===== */
+.lookup { margin: 10px 0 0; padding: 8px 12px; border: 1px solid #d8d0bf; border-radius: 10px; background: #fbf7ee; }
+.lookup summary { cursor: pointer; font-weight: 700; color: #2b5a8a; min-height: 32px; display: flex; align-items: center; }
+.lookup h4 { margin: 10px 0 4px; font-size: 0.85rem; }
+.lookup ul { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 6px; }
+.lookup a, .term-search { color: #2b5a8a; overflow-wrap: anywhere; }
+.term-search { font-size: 0.8rem; white-space: nowrap; }
+
+/* ===== このアプリについて ===== */
+button.about-entry { background: transparent; border: none; text-decoration: underline; font-size: 0.85rem; box-shadow: none; }
+.about-dialog { max-height: calc(100dvh - 40px); }
+.about-body { overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+.about-body h3 { margin: 0 0 2px; font-size: 0.95rem; }
+.about-body p { font-size: 0.88rem; }

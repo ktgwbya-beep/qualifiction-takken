@@ -1,0 +1,14 @@
+{
+  "heading": "詳しく調べる",
+  "intro": "わからないところ、もっと知りたいところは、条文や公式の案内で確かめてみよう。リンクは別のタブで開きます。",
+  "lawLabel": "条文を読む（e-Gov法令検索）",
+  "searchLabel": "ネットで調べる",
+  "searchBaseUrl": "https://www.google.com/search?q=",
+  "searchPrefix": "宅建",
+  "officialLabel": "公式の案内",
+  "official": [
+    { "label": "e-Gov法令検索（法令の原文）", "url": "https://laws.e-gov.go.jp/" },
+    { "label": "宅建試験の実施団体（不動産適正取引推進機構）", "url": "https://www.retio.or.jp/" }
+  ],
+  "glossarySearchLabel": "調べる"
+}

@@ -2,7 +2,7 @@
 // 出題・採点・時間の計算は src/learning/mock.ts。問題数・時間は src/data/mockExam.json の仮の値。
 import { useEffect, useState, type ReactNode } from 'react';
 import mockExam from '../data/mockExam.json';
-import { bank, questions, subjects } from '../game/questionData';
+import { bank, questions, subjects, topicNameOf } from '../game/questionData';
 import type { SeName } from '../audio/sound';
 import type { SubjectCode } from '../game/types';
 import type { ReviewResult } from '../learning/review';
@@ -17,6 +17,7 @@ import {
   type MockSession,
 } from '../learning/mock';
 import { DraftNote } from './DraftNote';
+import { LookupLinks } from './LookupLinks';
 
 function loadMock(): MockSession | null {
   try {
@@ -173,6 +174,7 @@ export function MockExam({ topBar, onRecord, onExit, se }: Props) {
                     </p>
                     <p>{q.explanation.summary}</p>
                     {!q.review.reviewed && <DraftNote />}
+                    <LookupLinks lawRefs={q.source.lawRefs} topicNames={q.topics.map(topicNameOf)} />
                   </details>
                 );
               })}

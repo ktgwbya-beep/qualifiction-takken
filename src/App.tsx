@@ -65,6 +65,9 @@ import { MockExam } from './components/MockExam';
 import { HERO_NAME_MAX, HERO_SPEAKER, displaySpeaker, loadHeroName, normalizeHeroName, saveHeroName } from './game/heroName';
 import { formatClock } from './learning/mock';
 import mockExam from './data/mockExam.json';
+import about from './data/about.json';
+import lookup from './data/lookup.json';
+import { searchUrl } from './learning/lookup';
 import { loadReviewState, saveReviewState } from './learning/storage';
 import { bank, questions, subjects, topics } from './game/questionData';
 import { buildWeaknessReport } from './learning/weakness';
@@ -163,6 +166,7 @@ const PAIR: StagedCharacter[] = [
 ];
 
 export default function App() {
+  const [showAbout, setShowAbout] = useState(false);
   const [screen, setScreen] = useState<'title' | 'chapters' | 'game' | 'review' | 'report' | 'glossary' | 'practice' | 'mock'>('title')
   // 弱点レポートから始めた特訓（ないときは通常の後日談）
   // from：終わったら戻る画面。plain：会話を出さず問題だけ（問題モード）
@@ -594,7 +598,7 @@ export default function App() {
           <div className="blank-mark" aria-hidden="true">⬜︎</div>
           <h1>{APP_TITLE}</h1>
           <p className="catch">{CATCH_COPY}</p>
-          <p className="note">{chapter.draftNotice}</p>
+          <p className="note">{about.shortNotice}</p>
           <button className="primary" onClick={() => goScreen('chapters')}>
             事件ファイルを開く
           </button>
@@ -609,7 +613,28 @@ export default function App() {
             </button>
           )}
           {textSizeControl}
+          <button className="about-entry" onClick={() => setShowAbout(true)}>
+            {about.buttonLabel}
+          </button>
         </section>
+        {showAbout && (
+          <div className="dialog-backdrop">
+            <section className="dialog about-dialog" role="dialog" aria-modal="true" aria-labelledby="about-title">
+              <h2 id="about-title">{about.title}</h2>
+              <div className="about-body">
+                {about.sections.map((sec) => (
+                  <section key={sec.heading}>
+                    <h3>{sec.heading}</h3>
+                    <p>{sec.body}</p>
+                  </section>
+                ))}
+              </div>
+              <button className="primary" onClick={() => setShowAbout(false)}>
+                {about.closeLabel}
+              </button>
+            </section>
+          </div>
+        )}
       </Stage>
     );
   }
@@ -799,7 +824,12 @@ export default function App() {
                   {picked.terms!.map((t) => (
                     <div key={t.id}>
                       <dt>{t.word}</dt>
-                      <dd>{t.meaning}</dd>
+                      <dd>
+                        {t.meaning}{' '}
+                        <a className="term-search" href={searchUrl(t.word)} target="_blank" rel="noopener noreferrer">
+                          {lookup.glossarySearchLabel}
+                        </a>
+                      </dd>
                     </div>
                   ))}
                 </dl>
@@ -889,7 +919,12 @@ export default function App() {
                   {g.terms.map((t) => (
                     <div key={t.id}>
                       <dt>{t.word}</dt>
-                      <dd>{t.meaning}</dd>
+                      <dd>
+                        {t.meaning}{' '}
+                        <a className="term-search" href={searchUrl(t.word)} target="_blank" rel="noopener noreferrer">
+                          {lookup.glossarySearchLabel}
+                        </a>
+                      </dd>
                     </div>
                   ))}
                 </dl>

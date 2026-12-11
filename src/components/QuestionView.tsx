@@ -4,6 +4,8 @@
 import { useState } from 'react';
 import { MAX_HINT_LEVEL, choiceOrder, statusOf, twoChoiceKeep } from '../game/engine';
 import { DraftNote } from './DraftNote';
+import { LookupLinks } from './LookupLinks';
+import { topicNameOf } from '../game/questionData';
 import type { ResolvedQuestion } from '../game/questionBank';
 import type { QuestionStep } from '../game/types';
 
@@ -129,6 +131,7 @@ export function QuestionView({ step, question, attempts, hintLevel, onAttempt, o
             </details>
           )}
           {!question.reviewed && <DraftNote />}
+          <LookupLinks lawRefs={question.lawRefs} topicNames={question.topics.map(topicNameOf)} />
           <button className="primary" onClick={onNext}>
             次へ
           </button>

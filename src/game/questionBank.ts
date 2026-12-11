@@ -18,6 +18,9 @@ export interface ResolvedQuestion {
   choiceExplanations: string[];
   // 監修済みか（false のあいだ、解説の下に共通の注意書きを出す）
   reviewed: boolean;
+  // 「詳しく調べる」に使う出典と論点コード
+  lawRefs: string[];
+  topics: string[];
 }
 
 // 場面の問いかけ（prompt）があればそれを、なければ通常形式の stem を出す
@@ -32,6 +35,8 @@ export function resolveQuestion(step: QuestionStep, b: QuestionBank): ResolvedQu
     explanation: q.explanation.summary,
     choiceExplanations: q.explanation.choices,
     reviewed: q.review.reviewed,
+    lawRefs: q.source.lawRefs,
+    topics: q.topics,
   };
 }
 
