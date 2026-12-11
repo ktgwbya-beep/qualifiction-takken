@@ -380,3 +380,14 @@ button.drill { width: 100%; margin-top: 6px; }
 .recap-panel h3 { margin: 6px 0 0; font-size: 0.95rem; }
 .recap-panel ul { list-style: none; padding: 0; margin: 0; }
 .recap-panel ul li { margin-bottom: 8px; line-height: 1.6; }
+
+/* ===== 宅建士レベル・次にやること・評価・問題モード ===== */
+.takken-level { margin: 6px 0 10px; font-size: 0.9rem; }
+.takken-level small { display: block; font-size: 0.76rem; opacity: 0.75; }
+.next-action { width: 100%; margin-bottom: 12px; text-align: center; }
+.rating-line .rating { display: inline-block; min-width: 1.6em; font-size: 1.4rem; text-align: center; }
+.rating-S { color: #b8860b; }
+.rating-A { color: var(--teal); }
+.practice-panel h2 { margin-top: 12px; }
+.point-list { margin: 0; padding-left: 1.1em; }
+.point-list li { margin-bottom: 6px; line-height: 1.6; }

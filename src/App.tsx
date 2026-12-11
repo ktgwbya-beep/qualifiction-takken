@@ -54,7 +54,17 @@ import { dueItems, recordResult, type ReviewResult, type ReviewState } from './l
 import { ReviewSession } from './components/ReviewSession';
 import { WeaknessReport } from './components/WeaknessReport';
 import { loadReviewState, saveReviewState } from './learning/storage';
-import { bank } from './game/questionData';
+import { bank, questions, subjects, topics } from './game/questionData';
+import { buildWeaknessReport } from './learning/weakness';
+import {
+  PRACTICE_SIZE,
+  TRUST_MAX,
+  chapterQuestionIds,
+  nextAction,
+  rateChapter,
+  subjectTestQuestions,
+  takkenLevel,
+} from './learning/progress';
 import {
   BACKGROUND_IDS,
   CHARACTER_IDS,
@@ -122,9 +132,17 @@ const PAIR: StagedCharacter[] = [
 ];
 
 export default function App() {
-  const [screen, setScreen] = useState<'title' | 'chapters' | 'game' | 'review' | 'report' | 'glossary'>('title')
+  const [screen, setScreen] = useState<'title' | 'chapters' | 'game' | 'review' | 'report' | 'glossary' | 'practice'>('title')
   // 弱点レポートから始めた特訓（ないときは通常の後日談）
-  const [drill, setDrill] = useState<{ title: string; questionIds: string[] } | null>(null);
+  // from：終わったら戻る画面。plain：会話を出さず問題だけ（問題モード）
+  const [drill, setDrill] = useState<{
+    title: string;
+    questionIds: string[];
+    from: 'report' | 'practice';
+    plain?: boolean;
+  } | null>(null);
+  // 問題モードで選んだ章（その章の要点を見せてから問題へ）
+  const [practiceChapterId, setPracticeChapterId] = useState<string | null>(null);
   // 遊んでいる章。章ごとに保存データを分ける
   const [chapterId, setChapterId] = useState<string>(loadLastChapter);
   const chapter = chapterById[chapterId];
@@ -450,6 +468,52 @@ export default function App() {
       弱点レポート
     </button>
   );
+  const practiceButton = (
+    <button
+      className="review-entry"
+      onClick={() => {
+        setPracticeChapterId(null);
+        goScreen('practice');
+      }}
+    >
+      問題モード（物語をとばして問題だけ）
+    </button>
+  );
+
+  // 宅建士レベル（習得した論点の数で上がる肩書き）
+  const level = takkenLevel(buildWeaknessReport(review, questions, topics, subjects));
+  const levelLine = (
+    <p className="takken-level">
+      宅建士レベル：<strong>{level.title}</strong>
+      <small>
+        （習得した論点 {level.masteredTopics} / {level.totalTopics}
+        {level.toNext !== null ? `・次の肩書きまで あと${level.toNext}論点` : ''}）
+      </small>
+    </p>
+  );
+
+  // 次にやること（1つだけ）
+  const action = nextAction(chapterMap, loadSave, dueCount, chapterId);
+  const actionButton = (
+    <button
+      className="primary next-action"
+      onClick={() => {
+        if (action.kind === 'review') {
+          setDrill(null);
+          goScreen('review');
+        } else if (action.kind === 'report') goScreen('report');
+        else openChapter(action.chapterId);
+      }}
+    >
+      次にやること：
+      {action.kind === 'review'
+        ? `今日の後日談（${action.count}件）`
+        : action.kind === 'report'
+          ? '弱点レポートで苦手を特訓'
+          : `第${chapterById[action.chapterId].number}章「${chapterById[action.chapterId].title}」${action.kind === 'continue' ? 'の続き' : 'を始める'}`}
+    </button>
+  );
+
   // 後日談・特訓・レポートの上部バー（やめる／音量）
   const quitBar = (to: typeof screen) => (
     <div className="top-bar">
@@ -467,7 +531,7 @@ export default function App() {
   );
 
   if (screen === 'review') {
-    const back = drill ? 'report' : 'chapters';
+    const back = drill ? drill.from : 'chapters';
     return (
       <ReviewSession
         key={drill?.title ?? 'review'}
@@ -478,8 +542,9 @@ export default function App() {
           setDrill(null);
           goScreen(back);
         }}
-        exitLabel={drill ? '弱点レポートへ' : '章選択へ'}
+        exitLabel={drill ? (drill.from === 'report' ? '弱点レポートへ' : '問題モードへ') : '章選択へ'}
         drill={drill ?? undefined}
+        plain={drill?.plain}
         se={se}
       />
     );
@@ -491,11 +556,118 @@ export default function App() {
         review={review}
         topBar={quitBar('chapters')}
         onDrill={(d) => {
-          setDrill(d);
+          setDrill({ ...d, from: 'report' });
           goScreen('review');
         }}
         onExit={() => goScreen('chapters')}
       />
+    );
+  }
+
+  if (screen === 'practice') {
+    const startDrill = (title: string, ids: string[]) => {
+      setDrill({ title, questionIds: ids, from: 'practice', plain: true });
+      goScreen('review');
+    };
+    const picked = practiceChapterId ? chapterById[practiceChapterId] : null;
+    if (picked) {
+      // 章の要点（物語をとばす人向け）：集められる証拠の1行まとめと、新出用語
+      const ids = chapterQuestionIds(picked);
+      return (
+        <Stage scene={{ background: 'office', characters: [] }}>
+          {quitBar('chapters')}
+          <section className="panel chapter-panel practice-panel" aria-label="この章の要点">
+            <h1>
+              第{picked.number}章「{picked.title}」の要点
+            </h1>
+            <p className="note">
+              {picked.subject}／{picked.topic}
+            </p>
+            <section className="card">
+              <h2>事件の手がかり</h2>
+              <ul className="point-list">
+                {collectEvidence(picked).map((e) => (
+                  <li key={e.id}>
+                    <strong>{e.label}</strong>：{e.summary}
+                  </li>
+                ))}
+              </ul>
+            </section>
+            {(picked.terms?.length ?? 0) > 0 && (
+              <section className="card terms">
+                <h2>この章の用語</h2>
+                <dl>
+                  {picked.terms!.map((t) => (
+                    <div key={t.id}>
+                      <dt>{t.word}</dt>
+                      <dd>{t.meaning}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </section>
+            )}
+            <p className="note">{picked.draftNotice}</p>
+            <button className="primary" onClick={() => startDrill(`第${picked.number}章の問題`, ids)}>
+              この章の問題を解く（{ids.length}問）
+            </button>
+            <button
+              onClick={() => {
+                se('select');
+                setPracticeChapterId(null);
+              }}
+            >
+              問題モードの一覧へ
+            </button>
+          </section>
+        </Stage>
+      );
+    }
+    return (
+      <Stage scene={{ background: 'office', characters: [] }}>
+        {quitBar('chapters')}
+        <section className="panel chapter-panel practice-panel" aria-label="問題モード">
+          <h1>問題モード</h1>
+          <p className="note">物語をとばして、通常形式の問題だけを解きます。答えは後日談（復習）の記録に入ります。</p>
+          <h2>科目別テスト（{PRACTICE_SIZE}問まで）</h2>
+          {subjects.map((sub) => {
+            const ids = questions.filter((q) => q.subject === sub.code).map((q) => q.id);
+            if (ids.length === 0) return null;
+            return (
+              <button
+                key={sub.code}
+                className="review-entry"
+                onClick={() => startDrill(`${sub.name}のテスト`, subjectTestQuestions(ids, review, PRACTICE_SIZE, Date.now()))}
+              >
+                {sub.name}（全{ids.length}問から）
+              </button>
+            );
+          })}
+          <h2>章ごとの問題</h2>
+          <ul className="chapter-list">
+            {chapterMap
+              .filter((c) => c.playable)
+              .map((c) => (
+                <li key={c.id}>
+                  <button
+                    className="chapter"
+                    onClick={() => {
+                      se('select');
+                      setPracticeChapterId(c.id);
+                    }}
+                  >
+                    <span className="chapter-text">
+                      第{c.number}章「{c.title}」
+                      <small>
+                        {c.subject}／{chapterQuestionIds(chapterById[c.id]).length}問
+                      </small>
+                    </span>
+                  </button>
+                </li>
+              ))}
+          </ul>
+          <button onClick={() => goScreen('chapters')}>章選択へ</button>
+        </section>
+      </Stage>
     );
   }
 
@@ -542,6 +714,8 @@ export default function App() {
         <section className="panel chapter-panel">
           <h1>{APP_SHORT_TITLE}</h1>
           <p className="catch">章の⬜︎を埋めていこう。</p>
+          {levelLine}
+          {actionButton}
           <ul className="chapter-list">
             {chapterMap.map((c) => {
               const status = c.playable ? chapterStatus(loadSave(c.id)) : null;
@@ -567,6 +741,7 @@ export default function App() {
           <p className="note">習得＝クリアして、確認問題に基準以上正解した章</p>
           {reviewButton}
           {reportButton}
+          {practiceButton}
           <button className="review-entry" onClick={() => goScreen('glossary')}>
             用語手帳
           </button>
@@ -581,6 +756,7 @@ export default function App() {
   if (!step || !scene) {
     const mastered = isMastered(save);
     const nextChapter = nextPlayableChapter(chapter.id);
+    const rated = rateChapter(chapter, save, (id) => bank.get(id)?.answerIndex ?? -1);
     return (
       <Stage scene={{ background: 'office-evening', characters: PAIR }}>
         {topBar}
@@ -590,6 +766,16 @@ export default function App() {
           <p>第{chapter.number}章「{chapter.title}」解決。その⬜︎、埋まった。</p>
           <section className="card">
             <h2>結果</h2>
+            <p className="rating-line">
+              評価：<strong className={`rating rating-${rated.rating}`}>{rated.rating}</strong>（{rated.points}点）
+            </p>
+            <p>
+              依頼人の信頼：
+              <span aria-label={`${rated.trust} / ${TRUST_MAX}`}>
+                {'★'.repeat(rated.trust)}
+                {'☆'.repeat(TRUST_MAX - rated.trust)}
+              </span>
+            </p>
             <p>
               物語の中の一発正解：{storyScore(save).correct} / {storyScore(save).total}
             </p>
@@ -598,6 +784,7 @@ export default function App() {
               確認問題：{save.confirmationCorrect} / {save.confirmationTotal}
               {mastered ? '（習得）' : '（復習キュー登録：次章へは進めます）'}
             </p>
+            <p className="note">評価は「一発正解・信頼・確認問題」から出す目安です（ヒントを使っても下がりません）。</p>
             <p className="note">{chapter.draftNotice}</p>
           </section>
           {(chapter.terms?.length ?? 0) > 0 && (

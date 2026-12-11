@@ -52,10 +52,12 @@ interface Props {
   se: (name: SeName) => void;
   // 特訓（弱点レポートから）のときに渡す。期限に関係なく、この問題を出す
   drill?: { title: string; questionIds: string[] };
+  // 問題モード：後日談の会話を出さず、問題だけを続けて出す
+  plain?: boolean;
   exitLabel?: string;
 }
 
-export function ReviewSession({ review, topBar, onRecord, onExit, se, drill, exitLabel = '章選択へ' }: Props) {
+export function ReviewSession({ review, topBar, onRecord, onExit, se, drill, plain = false, exitLabel = '章選択へ' }: Props) {
   const title = drill?.title ?? data.title;
   // 始めた時点で期限が来ている問題を、上限まで（途中で記録が変わっても並びは変えない）
   const [queue] = useState(
@@ -63,7 +65,7 @@ export function ReviewSession({ review, topBar, onRecord, onExit, se, drill, exi
   );
   const [index, setIndex] = useState(0);
   const [lineIndex, setLineIndex] = useState(0);
-  const [part, setPart] = useState<'talk' | 'question'>('talk');
+  const [part, setPart] = useState<'talk' | 'question'>(plain ? 'question' : 'talk');
   const [attempts, setAttempts] = useState<number[]>([]);
   const [correct, setCorrect] = useState(0);
   const [shownAt, setShownAt] = useState(() => Date.now());
@@ -189,7 +191,8 @@ export function ReviewSession({ review, topBar, onRecord, onExit, se, drill, exi
             se('advance');
             setIndex(index + 1);
             setLineIndex(0);
-            setPart('talk');
+            setPart(plain ? 'question' : 'talk');
+            setShownAt(Date.now());
             setAttempts([]);
           }}
         />
