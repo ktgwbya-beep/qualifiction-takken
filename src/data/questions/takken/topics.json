@@ -233,5 +233,30 @@
     "code": "hachishu",
     "subject": "gyoho",
     "name": "8種制限（損害賠償額の予定・他人物売買・割賦販売）"
+  },
+  {
+    "code": "kikou",
+    "subject": "zei",
+    "name": "住宅金融支援機構"
+  },
+  {
+    "code": "keihyo",
+    "subject": "zei",
+    "name": "景品表示法・不動産の表示の規約"
+  },
+  {
+    "code": "tochi",
+    "subject": "zei",
+    "name": "土地の知識"
+  },
+  {
+    "code": "tatemono",
+    "subject": "zei",
+    "name": "建物の知識"
+  },
+  {
+    "code": "kashi",
+    "subject": "gyoho",
+    "name": "住宅瑕疵担保履行法"
   }
 ]

@@ -86,8 +86,9 @@ test('正答率と苦手な論点が出て、特訓で解き直すとレポー�
   await expect(page.getByText(`正解：${ids.length} / ${ids.length}`)).toBeVisible();
   await button(page, '弱点レポートへ').click();
 
-  // 37条書面：1回まちがい＋2回正解 → 67%
-  await expect(page.getByRole('img', { name: `${topicName('keiyaku-shomen')} 正答率 67%` })).toBeVisible();
+  // 37条書面：1回まちがい＋特訓で全問正解（問題数が増えても通るように計算する）
+  const rate = Math.round((ids.length / (ids.length + 1)) * 100);
+  await expect(page.getByRole('img', { name: `${topicName('keiyaku-shomen')} 正答率 ${rate}%` })).toBeVisible();
   const saved = await page.evaluate((key) => JSON.parse(localStorage.getItem(key)!), REVIEW_KEY);
   expect(saved.items[WRONG].history.at(-1).source).toBe('drill');
 });
