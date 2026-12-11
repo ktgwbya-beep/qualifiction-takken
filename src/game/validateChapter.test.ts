@@ -3,6 +3,7 @@ import chapter01 from '../data/chapter01.json';
 import chapters from '../data/chapters.json';
 import type { Chapter, ChapterSummary } from './types';
 import { validateChapter } from './validateChapter';
+import { bank } from './questionData';
 
 const map = chapters as ChapterSummary[];
 const base = () => structuredClone(chapter01) as unknown as Chapter;
@@ -51,7 +52,9 @@ describe('validateChapter（検証ロジック）', () => {
   it('監修済みの章が未監修の問題を使うとエラー', () => {
     const c = base();
     c.reviewed = true;
-    expect(validateChapter(c, map).errors.join('\n')).toContain('未監修の問題');
+    // 問題データ側を未監修に戻した写しで確かめる
+    const draftBank = new Map([...bank].map(([id, q]) => [id, { ...q, review: { ...q.review, reviewed: false } }]));
+    expect(validateChapter(c, map, draftBank).errors.join('\n')).toContain('未監修の問題');
   });
 
   it('prompt が空文字ならエラー', () => {
@@ -166,6 +169,7 @@ describe('validateChapter（検証ロジック）', () => {
 
   it('未監修なのに「監修前ドラフト」表記がないとエラー', () => {
     const c = base();
+    c.reviewed = false;
     c.draftNotice = '試作です';
     expect(validateChapter(c, map).errors.join('\n')).toContain('監修前ドラフト');
   });

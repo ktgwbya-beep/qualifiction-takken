@@ -47,8 +47,8 @@ describe('模試の出題', () => {
     expect(ids.filter((id) => id.startsWith('g'))).toHaveLength(1);
   });
 
-  it('模試の設定は監修確認待ち（仮の値）になっている', () => {
-    expect(mockExam.reviewed).toBe(false);
+  it('模試の設定は監修済みで、科目の配分の合計が問題数と一致する', () => {
+    expect(mockExam.reviewed).toBe(true);
     expect(mockExam.sourceMemo).toContain('確認');
     const counts = Object.values(mockExam.subjectCounts);
     expect(counts.reduce((a, b) => a + b, 0)).toBe(mockExam.questionCount);
