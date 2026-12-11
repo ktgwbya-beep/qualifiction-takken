@@ -29,7 +29,15 @@ import {
   visitSpot,
 } from './game/engine';
 import {
+  AUTO_KEY,
   CHAPTER_STATUS_LABEL,
+  GLOW_KEY,
+  IDLE_GLOW_MS,
+  READ_KEY,
+  isRead,
+  markRead,
+  parseFlag,
+  parseReadMap,
   TEXT_SCALE,
   TEXT_SIZES,
   TEXT_SIZE_KEY,
@@ -106,6 +114,22 @@ function loadTextSize(): TextSize {
   }
 }
 
+// オン・オフの設定（読めなければ既定値）
+function loadFlag(key: string, fallback: boolean): boolean {
+  try {
+    return parseFlag(localStorage.getItem(key), fallback);
+  } catch {
+    return fallback;
+  }
+}
+function storeFlag(key: string, value: boolean) {
+  try {
+    localStorage.setItem(key, value ? 'on' : 'off');
+  } catch {
+    // 覚えておけなくても遊べる
+  }
+}
+
 // 最後に遊んだ章（なければ第1章）
 function loadLastChapter(): string {
   try {
@@ -159,6 +183,29 @@ export default function App() {
   // 会話ログ・これまでのあらすじを開いているか
   const [showLog, setShowLog] = useState(false);
   const [showRecap, setShowRecap] = useState(false);
+  // 「最初からやり直す」の確認ダイアログを開いているか
+  const [askingRestart, setAskingRestart] = useState(false);
+  // オート送り・既読スキップ・調査の光るヒント
+  const [autoPlay, setAutoPlay] = useState(() => loadFlag(AUTO_KEY, false));
+  const [glowOn, setGlowOn] = useState(() => loadFlag(GLOW_KEY, true));
+  useEffect(() => storeFlag(AUTO_KEY, autoPlay), [autoPlay]);
+  useEffect(() => storeFlag(GLOW_KEY, glowOn), [glowOn]);
+  const [skipping, setSkipping] = useState(false);
+  const [read, setRead] = useState(() => {
+    try {
+      return parseReadMap(localStorage.getItem(READ_KEY));
+    } catch {
+      return {};
+    }
+  });
+  useEffect(() => {
+    try {
+      localStorage.setItem(READ_KEY, JSON.stringify(read));
+    } catch {
+      // 覚えておけなくても遊べる
+    }
+  }, [read]);
+  const [idleGlow, setIdleGlow] = useState(false);
   // 文字サイズ（会話・選択肢・パネルの文字に効く。CSS の --text-scale）
   const [textSize, setTextSize] = useState<TextSize>(loadTextSize);
   useEffect(() => {
@@ -308,13 +355,37 @@ export default function App() {
       se('advance');
       setLine({ step: save.stepIndex, index: lineIndex + 1 });
     } else {
+      setRead((r) => markRead(r, chapter.id, step.id));
       next();
     }
   };
 
+  // 既読スキップ：読んだことのある会話ステップを飛ばす。読んでいない会話や会話以外の場面で止まる
+  const overlayOpen = showLog || showEvidence || showRecap || askingRestart;
+  const skippable = step?.type === 'dialogue' && isRead(read, chapter.id, step.id);
+  useEffect(() => {
+    if (!skipping) return;
+    if (screen !== 'game' || !skippable || overlayOpen) {
+      setSkipping(false);
+      return;
+    }
+    const t = window.setTimeout(next, 150);
+    return () => window.clearTimeout(t);
+    // next は毎回作り直されるので、場面が変わったときだけ動かす
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [skipping, screen, save.stepIndex, skippable, overlayOpen]);
+
+  // 調査の画面でしばらく操作がないと、調べていない場所をほのかに光らせる（設定でオフにできる）
+  const exploring = screen === 'game' && step?.type === 'explore' && !spot;
+  useEffect(() => {
+    setIdleGlow(false);
+    if (!exploring || !glowOn) return;
+    const t = window.setTimeout(() => setIdleGlow(true), IDLE_GLOW_MS);
+    return () => window.clearTimeout(t);
+  }, [exploring, glowOn, save.stepIndex, save.visitedSpotIds.length]);
+
   // 保存データを消す操作なので、必ず確認を取る（CLAUDE.md ハードストップ：プレイヤーデータの削除）。
   // ブラウザの confirm はプレビュー環境で使えないため、画面内の確認ダイアログを出す
-  const [askingRestart, setAskingRestart] = useState(false);
   const restart = () => {
     se('select');
     setAskingRestart(true);
@@ -389,7 +460,7 @@ export default function App() {
         aria-label="音量"
         onChange={(e) => {
           startSound();
-          updateSound({ muted: false, volume: Number(e.target.value) / 100 });
+          updateSound({ ...soundSettings, muted: false, volume: Number(e.target.value) / 100 });
         }}
       />
     </div>
@@ -419,6 +490,49 @@ export default function App() {
         </button>
       ))}
     </div>
+  );
+
+  const volumeSlider = (label: string, key: 'bgm' | 'se') => (
+    <label className="setting-row">
+      <span>{label}</span>
+      <input
+        type="range"
+        min={0}
+        max={100}
+        value={Math.round(soundSettings[key] * 100)}
+        aria-label={label}
+        onChange={(e) => {
+          startSound();
+          updateSound({ ...soundSettings, [key]: Number(e.target.value) / 100 });
+        }}
+      />
+    </label>
+  );
+  const flagToggle = (label: string, value: boolean, set: (v: boolean) => void) => (
+    <div className="setting-row">
+      <span>{label}</span>
+      <button
+        className={`small-choice${value ? ' selected' : ''}`}
+        aria-pressed={value}
+        aria-label={label}
+        onClick={() => {
+          se('select');
+          set(!value);
+        }}
+      >
+        {value ? 'オン' : 'オフ'}
+      </button>
+    </div>
+  );
+  const settingsCard = (
+    <section className="card settings" aria-label="設定">
+      <h2>設定</h2>
+      {textSizeControl}
+      {volumeSlider('BGMの音量', 'bgm')}
+      {volumeSlider('効果音の音量', 'se')}
+      {flagToggle('オート送り', autoPlay, setAutoPlay)}
+      {flagToggle('調べていない場所を光らせる', glowOn, setGlowOn)}
+    </section>
   );
 
   if (screen === 'title') {
@@ -476,7 +590,7 @@ export default function App() {
         goScreen('practice');
       }}
     >
-      問題モード（物語をとばして問題だけ）
+      問題モード（問題だけ解く）
     </button>
   );
 
@@ -745,7 +859,7 @@ export default function App() {
           <button className="review-entry" onClick={() => goScreen('glossary')}>
             用語手帳
           </button>
-          {textSizeControl}
+          {settingsCard}
           <button onClick={() => goScreen('title')}>タイトルへ戻る</button>
         </section>
       </Stage>
@@ -868,12 +982,39 @@ export default function App() {
       </header>
 
       {step.type === 'dialogue' && currentLine && (
-        <TextBox
-          key={`${step.id}-${lineIndex}`}
-          speaker={currentLine.speaker}
-          text={currentLine.text}
-          onAdvance={advanceDialogue}
-        />
+        <>
+          <div className="novel-controls">
+            <button
+              className={`small-button${autoPlay ? ' on' : ''}`}
+              aria-pressed={autoPlay}
+              onClick={() => {
+                se('select');
+                setAutoPlay(!autoPlay);
+              }}
+            >
+              オート
+            </button>
+            {skippable && (
+              <button
+                className={`small-button${skipping ? ' on' : ''}`}
+                aria-pressed={skipping}
+                onClick={() => {
+                  se('select');
+                  setSkipping(!skipping);
+                }}
+              >
+                既読スキップ
+              </button>
+            )}
+          </div>
+          <TextBox
+            key={`${step.id}-${lineIndex}`}
+            speaker={currentLine.speaker}
+            text={currentLine.text}
+            onAdvance={advanceDialogue}
+            auto={autoPlay && !overlayOpen && !skipping}
+          />
+        </>
       )}
 
       {step.type === 'choice' && !feedback && (
@@ -926,7 +1067,7 @@ export default function App() {
           {step.spots.map((sp) => (
             <button
               key={sp.id}
-              className="option"
+              className={`option${idleGlow && !visitedSpots.includes(sp.id) ? ' glow' : ''}`}
               onClick={() => {
                 setSave((s) => visitSpot(s, sp.id));
                 setSpot(sp);

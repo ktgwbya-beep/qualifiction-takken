@@ -391,3 +391,26 @@ button.drill { width: 100%; margin-top: 6px; }
 .practice-panel h2 { margin-top: 12px; }
 .point-list { margin: 0; padding-left: 1.1em; }
 .point-list li { margin-bottom: 6px; line-height: 1.6; }
+
+/* ===== オート送り・既読スキップ ===== */
+.novel-controls { position: absolute; right: 14px; bottom: calc(142px + (var(--text-scale, 1) - 1) * 60px); z-index: 7; display: flex; gap: 6px; }
+.novel-controls .small-button { min-height: 32px; padding: 3px 10px; font-size: 0.74rem; }
+.novel-controls .small-button.on { background: var(--amber); border-color: var(--amber); font-weight: 700; }
+
+/* ===== 調べていない場所がほのかに光る ===== */
+button.option.glow { border-color: var(--amber); animation: spot-glow 1.6s ease-in-out infinite; }
+@keyframes spot-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(201,138,45,0); }
+  50% { box-shadow: 0 0 0 5px rgba(201,138,45,0.35); }
+}
+@media (prefers-reduced-motion: reduce) {
+  button.option.glow { animation: none; box-shadow: 0 0 0 4px rgba(201,138,45,0.35); }
+}
+
+/* ===== 設定 ===== */
+.settings { text-align: left; }
+.settings .text-size-control { justify-content: space-between; margin-top: 0; }
+.setting-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; font-size: 0.85rem; }
+.setting-row input[type="range"] { width: 150px; accent-color: var(--amber); }
+.setting-row .small-choice { min-height: 36px; min-width: 64px; padding: 4px 10px; text-align: center; font-size: 0.85rem; }
+.setting-row .small-choice.selected { background: var(--navy); color: #fff; font-weight: 700; }

@@ -10,25 +10,33 @@ export type SeName = 'advance' | 'select' | 'evidence' | 'correct' | 'wrong' | '
 
 export interface SoundSettings {
   muted: boolean;
-  volume: number; // 0..1
+  volume: number; // 全体の音量 0..1
+  bgm: number; // BGM の音量 0..1（全体の音量にかける）
+  se: number; // 効果音の音量 0..1（全体の音量にかける）
 }
 
-const DEFAULT_SETTINGS: SoundSettings = { muted: false, volume: 0.7 };
+export const DEFAULT_SOUND_SETTINGS: SoundSettings = { muted: false, volume: 0.7, bgm: 1, se: 1 };
+
+const clamp01 = (v: unknown, fallback: number) => (typeof v === 'number' && !Number.isNaN(v) ? Math.min(1, Math.max(0, v)) : fallback);
+
+/** 保存されていた設定を読みなおす。足りない項目・おかしな値は既定値にする（以前の保存データもそのまま読める） */
+export function normalizeSoundSettings(parsed: Partial<SoundSettings> | null): SoundSettings {
+  const d = DEFAULT_SOUND_SETTINGS;
+  if (!parsed) return { ...d };
+  return {
+    muted: Boolean(parsed.muted),
+    volume: clamp01(parsed.volume, d.volume),
+    bgm: clamp01(parsed.bgm, d.bgm),
+    se: clamp01(parsed.se, d.se),
+  };
+}
 
 export function loadSoundSettings(): SoundSettings {
   try {
     const raw = localStorage.getItem(SOUND_KEY);
-    if (!raw) return { ...DEFAULT_SETTINGS };
-    const parsed = JSON.parse(raw) as Partial<SoundSettings>;
-    return {
-      muted: Boolean(parsed.muted),
-      volume:
-        typeof parsed.volume === 'number'
-          ? Math.min(1, Math.max(0, parsed.volume))
-          : DEFAULT_SETTINGS.volume,
-    };
+    return normalizeSoundSettings(raw ? (JSON.parse(raw) as Partial<SoundSettings>) : null);
   } catch {
-    return { ...DEFAULT_SETTINGS };
+    return { ...DEFAULT_SOUND_SETTINGS };
   }
 }
 
@@ -111,6 +119,7 @@ class SoundEngine {
   private ctx: AudioContext | null = null;
   private master: GainNode | null = null;
   private bgmGain: GainNode | null = null;
+  private seGain: GainNode | null = null;
   private timer: number | null = null;
   private mood: BgmMood | null = null;
   private step = 0;
@@ -131,6 +140,8 @@ class SoundEngine {
       this.bgmGain = this.ctx.createGain();
       this.bgmGain.gain.value = 0.5;
       this.bgmGain.connect(this.master);
+      this.seGain = this.ctx.createGain();
+      this.seGain.connect(this.master);
       this.applySettings();
     }
     if (this.ctx.state === 'suspended') void this.ctx.resume();
@@ -150,6 +161,9 @@ class SoundEngine {
     if (!this.ctx || !this.master) return;
     const target = this.settings.muted ? 0 : this.settings.volume;
     this.master.gain.setTargetAtTime(target, this.ctx.currentTime, 0.05);
+    // BGM はもともと半分の大きさで鳴らしている
+    this.bgmGain?.gain.setTargetAtTime(0.5 * this.settings.bgm, this.ctx.currentTime, 0.05);
+    this.seGain?.gain.setTargetAtTime(this.settings.se, this.ctx.currentTime, 0.05);
   }
 
   /** BGMムードを切り替える（同じムードなら何もしない） */
@@ -228,9 +242,9 @@ class SoundEngine {
   }
 
   playSe(name: SeName) {
-    if (!this.ctx || !this.master) return;
+    if (!this.ctx || !this.seGain) return;
     const t = this.ctx.currentTime + 0.01;
-    const out = this.master;
+    const out = this.seGain;
     switch (name) {
       case 'advance':
         this.tone(880, t, 0.09, 0.06, 'sine', out);

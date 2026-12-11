@@ -81,3 +81,49 @@ export const TEXT_SIZE_KEY = 'qualifiction-takken-text-size';
 export function parseTextSize(raw: string | null): TextSize {
   return TEXT_SIZES.includes(raw as TextSize) ? (raw as TextSize) : 'medium';
 }
+
+// ---- 既読（会話ステップを最後まで読んだか）。既読スキップに使う ----
+/** 章ID → 最後まで読んだ会話ステップID。「最初からやり直す」でも消さない（読んだことは変わらないため） */
+export type ReadMap = Record<string, string[]>;
+export const READ_KEY = 'qualifiction-takken-read';
+
+export function markRead(read: ReadMap, chapterId: string, stepId: string): ReadMap {
+  const list = read[chapterId] ?? [];
+  if (list.includes(stepId)) return read;
+  return { ...read, [chapterId]: [...list, stepId] };
+}
+
+export function isRead(read: ReadMap, chapterId: string, stepId: string): boolean {
+  return (read[chapterId] ?? []).includes(stepId);
+}
+
+export function parseReadMap(raw: string | null): ReadMap {
+  try {
+    const v = raw ? (JSON.parse(raw) as unknown) : null;
+    if (!v || typeof v !== 'object' || Array.isArray(v)) return {};
+    const out: ReadMap = {};
+    for (const [k, list] of Object.entries(v as Record<string, unknown>)) {
+      if (Array.isArray(list)) out[k] = list.filter((x): x is string => typeof x === 'string');
+    }
+    return out;
+  } catch {
+    return {};
+  }
+}
+
+// ---- オート送り ----
+export const AUTO_KEY = 'qualifiction-takken-auto';
+/** 全文が出てから次の行へ進むまでの時間。長い台詞ほど長く待つ（提案値） */
+export function autoDelayMs(text: string): number {
+  return Math.min(6000, 1200 + text.length * 45);
+}
+
+// ---- 調べていない場所がほのかに光る弱いヒント ----
+export const GLOW_KEY = 'qualifiction-takken-glow';
+/** 調査の画面で、この時間なにも操作しないと光る（提案値） */
+export const IDLE_GLOW_MS = 15000;
+
+/** オン・オフの設定を読む。読めなければ既定値 */
+export function parseFlag(raw: string | null, fallback: boolean): boolean {
+  return raw === 'on' ? true : raw === 'off' ? false : fallback;
+}

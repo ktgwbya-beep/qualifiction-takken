@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { autoDelayMs } from '../game/assist';
 
 /**
  * サウンドノベルのテキストボックス。
@@ -13,11 +14,14 @@ export default function TextBox({
   text,
   onAdvance,
   hint = '▼',
+  auto = false,
 }: {
   speaker?: string;
   text: string;
   onAdvance?: () => void;
   hint?: string;
+  // オート送り：全文が出たら、少し待って自動で次へ
+  auto?: boolean;
 }) {
   const [count, setCount] = useState(() => (reduceMotion() ? text.length : 0));
   const done = count >= text.length;
@@ -42,6 +46,16 @@ export default function TextBox({
       if (timer.current !== null) window.clearInterval(timer.current);
     };
   }, [text]);
+
+  // 親の再描画で関数が作り直されても、待ち時間を数え直さない
+  const advanceRef = useRef(onAdvance);
+  advanceRef.current = onAdvance;
+  const canAdvance = !!onAdvance;
+  useEffect(() => {
+    if (!auto || !done || !canAdvance) return;
+    const t = window.setTimeout(() => advanceRef.current?.(), autoDelayMs(text));
+    return () => window.clearTimeout(t);
+  }, [auto, done, canAdvance, text]);
 
   const handleClick = () => {
     if (!done) {

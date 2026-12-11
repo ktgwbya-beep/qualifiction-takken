@@ -1,6 +1,18 @@
 import { describe, expect, it } from 'vitest';
 import chapter01 from '../data/chapter01.json';
-import { buildGlossary, chapterStatus, parseTextSize, readLog, recapOf, RECAP_LINES } from './assist';
+import {
+  autoDelayMs,
+  buildGlossary,
+  chapterStatus,
+  isRead,
+  markRead,
+  parseFlag,
+  parseReadMap,
+  parseTextSize,
+  readLog,
+  recapOf,
+  RECAP_LINES,
+} from './assist';
 import { collectEvidence, createEmptySave, MASTERY_THRESHOLD } from './engine';
 import type { Chapter, DialogueStep } from './types';
 
@@ -69,5 +81,33 @@ describe('文字サイズ', () => {
     expect(parseTextSize('large')).toBe('large');
     expect(parseTextSize(null)).toBe('medium');
     expect(parseTextSize('huge')).toBe('medium');
+  });
+});
+
+describe('既読・オート送り・設定', () => {
+  it('最後まで読んだ会話ステップを章ごとに覚える', () => {
+    let read = markRead({}, 'ch01', 's1');
+    read = markRead(read, 'ch01', 's1');
+    expect(read).toEqual({ ch01: ['s1'] });
+    expect(isRead(read, 'ch01', 's1')).toBe(true);
+    expect(isRead(read, 'ch02', 's1')).toBe(false);
+  });
+
+  it('壊れた既読データは空として読む', () => {
+    expect(parseReadMap('{"ch01":["a",3]}')).toEqual({ ch01: ['a'] });
+    expect(parseReadMap('[1]')).toEqual({});
+    expect(parseReadMap('xx')).toEqual({});
+    expect(parseReadMap(null)).toEqual({});
+  });
+
+  it('オート送りは長い台詞ほど長く待ち、上限がある', () => {
+    expect(autoDelayMs('あ')).toBeLessThan(autoDelayMs('あ'.repeat(40)));
+    expect(autoDelayMs('あ'.repeat(1000))).toBe(6000);
+  });
+
+  it('オン・オフの設定', () => {
+    expect(parseFlag('on', false)).toBe(true);
+    expect(parseFlag('off', true)).toBe(false);
+    expect(parseFlag(null, true)).toBe(true);
   });
 });
