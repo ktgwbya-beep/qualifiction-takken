@@ -178,5 +178,60 @@
     "code": "torihikishi",
     "subject": "gyoho",
     "name": "宅地建物取引士（登録・宅建士証）"
+  },
+  {
+    "code": "souzoku",
+    "subject": "kenri",
+    "name": "相続（法定相続分・承認と放棄・遺留分）"
+  },
+  {
+    "code": "chintai",
+    "subject": "kenri",
+    "name": "賃貸借（民法：敷金・転貸・存続期間）"
+  },
+  {
+    "code": "shakuchi",
+    "subject": "kenri",
+    "name": "借地借家法（借地）"
+  },
+  {
+    "code": "fuhou",
+    "subject": "kenri",
+    "name": "不法行為"
+  },
+  {
+    "code": "saimu",
+    "subject": "kenri",
+    "name": "債務不履行と解除"
+  },
+  {
+    "code": "hosho",
+    "subject": "kenri",
+    "name": "保証・連帯保証"
+  },
+  {
+    "code": "shometsu",
+    "subject": "kenri",
+    "name": "消滅時効"
+  },
+  {
+    "code": "baibai",
+    "subject": "kenri",
+    "name": "売買（手付など）"
+  },
+  {
+    "code": "kantoku",
+    "subject": "gyoho",
+    "name": "監督処分"
+  },
+  {
+    "code": "gyomu",
+    "subject": "gyoho",
+    "name": "業務上の規制（守秘義務・帳簿・標識・名簿）"
+  },
+  {
+    "code": "hachishu",
+    "subject": "gyoho",
+    "name": "8種制限（損害賠償額の予定・他人物売買・割賦販売）"
   }
 ]
